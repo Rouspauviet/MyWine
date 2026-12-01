@@ -13,7 +13,8 @@ en `statut: relu` et rayez la ligne ici.
 ## Loire — 2026-12-03
 
 - Région : part du Melon « fréquent » et du Sauvignon « majoritaire » à égalité avec le Chenin — à pondérer selon les volumes réels.
-- Rosés d'Anjou (Rosé d'Anjou, Cabernet d'Anjou) : pas d'appellation propre dans la base ; ils sont couverts par la région. À ajouter ?
 - Sauvignon du Centre (Quincy, Reuilly, Menetou-Salon, Giennois) : signatures très proches de Sancerre, peu distinctives — normal, à affiner par un œnologue.
 - Coteaux d'Ancenis blanc : Malvoisie (Pinot Gris) souvent moelleux ; pas de signature écrite.
+- Contrôle par les notes Wine Enthusiast (propositions/) : retenus Chinon fruits noirs (parfois), Sancerre rouge boisé (parfois), Savennières miel (parfois). Non retenus mais à regarder : Anjou et Saumur blancs souvent boisés, amande et noix (élevage en fût de certains Chenins secs) ; Muscadet « onctueuse » (effet de l'élevage sur lie).
+- Nouvelles appellations ajoutées (réelles, absentes de la base) : Rosé d'Anjou, Cabernet d'Anjou, Rosé de Loire.
 - Nouveaux sols ajoutés à sols.yaml : silex, craie, marnes, galets (proposés au Confirmé). À valider.
