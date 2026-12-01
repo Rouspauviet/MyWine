@@ -72,6 +72,19 @@
 - **Accès** : hôtes `huggingface.co` (et ses serveurs de fichiers) et `data.dtu.dk` à autoriser dans l'environnement des sessions cloud. Aucun compte : téléchargement anonyme de fichiers publics depuis la machine cloud ; rien de l'utilisateur ni du projet n'est transmis, et les utilisateurs de l'app ne contactent jamais ces sites.
 - **Essai proposé** (une session) : licence, sous-ensemble France, reconnaissance testée sur les 53 photos de test, premières fréquences pour Bordeaux comparées à la base écrite à la main. Puis décision écrite.
 
+**Résultat de l'essai (2026-12-03, branche `test/winesensed`)** : la piste ne tient pas avec ce jeu.
+- Les deux copies publiques (Hugging Face `christopher/winesensed` et `Dakhoo/L2T-NeurIPS-2023`, fichier `images_reviews_attributes.csv`) contiennent bien 1 014 630 lignes, 421 672 millésimes, des photos et 950 000 avis — mais **le vin, la région, le cépage et le pays ne sont renseignés que pour 108 millésimes** (ceux de l'expérience de dégustation du papier ; 19 français). Pour tous les autres : un numéro Vivino, une photo, un avis, rien d'autre.
+- Donc : reconnaître une photo ne dirait pas *quel* vin c'est ; et les avis ne sont rattachés à aucune appellation, impossible d'en tirer des fréquences par appellation. Retrouver les noms supposerait d'interroger Vivino pour chaque numéro : exclu (conditions d'utilisation de Vivino, et ce serait un service extérieur).
+- Le fichier d'origine de DTU est servi sur le port 9000, que l'accès réseau des sessions cloud ne laisse pas passer ; les copies Hugging Face disent porter le même contenu.
+- Accès réseau ouvert pour l'essai : environnement « MyWine » (Hugging Face et DTU uniquement).
+
+Pistes de remplacement, à décider :
+| Jeu | Ce qu'il apporte | Licence |
+|---|---|---|
+| Open Food Facts, catégorie vins | Vraies photos de bouteilles (souvent françaises, de supermarché) **avec** le nom, parfois l'appellation : de quoi tester la reconnaissance par l'image | ODbL / CC BY-SA (libre, partage à l'identique) |
+| Avis Wine Enthusiast (~130 000 notes de dégustation professionnelles, avec cépage, région et appellation) | Fréquences d'arômes et de structure par appellation, à proposer aux œnologues | CC BY-NC-SA (non commercial) |
+| X-Wines (~100 000 vins, cépages, régions, accords) | Parts des cépages par région, fréquences | Libre pour la recherche (à vérifier) |
+
 ## Prochain chantier — validation en conditions réelles ⏳
 
 | Priorité | Tâche |
