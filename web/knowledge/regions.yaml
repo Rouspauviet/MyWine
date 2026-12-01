@@ -251,20 +251,32 @@
   climat: chaud
   voisines: [Languedoc, Provence, Beaujolais]
   a_propos: >-
-    Syrah seule au nord, plus tendue ; assemblages à base de Grenache au sud, plus
-    chaleureux.
+    Syrah seule au nord, plus tendue ; assemblages à base de Grenache au sud, plus chaleureux.
   par_couleur:
     rouge:
-      cepages: [Syrah, Grenache, Mourvèdre]
+      cepages: { Grenache: majoritaire, Syrah: majoritaire, Mourvèdre: fréquent, Cinsault: minoritaire, Carignan: minoritaire, Counoise: rare }
       petit_cours: >-
-        Au nord (Côte-Rôtie, Hermitage, Crozes-Hermitage) : la Syrah seule, poivrée. Au sud
-        (Châteauneuf-du-Pape, Côtes-du-Rhône) : des assemblages menés par le Grenache, plus
-        chaleureux.
+        Deux Rhône. Au nord (Côte-Rôtie, Hermitage, Crozes-Hermitage, Saint-Joseph, Cornas) : la
+        Syrah seule, robe sombre, mûre, violette et poivre, une bouche fraîche. Au sud (Châteauneuf-
+        du-Pape, Côtes-du-Rhône, Gigondas) : des assemblages menés par le Grenache, fruits rouges
+        mûrs, garrigue et réglisse, plus chaleureux.
     blanc:
-      cepages: [Viognier, Marsanne, Roussanne, Grenache Blanc]
+      frequence: peu courante
+      cepages: { Viognier: fréquent, Marsanne: fréquent, Roussanne: fréquent, Grenache Blanc: fréquent, Clairette: minoritaire, Bourboulenc: minoritaire, Muscat: minoritaire }
       petit_cours: >-
-        Le Viognier, très parfumé (abricot, fleurs), à Condrieu. Marsanne et Roussanne, plus
-        amples, ailleurs.
+        Des blancs plutôt amples que vifs. Le Viognier, très parfumé (pêche, abricot, fleurs), à
+        Condrieu. Marsanne et Roussanne, gras, amande et miel, à l'Hermitage. Au sud, des
+        assemblages ronds et floraux ; et le Muscat, en vin doux, à Beaumes-de-Venise.
+    rose:
+      frequence: peu courante
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      petit_cours: >-
+        Des rosés de Grenache et Cinsault, plus colorés et plus vineux qu'en Provence ; à Tavel,
+        presque des rouges légers.
+    petillant:
+      frequence: rare
+      cepages: { Muscat: majoritaire, Clairette: fréquent }
+      petit_cours: La Clairette de Die, une bulle douce et légère au goût de raisin frais.
 
 - nom: Roussillon
   statut: à relire

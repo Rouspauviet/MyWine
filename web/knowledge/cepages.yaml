@@ -474,10 +474,12 @@
   style: blanc-aromatique
   corps: 2
   acidite: 3
-  familles: [Floral, Fruits tropicaux]
-  aromes: [Raisin frais, Fleur d'oranger, Rose, Litchi]
+  familles: [Floral, Fruits tropicaux, Agrumes, Miel/Cire]
+  aromes: [Raisin frais, Fleur d'oranger, Rose, Litchi, Orange, Miel]
   confusions: [Gewurztraminer, Viognier, Riesling]
-  regions: [Alsace, Roussillon, Languedoc]
+  regions: [Alsace, Roussillon, Languedoc, Rhône]
+  signature:                       # sec en Alsace, doux (vin doux naturel) dans le Midi
+    texture: { Légère et sèche: parfois, Grasse et ronde: parfois, Onctueuse: parfois }
   etranger: [Italie, Grèce, Espagne, Portugal]
   a_propos: >-
     Le seul vin qui sent vraiment le raisin frais : fleur d'oranger, rose, raisin croquant.
@@ -565,3 +567,107 @@
   etranger: []
   a_propos: >-
     Le cépage blanc de Saint-Pourçain (cousin du Sacy) : vif, floral, citronné.
+
+- nom: Cinsault
+  statut: à relire
+  synonymes: [Cinsaut]
+  couleur: rouge
+  frequence: courante
+  style: rouge-leger
+  robe: clair
+  tanins: 2
+  corps: 2
+  acidite: 3
+  familles: [Fruits rouges, Floral]
+  aromes: [Fraise, Framboise, Rose]
+  confusions: [Grenache, Gamay, Pinot Noir]
+  regions: [Provence, Rhône, Languedoc]
+  etranger: [Afrique du Sud]
+  a_propos: >-
+    Un rouge du sud léger et peu coloré, fruité et floral : la base de beaucoup de rosés de
+    Provence, et un adoucissant dans les assemblages.
+
+- nom: Grenache Blanc
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: courante
+  style: blanc-ample
+  corps: 4
+  acidite: 2
+  familles: [Fruits à chair blanche, Floral, Agrumes]
+  aromes: [Pêche, Poire, Fleurs blanches]
+  confusions: [Roussanne, Marsanne, Viognier]
+  regions: [Rhône, Languedoc, Roussillon]
+  etranger: [Espagne]
+  a_propos: >-
+    La version blanche du Grenache : ample, riche en alcool, peu acide, aux fruits blancs ; la base
+    des blancs du Rhône sud et du Roussillon.
+
+- nom: Roussanne
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-ample
+  corps: 4
+  acidite: 3
+  familles: [Fruits à chair blanche, Floral, Miel/Cire]
+  aromes: [Poire, Acacia, Miel]
+  confusions: [Marsanne, Viognier, Grenache Blanc]
+  regions: [Rhône, Languedoc, Savoie]
+  etranger: []
+  a_propos: >-
+    Un blanc du Rhône plus fin et plus frais que la Marsanne, souvent assemblé avec elle : poire,
+    tilleul, miel, une bouche ample.
+
+- nom: Marsanne
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-ample
+  corps: 4
+  acidite: 2
+  familles: [Fruits à chair blanche, Miel/Cire, Floral]
+  aromes: [Amande, Poire, Miel]
+  confusions: [Roussanne, Viognier, Chardonnay]
+  regions: [Rhône]
+  etranger: [Australie, Suisse]
+  a_propos: >-
+    Le blanc de l'Hermitage et de Saint-Joseph : gras, amande, miel, peu d'acidité, qui gagne en
+    complexité avec l'âge.
+
+- nom: Clairette
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 2
+  acidite: 2
+  familles: [Floral, Fruits à chair blanche, Agrumes]
+  aromes: [Fleurs blanches, Pomme, Citron]
+  confusions: [Grenache Blanc]
+  regions: [Rhône, Languedoc, Provence]
+  etranger: []
+  a_propos: >-
+    Un blanc ancien du Midi, floral et léger, qui s'oxyde vite : dans les assemblages du sud et à
+    Die.
+
+- nom: Bourboulenc
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Agrumes, Floral]
+  aromes: [Citron, Fleurs blanches]
+  confusions: [Clairette, Grenache Blanc]
+  regions: [Rhône, Languedoc]
+  etranger: []
+  a_propos: >-
+    Un blanc du sud qui garde de la fraîcheur : il apporte agrumes et vivacité aux assemblages
+    (Châteauneuf, La Clape).

@@ -640,7 +640,7 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 |---|---|---|---|---|---|
 | `aromes_precis` | Grillé | **parfois** | 12% | ×2.7 | + nouveau |
 | `aromes_precis` | Cerise | **souvent** | 40% | ×2.4 | ✓ |
-| `aromes` | Boisé | **souvent** | 39% | ×1.7 | + nouveau |
+| `aromes` | Boisé | **souvent** | 39% | ×1.7 | ✓ |
 | `tanins` | Discrets | **parfois** | 12% | ×1.5 | ✓ |
 
 ### Chinon — rouge (91 notes)
@@ -649,7 +649,7 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 |---|---|---|---|---|---|
 | `aromes_precis` | Mûre | **parfois** | 10% | ×6.6 | + nouveau |
 | `aromes_precis` | Cassis | **parfois** | 9% | ×2.9 | + nouveau |
-| `aromes` | Fruits noirs | **souvent** | 33% | ×2.7 | + nouveau |
+| `aromes` | Fruits noirs | **souvent** | 33% | ×2.7 | ✓ |
 | `corps` | Ample | **parfois** | 16% | ×1.5 | + nouveau |
 
 ### Touraine — blanc (78 notes)
@@ -675,7 +675,7 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 |---|---|---|---|---|---|
 | `aromes_precis` | Vanille | **parfois** | 8% | ×4.5 | + nouveau |
 | `aromes_precis` | Coing | **parfois** | 8% | ×4.2 | ✓ |
-| `aromes_precis` | Miel | **souvent** | 32% | ×3.5 | + nouveau |
+| `aromes_precis` | Miel | **souvent** | 32% | ×3.5 | ✓ |
 | `aromes` | Miel/Cire | **souvent** | 32% | ×3.4 | ✓ |
 | `aromes_precis` | Amande | **souvent** | 24% | ×2.9 | ✓ |
 | `aromes_precis` | Noix | **parfois** | 8% | ×2.2 | + nouveau |
@@ -762,177 +762,177 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Cuir | **souvent** | 21% | ×1.7 | |
-| `aromes_precis` | Cerise | **parfois** | 62% | ×1.6 | |
-| `aromes` | Animal | **parfois** | 23% | ×1.4 | |
-| `aromes` | Terreux | **parfois** | 12% | ×1.4 | |
+| `aromes_precis` | Cuir | **souvent** | 21% | ×1.7 | + nouveau |
+| `aromes_precis` | Cerise | **parfois** | 62% | ×1.6 | ✓ |
+| `aromes` | Animal | **parfois** | 23% | ×1.4 | + nouveau |
+| `aromes` | Terreux | **parfois** | 12% | ×1.4 | + nouveau |
 
 ### Châteauneuf-du-Pape — rouge (162 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Cuir | **souvent** | 24% | ×2.1 | |
-| `aromes_precis` | Réglisse | **parfois** | 9% | ×1.9 | |
-| `aromes` | Terreux | **parfois** | 14% | ×1.8 | |
-| `tanins_texture` | Soyeux | **parfois** | 17% | ×1.8 | |
-| `corps` | Ample | **souvent** | 44% | ×1.8 | |
-| `aromes` | Animal | **souvent** | 27% | ×1.8 | |
-| `maturite` | Fruit cuit/confit | **parfois** | 10% | ×1.6 | |
-| `longueur` | Longue | **parfois** | 20% | ×1.5 | |
+| `aromes_precis` | Cuir | **souvent** | 24% | ×2.1 | + nouveau |
+| `aromes_precis` | Réglisse | **parfois** | 9% | ×1.9 | ✓ |
+| `aromes` | Terreux | **parfois** | 14% | ×1.8 | ✓ |
+| `tanins_texture` | Soyeux | **parfois** | 17% | ×1.8 | + nouveau |
+| `corps` | Ample | **souvent** | 44% | ×1.8 | ✓ |
+| `aromes` | Animal | **souvent** | 27% | ×1.8 | ✓ |
+| `maturite` | Fruit cuit/confit | **parfois** | 10% | ×1.6 | ✓ |
+| `longueur` | Longue | **parfois** | 20% | ×1.5 | ✓ |
 
 ### Côtes du Rhône — blanc (80 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Pierre mouillée | **parfois** | 15% | ×3.9 | |
-| `mineralite_type` | Pierre mouillée | **parfois** | 15% | ×3.9 | |
-| `aromes_precis` | Poire | **souvent** | 30% | ×2.2 | |
-| `aromes_precis` | Ananas | **souvent** | 39% | ×1.7 | |
-| `aromes` | Minéral | **souvent** | 21% | ×1.7 | |
-| `mineralite` | Présente | **souvent** | 21% | ×1.7 | |
-| `aromes` | Fruits tropicaux | **parfois** | 42% | ×1.5 | |
+| `aromes_precis` | Pierre mouillée | **parfois** | 15% | ×3.9 | + nouveau |
+| `mineralite_type` | Pierre mouillée | **parfois** | 15% | ×3.9 | + nouveau |
+| `aromes_precis` | Poire | **souvent** | 30% | ×2.2 | + nouveau |
+| `aromes_precis` | Ananas | **souvent** | 39% | ×1.7 | + nouveau |
+| `aromes` | Minéral | **souvent** | 21% | ×1.7 | + nouveau |
+| `mineralite` | Présente | **souvent** | 21% | ×1.7 | + nouveau |
+| `aromes` | Fruits tropicaux | **parfois** | 42% | ×1.5 | + nouveau |
 
 ### Crozes-Hermitage — rouge (70 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Fumé | **parfois** | 17% | ×2.9 | |
-| `aromes_precis` | Mûre | **parfois** | 16% | ×2.4 | |
-| `acidite` | Fraîche | **parfois** | 14% | ×1.9 | |
-| `aromes_precis` | Vanille | **parfois** | 14% | ×1.8 | |
-| `aromes` | Végétal | **parfois** | 13% | ×1.7 | |
-| `maturite` | Fruit cuit/confit | **parfois** | 10% | ×1.6 | |
-| `aromes` | Fruits noirs | **parfois** | 46% | ×1.4 | |
+| `aromes_precis` | Fumé | **parfois** | 17% | ×2.9 | + nouveau |
+| `aromes_precis` | Mûre | **parfois** | 16% | ×2.4 | ✓ |
+| `acidite` | Fraîche | **parfois** | 14% | ×1.9 | ✓ |
+| `aromes_precis` | Vanille | **parfois** | 14% | ×1.8 | + nouveau |
+| `aromes` | Végétal | **parfois** | 13% | ×1.7 | + nouveau |
+| `maturite` | Fruit cuit/confit | **parfois** | 10% | ×1.6 | + nouveau |
+| `aromes` | Fruits noirs | **parfois** | 46% | ×1.4 | ✓ |
 
 ### Cornas — rouge (69 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Grillé | **parfois** | 10% | ×3.1 | |
-| `aromes_precis` | Cassis | **parfois** | 12% | ×3.0 | |
-| `aromes_precis` | Vanille | **souvent** | 20% | ×2.7 | |
-| `aromes_precis` | Cèdre | **parfois** | 16% | ×2.3 | |
-| `aromes` | Fruits rouges | **souvent** | 32% | ×2.1 | |
-| `aromes` | Boisé | **souvent** | 39% | ×2.1 | |
-| `aromes_precis` | Mûre | **parfois** | 13% | ×1.9 | |
-| `tanins_texture` | Granuleux | **parfois** | 10% | ×1.9 | |
-| `aromes_precis` | Fumé | **parfois** | 12% | ×1.8 | |
-| `tanins` | Marqués | **parfois** | 17% | ×1.7 | |
-| `aromes_precis` | Framboise | **parfois** | 16% | ×1.6 | |
-| `acidite` | Fraîche | **parfois** | 12% | ×1.5 | |
-| `aromes_precis` | Poivre | **parfois** | 10% | ×1.5 | |
-| `aromes_precis` | Prune | **parfois** | 32% | ×1.5 | |
+| `aromes_precis` | Grillé | **parfois** | 10% | ×3.1 | + nouveau |
+| `aromes_precis` | Cassis | **parfois** | 12% | ×3.0 | + nouveau |
+| `aromes_precis` | Vanille | **souvent** | 20% | ×2.7 | + nouveau |
+| `aromes_precis` | Cèdre | **parfois** | 16% | ×2.3 | + nouveau |
+| `aromes` | Fruits rouges | **souvent** | 32% | ×2.1 | + nouveau |
+| `aromes` | Boisé | **souvent** | 39% | ×2.1 | + nouveau |
+| `aromes_precis` | Mûre | **parfois** | 13% | ×1.9 | ✓ |
+| `tanins_texture` | Granuleux | **parfois** | 10% | ×1.9 | ✓ |
+| `aromes_precis` | Fumé | **parfois** | 12% | ×1.8 | + nouveau |
+| `tanins` | Marqués | **parfois** | 17% | ×1.7 | ✓ |
+| `aromes_precis` | Framboise | **parfois** | 16% | ×1.6 | + nouveau |
+| `acidite` | Fraîche | **parfois** | 12% | ×1.5 | ✓ |
+| `aromes_precis` | Poivre | **parfois** | 10% | ×1.5 | ✓ |
+| `aromes_precis` | Prune | **parfois** | 32% | ×1.5 | + nouveau |
 
 ### Costières de Nîmes — rouge (68 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Myrtille | **parfois** | 10% | ×2.9 | |
-| `aromes_precis` | Réglisse | **parfois** | 12% | ×2.5 | |
-| `aromes` | Végétal | **parfois** | 13% | ×1.7 | |
-| `tanins_texture` | Veloutés | **parfois** | 15% | ×1.6 | |
-| `aromes` | Terreux | **parfois** | 13% | ×1.6 | |
-| `acidite` | Fraîche | **parfois** | 12% | ×1.5 | |
-| `aromes_precis` | Mûre | **parfois** | 10% | ×1.5 | |
-| `aromes_precis` | Cèdre | **parfois** | 10% | ×1.4 | |
+| `aromes_precis` | Myrtille | **parfois** | 10% | ×2.9 | + nouveau |
+| `aromes_precis` | Réglisse | **parfois** | 12% | ×2.5 | ✓ |
+| `aromes` | Végétal | **parfois** | 13% | ×1.7 | + nouveau |
+| `tanins_texture` | Veloutés | **parfois** | 15% | ×1.6 | + nouveau |
+| `aromes` | Terreux | **parfois** | 13% | ×1.6 | + nouveau |
+| `acidite` | Fraîche | **parfois** | 12% | ×1.5 | ✗ (base : rarement) |
+| `aromes_precis` | Mûre | **parfois** | 10% | ×1.5 | + nouveau |
+| `aromes_precis` | Cèdre | **parfois** | 10% | ×1.4 | + nouveau |
 
 ### Saint-Joseph — rouge (59 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Mûre | **parfois** | 19% | ×2.9 | |
-| `aromes_precis` | Poivre | **parfois** | 17% | ×2.6 | |
-| `aromes_precis` | Fumé | **parfois** | 14% | ×2.1 | |
-| `acidite` | Fraîche | **parfois** | 14% | ×1.8 | |
-| `tanins` | Discrets | **parfois** | 10% | ×1.6 | |
-| `aromes` | Fruits noirs | **parfois** | 51% | ×1.6 | |
-| `aromes` | Floral | **parfois** | 10% | ×1.5 | |
-| `tanins_texture` | Soyeux | **parfois** | 15% | ×1.5 | |
-| `aromes_precis` | Vanille | **parfois** | 12% | ×1.4 | |
+| `aromes_precis` | Mûre | **parfois** | 19% | ×2.9 | ✓ |
+| `aromes_precis` | Poivre | **parfois** | 17% | ×2.6 | ✓ |
+| `aromes_precis` | Fumé | **parfois** | 14% | ×2.1 | + nouveau |
+| `acidite` | Fraîche | **parfois** | 14% | ×1.8 | ✓ |
+| `tanins` | Discrets | **parfois** | 10% | ×1.6 | + nouveau |
+| `aromes` | Fruits noirs | **parfois** | 51% | ×1.6 | ✓ |
+| `aromes` | Floral | **parfois** | 10% | ×1.5 | ✓ |
+| `tanins_texture` | Soyeux | **parfois** | 15% | ×1.5 | + nouveau |
+| `aromes_precis` | Vanille | **parfois** | 12% | ×1.4 | + nouveau |
 
 ### Gigondas — rouge (59 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Poivre | **parfois** | 12% | ×1.7 | |
-| `aromes_precis` | Réglisse | **parfois** | 8% | ×1.7 | |
-| `maturite` | Fruit cuit/confit | **parfois** | 10% | ×1.6 | |
-| `longueur` | Longue | **parfois** | 22% | ×1.6 | |
-| `aromes_precis` | Prune | **parfois** | 32% | ×1.5 | |
-| `tanins_texture` | Veloutés | **parfois** | 14% | ×1.4 | |
+| `aromes_precis` | Poivre | **parfois** | 12% | ×1.7 | ✓ |
+| `aromes_precis` | Réglisse | **parfois** | 8% | ×1.7 | ✓ |
+| `maturite` | Fruit cuit/confit | **parfois** | 10% | ×1.6 | ✓ |
+| `longueur` | Longue | **parfois** | 22% | ×1.6 | ✓ |
+| `aromes_precis` | Prune | **parfois** | 32% | ×1.5 | + nouveau |
+| `tanins_texture` | Veloutés | **parfois** | 14% | ×1.4 | + nouveau |
 
 ### Hermitage — rouge (58 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Cassis | **parfois** | 16% | ×4.2 | |
-| `tanins` | Marqués | **souvent** | 31% | ×3.2 | |
-| `aromes_precis` | Cèdre | **parfois** | 16% | ×2.2 | |
-| `corps` | Ample | **souvent** | 45% | ×1.6 | |
-| `aromes_precis` | Fumé | **parfois** | 10% | ×1.6 | |
-| `aromes` | Fruits rouges | **parfois** | 24% | ×1.5 | |
-| `aromes_precis` | Café | **parfois** | 22% | ×1.4 | |
+| `aromes_precis` | Cassis | **parfois** | 16% | ×4.2 | + nouveau |
+| `tanins` | Marqués | **souvent** | 31% | ×3.2 | ✓ |
+| `aromes_precis` | Cèdre | **parfois** | 16% | ×2.2 | + nouveau |
+| `corps` | Ample | **souvent** | 45% | ×1.6 | ✓ |
+| `aromes_precis` | Fumé | **parfois** | 10% | ×1.6 | + nouveau |
+| `aromes` | Fruits rouges | **parfois** | 24% | ×1.5 | + nouveau |
+| `aromes_precis` | Café | **parfois** | 22% | ×1.4 | + nouveau |
 
 ### Condrieu — blanc (57 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes` | Floral | **souvent** | 33% | ×3.1 | |
-| `aromes_precis` | Fleurs blanches | **parfois** | 9% | ×2.5 | |
-| `aromes` | Boisé | **souvent** | 46% | ×1.8 | |
-| `boise` | Présent | **souvent** | 46% | ×1.8 | |
-| `aromes_precis` | Miel | **souvent** | 54% | ×1.7 | |
-| `aromes` | Miel/Cire | **souvent** | 54% | ×1.6 | |
-| `aromes` | Fruits à chair blanche | **parfois** | 75% | ×1.6 | |
+| `aromes` | Floral | **souvent** | 33% | ×3.1 | ✓ |
+| `aromes_precis` | Fleurs blanches | **parfois** | 9% | ×2.5 | ✓ |
+| `aromes` | Boisé | **souvent** | 46% | ×1.8 | + nouveau |
+| `boise` | Présent | **souvent** | 46% | ×1.8 | + nouveau |
+| `aromes_precis` | Miel | **souvent** | 54% | ×1.7 | + nouveau |
+| `aromes` | Miel/Cire | **souvent** | 54% | ×1.6 | + nouveau |
+| `aromes` | Fruits à chair blanche | **parfois** | 75% | ×1.6 | ✓ |
 
 ### Côte Rôtie — rouge (56 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Violette | **parfois** | 12% | ×8.5 | |
-| `aromes` | Floral | **souvent** | 23% | ×4.0 | |
-| `aromes_precis` | Fumé | **parfois** | 20% | ×3.3 | |
-| `aromes_precis` | Cassis | **parfois** | 9% | ×2.1 | |
-| `aromes_precis` | Framboise | **parfois** | 18% | ×1.8 | |
-| `tanins_texture` | Soyeux | **parfois** | 18% | ×1.8 | |
-| `tanins` | Marqués | **parfois** | 18% | ×1.7 | |
-| `aromes` | Boisé | **parfois** | 29% | ×1.4 | |
+| `aromes_precis` | Violette | **parfois** | 12% | ×8.5 | ✓ |
+| `aromes` | Floral | **souvent** | 23% | ×4.0 | ✓ |
+| `aromes_precis` | Fumé | **parfois** | 20% | ×3.3 | + nouveau |
+| `aromes_precis` | Cassis | **parfois** | 9% | ×2.1 | + nouveau |
+| `aromes_precis` | Framboise | **parfois** | 18% | ×1.8 | + nouveau |
+| `tanins_texture` | Soyeux | **parfois** | 18% | ×1.8 | ✓ |
+| `tanins` | Marqués | **parfois** | 18% | ×1.7 | ✓ |
+| `aromes` | Boisé | **parfois** | 29% | ×1.4 | + nouveau |
 
 ### Châteauneuf-du-Pape — blanc (55 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `longueur` | Longue | **souvent** | 29% | ×2.1 | |
-| `aromes_precis` | Ananas | **souvent** | 42% | ×1.8 | |
-| `aromes_precis` | Grillé | **parfois** | 25% | ×1.5 | |
-| `aromes` | Fruits tropicaux | **parfois** | 44% | ×1.5 | |
+| `longueur` | Longue | **souvent** | 29% | ×2.1 | + nouveau |
+| `aromes_precis` | Ananas | **souvent** | 42% | ×1.8 | + nouveau |
+| `aromes_precis` | Grillé | **parfois** | 25% | ×1.5 | + nouveau |
+| `aromes` | Fruits tropicaux | **parfois** | 44% | ×1.5 | + nouveau |
 
 ### Hermitage — blanc (45 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes` | Oxydatif | **parfois** | 9% | ×13.1 | |
-| `aromes_precis` | Noix | **souvent** | 20% | ×4.9 | |
-| `aromes_precis` | Amande | **parfois** | 11% | ×2.3 | |
-| `texture` | Onctueuse | **parfois** | 11% | ×1.7 | |
-| `texture` | Grasse et ronde | **souvent** | 76% | ×1.7 | |
-| `aromes_precis` | Pêche | **souvent** | 22% | ×1.7 | |
-| `aromes_precis` | Grillé | **parfois** | 27% | ×1.6 | |
-| `aromes` | Boisé | **parfois** | 40% | ×1.5 | |
-| `boise` | Présent | **parfois** | 40% | ×1.5 | |
+| `aromes` | Oxydatif | **parfois** | 9% | ×13.1 | + nouveau |
+| `aromes_precis` | Noix | **souvent** | 20% | ×4.9 | + nouveau |
+| `aromes_precis` | Amande | **parfois** | 11% | ×2.3 | ✓ |
+| `texture` | Onctueuse | **parfois** | 11% | ×1.7 | ✓ |
+| `texture` | Grasse et ronde | **souvent** | 76% | ×1.7 | ✓ |
+| `aromes_precis` | Pêche | **souvent** | 22% | ×1.7 | + nouveau |
+| `aromes_precis` | Grillé | **parfois** | 27% | ×1.6 | + nouveau |
+| `aromes` | Boisé | **parfois** | 40% | ×1.5 | + nouveau |
+| `boise` | Présent | **parfois** | 40% | ×1.5 | + nouveau |
 
 ### Vacqueyras — rouge (31 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Réglisse | **parfois** | 13% | ×2.6 | |
-| `aromes_precis` | Framboise | **parfois** | 19% | ×1.9 | |
-| `corps` | Ample | **souvent** | 45% | ×1.6 | |
-| `tanins` | Marqués | **parfois** | 16% | ×1.5 | |
-| `aromes` | Épices | **parfois** | 58% | ×1.5 | |
-| `maturite` | Fruit cuit/confit | **parfois** | 10% | ×1.5 | |
-| `aromes_precis` | Cuir | **parfois** | 19% | ×1.4 | |
-| `aromes` | Fruits rouges | **parfois** | 23% | ×1.4 | |
+| `aromes_precis` | Réglisse | **parfois** | 13% | ×2.6 | ✓ |
+| `aromes_precis` | Framboise | **parfois** | 19% | ×1.9 | + nouveau |
+| `corps` | Ample | **souvent** | 45% | ×1.6 | ✓ |
+| `tanins` | Marqués | **parfois** | 16% | ×1.5 | ✓ |
+| `aromes` | Épices | **parfois** | 58% | ×1.5 | ✓ |
+| `maturite` | Fruit cuit/confit | **parfois** | 10% | ×1.5 | ✓ |
+| `aromes_precis` | Cuir | **parfois** | 19% | ×1.4 | + nouveau |
+| `aromes` | Fruits rouges | **parfois** | 23% | ×1.4 | + nouveau |
 
 ## Sud-Ouest
 

@@ -50,3 +50,23 @@
   a_propos: >-
     Les rouges d'assemblage de Touraine : le Gamay apporte le fruit, le Cabernet Franc la fraîcheur,
     le Côt (Malbec) la couleur et le poivre.
+
+- nom: Marsanne – Roussanne
+  statut: à relire
+  couleur: blanc
+  cepages: [Marsanne, Roussanne]
+  ou: [Rhône]
+  frequence: peu courante
+  a_propos: >-
+    Les blancs du Rhône nord : la Marsanne donne le gras et l'amande, la Roussanne la finesse et la
+    fraîcheur.
+
+- nom: Syrah – Viognier
+  statut: à relire
+  couleur: rouge
+  cepages: [Syrah, Viognier]
+  ou: [Rhône]
+  frequence: rare
+  a_propos: >-
+    À Côte-Rôtie, un peu de Viognier blanc co-fermenté avec la Syrah fixe la couleur et ajoute un
+    parfum floral.

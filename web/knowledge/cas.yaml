@@ -171,3 +171,78 @@
   notes: { type: rouge, robe: Rubis clair, tanins: Discrets, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Épices], aromes_precis: [Framboise, Poivre] }
   choisi: { region: Loire }
   attendu: { cepage: Gamay }
+
+# ── Rhône ──
+
+- nom: "Sans rien choisir : rouge sombre, poivre, mûre → Rhône"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, acidite: Fraîche, aromes: [Fruits noirs, Épices], aromes_precis: [Poivre, Mûre] }
+  attendu: { region: Rhône, cepage: Syrah }
+
+- nom: "Sans rien choisir : rouge chaleureux, cerise mûre, garrigue → Rhône"
+  notes: { type: rouge, robe: Grenat, tanins: Présents, corps: Ample, acidite: Moyenne, maturite: Fruit mûr, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Réglisse] }
+  attendu: { cepage: Grenache }
+
+- nom: "Côte-Rôtie"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, tanins_texture: [Soyeux], acidite: Fraîche, longueur: Longue, aromes: [Fruits noirs, Floral, Épices], aromes_precis: [Violette, Poivre] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Côte Rôtie }
+
+- nom: "Cornas"
+  notes: { type: rouge, robe: Pourpre, tanins: Très marqués, tanins_texture: [Granuleux], corps: Ample, aromes: [Fruits noirs, Épices, Animal], aromes_precis: [Mûre, Poivre] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Cornas, dans_les: 4 }
+
+- nom: "Crozes-Hermitage"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, corps: Moyen, acidite: Fraîche, maturite: Fruit frais, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Poivre] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Crozes-Hermitage, dans_les: 4 }
+
+- nom: "Hermitage rouge"
+  notes: { type: rouge, robe: Grenat, tanins: Très marqués, corps: Ample, longueur: Longue, acidite: Fraîche, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Poivre] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Hermitage, dans_les: 4 }
+
+- nom: "Condrieu"
+  notes: { type: blanc, robe: Jaune doré, acidite: Souple, texture: Grasse et ronde, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Pêche, Acacia] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Condrieu, cepage: Viognier, dans_les: 4 }
+
+- nom: "Hermitage blanc"
+  notes: { type: blanc, robe: Jaune doré, acidite: Souple, texture: Grasse et ronde, longueur: Longue, aromes: [Fruits à chair blanche, Miel/Cire, Floral], aromes_precis: [Amande, Miel] }
+  choisi: { region: Rhône }
+  attendu: { cepage: Marsanne, dans_les: 4 }
+
+- nom: "Châteauneuf-du-Pape"
+  notes: { type: rouge, robe: Grenat, tanins: Présents, tanins_texture: [Veloutés], corps: Ample, longueur: Longue, maturite: Fruit cuit/confit, aromes: [Fruits rouges, Épices, Terreux], aromes_precis: [Cerise, Réglisse] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Châteauneuf-du-Pape, dans_les: 4 }
+
+- nom: "Gigondas"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, corps: Ample, acidite: Fraîche, aromes: [Fruits noirs, Épices], aromes_precis: [Cerise, Poivre] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Gigondas, dans_les: 5 }
+
+- nom: "Côtes du Rhône simple"
+  notes: { type: rouge, robe: Rubis, tanins: Discrets, corps: Moyen, acidite: Moyenne, maturite: Fruit mûr, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Côtes du Rhône, dans_les: 4 }
+
+- nom: "Tavel"
+  notes: { type: rose, robe: Rose foncé, corps: Ample, structure: Présente, sucrosite: Sec, aromes: [Fruits rouges légers] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Tavel }
+
+- nom: "Muscat de Beaumes-de-Venise"
+  notes: { type: blanc, robe: Jaune doré, texture: Grasse et ronde, acidite: Fraîche, aromes: [Floral, Agrumes, Miel/Cire], aromes_precis: [Rose, Orange] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Muscat de Beaumes-de-Venise, cepage: Muscat }
+
+- nom: "Clairette de Die"
+  notes: { type: petillant, robe: Jaune pâle, dosage: Doux, registre: Fruit frais dominant, corps: Léger }
+  choisi: { region: Rhône }
+  attendu: { appellation: Clairette de Die }
+
+- nom: "Rasteau, Grenache puissant"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, corps: Ample, maturite: Fruit cuit/confit, aromes: [Fruits noirs, Épices], aromes_precis: [Réglisse, Prune] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Rasteau, dans_les: 5 }

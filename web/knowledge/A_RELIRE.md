@@ -18,3 +18,11 @@ en `statut: relu` et rayez la ligne ici.
 - Contrôle par les notes Wine Enthusiast (propositions/) : retenus Chinon fruits noirs (parfois), Sancerre rouge boisé (parfois), Savennières miel (parfois). Non retenus mais à regarder : Anjou et Saumur blancs souvent boisés, amande et noix (élevage en fût de certains Chenins secs) ; Muscadet « onctueuse » (effet de l'élevage sur lie).
 - Nouvelles appellations ajoutées (réelles, absentes de la base) : Rosé d'Anjou, Cabernet d'Anjou, Rosé de Loire.
 - Nouveaux sols ajoutés à sols.yaml : silex, craie, marnes, galets (proposés au Confirmé). À valider.
+
+## Rhône — 2026-12-03
+
+- Région : Grenache et Syrah tous deux « majoritaire » (le Grenache domine en volume, la Syrah au nord) — à arbitrer.
+- Villages du sud (Cairanne, Vinsobres, Vacqueyras, Rasteau, Lirac, Beaumes-de-Venise) : signatures proches, peu distinctives ; c'est la réalité de la dégustation, à affiner par un œnologue.
+- Contrôle par les notes Wine Enthusiast : retenus le fumé de la Syrah du nord (Côte-Rôtie, Crozes, Saint-Joseph), le cuir du Châteauneuf, le boisé et le miel de certains Condrieu, la noix de l'Hermitage blanc âgé. Non retenus : Cornas et Hermitage « boisé, vanille, cèdre » (style d'élevage moderne, à discuter) ; blancs du sud « ananas, minéral ».
+- Counoise citée (Châteauneuf, région) sans fiche cépage : rare, laissé tel quel.
+- Costières de Nîmes rattachée au Rhône dans la base (administrativement Rhône, géographiquement Languedoc) : signature écrite en conséquence.
