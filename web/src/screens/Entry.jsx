@@ -10,7 +10,7 @@ import * as db from '../db/db'
 import { usePhotoUrls } from '../utils/photos'
 import { formatDate, formatPrice, labelOf, labelsOf, recordTitle, hasReality } from '../utils/text'
 import {
-  WINE_TYPES, STYLE_OPTIONS,
+  WINE_TYPES, STYLE_OPTIONS, FEEL_OPTIONS,
   TANNIN_INTENSITY, TANNIN_TEXTURE, FRUIT_MATURITY, ACIDITY_RED,
   ACIDITY_5, TEXTURE_WHITE, MINERALITY, MINERALITY_TYPE, OAK,
   VIVACITY, PERCEIVED_SWEETNESS, LIGHT_STRUCTURE,
@@ -154,10 +154,12 @@ export default function Entry() {
           {style.favorite && (
             <InfoRow label="Coup de cœur"><Heart size={16} className="fav" fill="currentColor" /></InfoRow>
           )}
+          <InfoRow label="Impression" value={style.overallImpression} />
+          <InfoRow label="Ressenti" value={labelsOf(FEEL_OPTIONS, style.feel)} />
+          {/* Ancien champ « Style », gardé pour les fiches d'avant le Ressenti */}
           <InfoRow label="Style" value={labelOf(STYLE_OPTIONS, style.category)} />
-          <InfoRow label="Accords" value={style.pairings?.join(', ')} />
-          <InfoRow label="Commentaire" value={style.overallImpression} />
           <InfoRow label="Occasion" value={style.context} />
+          <InfoRow label="Accords" value={style.pairings?.join(', ')} />
         </Card>
 
         {isBlind && (

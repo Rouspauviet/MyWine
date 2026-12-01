@@ -3,12 +3,15 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body, #root { height: 100%; }
+html { background: var(--bg); }
 
 body {
   font-family: var(--font);
   font-size: var(--f-base);
   color: var(--text);
-  background: var(--backdrop);
+  /* Sur téléphone, iOS teinte la zone de la barre d'état avec ce fond :
+     il doit être celui de l'app, pas le fond sombre réservé aux grands écrans. */
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
@@ -17,6 +20,12 @@ body {
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--primary-mid); outline-offset: 2px; }
+
+/* Fond sombre autour de l'app seulement quand l'écran est plus large qu'elle
+   (521px = --app-max + 1 ; une variable CSS n'est pas utilisable dans @media). */
+@media (min-width: 521px) {
+  html, body { background: var(--backdrop); }
+}
 
 /* ── Structure d'écran ─────────────────────────────────────────────────────── */
 
@@ -70,7 +79,11 @@ input, textarea { font: inherit; color: inherit; }
   flex-direction: column;
   gap: var(--s-5);
 }
-.body.centered { justify-content: center; padding: var(--s-6); padding-top: calc(var(--s-6) + env(safe-area-inset-top)); }
+.body.centered { padding: var(--s-6); padding-top: calc(var(--s-6) + env(safe-area-inset-top)); }
+/* Centré tant que ça tient ; sinon le contenu défile depuis le haut au lieu d'être coupé
+   (justify-content: center rognait le haut quand le contenu dépassait). */
+.body.centered > :first-child { margin-top: auto; }
+.body.centered > :last-child { margin-bottom: auto; }
 
 .footer {
   flex-shrink: 0;
@@ -469,6 +482,8 @@ button.banner { text-align: left; width: 100%; }
 /* ── Indices, fiche pédagogique, mot de l'hôte ─────────────────────────────── */
 
 .clue-box { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-3); background: var(--close-subtle); border-radius: var(--r-lg); flex-shrink: 0; }
+.lesson-box { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3) var(--s-4); background: var(--surface-alt); border-radius: var(--r-lg); font-size: var(--f-sm); line-height: 1.5; color: var(--text); flex-shrink: 0; }
+.lesson-title { display: flex; align-items: center; gap: var(--s-2); font-weight: var(--w-semibold); color: var(--primary); }
 .lesson-text { font-size: var(--f-sm); line-height: 1.5; color: var(--text); }
 .quote { font-size: var(--f-base); line-height: 1.5; font-style: italic; color: var(--text); white-space: pre-wrap; padding-left: var(--s-3); border-left: 2px solid var(--primary-border); }
 .muted.left { text-align: left; }

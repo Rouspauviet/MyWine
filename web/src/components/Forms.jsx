@@ -1,10 +1,10 @@
 // Formulaires partagés — photos, identité de la bouteille, impression personnelle
 import { useEffect, useRef, useState } from 'react'
 import { Camera, X, Sparkles } from 'lucide-react'
-import { hasApiKey, readLabel, blobToImage, AiError } from '../utils/ai'
+import { hasApiKey, canUseAssistant, readLabel, blobToImage, AiError } from '../utils/ai'
 import { Field, TextField, ChipGroup, TagInput, SuggestInput, RatingStars, Switch } from './Inputs'
 import { Card } from './Layout'
-import { WINE_TYPES, COUNTRIES, PAIRING_SUGGESTIONS } from '../data/wineData'
+import { WINE_TYPES, COUNTRIES, PAIRING_SUGGESTIONS, FEEL_OPTIONS } from '../data/wineData'
 import { GRAPE_VARIETIES_SORTED } from '../data/grapeVarieties'
 import { searchAppellations, REGIONS } from '../data/appellations'
 import { normalize } from '../utils/text'
@@ -63,10 +63,11 @@ export function PhotoPicker({ draft }) {
 // Lecture de l'étiquette par l'assistant IA.
 // Avec une clé : la lecture part toute seule dès qu'une photo est ajoutée, et un bouton permet de relire.
 // Sans clé : une ligne rappelle que la fonction existe.
+// Clé refusée (expirée, sans crédit) : une ligne le dit une fois, et plus aucune lecture automatique.
 // Ne remplit que les champs encore vides : ce que l'utilisateur a saisi n'est jamais écrasé.
 function LabelReader({ value, onChange, photoDraft }) {
   const [state, setState] = useState({ busy: false, message: null, kind: null })
-  const available = hasApiKey()
+  const [available, setAvailable] = useState(canUseAssistant())
   const seen = useRef(new Set())      // photos déjà envoyées à l'assistant
   const latest = useRef(value)        // la lecture prend quelques secondes : on fusionne dans la fiche à jour
   latest.current = value
@@ -93,6 +94,7 @@ function LabelReader({ value, onChange, photoDraft }) {
       })
     } catch (err) {
       setState({ busy: false, kind: 'error', message: err instanceof AiError ? err.message : `Lecture impossible : ${err.message}` })
+      if (!canUseAssistant()) setAvailable(false)
     }
   }
 
@@ -109,6 +111,8 @@ function LabelReader({ value, onChange, photoDraft }) {
 
   if (photoDraft.photos.length === 0) return null
   if (!available) {
+    if (state.message) return <p className={`banner ${state.kind ?? ''}`}>{state.message} Remplis la fiche à la main : rien n'est perdu.</p>
+    if (hasApiKey()) return <p className="muted left">Ta clé d'API n'est plus valide : remplis la fiche à la main, ou change-la dans les Paramètres.</p>
     return <p className="muted left">Astuce : avec une clé d'API Claude, ajoutée dans les paramètres, l'app remplit cette fiche toute seule depuis la photo.</p>
   }
 
@@ -186,21 +190,26 @@ export function BottleForm({ value, onChange, photoDraft }) {
   )
 }
 
-// Impression personnelle — Mémoire et modification d'une fiche
-export function ImpressionForm({ value, onChange, tastedAt, onTastedAtChange }) {
+// Impression personnelle — le côté journal : pas de bonne réponse, c'est pour s'en souvenir.
+// Utilisée en Mémoire, en modification d'une fiche, et après la Révélation (« Ton souvenir »).
+// Ordre voulu : du plus personnel au plus optionnel ; les accords tout en bas.
+export function ImpressionForm({ value, onChange, tastedAt, onTastedAtChange, title = 'Mon impression' }) {
   const set = (key, val) => onChange({ ...value, [key]: val })
   return (
-    <Card title="Mon impression">
-      <Field label="Note">
+    <Card title={title}>
+      <Field label="Tu as aimé ?">
         <RatingStars value={value.rating} onChange={v => set('rating', v)} />
       </Field>
       <Switch label="Coup de cœur" value={value.favorite} onChange={v => set('favorite', v)} />
+      <TextField label="Ton impression, en une phrase" optional multiline value={value.overallImpression} onChange={v => set('overallImpression', v)} placeholder="Ce que tu veux en retenir…" />
+      <Field label="Ressenti" optional hint="Le caractère du vin, tel que toi tu l'as perçu. Plusieurs choix possibles.">
+        <ChipGroup options={FEEL_OPTIONS} value={value.feel ?? []} onChange={v => set('feel', v)} multi />
+      </Field>
+      <TextField label="Occasion" optional value={value.context} onChange={v => set('context', v)} placeholder="Avec qui, où, à quelle occasion…" />
+      {onTastedAtChange && <TextField label="Date" type="date" value={tastedAt} onChange={onTastedAtChange} />}
       <Field label="Accords mets" optional>
         <TagInput tags={value.pairings} onChange={v => set('pairings', v)} suggestions={PAIRING_SUGGESTIONS} placeholder="Ex : Fromages, Viandes rouges…" />
       </Field>
-      <TextField label="Commentaire" optional multiline value={value.overallImpression} onChange={v => set('overallImpression', v)} placeholder="Notes libres sur ce vin…" />
-      <TextField label="Occasion" optional value={value.context} onChange={v => set('context', v)} placeholder="Avec qui, où, à quelle occasion…" />
-      <TextField label="Date" type="date" value={tastedAt} onChange={onTastedAtChange} />
     </Card>
   )
 }

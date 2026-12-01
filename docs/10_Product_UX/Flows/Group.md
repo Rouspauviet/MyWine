@@ -17,18 +17,18 @@ Aucun serveur : la bouteille voyage **chiffrée dans le lien**. Chaque participa
 
 ## Les quatre niveaux
 
-Choisis par chaque dégustateur (invité, ou en solo sur l'écran Sommeil). Le dernier choix est proposé par défaut la fois suivante. Le niveau règle le **degré d'aide**, il ne juge pas — décision [`2026-11-14`](../../60_Decisions/2026-11-14-guidage-par-niveau.md).
+Choisis par chaque dégustateur (invité, ou en solo sur l'écran Sommeil). Le dernier choix est proposé par défaut la fois suivante. Le niveau règle le **degré d'aide**, il ne juge pas — décisions [`2026-11-14`](../../60_Decisions/2026-11-14-guidage-par-niveau.md) et [`2026-12-01`](../../60_Decisions/2026-12-01-region-d-abord-et-souvenir.md) (la région d'abord, un bonus par niveau).
 
 | | Débutant | Amateur | Confirmé | Expert |
 |---|---|---|---|---|
 | Perception | Couleur, arômes, notes ; une consigne concrète par geste | + intensité aromatique | idem Amateur | idem Amateur |
 | Structure | 2 à 3 champs clés par type, aides affichées d'office | Grille complète, aides `?` à la demande | idem Amateur | idem Amateur |
-| Hypothèses | **Raisonnement guidé** en trois marches (climat, style, cépage), puis région ou pays et tranche d'âge à cocher | Saisie libre + bouton **"Aide-moi à raisonner"** ; section avancée repliée | Saisie libre, sans guidage ; section avancée repliée | Section avancée toujours ouverte : appellation, millésime, producteur, climat, sol |
+| Hypothèses | **La région** à cocher, puis un **petit cours** (les cépages de cette région pour ce type de vin) ; bonus : le cépage ; tranche d'âge | La région, puis le **raisonnement guidé** en trois marches (climat, style, cépage) ; tranche d'âge ; bonus : le pays | Région, cépage(s), pays en saisie libre, sans guidage ; bonus : sol, climat, appellation, millésime, producteur | Tout ouvert : bonus toujours déplié |
 | Indices (à plusieurs) | Oui | Oui | Oui, sur demande | Aucun |
 | Piste de l'assistant | Oui | Oui | Non | Non |
-| Style | Note, coup de cœur, impression | Grille complète | idem Amateur | idem Amateur |
+| Souvenir (après la Comparaison) | Identique pour tous : « Tu as aimé ? » avant la Révélation, puis coup de cœur, impression, ressenti, occasion, accords | | | |
 
-**Raisonnement guidé du Débutant** (rouges et blancs tranquilles)
+**Raisonnement guidé de l'Amateur** (rouges et blancs tranquilles — c'était celui du Débutant jusqu'au 2026-12-01)
 
 L'app part de ce que le joueur a noté aux étapes Perception et Structure, jamais de la vraie bouteille :
 
@@ -41,7 +41,7 @@ L'app part de ce que le joueur a noté aux étapes Perception et Structure, jama
 - Rosé, pétillant, orange : pas de marches (la base de cépages ne décrit pas ces vins), le cépage reste un choix à cocher.
 - L'origine : région si le vin est français, sinon pays ; à plusieurs, la bonne réponse + 3 voisins.
 
-**"Aide-moi à raisonner" de l'Amateur** : un panneau replié qui redit ses notes, le climat vers lequel elles penchent et les trois cépages les plus compatibles, avec leurs raisons. L'ouvrir figure dans le résultat ("aide au raisonnement"), comme les indices.
+**Petit cours du Débutant** : une fois la région choisie, deux ou trois phrases disent quels cépages on y trouve pour ce type de vin (« Rive droite : surtout du Merlot… »), et le cépage se choisit parmi eux, en bonus. À plusieurs, les propositions de cépage restent celles de l'hôte. Contenu : `web/src/data/regionGrapes.js`, France seulement pour l'instant.
 
 - L'âge : toujours les 4 mêmes tranches de millésime, calculées sur l'année en cours.
 
@@ -98,7 +98,7 @@ Le wizard du mode Aveugle, adapté au niveau. L'en-tête rappelle "Organisée pa
 
 1. le climat d'origine ("Ce vin vient d'un climat plutôt frais.") ;
 2. le style du cépage ("C'est un cépage qui donne des rouges puissants et épicés.") ;
-3. Débutant : deux cépages sont écartés des propositions. Autres niveaux : l'initiale de la région (ou du pays).
+3. Débutant et Amateur : deux cépages sont écartés des propositions. Autres niveaux : l'initiale de la région (ou du pays).
 
 Si l'hôte a activé l'assistant, les deux premiers indices sont ceux qu'il a rédigés pour cette bouteille ; le troisième reste le même.
 

@@ -8,9 +8,10 @@
 Accueil
   → /sleep                 rituel de transition
   → /tasting/:id  étape 0  type de vin (hypothèse)
-  → /tasting/:id  étapes 1-4  Perception · Structure · Hypothèses · Style
-  → /reveal/:id            moment de vérité, puis saisie de la bouteille
+  → /tasting/:id  étapes 1-3  Perception · Structure · Hypothèses
+  → /reveal/:id            moment de vérité : « Tu as aimé ? » (étiquette encore cachée), puis saisie de la bouteille
   → /comparison/:id        hypothèses vs réalité
+  → /souvenir/:id          ton souvenir : coup de cœur, impression, ressenti, occasion, accords
   → /entry/:id             fiche complète au journal
 ```
 
@@ -48,19 +49,20 @@ Le tableau décrit le niveau **Amateur**. Débutant : moins de champs et hypoth�
 |---|---|
 | 1 · Perception | Robe sur un **nuancier** de pastilles colorées · intensité aromatique 1–5 · familles aromatiques sur une **roue des arômes** à toucher · notes libres |
 | 2 · Structure | Une grammaire par type : tanins (rouge), tension (blanc), fraîcheur (rosé), effervescence (pétillant), phénolique (orange). Les échelles ordonnées (tanins, acidité, corps, longueur…) se saisissent sur une **jauge**, les choix non ordonnés restent des pastilles. Aides `?` à la demande. Champs conditionnels (ex : texture des tanins seulement si tanins présents). |
-| 3 · Hypothèses | Cépage(s) avec autocomplétion · confiance 1–5 · pays · région. Section dépliable "Tu veux pousser l'exercice ?" : climat, sol, appellation, producteur, millésime. |
-| 4 · Style | Style · note · coup de cœur · accords · impression globale · occasion |
+| 3 · Hypothèses | Région d'abord, puis le cépage pas à pas (climat, style, cépage) · âge · confiance. Bonus replié : le pays. Le détail par niveau est dans [Group.md](Group.md#les-quatre-niveaux). |
+
+Le côté journal ne fait plus partie du formulaire de dégustation — décision [`2026-12-01`](../../60_Decisions/2026-12-01-region-d-abord-et-souvenir.md) : « Tu as aimé ? » se demande à la Révélation, avant de voir l'étiquette ; le reste (coup de cœur, impression, **ressenti**, occasion, accords tout en bas) sur la page « Ton souvenir », après la Comparaison.
 
 Comportements :
 
 - **Saisie sensorielle** : on désigne ce qu'on voit et sent plutôt que de choisir un mot. Les valeurs enregistrées sont inchangées — décision [`2026-11-14`](../../60_Decisions/2026-11-14-experience-visuelle.md).
 - **Arômes précis** (Confirmé, Expert) : sous la roue, "Plus précisément" propose les arômes des familles touchées (cassis, mûre, poivre…).
 - **Repère du Débutant** : à l'étape Structure, "Par rapport à {son dernier vin du même type}" — plus léger, pareil, plus ample — règle la jauge du corps.
-- **Carte des saveurs** à l'étape Hypothèses (Débutant, et Amateur dans "Aide-moi à raisonner") : "Voici où tes notes te placent", parmi les cépages de la base.
+- **Carte des saveurs** à l'étape Hypothèses (Amateur, dans le raisonnement guidé) : "Voici où tes notes te placent", parmi les cépages de la base.
 - **Tout est optionnel** : on peut avancer sans rien remplir.
 - **Autosave** : chaque modification est enregistrée (délai 400 ms) et à chaque changement d'étape. Fermer l'app ne perd rien.
 - "Abandonner" demande confirmation et **supprime** le brouillon. Pour faire une pause, on quitte simplement l'écran.
-- "Terminer" à l'étape 4 → `/reveal/:id`.
+- "Terminer" à l'étape 3 → `/reveal/:id`.
 
 ## 5. Révélation `/reveal/:id`
 

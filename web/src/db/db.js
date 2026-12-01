@@ -26,7 +26,7 @@ export function emptyReality() {
 }
 
 export function emptyStyle() {
-  return { category: null, overallImpression: '', rating: null, favorite: false, pairings: [], context: '' }
+  return { category: null, feel: [], overallImpression: '', rating: null, favorite: false, pairings: [], context: '' }
 }
 
 // mode : 'blind' | 'memory' · status : 'draft' (dégustation en cours) | 'done' (au journal)

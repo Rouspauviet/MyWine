@@ -1,7 +1,7 @@
 // Comparaison — hypothèses vs réalité, côte à côte
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useState } from 'react'
-import { FileText, Lightbulb, Share2, Check, GraduationCap } from 'lucide-react'
+import { FileText, Lightbulb, Share2, Check, GraduationCap, Heart } from 'lucide-react'
 import { buildLesson } from '../utils/pedagogy'
 import { Screen, Header, Body, Footer, Card, Loading, useAsync } from '../components/Layout'
 import * as db from '../db/db'
@@ -26,6 +26,10 @@ export function helpUsed(record) {
   if (record.reasoningUsed) parts.push('aide au raisonnement')
   return parts.join(', ') || null
 }
+
+// Le souvenir a-t-il déjà été noté ? (la note seule ne compte pas : elle est demandée avant la Révélation)
+const hasSouvenir = (style = {}) => !!(style.favorite || style.overallImpression || style.context || style.category
+  || style.feel?.length || style.pairings?.length)
 
 // Champs comparés, dans l'ordre d'affichage
 export const COMPARISON_FIELDS = [
@@ -276,9 +280,19 @@ export default function Comparison() {
       </Body>
       <Footer className="column">
         {known && summary && <ShareResultButton record={record} />}
-        <button className="btn btn-primary block" onClick={() => navigate(`/entry/${id}`, { replace: true })}>
-          <FileText size={18} /> Voir la fiche complète
-        </button>
+        {/* Après les hypothèses, le côté journal : proposé tant que rien n'a été noté au-delà du « Tu as aimé ? » */}
+        {!hasSouvenir(record.style) ? (
+          <>
+            <button className="btn btn-primary block" onClick={() => navigate(`/souvenir/${id}`)}>
+              <Heart size={18} /> Garder un souvenir
+            </button>
+            <button className="link-btn" onClick={() => navigate(`/entry/${id}`, { replace: true })}>Voir la fiche complète</button>
+          </>
+        ) : (
+          <button className="btn btn-primary block" onClick={() => navigate(`/entry/${id}`, { replace: true })}>
+            <FileText size={18} /> Voir la fiche complète
+          </button>
+        )}
         <button className="link-btn" onClick={() => navigate('/', { replace: true })}>Retour à l'accueil</button>
       </Footer>
     </Screen>

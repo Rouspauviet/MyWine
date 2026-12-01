@@ -198,7 +198,8 @@ function buildClueData(reality, mcq) {
 }
 
 // Indices proposés à un invité, du plus vague au plus précis. Le dernier dépend du niveau :
-// le Débutant voit deux cépages écartés, les autres reçoivent une initiale.
+// le Débutant et l'Amateur (qui choisissent parmi des propositions) voient deux cépages écartés,
+// les autres reçoivent une initiale.
 export function buildClues(session, level) {
   const k = session?.k ?? {}
   const clues = []
@@ -211,7 +212,7 @@ export function buildClues(session, level) {
     if (GRAPE_STYLES[k.s]) clues.push({ text: `C'est ${GRAPE_STYLES[k.s]}.` })
   }
   const grapes = session?.mcq?.grape
-  if (level === 'debutant' && grapes && k.x?.length) {
+  if ((level === 'debutant' || level === 'amateur') && grapes && k.x?.length) {
     const removed = k.x.map(index => grapes[index]).filter(Boolean)
     clues.push({ text: `Ce n'est ni ${removed.join(' ni ')}.`, removeGrapes: removed })
   } else if (k.i) {

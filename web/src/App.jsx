@@ -5,6 +5,7 @@ import Sleep from './screens/Sleep'
 import Tasting from './screens/Tasting'
 import Reveal from './screens/Reveal'
 import Comparison from './screens/Comparison'
+import Souvenir from './screens/Souvenir'
 import RecordEdit from './screens/RecordEdit'
 import Journal from './screens/Journal'
 import Entry from './screens/Entry'
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="/tasting/:id" element={<Tasting />} />
         <Route path="/reveal/:id" element={<Reveal />} />
         <Route path="/comparison/:id" element={<Comparison />} />
+        <Route path="/souvenir/:id" element={<Souvenir />} />
         {/* Dégustation à plusieurs : l'hôte crée l'invitation, les invités arrivent par /join/:token
             (lien ou QR code ouverts dans le navigateur, ou scannés depuis l'app sur /join) */}
         <Route path="/group" element={<Group />} />

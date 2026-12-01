@@ -6,6 +6,9 @@
 const KEY_STORAGE = 'mywine.apiKey'
 const MODEL_STORAGE = 'mywine.aiModel'
 const BORROWED_STORAGE = 'mywine.apiKeyBorrowed'
+// Empreinte (pas la clé) d'une clé refusée par Anthropic : expirée, révoquée ou sans crédit.
+// Tant que la clé enregistrée est celle-là, l'app ne tente plus rien toute seule.
+const REFUSED_STORAGE = 'mywine.apiKeyRefused'
 
 export const AI_MODELS = [
   { value: 'claude-haiku-5-5', label: 'Haiku 5.5', description: 'Le plus économique : une fraction de centime par étiquette.' },
@@ -19,11 +22,28 @@ function read(key) { try { return localStorage.getItem(key) } catch { return nul
 
 export function getApiKey() { return read(KEY_STORAGE) ?? '' }
 export function hasApiKey() { return getApiKey().length > 0 }
+
+// Empreinte courte et non réversible : sert seulement à reconnaître la même clé
+function fingerprint(key) {
+  let h = 5381
+  for (let i = 0; i < key.length; i++) h = ((h << 5) + h + key.charCodeAt(i)) >>> 0
+  return h.toString(36)
+}
+export function isKeyRefused() {
+  const key = getApiKey()
+  return !!key && read(REFUSED_STORAGE) === fingerprint(key)
+}
+function markKeyRefused(key) {
+  try { if (key && key === getApiKey()) localStorage.setItem(REFUSED_STORAGE, fingerprint(key)) } catch { /* idem */ }
+}
+// L'assistant est utilisable : une clé est enregistrée et elle n'a pas été refusée
+export function canUseAssistant() { return hasApiKey() && !isKeyRefused() }
 // `borrowed` : la clé vient du partage d'un ami (utils/aiShare.js) — on ne propose pas de la repartager
 export function setApiKey(key, borrowed = false) {
   try {
     if (key) localStorage.setItem(KEY_STORAGE, key.trim())
     else localStorage.removeItem(KEY_STORAGE)
+    localStorage.removeItem(REFUSED_STORAGE) // nouvelle clé (ou plus de clé) : on lui laisse sa chance
     if (key && borrowed) localStorage.setItem(BORROWED_STORAGE, '1')
     else localStorage.removeItem(BORROWED_STORAGE)
   } catch { /* stockage indisponible */ }
@@ -143,11 +163,15 @@ export async function askClaude({ apiKey, model, content, schema }) {
       messages: [{ role: 'user', content }],
     })
   } catch (err) {
-    if (err instanceof Anthropic.AuthenticationError) throw new AiError('La clé d\'API est refusée. Vérifie-la dans les paramètres.')
+    if (err instanceof Anthropic.AuthenticationError) {
+      markKeyRefused(apiKey)
+      throw new AiError('Ta clé d\'API n\'est plus valide (expirée ou supprimée). Tu peux la changer dans les Paramètres.')
+    }
     if (err instanceof Anthropic.PermissionDeniedError) throw new AiError('Cette clé n\'a pas accès à ce modèle. Essaie un autre modèle dans les paramètres.')
     if (err instanceof Anthropic.RateLimitError) throw new AiError('Limite d\'utilisation atteinte pour cette clé. Réessaie dans un moment.')
     if (err instanceof Anthropic.APIConnectionError) throw new AiError('Pas de connexion : l\'assistant a besoin d\'Internet.')
     if (err instanceof Anthropic.APIError && /credit balance/i.test(err.message)) {
+      markKeyRefused(apiKey)
       throw new AiError('Ton compte Claude n\'a plus de crédit. Ajoute-en depuis la console Anthropic (Plans & Billing).')
     }
     if (err instanceof Anthropic.APIError) throw new AiError(`L'assistant a répondu par une erreur (${err.status ?? '?'}). ${err.message}`)

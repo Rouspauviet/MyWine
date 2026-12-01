@@ -2,7 +2,7 @@
 // Débutant : trois marches — climat, style, cépage. Amateur : une aide à ouvrir si on bloque.
 // Anti-révélation : tout part de ce que le joueur a noté, jamais de la vraie bouteille.
 import { useState } from 'react'
-import { Lightbulb, Check, ChevronDown, ChevronUp } from 'lucide-react'
+import { Lightbulb, Check } from 'lucide-react'
 import { Field, ChipGroup } from './Inputs'
 import { CLIMATE_OPTIONS } from '../data/wineData'
 import { STYLE_LABELS, findGrape } from '../data/wineKnowledge'
@@ -85,43 +85,6 @@ export function GuidedGrape({ reasoning, grapeOptions, fallbackGrapes, value, on
           <button type="button" className="link-btn" onClick={() => setShowAll(true)}>Voir d'autres cépages</button>
         )}
       </Field>
-    </>
-  )
-}
-
-// Amateur — une aide repliée : ce que tu as noté, où ça mène. L'ouvrir figure dans le résultat.
-export function ReasoningHelp({ reasoning, onUse }) {
-  const [open, setOpen] = useState(false)
-  if (!reasoning.available) return null
-  const toggle = () => { if (!open) onUse?.(); setOpen(v => !v) }
-  const top = reasoning.candidates.slice(0, 3)
-
-  return (
-    <>
-      <button type="button" className="collapse-btn" onClick={toggle} aria-expanded={open}>
-        Aide-moi à raisonner
-        {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-      </button>
-      {open && (
-        <div className="clue-box">
-          {!reasoning.enough ? (
-            <Insight>Remplis d'abord Perception et Structure : l'aide part de ce que tu as noté.</Insight>
-          ) : (
-            <>
-              <Insight>Tu as noté {listInWords(reasoning.noted)}.</Insight>
-              {reasoning.climate && <Insight>Côté origine, ça penche vers un climat {reasoning.climate.label}.</Insight>}
-              {reasoning.point && <FlavorMap color={reasoning.color} you={reasoning.point} near={top.map(c => c.grape.name)} />}
-              {top.map(({ grape, fits, gaps }) => (
-                <Insight key={grape.name}>
-                  <strong>{grape.name}</strong> — {fits.length ? `colle avec tes notes (${fits.join(', ')})` : 'profil proche de tes notes'}
-                  {gaps.length > 0 && `, s'en écarte (${gaps.join(', ')})`}.
-                </Insight>
-              ))}
-              <p className="muted left">Ce sont des pistes typiques, pas la réponse : un vin peut s'écarter du profil de son cépage.</p>
-            </>
-          )}
-        </div>
-      )}
     </>
   )
 }

@@ -1,9 +1,9 @@
 // Niveaux de dégustateur — le niveau adapte le formulaire, il ne juge pas.
 
 export const LEVELS = [
-  { value: 'debutant', label: 'Débutant', description: 'Peu de questions, des mots simples, et l\'app te guide pas à pas.' },
-  { value: 'amateur',  label: 'Amateur',  description: 'La grille complète, avec une aide pour raisonner si tu bloques.' },
-  { value: 'confirme', label: 'Confirmé', description: 'La grille complète, sans guidage : des indices seulement si tu les demandes.' },
+  { value: 'debutant', label: 'Débutant', description: 'Des mots simples. Tu cherches la région, et un petit cours t\'aide à deviner le cépage, en bonus.' },
+  { value: 'amateur',  label: 'Amateur',  description: 'La région, puis le cépage pas à pas avec l\'aide de l\'app. En bonus : le pays.' },
+  { value: 'confirme', label: 'Confirmé', description: 'La grille complète, sans guidage. En bonus : le sol, le terroir, l\'appellation.' },
   { value: 'expert',   label: 'Expert',   description: 'Tout est ouvert, aucune aide : appellation, producteur, millésime, climat, sol.' },
 ]
 

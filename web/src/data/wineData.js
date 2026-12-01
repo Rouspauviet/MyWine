@@ -26,6 +26,19 @@ export const COUNTRIES = [
 
 // === Étape 4 : Style ===
 
+// Ressenti — le caractère du vin, tel que tu l'as perçu (plusieurs choix possibles). Pas de bonne réponse.
+export const FEEL_OPTIONS = [
+  { value: 'leger', label: 'Léger' },
+  { value: 'frais', label: 'Frais' },
+  { value: 'gourmand', label: 'Gourmand' },
+  { value: 'puissant', label: 'Puissant' },
+  { value: 'elegant', label: 'Élégant' },
+  { value: 'complexe', label: 'Complexe' },
+  { value: 'rustique', label: 'Rustique' },
+  { value: 'surprenant', label: 'Surprenant' },
+]
+
+// Ancien champ « Style » (fiches d'avant le Ressenti) : n'est plus proposé, seulement affiché
 export const STYLE_OPTIONS = [
   { value: 'plaisir', label: 'Plaisir immédiat' },
   { value: 'gastronomique', label: 'Gastronomique' },

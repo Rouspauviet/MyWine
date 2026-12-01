@@ -30,6 +30,8 @@ Qu'est-ce qui a été décidé ?
 | [2026-11-13-degustation-a-plusieurs.md](2026-11-13-degustation-a-plusieurs.md) | Trois niveaux de dégustateur ; dégustation à plusieurs sans serveur (lien chiffré + code) ; pas de score ✅ |
 | [2026-11-14-experience-visuelle.md](2026-11-14-experience-visuelle.md) | Expérience visuelle v3 : révélation mise en scène, profil comparé, carte, "Mon palais", saisie sensorielle, résultat en image 🚧 branche `v3-visuel` |
 | [2026-11-14-rejoindre-depuis-l-app.md](2026-11-14-rejoindre-depuis-l-app.md) | Écran de choix "Dégustation à plusieurs" ; lecteur de QR code intégré pour ranger la fiche dans le journal de l'app ✅ |
+| [2026-12-01-region-d-abord-et-souvenir.md](2026-12-01-region-d-abord-et-souvenir.md) | La région avant le cépage, un bonus par niveau, petit cours du Débutant ; dégustation en 3 étapes, « Tu as aimé ? » avant la Révélation, page « Ton souvenir » avec le Ressenti ✅ |
+| [2026-12-01-moteur-de-connaissances.md](2026-12-01-moteur-de-connaissances.md) | Tout ce qui aide vient d'une base de connaissances embarquée ; la clé d'API n'est qu'un bonus, une clé refusée ne gêne plus 🚧 |
 | [2026-11-14-guidage-par-niveau.md](2026-11-14-guidage-par-niveau.md) | Quatre niveaux ; degré d'aide par écran ; raisonnement embarqué à partir des notes du joueur 🚧 |
 | [2026-11-14-partage-assistant.md](2026-11-14-partage-assistant.md) | Prêter son assistant à un ami : lien chiffré + code de 8 lettres ✅ |
 | [2026-11-13-assistant-ia-optionnel.md](2026-11-13-assistant-ia-optionnel.md) | Fiche "Pour comprendre", leurres plausibles, indices, mot de l'hôte ; assistant IA optionnel avec la clé de l'utilisateur ✅ |
