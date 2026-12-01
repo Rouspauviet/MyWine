@@ -405,6 +405,12 @@ input, textarea { font: inherit; color: inherit; }
 .comp-missing { color: var(--text-disabled); font-weight: var(--w-regular); }
 .insight { display: flex; gap: var(--s-2); font-size: var(--f-sm); line-height: 1.45; color: var(--text); }
 .insight svg { flex-shrink: 0; color: var(--close); margin-top: 2px; }
+/* Ce que l'app a déduit d'une réponse (pays, climat d'une région) : discret, corrigeable */
+.deduced { display: flex; flex-direction: column; gap: var(--s-3); margin-top: calc(-1 * var(--s-2)); }
+.deduced-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); font-size: var(--f-sm); color: var(--text); }
+.deduced-line svg { color: var(--match); }
+.deduced-line .text-link { margin-left: auto; }
+.insight-line { display: flex; align-items: center; gap: var(--s-2); font-size: var(--f-sm); color: var(--text-secondary); margin-top: calc(-1 * var(--s-2)); }
 
 /* ── Fenêtre de confirmation ───────────────────────────────────────────────── */
 

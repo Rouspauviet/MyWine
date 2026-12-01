@@ -7,7 +7,9 @@
 import data from '../data/appellationsFR.json'
 import { APPELLATION_PROFILES } from '../data/appellationProfiles'
 import { REGION_GRAPES } from '../data/regionGrapes'
-import { GRAPES } from '../data/wineKnowledge'
+import { GRAPES, REGIONS as KNOWN_REGIONS, COUNTRIES as KNOWN_COUNTRIES } from '../data/wineKnowledge'
+import { COUNTRIES as COUNTRY_LIST } from '../data/wineData'
+import { GRAPE_ABROAD } from '../data/grapeOrigins'
 import { normalize } from './text'
 
 // Forme de comparaison : sans accents ni casse, tirets et apostrophes changés en espaces
@@ -323,4 +325,84 @@ export function fillFromLabelText(reality, text) {
   }
   const completed = completeFromAppellation(next)
   return { next: completed.next, filled: [...filled, ...completed.filled] }
+}
+
+// ─── Origine d'une hypothèse : région OU pays, et ce qu'on en déduit ──────────────────────
+// (décision 2026-12-01-hypotheses-qui-raisonnent)
+
+const FR_REGIONS = Object.keys(KNOWN_REGIONS)
+const ABROAD = COUNTRY_LIST.filter(c => c !== 'Autre')
+
+// Tout ce qu'on peut répondre à « D'où vient-il ? » : les régions françaises puis les pays
+export const ORIGINS = [
+  ...FR_REGIONS.map(name => ({ kind: 'region', name, country: 'France', climate: KNOWN_REGIONS[name].climate })),
+  ...ABROAD.map(name => ({ kind: 'country', name, country: name, climate: KNOWN_COUNTRIES[name]?.climate ?? null })),
+]
+
+// L'origine connue qui porte exactement ce nom, ou null (« Rioja » n'est pas dans la base)
+export function resolveOrigin(text) {
+  const key = flat(text)
+  if (!key) return null
+  return ORIGINS.find(o => flat(o.name) === key) ?? null
+}
+
+export function searchOrigins(query, max = 6) {
+  const q = flat(query)
+  if (q.length < 1) return []
+  // déjà saisie telle quelle : rien à proposer
+  const starts = ORIGINS.filter(o => flat(o.name).startsWith(q) && flat(o.name) !== q)
+  const contains = ORIGINS.filter(o => !flat(o.name).startsWith(q) && flat(o.name).includes(q))
+  return [...starts, ...contains].slice(0, max)
+}
+
+// Hypothèses mises à jour quand le joueur choisit une origine : région ou pays, plus ce qui s'en
+// déduit (pays d'une région, climat). Ce qui est déduit est listé dans `deduced`, pour l'afficher
+// comme tel et le laisser corriger. Une origine inconnue est gardée comme région, sans déduction.
+export function withOrigin(hypotheses, text) {
+  const origin = resolveOrigin(text)
+  const next = { ...hypotheses }
+  const deduced = []
+  if (!text) {
+    next.region = ''
+    // ce que l'app avait déduit disparaît avec l'origine ; ce que le joueur a saisi lui-même reste
+    if (hypotheses.deduced?.includes('country')) next.country = ''
+    if (hypotheses.deduced?.includes('climate')) next.climate = null
+  } else if (!origin) {
+    next.region = text
+    if (hypotheses.deduced?.includes('country')) next.country = ''
+    if (hypotheses.deduced?.includes('climate')) next.climate = null
+  } else if (origin.kind === 'region') {
+    next.region = origin.name
+    next.country = origin.country
+    deduced.push('country')
+    if (origin.climate) { next.climate = origin.climate; deduced.push('climate') }
+  } else {
+    next.region = ''
+    next.country = origin.name
+    if (origin.climate) { next.climate = origin.climate; deduced.push('climate') }
+  }
+  next.deduced = deduced
+  return next
+}
+
+// Le nom à afficher dans le champ « D'où vient-il ? » : la région, sinon le pays
+export const originOf = (h) => h.region || h.country || ''
+
+// Où pousse surtout ce cépage : régions françaises (regionGrapes.js) puis pays (grapeOrigins.js)
+export function whereGrows(grape) {
+  const key = flat(grape)
+  if (!key) return null
+  const regions = Object.entries(REGION_GRAPES)
+    .filter(([, colors]) => Object.values(colors).some(e => e.grapes.slice(0, 2).some(g => flat(g) === key)))
+    .map(([region]) => region)
+  const abroadKey = Object.keys(GRAPE_ABROAD).find(g => flat(g) === key)
+  const countries = abroadKey ? GRAPE_ABROAD[abroadKey] : []
+  if (!regions.length && !countries.length) return null
+  return { grape: abroadKey ?? grape, regions, countries }
+}
+
+// Appellations d'une région (pour proposer l'appellation après la région, sans tout lister)
+export function appellationsOf(region) {
+  const key = flat(region)
+  return APPELLATIONS.filter(a => flat(a.region) === key).map(a => a.name)
 }

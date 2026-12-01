@@ -17,13 +17,13 @@ Aucun serveur : la bouteille voyage **chiffrée dans le lien**. Chaque participa
 
 ## Les quatre niveaux
 
-Choisis par chaque dégustateur (invité, ou en solo sur l'écran Sommeil). Le dernier choix est proposé par défaut la fois suivante. Le niveau règle le **degré d'aide**, il ne juge pas — décisions [`2026-11-14`](../../60_Decisions/2026-11-14-guidage-par-niveau.md) et [`2026-12-01`](../../60_Decisions/2026-12-01-region-d-abord-et-souvenir.md) (la région d'abord, un bonus par niveau).
+Choisis par chaque dégustateur (invité, ou en solo sur l'écran Sommeil). Le dernier choix est proposé par défaut la fois suivante. Le niveau règle le **degré d'aide**, il ne juge pas — décisions [`2026-11-14`](../../60_Decisions/2026-11-14-guidage-par-niveau.md), [`2026-12-01` — la région d'abord](../../60_Decisions/2026-12-01-region-d-abord-et-souvenir.md) et [`2026-12-01` — un écran qui raisonne](../../60_Decisions/2026-12-01-hypotheses-qui-raisonnent.md).
 
 | | Débutant | Amateur | Confirmé | Expert |
 |---|---|---|---|---|
 | Perception | Couleur, arômes, notes ; une consigne concrète par geste | + intensité aromatique | idem Amateur | idem Amateur |
 | Structure | 2 à 3 champs clés par type, aides affichées d'office | Grille complète, aides `?` à la demande | idem Amateur | idem Amateur |
-| Hypothèses | **La région** à cocher, puis un **petit cours** (les cépages de cette région pour ce type de vin) ; bonus : le cépage ; tranche d'âge | La région, puis le **raisonnement guidé** en trois marches (climat, style, cépage) ; tranche d'âge ; bonus : le pays | Région, cépage(s), pays en saisie libre, sans guidage ; bonus : sol, climat, appellation, millésime, producteur | Tout ouvert : bonus toujours déplié |
+| Hypothèses | **D'où vient-il ?** (région ou pays, à cocher), pays et climat **déduits** ; un **petit cours** de la région ; bonus : le cépage parmi ceux de la région ; âge ; confiance | Origine (région ou pays), pays et climat déduits ; cépage **pas à pas**, ceux de l'origine en tête (« Fréquent en Loire ») ; un cépage choisi d'abord dit où il pousse ; bonus : l'appellation de la région | Origine, déductions corrigeables ; cépage(s), millésime, confiance en saisie libre, **rien n'est trié par la base** ; bonus : sol, appellation, producteur | Tout ouvert, du plus large au plus précis : origine → appellation → cépage(s) → millésime → producteur → sol → confiance |
 | Indices (à plusieurs) | Oui | Oui | Oui, sur demande | Aucun |
 | Piste de l'assistant | Oui | Oui | Non | Non |
 | Souvenir (après la Comparaison) | Identique pour tous : « Tu as aimé ? » avant la Révélation, puis coup de cœur, impression, ressenti, occasion, accords | | | |

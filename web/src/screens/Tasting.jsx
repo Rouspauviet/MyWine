@@ -4,10 +4,9 @@
 // Règle anti-révélation : aucune information réelle sur la bouteille n'apparaît ici.
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowRight, Check, ChevronDown, ChevronUp } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { Screen, Header, Body, Footer, ConfirmModal, Loading } from '../components/Layout'
-import { Field, TextField, ChipGroup, TagInput, SuggestInput, Slider } from '../components/Inputs'
-import { AppellationInput, suggestRegions } from '../components/Forms'
+import { Field, TextField, ChipGroup, Slider } from '../components/Inputs'
 import * as db from '../db/db'
 import {
   WINE_TYPES,
@@ -18,18 +17,15 @@ import {
   BUBBLE_QUALITY, PERCEIVED_DOSAGE, SPARKLING_REGISTER,
   PHENOLIC_INTENSITY, PHENOLIC_TYPE, BITTERNESS, BITTERNESS_TYPE, OXIDATIVE_REGISTER, RESIDUAL_ACIDITY,
   BODY_3, FINISH_3,
-  CLIMATE_OPTIONS, SOIL_OPTIONS, COUNTRIES,
 } from '../data/wineData'
-import { GRAPE_VARIETIES_SORTED } from '../data/grapeVarieties'
-import { commonGrapesFor, DEFAULT_LEVEL } from '../data/levels'
-import { vintageRanges, buildClues, focusFor } from '../utils/session'
+import { DEFAULT_LEVEL } from '../data/levels'
+import { buildClues, focusFor } from '../utils/session'
 import { reason } from '../utils/reasoning'
-import { GuidedGrape } from '../components/Reasoning'
-import { typicalGrapes, regionsFor } from '../data/regionGrapes'
+import StepHypotheses from '../components/Hypotheses'
 import { RobePicker, AromaWheel, Gauge } from '../components/Sensory'
 import { AROMA_DETAILS } from '../data/grapeProfiles'
 import { recordTitle } from '../utils/text'
-import { Lightbulb, Sparkles, GraduationCap } from 'lucide-react'
+import { Lightbulb, Sparkles } from 'lucide-react'
 
 const STEPS = [
   { label: 'Perception', subtitle: 'Ce que tu vois et sens' },
@@ -395,197 +391,5 @@ function ClueBox({ clues, shown, onAsk }) {
         </button>
       )}
     </div>
-  )
-}
-
-// Ce qu'on demande dépend du niveau (décision 2026-12-01) — la région passe avant le cépage,
-// plus facile à deviner pour un Français. Chaque niveau a son « bonus », jamais obligatoire :
-//   Débutant : la région, puis un mini-cours et le cépage en bonus
-//   Amateur  : la région, puis le cépage pas à pas avec l'aide de l'app ; bonus : le pays
-//   Confirmé : la grille complète sans guidage ; bonus : le sol, le terroir, l'appellation
-//   Expert   : tout est ouvert
-function StepHypotheses({ wineType, level, mcq, removedGrapes, reasoning, value, onChange }) {
-  if (level === 'debutant') return <BeginnerHypotheses wineType={wineType} mcq={mcq} removedGrapes={removedGrapes} value={value} onChange={onChange} />
-  if (level === 'amateur') return <AmateurHypotheses wineType={wineType} mcq={mcq} removedGrapes={removedGrapes} reasoning={reasoning} value={value} onChange={onChange} />
-  return <FullHypotheses expert={level === 'expert'} value={value} onChange={onChange} />
-}
-
-// Où chercher l'origine : à plusieurs, les propositions de l'invitation (une seule est la bonne) ;
-// en solo, les régions françaises que la base connaît pour ce type de vin.
-function placeChoices(mcq, wineType) {
-  if (mcq?.region) return { key: 'region', options: mcq.region, fromHost: true }
-  if (mcq?.country) return { key: 'country', options: mcq.country, fromHost: true }
-  return { key: 'region', options: regionsFor(wineType), fromHost: false }
-}
-
-const PLACE_HINT = 'Pense au climat : un vin léger et vif vient souvent du nord (Loire, Bourgogne, Alsace), un vin chaleureux et ample du sud (Rhône, Languedoc, Provence).'
-
-function PlaceField({ place, value, onChange, label }) {
-  return (
-    <Field label={label ?? (place.key === 'region' ? 'De quelle région vient-il ?' : 'De quel pays vient-il ?')} optional hintOpen
-      hint={place.fromHost ? 'Une seule proposition est la bonne. ' + PLACE_HINT : PLACE_HINT}>
-      <ChipGroup options={asOptions(place.options)} value={value[place.key] || null} onChange={v => onChange(prev => ({ ...prev, [place.key]: v ?? '' }))} />
-    </Field>
-  )
-}
-
-function AgeAndConfidence({ value, onChange, beginner }) {
-  const set = (patch) => onChange(prev => ({ ...prev, ...patch }))
-  const ranges = vintageRanges()
-  return (
-    <>
-      <Field label="Quel âge ?" optional hint="Un vin jeune a des arômes de fruit frais. Avec l'âge viennent le sous-bois, le cuir, les fruits secs.">
-        <ChipGroup
-          options={ranges.map(r => ({ value: r.label, label: r.label }))}
-          value={value.vintageRange?.label ?? null}
-          onChange={label => set({ vintageRange: ranges.find(r => r.label === label) ?? null, vintage: '' })}
-        />
-      </Field>
-      <Field label={`${beginner ? 'Tu es sûr de toi ?' : 'Confiance'} — ${value.confidence}/5`} optional>
-        <Slider value={value.confidence} onChange={v => set({ confidence: v })} minLabel="Pas du tout" maxLabel="Certain" />
-      </Field>
-    </>
-  )
-}
-
-// Débutant : d'abord la région. Une fois choisie, un mini-cours dit quels cépages on y trouve
-// pour ce type de vin (data/regionGrapes.js), et le cépage devient un bonus à choisir parmi eux.
-// À plusieurs, les propositions de cépage restent celles de l'invitation (une seule est la bonne).
-function BeginnerHypotheses({ wineType, mcq, removedGrapes = [], value, onChange }) {
-  const set = (patch) => onChange(prev => ({ ...prev, ...patch }))
-  const place = placeChoices(mcq, wineType)
-  const lesson = place.key === 'region' && value.region ? typicalGrapes(value.region, wineType) : null
-  const sessionGrapes = mcq?.grape ? mcq.grape.filter(g => !removedGrapes.includes(g)) : null
-  const grapeOptions = sessionGrapes ?? lesson?.grapes ?? commonGrapesFor(wineType)
-
-  return (
-    <>
-      <PlaceField place={place} value={value} onChange={onChange} />
-
-      {lesson && (
-        <div className="lesson-box">
-          <p className="lesson-title"><GraduationCap size={16} /> Le petit cours · {lesson.region}</p>
-          <p>{lesson.note}</p>
-        </div>
-      )}
-
-      <Field label="Bonus : et le cépage ?" optional hintOpen
-        hint={sessionGrapes
-          ? 'Le cépage est la variété de raisin. Une seule proposition est la bonne. Si tu ne sais pas, laisse vide : ce n\'est pas grave.'
-          : lesson
-            ? `Le cépage est la variété de raisin. Voici ceux qu'on trouve le plus en ${lesson.region}. Si tu ne sais pas, laisse vide.`
-            : 'Le cépage est la variété de raisin. Choisis d\'abord une région : on te dira lesquels y poussent.'}>
-        <ChipGroup options={asOptions(grapeOptions)} value={value.grapes?.[0] ?? null} onChange={v => set({ grapes: v ? [v] : [] })} />
-      </Field>
-
-      <AgeAndConfidence value={value} onChange={onChange} beginner />
-    </>
-  )
-}
-
-// Amateur : la région d'abord, puis le cépage cherché pas à pas à partir de ses notes
-// (climat → style → cépage, components/Reasoning.jsx). En bonus, le pays.
-function AmateurHypotheses({ wineType, mcq, removedGrapes = [], reasoning, value, onChange }) {
-  const set = (patch) => onChange(prev => ({ ...prev, ...patch }))
-  const place = placeChoices(mcq, wineType)
-  const sessionGrapes = mcq?.grape ? mcq.grape.filter(g => !removedGrapes.includes(g)) : null
-  const hasBonus = !!(value.country && place.key === 'region')
-  const [showBonus, setShowBonus] = useState(hasBonus)
-
-  return (
-    <>
-      {place.fromHost ? (
-        <PlaceField place={place} value={value} onChange={onChange} />
-      ) : (
-        <Field label="De quelle région vient-il ?" optional hint={PLACE_HINT}>
-          <SuggestInput value={value.region} onChange={v => set({ region: v })} getSuggestions={suggestRegions} onPick={v => set({ region: v })} placeholder="Ex : Bourgogne, Rioja…" />
-        </Field>
-      )}
-
-      {reasoning.available ? (
-        <GuidedGrape reasoning={reasoning} grapeOptions={sessionGrapes} fallbackGrapes={commonGrapesFor(wineType)} value={value} onChange={onChange} />
-      ) : (
-        <Field label="Quel cépage ?" optional hint="Le cépage est la variété de raisin. C'est lui qui donne l'essentiel du goût." hintOpen>
-          {sessionGrapes && <p className="banner">Une seule proposition est la bonne. Fie-toi à ce que tu as senti.</p>}
-          <ChipGroup options={asOptions(sessionGrapes ?? commonGrapesFor(wineType))} value={value.grapes?.[0] ?? null} onChange={v => set({ grapes: v ? [v] : [] })} />
-        </Field>
-      )}
-
-      <AgeAndConfidence value={value} onChange={onChange} />
-
-      {place.key === 'region' && (
-        <>
-          <button type="button" className="collapse-btn" onClick={() => setShowBonus(v => !v)} aria-expanded={showBonus}>
-            Bonus : le pays{reasoning.available ? '' : ' et le climat'}
-            {showBonus ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-          </button>
-          {showBonus && (
-            <>
-              <Field label="Pays" optional>
-                <ChipGroup options={asOptions(COUNTRIES)} value={value.country || null} onChange={v => set({ country: v ?? '' })} scroll />
-              </Field>
-              {!reasoning.available && (
-                <Field label="Climat perçu" optional>
-                  <ChipGroup options={CLIMATE_OPTIONS} value={value.climate} onChange={v => set({ climate: v })} />
-                </Field>
-              )}
-            </>
-          )}
-        </>
-      )}
-    </>
-  )
-}
-
-// Confirmé et Expert : saisie libre, la région en tête. Le Confirmé a en bonus le terroir et la précision
-// (sol, climat, appellation, millésime, producteur) ; l'Expert a tout ouvert d'emblée.
-function FullHypotheses({ expert, value, onChange }) {
-  const set = (key, val) => onChange(prev => ({ ...prev, [key]: val }))
-  const hasAdvanced = !!(value.appellation || value.producer || value.vintage || value.climate || value.soil)
-  const [showAdvanced, setShowAdvanced] = useState(expert || hasAdvanced)
-
-  return (
-    <>
-      <Field label="Région" optional>
-        <SuggestInput value={value.region} onChange={v => set('region', v)} getSuggestions={suggestRegions} onPick={v => set('region', v)} placeholder="Ex : Bourgogne, Rioja…" />
-      </Field>
-      <Field label="Cépage(s)" optional>
-        <TagInput tags={value.grapes} onChange={v => set('grapes', v)} suggestions={GRAPE_VARIETIES_SORTED} placeholder="Ex : Pinot Noir…" />
-      </Field>
-      <Field label="Pays" optional>
-        <ChipGroup options={asOptions(COUNTRIES)} value={value.country} onChange={v => set('country', v ?? '')} scroll />
-      </Field>
-      <Field label={`Confiance — ${value.confidence}/5`} optional>
-        <Slider value={value.confidence} onChange={v => set('confidence', v)} minLabel="Incertain" maxLabel="Sûr" />
-      </Field>
-
-      {!expert && (
-        <button type="button" className="collapse-btn" onClick={() => setShowAdvanced(v => !v)} aria-expanded={showAdvanced}>
-          Bonus : le terroir et la précision
-          {showAdvanced ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-        </button>
-      )}
-
-      {showAdvanced && (
-        <>
-          <Field label="Sol" optional hint="Le sol marque le vin : le calcaire donne de la tension, l'argile de la rondeur, le granit du fruit croquant.">
-            <ChipGroup options={SOIL_OPTIONS} value={value.soil} onChange={v => set('soil', v)} />
-          </Field>
-          <Field label="Climat perçu" optional>
-            <ChipGroup options={CLIMATE_OPTIONS} value={value.climate} onChange={v => set('climate', v)} />
-          </Field>
-          <Field label="Appellation" optional>
-            <AppellationInput
-              value={value.appellation}
-              onChange={v => set('appellation', v)}
-              onPickAppellation={a => set('appellation', a.name)}
-              placeholder="Ex : Pommard, Barolo…"
-            />
-          </Field>
-          <TextField label="Millésime" optional value={value.vintage} onChange={v => onChange(prev => ({ ...prev, vintage: v.replace(/\D/g, '').slice(0, 4), vintageRange: null }))} inputMode="numeric" placeholder="Ex : 2019" />
-          <TextField label="Producteur" optional value={value.producer} onChange={v => set('producer', v)} placeholder="Ex : Domaine de la Romanée-Conti…" />
-        </>
-      )}
-    </>
   )
 }
