@@ -99,7 +99,7 @@ function LabelReader({ value, onChange, photoDraft }) {
         message: stage === 'loading'
           ? `Préparation de la lecture, une seule fois (environ 4 Mo)… ${Math.round(progress * 100)} %`
           : `Lecture de l'étiquette sur ton téléphone${label}…`,
-      }))
+      }), (text) => { const found = parseLabelText(text); return !!(found.appellation && found.vintage) })
       lastText.current += (lastText.current ? '\n— photo suivante —\n' : '') + text.trim()
       filled.push(...merge(parseLabelText(text)))
     }

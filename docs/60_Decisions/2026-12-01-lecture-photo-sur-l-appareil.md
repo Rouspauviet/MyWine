@@ -27,3 +27,16 @@ Remplace la règle 7 (« pas de pipeline OCR maison ») et la partie « Scanner 
 - **À valider sur iPhone avec de vraies bouteilles** : vitesse, reflets, étiquettes très graphiques.
 - La règle 7 de CLAUDE.md devient : pas d'OCR « qui doit tout lire » ; la lecture sur l'appareil ne sert qu'à alimenter le moteur de connaissances, au vocabulaire fermé.
 - Nouvelles dépendances : `tesseract.js` et le modèle `@tesseract.js-data/fra` (licence Apache 2.0).
+
+## Ajustement après un essai sur de vraies photos (2026-12-02)
+
+Sur deux photos d'iPhone d'un Château Margaux 1990 (bouteille dans une cuisine, étiquette ancienne dorée sur crème), la première version ne lisait presque rien. Trois causes, trois corrections dans `web/src/utils/ocr.js` :
+
+1. **L'étiquette n'occupe qu'une partie de la photo** → l'app repère la plus grande zone claire et peu colorée proche du centre et la recadre ; une bande centrale sert de secours si le repérage se trompe (une fenêtre, un plan de travail).
+2. **L'or sur crème disparaît en niveaux de gris** → la photo est lue par son **canal minimum** (le plus faible de rouge, vert, bleu) : l'or, le rouge et le noir y sont sombres, le crème clair.
+3. **Le verre sombre autour de l'étiquette fausse le seuil noir/blanc** du moteur de lecture → les bandes sombres sont retirées avant lecture.
+
+Chaque zone est lue de deux façons (lignes en colonne, texte épars) ; la lecture s'arrête dès que l'appellation et le millésime sont trouvés. Le producteur retenu est la ligne la plus propre parmi toutes les lectures.
+
+Résultat : photo 1 → Château Margaux, Margaux, Bordeaux, France, 1990, rouge ; photo 2 (plus de biais, millésime en partie masqué) → tout sauf le millésime. Environ 2,5 à 3 s par photo sur ordinateur, **plus sur iPhone, à mesurer**. Sous un échec, « Ce que le téléphone a lu » montre le texte brut, pour diagnostiquer.
+

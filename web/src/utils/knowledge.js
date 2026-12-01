@@ -227,22 +227,30 @@ function knownProducer(all) {
   return KNOWN_PRODUCERS.find(({ key }) => contains(all, key))?.p ?? null
 }
 
+// Le producteur : parmi toutes les lignes candidates (une photo est souvent lue plusieurs fois, plus ou
+// moins bien), la plus propre et la plus complète — « Château Pontet-Canet » plutôt que « Château Ntet-Can ».
 function detectProducer(lines) {
-  // « Mis en bouteille au château / par X » donne souvent le nom exact
-  for (const line of lines) {
-    const m = line.match(/mis(?:e)? en bouteilles? (?:au|à la|a la|par|pour)\s+(.+)/i)
-    // « mis en bouteille au château » seul ne dit pas lequel : il faut au moins un nom après
-    if (m && PRODUCER_WORDS.test(m[1].trim()) && m[1].trim().split(/\s+/).length >= 2) return tidy(m[1])
+  const candidates = []
+  const clean = (text) => text.replace(/[^\p{L}' -]/gu, ' ').replace(/\s+/g, ' ').trim()
+  for (const [index, raw] of lines.entries()) {
+    // « Mis en bouteille au château / par X » donne souvent le nom exact (il faut un nom après « château »)
+    const m = raw.match(/mis(?:e)? en bouteilles? (?:au|à la|a la|par|pour)\s+(.+)/i)
+    if (m && PRODUCER_WORDS.test(m[1].trim()) && m[1].trim().split(/\s+/).length >= 2) candidates.push(clean(m[1]))
+    if (!PRODUCER_WORDS.test(raw.trim()) || /\d/.test(raw) || raw.trim().split(/\s+/).length > 7) continue
+    let line = clean(raw)
+    // « Château » seul sur sa ligne : le nom est sur la ligne suivante (fréquent sur les étiquettes)
+    if (line.split(' ').length === 1 && lines[index + 1] && !/\d/.test(lines[index + 1])) line = `${line} ${clean(lines[index + 1])}`
+    candidates.push(line)
   }
-  const index = lines.findIndex(l => PRODUCER_WORDS.test(l.trim()) && l.trim().split(/\s+/).length <= 7)
-  if (index < 0) return ''
-  let line = lines[index].replace(/[^\p{L}\d' -]/gu, ' ').trim()
-  // « Château » seul sur sa ligne : le nom est sur la ligne suivante (fréquent sur les étiquettes)
-  if (line.split(/\s+/).length === 1 && lines[index + 1]) {
-    const nextLine = lines[index + 1].replace(/[^\p{L}\d' -]/gu, ' ').replace(/\s+/g, ' ').trim()
-    if (/\p{L}{3}/u.test(nextLine) && !/\d{4}/.test(nextLine)) line = `${line} ${nextLine}`
+  // Un vrai nom : le mot-titre suivi d'au moins un mot de 3 lettres, sans bruit de lecture
+  const quality = (c) => {
+    const words = c.split(' ').filter(w => /^\p{L}[\p{L}'-]*$/u.test(w))
+    if (words.length < 2 || !words.slice(1).some(w => w.length >= 3)) return -1
+    const noise = c.split(' ').length - words.length
+    return words.join('').length - 5 * noise
   }
-  return tidy(line)
+  const best = candidates.map(c => ({ c, q: quality(c) })).filter(x => x.q > 0).sort((a, b) => b.q - a.q)[0]
+  return best ? tidy(best.c) : ''
 }
 
 // Nettoie une ligne d'étiquette : espaces, et casse lisible si tout est en majuscules
