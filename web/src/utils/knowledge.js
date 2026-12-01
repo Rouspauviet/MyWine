@@ -111,6 +111,44 @@ function distance(a, b) {
   return row[b.length]
 }
 
+// Mots qui ne signent rien à eux seuls : on cherche les mots propres à une appellation
+const COMMON_WORDS = new Set(['cotes', 'coteaux', 'grand', 'grands', 'premier', 'villages', 'saint', 'sainte',
+  'superieur', 'superieure', 'rouge', 'blanc', 'blancs', 'classe', 'classico', 'origine', 'vins', 'pays', 'haut', 'hautes',
+  'loire', 'rhone', 'france', 'bordeaux', 'bourgogne', 'champagne', 'alsace', 'chateau', 'domaine', 'clos', 'vieilles', 'sables', 'francs'])
+const SIGNATURE_WORDS = (() => {
+  const index = new Map() // mot → appellations qui le portent
+  for (const { key, a } of APPELLATION_KEYS) {
+    for (const w of key.split(' ')) {
+      if (w.length < 5 || COMMON_WORDS.has(w)) continue
+      if (!index.has(w)) index.set(w, new Set())
+      index.get(w).add(a)
+    }
+  }
+  return index
+})()
+
+function appellationBySignature(all) {
+  const words = [...new Set(all.replace(/[^a-z ]/g, ' ').split(/\s+/).filter(w => w.length >= 5))]
+  const found = new Map() // appellation → mots propres reconnus
+  for (const [sig, apps] of SIGNATURE_WORDS) {
+    // écorché d'une lettre seulement pour un mot long : « classé » n'est pas « Clessé », « France » pas « Francs »
+    const ok = words.some(w => w === sig || (sig.length >= 7 && Math.abs(w.length - sig.length) <= 1 && distance(w, sig) <= 1))
+    if (!ok) continue
+    for (const a of apps) found.set(a, [...(found.get(a) ?? []), sig])
+  }
+  if (!found.size) return null
+  // Une seule appellation doit ressortir : soit tous ses mots propres sont là, soit un mot qui n'est qu'à elle
+  const scored = [...found].map(([a, sigs]) => {
+    const own = [...new Set(a.keys.flatMap(k => k.split(' ')).filter(w => SIGNATURE_WORDS.has(w)))]
+    const unique = sigs.some(w => SIGNATURE_WORDS.get(w).size === 1)
+    return { a, n: sigs.length, complete: sigs.length >= own.length, unique }
+  }).filter(x => x.complete || x.unique)
+    .sort((x, y) => y.n - x.n || Number(y.complete) - Number(x.complete))
+  if (!scored.length) return null
+  if (scored.length > 1 && scored[1].n === scored[0].n && scored[1].complete === scored[0].complete) return null
+  return scored[0].a
+}
+
 function detectAppellation(lines) {
   const all = flat(lines.join(' '))
   // 1. La mention légale : « Appellation Pauillac Contrôlée », « Appellation d'Origine Protégée … »
@@ -186,6 +224,10 @@ function detectAppellation(lines) {
     // nom très courant : seulement s'il occupe presque toute une ligne
     if (lines.some(line => { const l = flat(line); return contains(l, key) && l.length <= key.length + 12 })) return a
   }
+  // 5 bis. Un mot qui n'appartient qu'à une appellation (« Guilhem », « Calvi », « Castillon »), lu même
+  //    écorché ou coupé (« T GUILHEM LE DÉÉ ») : la lecture d'une photo rate souvent le début d'une ligne.
+  const bySignature = appellationBySignature(all)
+  if (bySignature) return bySignature
   // 6. En dernier recours, un nom très courant cité dans une phrase (« Grand vin de Bordeaux »)
   for (const { key, a } of APPELLATION_KEYS) {
     if (WEAK_ALONE.has(key) && contains(all, key)) return a
