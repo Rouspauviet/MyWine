@@ -16,6 +16,9 @@ sans IA (« D'après tes notes, pense à : Margaux — tanins soyeux : souvent �
    appellations dans `web/knowledge/appellations.yaml`, ainsi que `web/knowledge/cas.yaml`.
    Écris au même niveau de détail et dans le même style.
 3. Lance `cd web && npm run check:knowledge -- --couverture --avertissements` pour voir ce qui manque.
+   Lis aussi, pour la région du lot, `web/knowledge/propositions/avis-wine-enthusiast.md` : ce que des notes de
+   dégustation professionnelles citent nettement plus que chez les voisines. C'est un indice, pas une vérité :
+   ne le recopie que si c'est œnologiquement juste, et signale les désaccords avec la signature dans `A_RELIRE.md`.
 4. Choisis le lot :
    - argument donné (région, fichier) → ce lot ;
    - « tout » → enchaîne les lots, une région à la fois, dans l'ordre de la couverture la plus faible ;

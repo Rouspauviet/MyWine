@@ -53,12 +53,12 @@
 | Priorité | Tâche |
 |---|---|
 | P0 | Tester la v4 sur iPhone avec d'autres utilisateurs : haut d'écran, durée de lecture d'une photo, Hypothèses à chaque niveau |
-| P0 | Rédiger la base région par région (skill `oenologue`), en commençant par la Loire ; relecture par les œnologues |
+| P0 | Rédiger la base région par région (skill `oenologue`, appuyé sur `knowledge/propositions/`), en commençant par la Loire ; relecture par les œnologues |
 | P1 | Ajuster les seuils du moteur (valeurs des fréquences, « piste forte ») sur des dégustations réelles |
 | P2 | Aperçu de l'app par proposition de modification de la base, pour les œnologues |
 | P2 | Écran caché « Base de connaissances » pour relire le contenu tel qu'il est affiché |
 
-## Piste — WineSensed 💡
+## Piste — WineSensed et données publiques ✅ (décision [2026-12-03](../60_Decisions/2026-12-03-donnees-publiques-reconnaissance-et-base.md))
 
 [WineSensed](https://data.dtu.dk/articles/dataset/WineSensed_Learning_to_Taste_A_Multimodal_Wine_Dataset/23376560) (NeurIPS 2023) : ~897 000 photos d'étiquettes prises par des utilisateurs de Vivino, ~824 000 avis, et pour chaque vin millésime, région, cépages, degré, prix.
 
@@ -90,7 +90,7 @@ Pistes de remplacement, à décider :
 - **Couverture** : 5 producteurs sur les 42 du jeu de test y figurent, et presque jamais la cuvée photographiée. C'est un catalogue de supermarché ; les bouteilles des testeurs viennent de cavistes.
 - **Précision** (empreinte d'image CLIP ViT-B/32 quantifiée, le modèle qui tournerait dans le navigateur) : une autre photo du même vin retrouve sa fiche parmi 15 443 vins en 1ʳᵉ position dans 14 % des cas, dans les 5 premières dans 22 %. Une partie des photos de requête sont des dos ou des tableaux nutritionnels, mais même face contre face le résultat reste faible. Les photos des testeurs (Lafont Menaut, Guicharde, Inama) arrivent entre la 102ᵉ et la 6 474ᵉ place.
 - Conclusion : il faudrait à la fois un catalogue couvrant les vins de cavistes (seul Vivino l'a, il n'est pas ouvert) et un modèle entraîné pour les étiquettes. Hors de portée d'une app locale et gratuite aujourd'hui. Pour lire une étiquette, l'assistant Claude (avec clé) reste la meilleure voie.
-- Reste ouverte : la piste **statistiques pour la base** (avis Wine Enthusiast, X-Wines), indépendante de l'image.
+- Piste **statistiques pour la base** : faite avec les notes Wine Enthusiast → `web/knowledge/propositions/avis-wine-enthusiast.md` (106 appellations-couleurs, ~20 000 notes). X-Wines reste à regarder pour les parts de cépages.
 
 ## Prochain chantier — validation en conditions réelles ⏳
 

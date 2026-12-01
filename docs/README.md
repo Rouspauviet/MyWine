@@ -53,8 +53,8 @@ La v3 sera fusionnée dans `main` une fois validée sur iPhone.
 | v3 : base de connaissances éditable + moteur de pistes (signatures, fréquences, cas de test) | 🚧 Bordeaux décrit en lot de référence ; 13 régions à rédiger (skill `oenologue`), puis relecture par des œnologues | [décision](60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md), [guide](../web/knowledge/README.md) |
 | v4 sur `main`, adresse stable pour les testeurs (règle 13 de `CLAUDE.md`) | ✅ En ligne ; retours en cours | [50_Release](50_Release/README.md#une-adresse-stable-pour-les-testeurs) |
 | Fin de parcours : « Mon journal » / « Accueil » | ✅ Branche de travail, à mettre en ligne | [Memory.md](10_Product_UX/Flows/Memory.md) |
-| Piste WineSensed : reconnaître la bouteille par l'image, statistiques pour la base | 💡 À explorer (licence et accès réseau à régler) | [Roadmap](70_Backlog/Roadmap.md#piste--winesensed) |
-| Prochaines étapes | Retours des testeurs ; essai réel de la clé d'API sur iPhone ; rédaction de la base région par région ; essai WineSensed | [Roadmap](70_Backlog/Roadmap.md) |
+| Données publiques : pas de reconnaissance par l'image ; propositions chiffrées pour la base (notes Wine Enthusiast) | ✅ Décidé, propositions générées | [décision](60_Decisions/2026-12-03-donnees-publiques-reconnaissance-et-base.md), [propositions](../web/knowledge/propositions/README.md) |
+| Prochaines étapes | Retours des testeurs ; essai réel de la clé d'API sur iPhone ; rédaction de la base région par région, appuyée sur les propositions chiffrées | [Roadmap](70_Backlog/Roadmap.md) |
 
 ---
 

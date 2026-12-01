@@ -141,6 +141,7 @@ Forme courte encore acceptée : `rouge: [Merlot, Cabernet Franc]` (liste du plus
 | `producteurs.yaml` | `nom`, `alias`, `region`, `appellations` |
 | `pays.yaml`, `styles.yaml`, `aromes.yaml`, `climats.yaml` | climats et voisins, styles, arômes précis, phrases d'indice |
 | `cas.yaml` | les cas de test (ci-dessous) |
+| `propositions/` | des suggestions chiffrées tirées de notes de dégustation publiques — à lire avant d'écrire une signature, jamais appliquées telles quelles |
 
 ## Les cas de test : vérifier que l'app « marche »
 
