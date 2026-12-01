@@ -97,7 +97,9 @@ export function reason(record) {
   if (!notes.color) return { available: false, enough: false, noted: [], climate: null, candidates: [], styles: [], fitOf: () => null, age: ageLean(record) }
   const noted = notePhrases(notes)
   const enough = evidenceOf(record) >= 2
-  const region = record.hypotheses?.region ?? ''
+  // Région française choisie, sinon pays étranger choisi (les pays décrits orientent aussi les cépages)
+  const h = record.hypotheses ?? {}
+  const region = h.region || (h.country && h.country !== 'France' ? h.country : '')
   const ranked = enough ? rankGrapes(record, { region, max: 40 }) : []
   const best = ranked[0]?.share || 1
   // score relatif au meilleur (1 = la piste la plus probable), pour comparer et ordonner

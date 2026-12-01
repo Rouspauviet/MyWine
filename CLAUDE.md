@@ -73,6 +73,7 @@ npm run check:knowledge  # vérifie la base, rejoue les cas de test (-- --averti
 | Test sur iPhone à plusieurs (QR code, code de révélation, partage) | ⏳ Avec les testeurs |
 | Expérience visuelle v3 — décision [`2026-11-14`](docs/60_Decisions/2026-11-14-experience-visuelle.md) | ✅ En ligne (v4) : révélation mise en scène, profil comparé, cartes (France, saveurs), "Mon palais", fiche cépage, saisie sensorielle, entraînement, résultat en image. À valider sur iPhone avec d'autres utilisateurs |
 | Moteur de connaissances — décisions [`2026-12-01`](docs/60_Decisions/2026-12-01-moteur-de-connaissances.md), [`2026-12-02`](docs/60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md) | ✅ En ligne (v4) : base YAML éditable par des œnologues, signatures et fréquences, moteur de pistes, photo souvenir avec lecture d'étiquette en bonus. **Toute la France décrite** (14 régions, 304 appellations, 63 cépages, 109 cas) par le skill `oenologue` — tout « à relire » par des œnologues (`web/knowledge/A_RELIRE.md`) |
+| Pays étrangers — décision [`2026-12-03`](docs/60_Decisions/2026-12-03-pays-etrangers.md) | 🚧 Branche `test/winesensed` : 18 pays décrits (cépages, petits cours), ~70 appellations étrangères, 23 cépages ; le moteur raisonne sur un pays choisi ; à relire |
 | Mode sombre, suite des statistiques | Backlog — voir [Roadmap](docs/70_Backlog/Roadmap.md) |
 
 L'ancien code (`mobile/`, pipeline OCR) et tout l'historique d'avant le pivot sont conservés dans le dépôt privé `MyWine-archive`. Ce dépôt-ci repart d'un historique vierge.

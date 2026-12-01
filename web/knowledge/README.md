@@ -68,7 +68,8 @@ Pour un champ à échelle, écrire seulement `boise: souvent` veut dire « bois�
 ```yaml
 - id: fr-aoc-pessac-leognan
   nom: Pessac-Léognan
-  type: AOC                        # AOC | AOP | IGP
+  type: AOC                        # AOC | AOP | IGP ; à l'étranger : DOCG, DOC, IGT, DOCa, DOQ, DO, Qualitätswein, DAC, AVA, WO, GI
+                                   # id : pays-type-nom (fr-aoc-pauillac, it-docg-barolo) ; region : la région viticole du pays
   region: Bordeaux
   pays: France
   alias: []                        # autres écritures (« Pessac Leognan »)
@@ -139,7 +140,8 @@ Forme courte encore acceptée : `rouge: [Merlot, Cabernet Franc]` (liste du plus
 | `sols.yaml` | `cle` (minuscules, sans accent), `nom`, `a_propos` — ce sont les sols proposés au dégustateur |
 | `millesimes.yaml` | `region`, `annee`, `caractere` (solaire, frais, equilibre, difficile), `a_propos` |
 | `producteurs.yaml` | `nom`, `alias`, `region`, `appellations` |
-| `pays.yaml`, `styles.yaml`, `aromes.yaml`, `climats.yaml` | climats et voisins, styles, arômes précis, phrases d'indice |
+| `pays.yaml` | climat et voisins de chaque pays ; pour les pays décrits, comme une région : `frequence`, `a_propos`, `par_couleur` (cépages, signature, petit cours) |
+| `styles.yaml`, `aromes.yaml`, `climats.yaml` | styles, arômes précis, phrases d'indice |
 | `cas.yaml` | les cas de test (ci-dessous) |
 | `propositions/` | des suggestions chiffrées tirées de notes de dégustation publiques — à lire avant d'écrire une signature, jamais appliquées telles quelles |
 

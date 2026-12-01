@@ -188,10 +188,15 @@ for (const p of pays) {
   const name = p?.nom ?? '?'
   if (!CLIMATES.includes(p?.climat)) err('pays.yaml', name, `climat doit être ${CLIMATES.join(', ')}`)
   for (const v of p?.voisins ?? []) if (!countryNames.has(norm(v))) warn('pays.yaml', name, `voisin « ${v} » inconnu de pays.yaml`)
+  checkCommonness('pays.yaml', name, p?.frequence)
+  for (const [color, e] of Object.entries(p?.par_couleur ?? {})) checkColorEntry('pays.yaml', name, color, e, g => { if (!grapeNames.has(norm(g))) cite(g, name) })
 }
 
 // ── appellations.yaml ──
 const APP_KEYS = ['id', 'nom', 'type', 'region', 'pays', 'alias', 'alias_faibles', 'couleurs', 'doux', 'frequence', 'sols', 'a_propos']
+// Mentions officielles : France (AOC, AOP, IGP), Italie (DOCG, DOC, IGT), Espagne (DOCa, DOQ, DO), Portugal (DOC),
+// Allemagne et Autriche (Qualitätswein, DAC), États-Unis (AVA), Afrique du Sud (WO), Australie et autres (GI)
+const APP_TYPES = ['AOC', 'AOP', 'IGP', 'DOCG', 'DOC', 'IGT', 'DOCa', 'DOQ', 'DO', 'Qualitätswein', 'DAC', 'AVA', 'WO', 'GI']
 const SOIL_KEYS = sols.map(x => x.cle)
 const APP_COLORS = ['rouge', 'blanc', 'rose', 'petillant']
 unique('appellations.yaml', appellations, 'id', 'identifiant')
@@ -200,11 +205,12 @@ for (const a of appellations) {
   const name = a?.nom ?? a?.id ?? '?'
   const f = 'appellations.yaml'
   allowedKeys(f, name, a, APP_KEYS)
-  if (!/^fr-(aoc|aop|igp)-[a-z0-9-]+$/.test(a?.id ?? '')) err(f, name, 'id au format fr-aoc-nom-en-minuscules (sans accents ni espaces)')
+  if (!/^[a-z]{2}-[a-z]+-[a-z0-9-]+$/.test(a?.id ?? '')) err(f, name, 'id au format pays-type-nom en minuscules, ex. fr-aoc-pauillac, it-docg-barolo (sans accents ni espaces)')
   if (!isText(a?.nom)) err(f, name, 'nom manquant')
-  if (!['AOC', 'AOP', 'IGP'].includes(a?.type)) err(f, name, 'type doit être AOC, AOP ou IGP')
+  if (!APP_TYPES.includes(a?.type)) err(f, name, `type doit être l'un de : ${APP_TYPES.join(', ')}`)
   if (!isText(a?.region)) err(f, name, 'region manquante')
-  else if (!regionNames.has(norm(a.region))) warn(f, name, `région « ${a.region} » absente de regions.yaml : pas de climat ni de petit cours pour elle`)
+  else if (norm(a?.pays) === norm('France') && !regionNames.has(norm(a.region))) warn(f, name, `région « ${a.region} » absente de regions.yaml : pas de climat ni de petit cours pour elle`)
+  if (a?.pays && !countryNames.has(norm(a.pays))) err(f, name, `pays « ${a.pays} » inconnu de pays.yaml`)
   if (!isList(a?.alias ?? [])) err(f, name, 'alias doit être une liste, ex. [Haut Medoc]')
   for (const [color, e] of Object.entries(a?.couleurs ?? {})) {
     checkColorEntry(f, name, color, e, g => { if (!grapeNames.has(norm(g))) cite(g, name) })
@@ -280,9 +286,10 @@ if (cas.length && !errors.length) {
     const expect = c.attendu ?? {}
     const top = expect.dans_les ?? 3
     const checks = []
-    if (expect.cepage) checks.push(['cépage', expect.cepage, engine.rankGrapes(record, { region: chosen.region, appellation: chosen.appellation, max: top })])
+    if (expect.cepage) checks.push(['cépage', expect.cepage, engine.rankGrapes(record, { region: chosen.region ?? chosen.pays, appellation: chosen.appellation, max: top })])
     if (expect.region) checks.push(['région', expect.region, engine.rankRegions(record, { grape: chosen.cepage, max: top })])
-    if (expect.appellation) checks.push(['appellation', expect.appellation, engine.rankAppellations(record, { region: chosen.region ?? expect.region, grape: chosen.cepage, max: top })])
+    if (expect.pays) checks.push(['pays', expect.pays, engine.rankCountries(record, { grape: chosen.cepage, max: top })])
+    if (expect.appellation) checks.push(['appellation', expect.appellation, engine.rankAppellations(record, { region: chosen.region ?? chosen.pays ?? expect.region ?? expect.pays, grape: chosen.cepage, max: top })])
     for (const [kind, wanted, ranked] of checks) {
       const names = ranked.map(r => r.name)
       const pass = names.some(n => norm(n) === norm(wanted))

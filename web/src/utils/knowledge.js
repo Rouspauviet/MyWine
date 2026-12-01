@@ -16,7 +16,7 @@ import { normalize } from './text'
 export const flat = (str) => normalize(str).replace(/[-‐‑'’`´.,;:!?()/\\"«»*_]+/g, ' ').replace(/\s+/g, ' ').trim()
 
 const APPELLATIONS = APPELLATION_LIST.map(a => {
-  const key = a.id.replace(/^fr-(aoc|aop|igp)-/, '')
+  const key = a.id.replace(/^[a-z]{2}-[a-z]+-/, '')
   return {
     id: key,
     name: a.name,

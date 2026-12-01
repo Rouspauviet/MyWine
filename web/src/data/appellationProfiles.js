@@ -5,7 +5,7 @@ import { KB, colorEntry } from './knowledgeBase'
 
 // { [id sans préfixe]: { types: ['rouge', 'blanc'…], grapes: { rouge: [...], … }, sweet } }
 export const APPELLATION_PROFILES = Object.fromEntries(KB.appellations.filter(a => a.couleurs).map(a => [
-  a.id.replace(/^fr-(aoc|aop|igp)-/, ''),
+  a.id.replace(/^[a-z]{2}-[a-z]+-/, ''),
   {
     types: Object.keys(a.couleurs),
     grapes: Object.fromEntries(Object.entries(a.couleurs).map(([color, e]) => [color, colorEntry(e).grapes.map(g => g.name)])),

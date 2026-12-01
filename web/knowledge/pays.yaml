@@ -6,65 +6,347 @@
   voisins: [Italie, Espagne, Allemagne]
 
 - nom: Italie
+  statut: à relire
   climat: tempere
   voisins: [France, Espagne, Grèce]
+  frequence: très courante
+  a_propos: >-
+    Plus de cépages que partout ailleurs : chaque région a les siens. Des rouges plutôt acides et
+    tanniques, faits pour la table.
+  par_couleur:
+    rouge:
+      cepages: { Sangiovese: majoritaire, Montepulciano: fréquent, Nebbiolo: fréquent, Barbera: fréquent, Corvina: fréquent, Zinfandel: fréquent, Nero d'Avola: fréquent, Aglianico: minoritaire, Nerello Mascalese: minoritaire, Merlot: minoritaire }
+      petit_cours: >-
+        Les rouges italiens gardent presque toujours une acidité fraîche et des tanins fermes :
+        cerise, herbes, terre. Au nord, le Nebbiolo (Barolo), pâle mais très tannique ; en Toscane,
+        le Sangiovese (Chianti) ; au sud, des rouges plus mûrs et plus ronds (Primitivo, Nero
+        d'Avola).
+    blanc:
+      cepages: { Pinot Gris: fréquent, Garganega: fréquent, Ugni Blanc: fréquent, Vermentino: minoritaire, Chardonnay: minoritaire }
+      petit_cours: >-
+        Des blancs souvent légers et neutres (Pinot Grigio, Soave), à l'amande et aux fleurs
+        blanches.
+    petillant:
+      cepages: { Glera: majoritaire, Muscat: fréquent, Lambrusco: fréquent, Chardonnay: fréquent }
+      petit_cours: >-
+        Le Prosecco (léger, poire, souvent un peu sucré), le Moscato d'Asti (doux), le Lambrusco
+        (rouge pétillant) et le Franciacorta (méthode traditionnelle).
+    rose:
+      frequence: peu courante
+      cepages: { Montepulciano: fréquent, Sangiovese: fréquent }
+      petit_cours: Quelques rosés (Cerasuolo d'Abruzzo), plus soutenus qu'en Provence.
 
 - nom: Espagne
+  statut: à relire
   climat: chaud
   voisins: [Portugal, Italie, France]
+  frequence: très courante
+  a_propos: >-
+    Le Tempranillo et la Garnacha au centre, l'Albariño atlantique, et deux spécialités : le Cava et
+    le Jerez.
+  par_couleur:
+    rouge:
+      cepages: { Tempranillo: majoritaire, Grenache: fréquent, Mourvèdre: fréquent, Carignan: minoritaire, Mencía: minoritaire, Cabernet Sauvignon: minoritaire }
+      petit_cours: >-
+        Le rouge espagnol, c'est souvent le Tempranillo : cerise, cuir, et la vanille ou la noix de
+        coco d'un long élevage en fût (Rioja, Ribera del Duero). La Garnacha et le Monastrell
+        donnent des rouges plus chauds (Priorat, Jumilla).
+    blanc:
+      cepages: { Verdejo: fréquent, Albariño: fréquent, Macabeo: fréquent, Palomino: minoritaire }
+      petit_cours: >-
+        Le Verdejo de Rueda (herbe, agrumes), l'Albariño de Galice (pêche, salinité), et le Jerez,
+        un blanc muté et oxydatif.
+    petillant:
+      cepages: { Macabeo: majoritaire, Xarel·lo: fréquent, Parellada: fréquent }
+      petit_cours: >-
+        Le Cava, en méthode traditionnelle : pomme, agrumes, une note terreuse.
+    rose:
+      frequence: peu courante
+      cepages: { Grenache: majoritaire, Tempranillo: fréquent }
+      petit_cours: Des rosados de Garnacha, souvent plus colorés que les rosés français (Navarre).
 
 - nom: Portugal
+  statut: à relire
   climat: chaud
   voisins: [Espagne, Italie, France]
+  frequence: courante
+  a_propos: >-
+    Des cépages presque introuvables ailleurs, et deux grands vins mutés : le Porto et le Madère.
+  par_couleur:
+    rouge:
+      cepages: { Touriga Nacional: fréquent, Tempranillo: fréquent, Touriga Franca: fréquent, Trincadeira: minoritaire }
+      petit_cours: >-
+        Des rouges denses et floraux (Douro, Dão), et le Porto : un vin muté, sucré, aux fruits
+        noirs confits (Ruby, Vintage) ou aux notes de noix et de caramel (Tawny).
+    blanc:
+      cepages: { Albariño: fréquent, Loureiro: fréquent, Sercial: minoritaire }
+      petit_cours: Le Vinho Verde, léger, citronné, parfois perlant.
+    rose:
+      frequence: rare
+      cepages: { Touriga Nacional: fréquent, Tempranillo: fréquent }
+      petit_cours: Quelques rosés, souvent légèrement sucrés.
 
 - nom: Allemagne
+  statut: à relire
   climat: frais
   voisins: [Autriche, Suisse, France]
+  frequence: peu courante
+  a_propos: Le pays du Riesling, du sec au très doux, souvent léger en alcool et très vif.
+  par_couleur:
+    blanc:
+      cepages: { Riesling: majoritaire, Müller-Thurgau: fréquent, Sylvaner: minoritaire, Pinot Gris: minoritaire, Pinot Blanc: minoritaire }
+      signature:
+        aromes: { Agrumes: souvent, Minéral: souvent }
+        acidite: { Vive: souvent }
+        boise: { Absent: souvent }
+      petit_cours: >-
+        Le Riesling allemand : citron, pêche, pierre, une acidité vive ; « trocken » veut dire sec,
+        « Kabinett », « Spätlese », « Auslese » de plus en plus mûr et souvent sucré.
+    rouge:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire, Dornfelder: fréquent }
+      petit_cours: Le Spätburgunder (Pinot Noir), de plus en plus réputé.
 
 - nom: Autriche
+  statut: à relire
   climat: frais
   voisins: [Allemagne, Hongrie, Suisse]
+  frequence: rare
+  a_propos: Le Grüner Veltliner, poivré et frais, et des rouges épicés de Blaufränkisch.
+  par_couleur:
+    blanc:
+      cepages: { Grüner Veltliner: majoritaire, Riesling: fréquent }
+      petit_cours: >-
+        Le Grüner Veltliner : agrumes, pomme, une note de poivre blanc, sec et frais.
+    rouge:
+      frequence: peu courante
+      cepages: { Blaufränkisch: fréquent, Zweigelt: fréquent, Pinot Noir: minoritaire }
+      petit_cours: >-
+        Le Blaufränkisch : fruits noirs, poivre, fraîcheur.
 
 - nom: Suisse
+  statut: à relire
   climat: frais
   voisins: [Autriche, Allemagne, France]
+  frequence: rare
+  a_propos: >-
+    De petits vignobles alpins, peu exportés : le Chasselas avant tout.
+  par_couleur:
+    blanc:
+      cepages: { Chasselas: majoritaire, Petite Arvine: minoritaire }
+      petit_cours: >-
+        Le Chasselas (Fendant en Valais) : léger, peu acide, floral.
+    rouge:
+      cepages: { Pinot Noir: majoritaire, Gamay: fréquent }
+      petit_cours: Du Pinot Noir et du Gamay, souvent assemblés (Dôle).
 
 - nom: Grèce
+  statut: à relire
   climat: chaud
   voisins: [Italie, Espagne, Géorgie]
+  frequence: rare
+  a_propos: >-
+    Des cépages anciens et uniques : l'Assyrtiko de Santorin, le Xinomavro, l'Agiorgitiko.
+  par_couleur:
+    blanc:
+      cepages: { Assyrtiko: majoritaire }
+      petit_cours: >-
+        L'Assyrtiko : très vif, salin, citron, minéral.
+    rouge:
+      cepages: { Xinomavro: fréquent, Agiorgitiko: fréquent }
+      petit_cours: Le Xinomavro (tannique, acide, proche du Nebbiolo) et l'Agiorgitiko (rond, fruité).
 
 - nom: Hongrie
+  statut: à relire
   climat: tempere
   voisins: [Autriche, Allemagne, Géorgie]
+  frequence: rare
+  a_propos: Le Tokaj, un des grands liquoreux du monde, et des rouges épicés.
+  par_couleur:
+    blanc:
+      cepages: { Furmint: majoritaire, Hárslevelű: fréquent }
+      petit_cours: >-
+        Le Furmint : vif, fumé en sec ; abricot et orange confite en Tokaji Aszú.
+    rouge:
+      frequence: peu courante
+      cepages: { Blaufränkisch: fréquent, Merlot: minoritaire }
+      petit_cours: Des rouges épicés (Kékfrankos, Egri Bikavér).
 
 - nom: Géorgie
+  statut: à relire
   climat: tempere
   voisins: [Grèce, Hongrie, Italie]
+  frequence: rare
+  a_propos: >-
+    Le berceau du vin (8 000 ans) : la vinification en jarres enterrées (qvevri) et des blancs
+    macérés « ambrés ».
+  par_couleur:
+    rouge:
+      cepages: { Saperavi: majoritaire }
+      petit_cours: >-
+        Le Saperavi, un des rares raisins à chair rouge : très sombre, fruits noirs, acidité vive.
+    orange:
+      cepages: { Rkatsiteli: majoritaire }
+      petit_cours: >-
+        Les blancs macérés en qvevri : robe ambrée, abricot sec, noix, thé, un peu de tanin.
+    blanc:
+      frequence: peu courante
+      cepages: { Rkatsiteli: majoritaire }
+      petit_cours: >-
+        Le Rkatsiteli en blanc classique : vif, pomme, agrumes.
 
 - nom: États-Unis
+  statut: à relire
   climat: tempere
   voisins: [Chili, Australie, Argentine]
+  frequence: courante
+  a_propos: >-
+    La Californie avant tout : des vins mûrs, puissants, souvent boisés ; plus fins en Oregon.
+  par_couleur:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Pinot Noir: fréquent, Zinfandel: fréquent, Merlot: fréquent, Syrah: minoritaire }
+      petit_cours: >-
+        Le Cabernet de Napa : très mûr, cassis, vanille, velouté. Le Zinfandel : confiture et
+        épices. Le Pinot Noir d'Oregon ou de Sonoma : plus fin.
+    blanc:
+      cepages: { Chardonnay: majoritaire, Sauvignon Blanc: fréquent, Pinot Gris: minoritaire }
+      signature:
+        boise: { Présent: souvent }
+        texture: { Grasse et ronde: souvent }
+      petit_cours: >-
+        Le Chardonnay californien : beurre, vanille, fruits tropicaux, très boisé.
+    rose:
+      frequence: peu courante
+      cepages: { Zinfandel: fréquent, Grenache: fréquent }
+      petit_cours: Le « White Zinfandel », un rosé doux et pâle.
 
 - nom: Argentine
+  statut: à relire
   climat: chaud
   voisins: [Chili, États-Unis, Afrique du Sud]
+  frequence: courante
+  a_propos: Le Malbec des Andes, très coloré et velouté, et le Torrontés parfumé.
+  par_couleur:
+    rouge:
+      cepages: { Malbec: majoritaire, Cabernet Sauvignon: fréquent, Bonarda: fréquent }
+      petit_cours: >-
+        Le Malbec argentin : robe violette, prune, violette, tanins veloutés, plus rond que celui de
+        Cahors.
+    blanc:
+      cepages: { Torrontés: fréquent, Chardonnay: fréquent }
+      petit_cours: >-
+        Le Torrontés : rose, agrumes, très parfumé mais sec.
 
 - nom: Chili
+  statut: à relire
   climat: tempere
   voisins: [Argentine, États-Unis, Afrique du Sud]
+  frequence: courante
+  a_propos: >-
+    Des vallées entre Andes et Pacifique : Cabernet, Carménère, et Sauvignon des zones fraîches.
+  par_couleur:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Carménère: fréquent, Merlot: fréquent, Syrah: minoritaire, Pinot Noir: minoritaire }
+      petit_cours: >-
+        Le Cabernet chilien : cassis et une note de menthe. Le Carménère, ancien cépage bordelais :
+        fruits noirs, épices et poivron.
+    blanc:
+      cepages: { Sauvignon Blanc: fréquent, Chardonnay: fréquent }
+      petit_cours: Des Sauvignons vifs dans les vallées fraîches (Casablanca, Leyda).
 
 - nom: Afrique du Sud
+  statut: à relire
   climat: chaud
   voisins: [Australie, Chili, Argentine]
+  frequence: peu courante
+  a_propos: Le Chenin Blanc (Steen) et le Pinotage, cépage né au Cap.
+  par_couleur:
+    rouge:
+      cepages: { Cabernet Sauvignon: fréquent, Syrah: fréquent, Pinotage: fréquent, Merlot: fréquent }
+      petit_cours: >-
+        Le Pinotage, croisement de Pinot Noir et de Cinsault : fruits noirs, fumé, une note
+        terreuse. Et de bons assemblages bordelais.
+    blanc:
+      cepages: { Chenin Blanc: majoritaire, Sauvignon Blanc: fréquent, Chardonnay: fréquent, Colombard: minoritaire }
+      petit_cours: >-
+        Le Chenin, souvent de vieilles vignes : coing, miel, ample et frais.
 
 - nom: Australie
+  statut: à relire
   climat: chaud
   voisins: [Afrique du Sud, Nouvelle-Zélande, États-Unis]
+  frequence: courante
+  a_propos: La Shiraz puissante, mais aussi des régions fraîches pour le Riesling et le Pinot Noir.
+  par_couleur:
+    rouge:
+      cepages: { Syrah: majoritaire, Cabernet Sauvignon: fréquent, Grenache: fréquent, Pinot Noir: minoritaire, Merlot: minoritaire }
+      petit_cours: >-
+        La Shiraz australienne : très mûre, fruits noirs, chocolat, épices, parfois eucalyptus. Le
+        Cabernet de Coonawarra : cassis et menthe.
+    blanc:
+      cepages: { Chardonnay: majoritaire, Riesling: fréquent, Sémillon: fréquent, Sauvignon Blanc: fréquent }
+      petit_cours: >-
+        Le Riesling sec de Clare Valley (citron vert), le Sémillon de Hunter, et des Chardonnays de
+        plus en plus fins.
 
 - nom: Nouvelle-Zélande
+  statut: à relire
   climat: frais
   voisins: [Australie, Chili, États-Unis]
+  frequence: peu courante
+  a_propos: Le Sauvignon de Marlborough, explosif et vif, et des Pinots Noirs de climat frais.
+  par_couleur:
+    blanc:
+      frequence: courante
+      cepages: { Sauvignon Blanc: majoritaire, Chardonnay: fréquent, Pinot Gris: minoritaire }
+      signature:
+        aromes: { Fruits tropicaux: souvent, Végétal: souvent, Agrumes: souvent }
+        aromes_precis: { Fruit de la passion: souvent, Herbe coupée: souvent, Pamplemousse: souvent }
+        acidite: { Vive: souvent }
+      petit_cours: >-
+        Le Sauvignon néo-zélandais : fruit de la passion, pamplemousse, herbe coupée, une acidité
+        vive.
+    rouge:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire, Syrah: minoritaire, Merlot: minoritaire }
+      petit_cours: >-
+        Le Pinot Noir de Central Otago ou de Martinborough : cerise, épices, fruit généreux.
 
 - nom: Maroc
+  statut: à relire
   climat: chaud
   voisins: [Espagne, Portugal, Grèce]
+  frequence: rare
+  a_propos: >-
+    Une tradition ancienne : des rouges chaleureux et le « gris », un rosé très pâle.
+  par_couleur:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Carignan: fréquent, Cinsault: fréquent, Cabernet Sauvignon: minoritaire }
+      petit_cours: Des rouges chauds et épicés, proches du Languedoc.
+    rose:
+      cepages: { Cinsault: majoritaire, Grenache: fréquent }
+      petit_cours: Le « gris » marocain, un rosé très pâle et léger.
+
+- nom: Liban
+  statut: à relire
+  climat: chaud
+  voisins: [Grèce, Géorgie, Maroc]
+  frequence: rare
+  a_propos: >-
+    Une tradition millénaire dans la haute vallée de la Bekaa : des rouges d'assemblage chaleureux.
+  par_couleur:
+    rouge:
+      cepages: { Cabernet Sauvignon: fréquent, Cinsault: fréquent, Syrah: fréquent, Carignan: minoritaire }
+      petit_cours: Des assemblages de cépages français, épicés, parfois animaux.
+
+- nom: Uruguay
+  statut: à relire
+  climat: tempere
+  voisins: [Argentine, Chili, Afrique du Sud]
+  frequence: rare
+  a_propos: Un petit pays, mais le Tannat y est devenu une signature, plus souple qu'à Madiran.
+  par_couleur:
+    rouge:
+      cepages: { Tannat: majoritaire, Merlot: fréquent }
+      petit_cours: >-
+        Le Tannat uruguayen : sombre et tannique, mais plus mûr et plus rond qu'en France.

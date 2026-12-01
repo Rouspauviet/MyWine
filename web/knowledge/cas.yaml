@@ -476,3 +476,81 @@
   notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, vivacite: Fraîche, aromes: [Pomme/Poire, Agrumes, Brioche] }
   choisi: { region: Bourgogne }
   attendu: { appellation: Crémant de Bourgogne }
+
+# ── Pays étrangers ──
+
+- nom: "Barolo"
+  notes: { type: rouge, robe: Grenat, tanins: Très marqués, tanins_texture: [Granuleux], acidite: Fraîche, longueur: Longue, aromes: [Floral, Fruits rouges, Terreux], aromes_precis: [Rose, Cerise, Goudron] }
+  choisi: { pays: Italie }
+  attendu: { appellation: Barolo, cepage: Nebbiolo }
+
+- nom: "Chianti Classico"
+  notes: { type: rouge, robe: Rubis, tanins: Marqués, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Terreux], aromes_precis: [Cerise] }
+  choisi: { pays: Italie }
+  attendu: { cepage: Sangiovese, appellation: Chianti, dans_les: 4 }
+
+- nom: "Amarone"
+  notes: { type: rouge, robe: Grenat, corps: Ample, maturite: Fruit cuit/confit, tanins_texture: [Veloutés], aromes: [Fruits noirs, Épices], aromes_precis: [Prune, Cerise] }
+  choisi: { pays: Italie }
+  attendu: { appellation: Amarone della Valpolicella, dans_les: 3 }
+
+- nom: "Prosecco"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Moyennes, dosage: Légèrement sucré, registre: Fruit frais dominant, corps: Léger, aromes: [Pomme/Poire] }
+  attendu: { pays: Italie }
+
+- nom: "Rioja Reserva"
+  notes: { type: rouge, robe: Grenat, tanins: Présents, acidite: Moyenne, aromes: [Fruits rouges, Boisé], aromes_precis: [Cerise, Vanille, Cuir] }
+  choisi: { pays: Espagne }
+  attendu: { appellation: Rioja, cepage: Tempranillo }
+
+- nom: "Albariño de Rías Baixas"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, aromes: [Agrumes, Fruits à chair blanche, Minéral], aromes_precis: [Pêche, Iode] }
+  choisi: { pays: Espagne }
+  attendu: { appellation: Rías Baixas, cepage: Albariño }
+
+- nom: "Porto"
+  notes: { type: rouge, robe: Grenat, corps: Ample, maturite: Fruit cuit/confit, longueur: Longue, aromes: [Fruits noirs, Épices], aromes_precis: [Prune] }
+  choisi: { pays: Portugal }
+  attendu: { appellation: Porto }
+
+- nom: "Riesling de Moselle"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Tranchante, texture: Légère et sèche, mineralite: Marquée, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Pierre mouillée] }
+  choisi: { pays: Allemagne }
+  attendu: { appellation: Mosel, cepage: Riesling }
+
+- nom: "Sauvignon de Marlborough"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, aromes: [Fruits tropicaux, Végétal, Agrumes], aromes_precis: [Fruit de la passion, Herbe coupée] }
+  attendu: { pays: Nouvelle-Zélande }
+
+- nom: "Malbec de Mendoza"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, tanins_texture: [Veloutés], corps: Ample, aromes: [Fruits noirs, Floral], aromes_precis: [Prune, Violette] }
+  attendu: { pays: Argentine }
+
+- nom: "Shiraz de Barossa"
+  notes: { type: rouge, robe: Pourpre, corps: Ample, maturite: Fruit mûr, tanins_texture: [Veloutés], aromes: [Fruits noirs, Épices, Boisé], aromes_precis: [Mûre, Eucalyptus] }
+  attendu: { pays: Australie }
+
+- nom: "Cabernet de Napa"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, corps: Ample, maturite: Fruit mûr, aromes: [Fruits noirs, Boisé], aromes_precis: [Cassis, Vanille] }
+  choisi: { pays: États-Unis }
+  attendu: { appellation: Napa Valley }
+
+- nom: "Carménère du Chili"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, corps: Ample, aromes: [Fruits noirs, Végétal, Épices], aromes_precis: [Poivron, Cassis] }
+  choisi: { pays: Chili }
+  attendu: { cepage: Carménère, dans_les: 3 }
+
+- nom: "Assyrtiko de Santorin"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Tranchante, mineralite: Marquée, mineralite_type: [Iode], aromes: [Agrumes, Minéral], aromes_precis: [Citron, Iode] }
+  choisi: { pays: Grèce }
+  attendu: { cepage: Assyrtiko }
+
+- nom: "Tokaji Aszú"
+  notes: { type: blanc, robe: Or, acidite: Vive, texture: Grasse et ronde, longueur: Longue, aromes: [Miel/Cire, Agrumes], aromes_precis: [Orange, Miel] }
+  choisi: { pays: Hongrie }
+  attendu: { appellation: Tokaj, cepage: Furmint }
+
+- nom: "Chenin du Swartland"
+  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Onctueuse, aromes: [Fruits à chair blanche, Miel/Cire], aromes_precis: [Coing] }
+  choisi: { pays: Afrique du Sud }
+  attendu: { cepage: Chenin Blanc }
