@@ -4,7 +4,7 @@
 //   · du texte d'une étiquette (scanné avec le « Texte en direct » de l'iPhone, ou collé) :
 //     l'appellation, le millésime, le producteur, le degré, le type, les cépages écrits.
 // Tout ce qui sort d'ici est une tendance à vérifier (règle 12) : l'app ne remplit que les champs vides.
-import data from '../data/appellationsFR.json'
+import { APPELLATION_LIST } from '../data/appellationList'
 import { APPELLATION_PROFILES } from '../data/appellationProfiles'
 import { REGION_GRAPES } from '../data/regionGrapes'
 import { GRAPES, REGIONS as KNOWN_REGIONS, COUNTRIES as KNOWN_COUNTRIES } from '../data/wineKnowledge'
@@ -15,7 +15,7 @@ import { normalize } from './text'
 // Forme de comparaison : sans accents ni casse, tirets et apostrophes changés en espaces
 export const flat = (str) => normalize(str).replace(/[-‐‑'’`´.,;:!?()/\\"«»*_]+/g, ' ').replace(/\s+/g, ' ').trim()
 
-const APPELLATIONS = data.appellations.map(a => {
+const APPELLATIONS = APPELLATION_LIST.map(a => {
   const key = a.id.replace(/^fr-(aoc|aop|igp)-/, '')
   return {
     id: key,

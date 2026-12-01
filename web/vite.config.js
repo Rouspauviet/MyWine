@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import YAML from 'yaml'
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url)))
 
@@ -40,10 +41,27 @@ function ocrFiles() {
   }
 }
 
+// Base de connaissances (décision 2026-12-01-base-de-connaissances-editable) : les fichiers
+// `knowledge/*.yaml`, écrits par des œnologues, deviennent des modules JavaScript à la construction.
+// Une erreur de syntaxe YAML arrête la construction avec le nom du fichier et la ligne.
+function knowledgeFiles() {
+  return {
+    name: 'mywine-knowledge',
+    transform(code, id) {
+      if (!id.endsWith('.yaml')) return null
+      try {
+        return { code: `export default ${JSON.stringify(YAML.parse(code))}`, map: null }
+      } catch (err) {
+        this.error(`Base de connaissances : ${id.split('/knowledge/')[1] ?? id} illisible — ${err.message}`)
+      }
+    },
+  }
+}
+
 // base relative : l'app fonctionne quel que soit le sous-dossier d'hébergement (GitHub Pages, Netlify…)
 export default defineConfig({
   base: './',
-  plugins: [react(), ocrFiles()],
+  plugins: [react(), ocrFiles(), knowledgeFiles()],
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   server: { port: 5173, host: true },
 })

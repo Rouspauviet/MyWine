@@ -17,6 +17,7 @@ Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté �
 | Engineering | [docs/30_Engineering/README.md](docs/30_Engineering/README.md) |
 | Décisions | [docs/60_Decisions/](docs/60_Decisions/) |
 | Assistant IA | [docs/30_Engineering/README.md](docs/30_Engineering/README.md#assistant-ia-optionnel) |
+| Base de connaissances (contenu vin, éditable par des œnologues) | [web/knowledge/README.md](web/knowledge/README.md) |
 
 ## Règles non négociables
 
@@ -30,7 +31,7 @@ Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté �
 7. **Lecture d'étiquette sur l'appareil, au vocabulaire fermé** — la photo est lue sur le téléphone (`web/src/utils/ocr.js`) et le moteur de connaissances (`web/src/utils/knowledge.js`) n'y cherche que ce qu'il connaît (appellations, millésime, producteur) ; dans le doute, il ne devine pas. L'assistant IA (`web/src/utils/ai.js`) n'est qu'un bonus — décision [`2026-12-01`](docs/60_Decisions/2026-12-01-lecture-photo-sur-l-appareil.md).
 10. **Aucun secret dans le dépôt** — il est public. La clé d'API de l'utilisateur vit dans le navigateur de son appareil, jamais dans un fichier, un test ou un commit. Elle n'en sort que s'il la prête lui-même à un ami, chiffrée dans un lien (jamais dans une invitation de dégustation).
 11. **L'app fonctionne entièrement sans clé d'API** — l'assistant IA n'ajoute que du confort.
-12. **Tendances, pas vérités** — ce que disent la base de connaissances et l'assistant est présenté comme typique ; un écart n'est jamais une faute.
+12. **Tendances, pas vérités** — ce que disent la base de connaissances et l'assistant est présenté comme typique ; un écart n'est jamais une faute. Le contenu vin vit dans `web/knowledge/*.yaml`, jamais en dur dans le code (`npm run check:knowledge`).
 8. **Toute évolution du modèle de données reste compatible** avec les fiches et les sauvegardes existantes (valeurs par défaut à la lecture).
 
 ## Rôle attendu (IA)

@@ -1,0 +1,239 @@
+# Base de connaissances MyWine — regions.yaml
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- nom: Alsace
+  climat: frais
+  voisines: [Jura, Savoie, Loire]
+  a_propos: "Vins de cépage, surtout blancs et aromatiques, à l'abri des Vosges."
+  par_couleur:
+    blanc:
+      cepages: [Riesling, Gewurztraminer, Pinot Gris, Muscat]
+      petit_cours: >-
+        Des vins de cépage : son nom est souvent écrit sur l'étiquette. Riesling sec et tendu,
+        Gewurztraminer très parfumé (litchi, rose), Pinot Gris plus rond.
+    rouge:
+      cepages: [Pinot Noir]
+      petit_cours: >-
+        Un seul cépage rouge : le Pinot Noir, pour des rouges légers et fruités.
+    petillant:
+      cepages: [Pinot Blanc, Riesling, Chardonnay, Pinot Noir]
+      petit_cours: "Le Crémant d'Alsace, surtout à base de Pinot Blanc."
+
+- nom: Beaujolais
+  climat: tempere
+  voisines: [Bourgogne, Loire, Rhône]
+  a_propos: >-
+    Le royaume du Gamay sur granit : des rouges fruités, du plus simple aux crus de garde.
+  par_couleur:
+    rouge:
+      cepages: [Gamay]
+      petit_cours: >-
+        Presque tout est Gamay : un rouge fruité (fraise, framboise), léger, avec peu de tanins.
+    blanc:
+      cepages: [Chardonnay]
+      petit_cours: "Le blanc, rare, est du Chardonnay, comme en Bourgogne voisine."
+
+- nom: Bordeaux
+  climat: tempere
+  voisines: [Sud-Ouest, Loire, Languedoc]
+  a_propos: >-
+    Assemblages de Merlot et de Cabernet, souvent élevés en fût. Rive gauche plus tannique,
+    rive droite plus ronde.
+  par_couleur:
+    rouge:
+      cepages: [Merlot, Cabernet Sauvignon, Cabernet Franc, Malbec]
+      petit_cours: >-
+        Toujours des assemblages. Rive droite (Saint-Émilion, Pomerol) : surtout du Merlot, avec
+        du Cabernet Franc. Rive gauche (Médoc, Graves) : surtout du Cabernet Sauvignon. Le
+        Malbec n'y est qu'une petite touche.
+    blanc:
+      cepages: [Sauvignon Blanc, Sémillon]
+      petit_cours: >-
+        Le Sauvignon apporte la fraîcheur, le Sémillon le gras. Dans les liquoreux comme
+        Sauternes, c'est surtout du Sémillon.
+
+- nom: Bourgogne
+  climat: frais
+  voisines: [Beaujolais, Jura, Loire]
+  a_propos: >-
+    Deux cépages, une mosaïque de terroirs : Pinot Noir en rouge, Chardonnay en blanc.
+  par_couleur:
+    rouge:
+      cepages: [Pinot Noir, Gamay]
+      petit_cours: >-
+        Le rouge, c'est presque toujours du Pinot Noir : léger, fruits rouges, peu de tanins.
+    blanc:
+      cepages: [Chardonnay, Aligoté]
+      petit_cours: >-
+        Le blanc, c'est le Chardonnay (Chablis, Meursault, Mâcon…). L'Aligoté donne des blancs
+        plus vifs et plus simples.
+    petillant:
+      cepages: [Chardonnay, Pinot Noir]
+      petit_cours: "Le Crémant de Bourgogne reprend les deux cépages de la région."
+
+- nom: Champagne
+  climat: frais
+  voisines: [Bourgogne, Loire, Alsace]
+  a_propos: >-
+    Le vignoble le plus septentrional : Chardonnay, Pinot Noir et Meunier pour des vins
+    vifs.
+  par_couleur:
+    petillant:
+      cepages: [Chardonnay, Pinot Noir, Pinot Meunier]
+      petit_cours: >-
+        Trois cépages, souvent assemblés. « Blanc de blancs » : 100 % Chardonnay. « Blanc de
+        noirs » : Pinot Noir et Meunier.
+    blanc:
+      cepages: [Chardonnay, Pinot Noir, Pinot Meunier]
+      petit_cours: "Le vin tranquille y est rare : mêmes cépages que le Champagne."
+    rouge:
+      cepages: [Pinot Noir, Pinot Meunier]
+      petit_cours: "Les rares rouges (Coteaux champenois) sont surtout du Pinot Noir."
+
+- nom: Corse
+  climat: chaud
+  voisines: [Provence, Languedoc, Roussillon]
+  a_propos: >-
+    Cépages locaux (Niellucciu, Sciaccarellu, Vermentinu) entre mer et montagne.
+  par_couleur:
+    rouge:
+      cepages: [Niellucciu, Sciaccarellu, Grenache]
+      petit_cours: >-
+        Des cépages qu'on ne trouve presque qu'ici : le Niellucciu (cousin du Sangiovese) au
+        nord, le Sciaccarellu, plus léger et poivré, au sud.
+    blanc:
+      cepages: [Vermentino]
+      petit_cours: >-
+        Le blanc corse, c'est le Vermentinu (Vermentino) : frais, agrumes, une pointe amère.
+
+- nom: Jura
+  climat: frais
+  voisines: [Bourgogne, Savoie, Alsace]
+  a_propos: >-
+    Petite région singulière : Savagnin, vins oxydatifs, rouges clairs de Poulsard et
+    Trousseau.
+  par_couleur:
+    blanc:
+      cepages: [Chardonnay, Savagnin]
+      petit_cours: >-
+        Le Savagnin donne les vins « jaunes », au goût de noix. Le Chardonnay y est souvent plus
+        vif qu'en Bourgogne.
+    rouge:
+      cepages: [Poulsard, Trousseau, Pinot Noir]
+      petit_cours: >-
+        Des rouges très clairs et légers : Poulsard surtout, Trousseau un peu plus coloré.
+    petillant:
+      cepages: [Chardonnay, Pinot Noir]
+      petit_cours: "Le Crémant du Jura, surtout à base de Chardonnay."
+
+- nom: Languedoc
+  climat: chaud
+  voisines: [Roussillon, Rhône, Provence]
+  a_propos: >-
+    Rouges solaires de Syrah, Grenache, Carignan et Mourvèdre, aux arômes de garrigue.
+  par_couleur:
+    rouge:
+      cepages: [Syrah, Grenache, Carignan, Mourvèdre]
+      petit_cours: >-
+        Des assemblages du Sud, au soleil : Syrah et Grenache en tête, Carignan pour le
+        caractère. Arômes de fruits noirs et de garrigue.
+    blanc:
+      cepages: [Grenache Blanc, Roussanne, Picpoul, Vermentino]
+      petit_cours: "Des blancs du Sud, ronds, sauf le Picpoul de Pinet, vif et salin."
+
+- nom: Loire
+  climat: frais
+  voisines: [Bourgogne, Bordeaux, Beaujolais]
+  a_propos: >-
+    Fraîcheur avant tout : Sauvignon, Chenin et Melon en blanc, Cabernet Franc en rouge.
+  par_couleur:
+    blanc:
+      cepages: [Sauvignon Blanc, Chenin Blanc, Melon de Bourgogne]
+      petit_cours: >-
+        Trois blancs selon l'endroit : le Sauvignon à l'est (Sancerre, Pouilly-Fumé), le Chenin
+        au centre (Vouvray, Anjou, Savennières), le Melon près de l'océan (Muscadet).
+    rouge:
+      cepages: [Cabernet Franc, Gamay, Pinot Noir]
+      petit_cours: >-
+        Le rouge, c'est surtout le Cabernet Franc (Chinon, Bourgueil, Saumur) : poivron, fruits
+        rouges, fraîcheur. Le Pinot Noir à Sancerre.
+    petillant:
+      cepages: [Chenin Blanc, Chardonnay, Cabernet Franc]
+      petit_cours: "Crémant de Loire et Vouvray pétillant : surtout du Chenin."
+
+- nom: Provence
+  climat: chaud
+  voisines: [Rhône, Languedoc, Corse]
+  a_propos: "Rosés pâles en tête, mais aussi des rouges structurés comme à Bandol."
+  par_couleur:
+    rouge:
+      cepages: [Mourvèdre, Grenache, Syrah, Cinsault]
+      petit_cours: >-
+        Le Mourvèdre fait les grands rouges de Bandol, puissants et tanniques. Ailleurs, des
+        assemblages Grenache-Syrah.
+    blanc:
+      cepages: [Vermentino, Clairette, Ugni Blanc]
+      petit_cours: >-
+        Le Vermentino (appelé Rolle ici) en tête : des blancs frais et parfumés.
+
+- nom: Rhône
+  climat: chaud
+  voisines: [Languedoc, Provence, Beaujolais]
+  a_propos: >-
+    Syrah seule au nord, plus tendue ; assemblages à base de Grenache au sud, plus
+    chaleureux.
+  par_couleur:
+    rouge:
+      cepages: [Syrah, Grenache, Mourvèdre]
+      petit_cours: >-
+        Au nord (Côte-Rôtie, Hermitage, Crozes-Hermitage) : la Syrah seule, poivrée. Au sud
+        (Châteauneuf-du-Pape, Côtes-du-Rhône) : des assemblages menés par le Grenache, plus
+        chaleureux.
+    blanc:
+      cepages: [Viognier, Marsanne, Roussanne, Grenache Blanc]
+      petit_cours: >-
+        Le Viognier, très parfumé (abricot, fleurs), à Condrieu. Marsanne et Roussanne, plus
+        amples, ailleurs.
+
+- nom: Roussillon
+  climat: chaud
+  voisines: [Languedoc, Rhône, Sud-Ouest]
+  a_propos: >-
+    Le vignoble le plus ensoleillé de France : rouges puissants et vins doux naturels.
+  par_couleur:
+    rouge:
+      cepages: [Grenache, Carignan, Syrah, Mourvèdre]
+      petit_cours: >-
+        Le Grenache domine, au soleil le plus fort de France : des rouges puissants, et des vins
+        doux comme Banyuls ou Maury.
+    blanc:
+      cepages: [Grenache Blanc, Macabeo, Muscat]
+      petit_cours: "Des blancs du Sud, et le Muscat pour les vins doux de Rivesaltes."
+
+- nom: Savoie
+  climat: frais
+  voisines: [Jura, Alsace, Bourgogne]
+  a_propos: "Vins de montagne, légers et vifs : Jacquère, Altesse, Mondeuse."
+  par_couleur:
+    blanc:
+      cepages: [Jacquère, Altesse, Chasselas]
+      petit_cours: "Des blancs de montagne, légers et vifs : la Jacquère surtout."
+    rouge:
+      cepages: [Mondeuse, Gamay, Pinot Noir]
+      petit_cours: "La Mondeuse, cépage local poivré, et du Gamay."
+
+- nom: Sud-Ouest
+  climat: tempere
+  voisines: [Bordeaux, Languedoc, Roussillon]
+  a_propos: >-
+    Une mosaïque de cépages locaux : Malbec à Cahors, Tannat à Madiran, Manseng à Jurançon.
+  par_couleur:
+    rouge:
+      cepages: [Malbec, Tannat, Cabernet Franc, Négrette]
+      petit_cours: >-
+        Un cépage par appellation, souvent : le Malbec à Cahors (sombre, tannique), le Tannat à
+        Madiran (très tannique), la Négrette à Fronton.
+    blanc:
+      cepages: [Petit Manseng, Gros Manseng, Colombard, Sauvignon Blanc]
+      petit_cours: >-
+        Les Manseng à Jurançon, secs ou moelleux ; le Colombard en Gascogne, frais et fruité.

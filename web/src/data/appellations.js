@@ -1,9 +1,9 @@
 // Autocomplétion des appellations françaises (AOC/AOP/IGP)
 // Choisir une appellation permet de déduire région et pays.
-import data from './appellationsFR.json'
+import { APPELLATION_LIST } from './appellationList'
 import { normalize } from '../utils/text'
 
-const LIST = data.appellations.map(a => ({
+const LIST = APPELLATION_LIST.map(a => ({
   name: a.name,
   type: a.type,
   region: a.region,
