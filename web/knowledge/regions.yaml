@@ -195,19 +195,32 @@
     Fraîcheur avant tout : Sauvignon, Chenin et Melon en blanc, Cabernet Franc en rouge.
   par_couleur:
     blanc:
-      cepages: [Sauvignon Blanc, Chenin Blanc, Melon de Bourgogne]
+      cepages: { Chenin Blanc: majoritaire, Sauvignon Blanc: majoritaire, Melon de Bourgogne: fréquent, Chardonnay: minoritaire, Romorantin: rare, Folle Blanche: rare }
       petit_cours: >-
-        Trois blancs selon l'endroit : le Sauvignon à l'est (Sancerre, Pouilly-Fumé), le Chenin
-        au centre (Vouvray, Anjou, Savennières), le Melon près de l'océan (Muscadet).
+        Trois blancs selon l'endroit, tous frais. Près de l'océan, le Muscadet (Melon) : léger,
+        citron, une note iodée. Au centre, le Chenin (Anjou, Saumur, Vouvray) : coing, pomme, cire,
+        du sec au liquoreux, toujours une belle acidité. À l'est, le Sauvignon (Sancerre, Pouilly-
+        Fumé) : agrumes, buis, pierre à fusil.
     rouge:
-      cepages: [Cabernet Franc, Gamay, Pinot Noir]
+      cepages: { Cabernet Franc: majoritaire, Gamay: fréquent, Pinot Noir: fréquent, Malbec: minoritaire, Cabernet Sauvignon: minoritaire, Grolleau: rare, Pinot Meunier: rare }
       petit_cours: >-
-        Le rouge, c'est surtout le Cabernet Franc (Chinon, Bourgueil, Saumur) : poivron, fruits
-        rouges, fraîcheur. Le Pinot Noir à Sancerre.
+        Le rouge de Loire, c'est surtout le Cabernet Franc (Chinon, Bourgueil, Saumur-Champigny) :
+        framboise, violette, une note de poivron, des tanins présents mais fins et beaucoup de
+        fraîcheur. Plus à l'est, Pinot Noir et Gamay donnent des rouges plus clairs et légers, aux
+        fruits rouges.
+    rose:
+      frequence: courante
+      cepages: { Cabernet Franc: fréquent, Grolleau: fréquent, Gamay: fréquent, Pinot Noir: minoritaire, Cabernet Sauvignon: minoritaire }
+      petit_cours: >-
+        Deux styles : les rosés d'Anjou, tendres et souvent légèrement sucrés (Grolleau, Cabernet),
+        et des rosés secs et vifs (Cabernet d'Anjou mis à part, Sancerre, Touraine).
     petillant:
-      frequence: peu courante
-      cepages: [Chenin Blanc, Chardonnay, Cabernet Franc]
-      petit_cours: "Crémant de Loire et Vouvray pétillant : surtout du Chenin."
+      frequence: courante
+      cepages: { Chenin Blanc: majoritaire, Chardonnay: fréquent, Cabernet Franc: fréquent }
+      petit_cours: >-
+        La Loire est la grande région des bulles après la Champagne : Crémant de Loire, Saumur et
+        Vouvray mousseux, surtout du Chenin. Pomme, agrumes, une note de brioche, et une fraîcheur
+        vive.
 
 - nom: Provence
   statut: à relire

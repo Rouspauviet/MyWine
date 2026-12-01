@@ -513,3 +513,55 @@
   regions: []
   etranger: [Espagne, Portugal]
   a_propos: "Pêche, citron et une salinité marine. Vif et parfumé."
+
+- nom: Folle Blanche
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 1
+  acidite: 5
+  familles: [Agrumes, Végétal]
+  aromes: [Citron, Herbe coupée]
+  confusions: [Melon de Bourgogne]
+  regions: [Loire, Sud-Ouest]
+  etranger: []
+  a_propos: >-
+    Le cépage du Gros Plant nantais (et autrefois du Cognac et de l'Armagnac) : très acide, léger,
+    citronné.
+
+- nom: Grolleau
+  statut: à relire
+  synonymes: [Groslot]
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-leger
+  robe: clair
+  tanins: 1
+  corps: 2
+  acidite: 3
+  familles: [Fruits rouges, Épices]
+  aromes: [Fraise, Groseille, Poivre]
+  confusions: [Gamay, Cabernet Franc]
+  regions: [Loire]
+  etranger: []
+  a_propos: >-
+    Un cépage de l'Anjou et de la Touraine, peu coloré et peu tannique : surtout dans les rosés,
+    tendres et fruités.
+
+- nom: Tressallier
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Agrumes, Floral]
+  aromes: [Citron, Fleurs blanches]
+  confusions: [Sauvignon Blanc, Chardonnay]
+  regions: [Loire]
+  etranger: []
+  a_propos: >-
+    Le cépage blanc de Saint-Pourçain (cousin du Sacy) : vif, floral, citronné.

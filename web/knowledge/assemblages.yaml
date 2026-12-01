@@ -40,3 +40,13 @@
   a_propos: >-
     Le Chardonnay pour la finesse et la tension, le Pinot Noir pour la structure, le Meunier
     pour le fruit.
+
+- nom: Cabernet Franc – Gamay – Côt de Touraine
+  statut: à relire
+  couleur: rouge
+  cepages: [Gamay, Cabernet Franc, Malbec]
+  ou: [Loire]
+  frequence: peu courante
+  a_propos: >-
+    Les rouges d'assemblage de Touraine : le Gamay apporte le fruit, le Cabernet Franc la fraîcheur,
+    le Côt (Malbec) la couleur et le poivre.

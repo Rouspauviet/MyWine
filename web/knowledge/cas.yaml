@@ -67,3 +67,107 @@
 - nom: Blanc vif, léger, non boisé → Bordeaux (Entre-deux-Mers)
   notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, aromes: [Agrumes, Végétal] }
   attendu: { region: Bordeaux }
+
+# ── Loire ──
+
+- nom: "Sans rien choisir : blanc vif, buis, pamplemousse → Loire"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, aromes: [Agrumes, Végétal], aromes_precis: [Pamplemousse, Buis] }
+  attendu: { region: Loire }
+
+- nom: "Sans rien choisir : rouge léger, framboise, poivron → Loire"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Végétal], aromes_precis: [Framboise, Poivron] }
+  attendu: { region: Loire, cepage: Cabernet Franc }
+
+- nom: "Muscadet sur lie"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Iode], mineralite_type: [Iode] }
+  choisi: { region: Loire }
+  attendu: { appellation: Muscadet Sèvre et Maine, dans_les: 4 }
+
+- nom: "Gros Plant"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Tranchante, texture: Légère et sèche, boise: Absent, aromes: [Agrumes], aromes_precis: [Citron] }
+  choisi: { region: Loire }
+  attendu: { appellation: Gros Plant du Pays Nantais, dans_les: 5 }
+
+- nom: "Pouilly-Fumé, pierre à fusil"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, aromes: [Agrumes, Minéral], aromes_precis: [Silex, Pamplemousse], mineralite: Marquée, mineralite_type: [Silex, Fumé] }
+  choisi: { region: Loire }
+  attendu: { appellation: Pouilly-Fumé }
+
+- nom: "Sancerre blanc"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, aromes: [Agrumes, Végétal, Minéral], aromes_precis: [Pamplemousse, Buis] }
+  choisi: { region: Loire }
+  attendu: { appellation: Sancerre, dans_les: 4 }
+
+- nom: "Sancerre rouge"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges], aromes_precis: [Cerise, Groseille] }
+  choisi: { region: Loire }
+  attendu: { cepage: Pinot Noir }
+
+- nom: "Chinon"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Végétal, Terreux], aromes_precis: [Framboise, Poivron] }
+  choisi: { region: Loire }
+  attendu: { appellation: Chinon, dans_les: 4 }
+
+- nom: "Bourgueil charpenté"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Fruits noirs, Végétal], aromes_precis: [Framboise, Poivron] }
+  choisi: { region: Loire }
+  attendu: { appellation: Bourgueil, dans_les: 4 }
+
+- nom: "Saint-Nicolas-de-Bourgueil léger"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Végétal], aromes_precis: [Framboise, Poivron] }
+  choisi: { region: Loire }
+  attendu: { appellation: Saint-Nicolas-de-Bourgueil, dans_les: 5 }
+
+- nom: "Saumur-Champigny"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, tanins_texture: [Soyeux], acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Végétal], aromes_precis: [Framboise, Cerise] }
+  choisi: { region: Loire }
+  attendu: { appellation: Saumur Champigny, dans_les: 5 }
+
+- nom: "Anjou Villages"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, acidite: Fraîche, corps: Ample, aromes: [Fruits noirs], aromes_precis: [Cassis, Mûre] }
+  choisi: { region: Loire }
+  attendu: { appellation: Anjou Villages Brissac, dans_les: 4 }
+
+- nom: "Touraine Amboise, Côt"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, acidite: Fraîche, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Poivre] }
+  choisi: { region: Loire }
+  attendu: { cepage: Malbec, dans_les: 4 }
+
+- nom: "Savennières"
+  notes: { type: blanc, robe: Jaune doré, acidite: Vive, texture: Onctueuse, mineralite: Marquée, longueur: Longue, aromes: [Minéral, Miel/Cire, Fruits à chair blanche], aromes_precis: [Cire d'abeille, Coing] }
+  choisi: { region: Loire }
+  attendu: { appellation: Savennières }
+
+- nom: "Coteaux du Layon"
+  notes: { type: blanc, robe: Or, acidite: Fraîche, texture: Grasse et ronde, longueur: Longue, aromes: [Miel/Cire, Fruits à chair blanche], aromes_precis: [Miel, Coing] }
+  choisi: { region: Loire }
+  attendu: { appellation: Coteaux du Layon, dans_les: 4 }
+
+- nom: "Vouvray tendre"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Onctueuse, aromes: [Fruits à chair blanche, Miel/Cire], aromes_precis: [Coing, Acacia] }
+  choisi: { region: Loire }
+  attendu: { appellation: Vouvray, dans_les: 4 }
+
+- nom: "Montlouis sec et tendu"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Tranchante, texture: Souple, aromes: [Fruits à chair blanche, Agrumes, Minéral], aromes_precis: [Coing, Pomme], mineralite_type: [Silex] }
+  choisi: { region: Loire }
+  attendu: { appellation: Montlouis-sur-Loire, dans_les: 4 }
+
+- nom: "Cour-Cheverny, Romorantin"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Tranchante, aromes: [Agrumes, Miel/Cire], aromes_precis: [Citron, Cire d'abeille] }
+  choisi: { region: Loire }
+  attendu: { appellation: Cour-Cheverny, dans_les: 4 }
+
+- nom: "Crémant de Loire"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, aromes: [Pomme/Poire, Agrumes] }
+  choisi: { region: Loire }
+  attendu: { appellation: Crémant de Loire, dans_les: 4 }
+
+- nom: "Rosé tendre d'Anjou"
+  notes: { type: rose, robe: Rose framboise, sucrosite: Légèrement sucré, vivacite: Souple, corps: Léger, aromes: [Fruits rouges légers, Bonbon/Confiture] }
+  attendu: { region: Loire, dans_les: 4 }
+
+- nom: "Côte Roannaise, Gamay poivré"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Épices], aromes_precis: [Framboise, Poivre] }
+  choisi: { region: Loire }
+  attendu: { cepage: Gamay }

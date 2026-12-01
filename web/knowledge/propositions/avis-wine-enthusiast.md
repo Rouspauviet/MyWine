@@ -8,7 +8,7 @@ Lecture : pour chaque appellation et couleur, la part des notes qui citent un de
 (mêmes région et couleur ; ×1,8 = cité 1,8 fois plus souvent que chez les voisines). Seul ce qui **distingue**
 une appellation est proposé, en « souvent » ou « parfois ». Jamais « rarement » : une note ne dit pas tout, ce qui
 n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la signature, ✗ la signature dit autre chose, + nouveau.
-106 appellations-couleurs avec au moins 30 notes, 20323 notes françaises reliées à la base.
+106 appellations-couleurs avec au moins 30 notes, 20326 notes françaises reliées à la base.
 
 
 ## Alsace
@@ -592,132 +592,132 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Silex | **parfois** | 10% | ×3.6 | |
-| `mineralite_type` | Silex | **parfois** | 10% | ×3.6 | |
-| `aromes_precis` | Craie | **parfois** | 8% | ×3.1 | |
-| `mineralite_type` | Craie | **parfois** | 8% | ×3.1 | |
-| `aromes` | Végétal | **souvent** | 26% | ×1.9 | |
-| `mineralite` | Présente | **parfois** | 47% | ×1.6 | |
-| `aromes` | Minéral | **parfois** | 47% | ×1.6 | |
-| `aromes` | Fruits tropicaux | **parfois** | 11% | ×1.4 | |
-| `aromes_precis` | Pamplemousse | **parfois** | 15% | ×1.4 | |
+| `aromes_precis` | Silex | **parfois** | 10% | ×3.6 | ✓ |
+| `mineralite_type` | Silex | **parfois** | 10% | ×3.6 | ✓ |
+| `aromes_precis` | Craie | **parfois** | 8% | ×3.1 | + nouveau |
+| `mineralite_type` | Craie | **parfois** | 8% | ×3.1 | ✓ |
+| `aromes` | Végétal | **souvent** | 26% | ×1.9 | ✓ |
+| `mineralite` | Présente | **parfois** | 47% | ×1.6 | ✓ |
+| `aromes` | Minéral | **parfois** | 47% | ×1.6 | ✓ |
+| `aromes` | Fruits tropicaux | **parfois** | 11% | ×1.4 | + nouveau |
+| `aromes_precis` | Pamplemousse | **parfois** | 15% | ×1.4 | ✓ |
 
 ### Muscadet Sèvre et Maine — blanc (240 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `texture` | Onctueuse | **parfois** | 17% | ×2.6 | |
-| `aromes_precis` | Citron | **parfois** | 19% | ×1.6 | |
-| `aromes_precis` | Pamplemousse | **parfois** | 17% | ×1.5 | |
-| `texture` | Légère et sèche | **parfois** | 26% | ×1.5 | |
-| `aromes_precis` | Pomme | **parfois** | 39% | ×1.5 | |
+| `texture` | Onctueuse | **parfois** | 17% | ×2.6 | + nouveau |
+| `aromes_precis` | Citron | **parfois** | 19% | ×1.6 | ✓ |
+| `aromes_precis` | Pamplemousse | **parfois** | 17% | ×1.5 | + nouveau |
+| `texture` | Légère et sèche | **parfois** | 26% | ×1.5 | ✓ |
+| `aromes_precis` | Pomme | **parfois** | 39% | ×1.5 | ✓ |
 
 ### Pouilly-Fumé — blanc (217 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `mineralite` | Présente | **parfois** | 49% | ×1.5 | |
-| `aromes` | Minéral | **parfois** | 49% | ×1.5 | |
-| `aromes_precis` | Pamplemousse | **parfois** | 16% | ×1.5 | |
-| `texture` | Grasse et ronde | **parfois** | 56% | ×1.4 | |
+| `mineralite` | Présente | **parfois** | 49% | ×1.5 | ✓ |
+| `aromes` | Minéral | **parfois** | 49% | ×1.5 | ✓ |
+| `aromes_precis` | Pamplemousse | **parfois** | 16% | ×1.5 | ✓ |
+| `texture` | Grasse et ronde | **parfois** | 56% | ×1.4 | + nouveau |
 
 ### Vouvray — blanc (196 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Noix | **parfois** | 14% | ×6.3 | |
-| `aromes_precis` | Amande | **souvent** | 33% | ×6.1 | |
-| `aromes_precis` | Miel | **souvent** | 33% | ×5.1 | |
-| `aromes` | Miel/Cire | **souvent** | 33% | ×4.9 | |
-| `aromes_precis` | Grillé | **parfois** | 8% | ×1.8 | |
-| `aromes_precis` | Poire | **parfois** | 20% | ×1.8 | |
-| `aromes_precis` | Pomme | **parfois** | 41% | ×1.6 | |
-| `aromes` | Fruits à chair blanche | **parfois** | 63% | ×1.6 | |
+| `aromes_precis` | Noix | **parfois** | 14% | ×6.3 | + nouveau |
+| `aromes_precis` | Amande | **souvent** | 33% | ×6.1 | + nouveau |
+| `aromes_precis` | Miel | **souvent** | 33% | ×5.1 | ✓ |
+| `aromes` | Miel/Cire | **souvent** | 33% | ×4.9 | ✓ |
+| `aromes_precis` | Grillé | **parfois** | 8% | ×1.8 | + nouveau |
+| `aromes_precis` | Poire | **parfois** | 20% | ×1.8 | + nouveau |
+| `aromes_precis` | Pomme | **parfois** | 41% | ×1.6 | ✓ |
+| `aromes` | Fruits à chair blanche | **parfois** | 63% | ×1.6 | ✓ |
 
 ### Sancerre — rouge (102 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Grillé | **parfois** | 12% | ×2.7 | |
-| `aromes_precis` | Cerise | **souvent** | 40% | ×2.4 | |
-| `aromes` | Boisé | **souvent** | 39% | ×1.7 | |
-| `tanins` | Discrets | **parfois** | 12% | ×1.5 | |
+| `aromes_precis` | Grillé | **parfois** | 12% | ×2.7 | + nouveau |
+| `aromes_precis` | Cerise | **souvent** | 40% | ×2.4 | ✓ |
+| `aromes` | Boisé | **souvent** | 39% | ×1.7 | + nouveau |
+| `tanins` | Discrets | **parfois** | 12% | ×1.5 | ✓ |
 
 ### Chinon — rouge (91 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Mûre | **parfois** | 10% | ×6.5 | |
-| `aromes_precis` | Cassis | **parfois** | 9% | ×2.9 | |
-| `aromes` | Fruits noirs | **souvent** | 33% | ×2.6 | |
-| `corps` | Ample | **parfois** | 16% | ×1.5 | |
+| `aromes_precis` | Mûre | **parfois** | 10% | ×6.6 | + nouveau |
+| `aromes_precis` | Cassis | **parfois** | 9% | ×2.9 | + nouveau |
+| `aromes` | Fruits noirs | **souvent** | 33% | ×2.7 | + nouveau |
+| `corps` | Ample | **parfois** | 16% | ×1.5 | + nouveau |
 
 ### Touraine — blanc (78 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes` | Végétal | **souvent** | 58% | ×3.6 | |
-| `aromes_precis` | Zeste | **parfois** | 15% | ×2.4 | |
-| `aromes` | Fruits tropicaux | **parfois** | 19% | ×2.4 | |
-| `aromes_precis` | Pêche | **parfois** | 9% | ×1.6 | |
-| `texture` | Légère et sèche | **parfois** | 28% | ×1.5 | |
+| `aromes` | Végétal | **souvent** | 58% | ×3.6 | ✓ |
+| `aromes_precis` | Zeste | **parfois** | 15% | ×2.4 | + nouveau |
+| `aromes` | Fruits tropicaux | **parfois** | 19% | ×2.4 | ✓ |
+| `aromes_precis` | Pêche | **parfois** | 9% | ×1.6 | + nouveau |
+| `texture` | Légère et sèche | **parfois** | 28% | ×1.5 | ✓ |
 
 ### Menetou-Salon — blanc (54 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes` | Végétal | **souvent** | 39% | ×2.2 | |
-| `texture` | Légère et sèche | **parfois** | 28% | ×1.5 | |
+| `aromes` | Végétal | **souvent** | 39% | ×2.2 | ✓ |
+| `texture` | Légère et sèche | **parfois** | 28% | ×1.5 | + nouveau |
 
 ### Savennières — blanc (37 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Vanille | **parfois** | 8% | ×4.5 | |
-| `aromes_precis` | Coing | **parfois** | 8% | ×4.2 | |
-| `aromes_precis` | Miel | **souvent** | 32% | ×3.5 | |
-| `aromes` | Miel/Cire | **souvent** | 32% | ×3.4 | |
-| `aromes_precis` | Amande | **souvent** | 24% | ×2.9 | |
-| `aromes_precis` | Noix | **parfois** | 8% | ×2.2 | |
-| `aromes_precis` | Poire | **souvent** | 24% | ×2.0 | |
-| `aromes` | Boisé | **parfois** | 16% | ×1.8 | |
-| `boise` | Présent | **parfois** | 16% | ×1.8 | |
-| `texture` | Grasse et ronde | **parfois** | 65% | ×1.6 | |
+| `aromes_precis` | Vanille | **parfois** | 8% | ×4.5 | + nouveau |
+| `aromes_precis` | Coing | **parfois** | 8% | ×4.2 | ✓ |
+| `aromes_precis` | Miel | **souvent** | 32% | ×3.5 | + nouveau |
+| `aromes` | Miel/Cire | **souvent** | 32% | ×3.4 | ✓ |
+| `aromes_precis` | Amande | **souvent** | 24% | ×2.9 | ✓ |
+| `aromes_precis` | Noix | **parfois** | 8% | ×2.2 | + nouveau |
+| `aromes_precis` | Poire | **souvent** | 24% | ×2.0 | + nouveau |
+| `aromes` | Boisé | **parfois** | 16% | ×1.8 | + nouveau |
+| `boise` | Présent | **parfois** | 16% | ×1.8 | + nouveau |
+| `texture` | Grasse et ronde | **parfois** | 65% | ×1.6 | + nouveau |
 
 ### Saumur — blanc (37 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Amande | **souvent** | 32% | ×4.0 | |
-| `aromes` | Oxydatif | **parfois** | 8% | ×4.0 | |
-| `aromes_precis` | Noix | **parfois** | 14% | ×3.8 | |
-| `aromes_precis` | Grillé | **parfois** | 14% | ×2.8 | |
-| `texture` | Onctueuse | **parfois** | 19% | ×2.4 | |
-| `aromes_precis` | Miel | **souvent** | 22% | ×2.3 | |
-| `aromes` | Miel/Cire | **souvent** | 22% | ×2.2 | |
-| `aromes_precis` | Pêche | **parfois** | 11% | ×1.9 | |
-| `aromes` | Boisé | **parfois** | 16% | ×1.8 | |
-| `boise` | Présent | **parfois** | 16% | ×1.8 | |
-| `aromes` | Fruits à chair blanche | **parfois** | 65% | ×1.5 | |
+| `aromes_precis` | Amande | **souvent** | 32% | ×4.0 | + nouveau |
+| `aromes` | Oxydatif | **parfois** | 8% | ×4.0 | + nouveau |
+| `aromes_precis` | Noix | **parfois** | 14% | ×3.8 | + nouveau |
+| `aromes_precis` | Grillé | **parfois** | 14% | ×2.8 | + nouveau |
+| `texture` | Onctueuse | **parfois** | 19% | ×2.4 | ✓ |
+| `aromes_precis` | Miel | **souvent** | 22% | ×2.3 | + nouveau |
+| `aromes` | Miel/Cire | **souvent** | 22% | ×2.2 | + nouveau |
+| `aromes_precis` | Pêche | **parfois** | 11% | ×1.9 | + nouveau |
+| `aromes` | Boisé | **parfois** | 16% | ×1.8 | + nouveau |
+| `boise` | Présent | **parfois** | 16% | ×1.8 | + nouveau |
+| `aromes` | Fruits à chair blanche | **parfois** | 65% | ×1.5 | ✓ |
 
 ### Anjou — blanc (36 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Vanille | **parfois** | 11% | ×6.4 | |
-| `aromes` | Oxydatif | **parfois** | 11% | ×5.6 | |
-| `aromes_precis` | Miel | **souvent** | 47% | ×5.3 | |
-| `aromes` | Miel/Cire | **souvent** | 47% | ×5.2 | |
-| `aromes_precis` | Noix | **parfois** | 14% | ×3.9 | |
-| `aromes_precis` | Ananas | **parfois** | 11% | ×3.9 | |
-| `aromes` | Boisé | **souvent** | 31% | ×3.4 | |
-| `boise` | Présent | **souvent** | 31% | ×3.4 | |
-| `aromes_precis` | Grillé | **parfois** | 11% | ×2.3 | |
-| `aromes_precis` | Amande | **parfois** | 17% | ×2.0 | |
-| `texture` | Onctueuse | **parfois** | 14% | ×1.8 | |
-| `aromes` | Fruits tropicaux | **parfois** | 14% | ×1.6 | |
-| `aromes_precis` | Pêche | **parfois** | 8% | ×1.4 | |
-| `aromes_precis` | Pomme | **parfois** | 39% | ×1.4 | |
+| `aromes_precis` | Vanille | **parfois** | 11% | ×6.4 | + nouveau |
+| `aromes` | Oxydatif | **parfois** | 11% | ×5.6 | + nouveau |
+| `aromes_precis` | Miel | **souvent** | 47% | ×5.3 | + nouveau |
+| `aromes` | Miel/Cire | **souvent** | 47% | ×5.2 | ✓ |
+| `aromes_precis` | Noix | **parfois** | 14% | ×3.9 | + nouveau |
+| `aromes_precis` | Ananas | **parfois** | 11% | ×3.9 | + nouveau |
+| `aromes` | Boisé | **souvent** | 31% | ×3.4 | + nouveau |
+| `boise` | Présent | **souvent** | 31% | ×3.4 | + nouveau |
+| `aromes_precis` | Grillé | **parfois** | 11% | ×2.3 | + nouveau |
+| `aromes_precis` | Amande | **parfois** | 17% | ×2.0 | + nouveau |
+| `texture` | Onctueuse | **parfois** | 14% | ×1.8 | ✓ |
+| `aromes` | Fruits tropicaux | **parfois** | 14% | ×1.6 | + nouveau |
+| `aromes_precis` | Pêche | **parfois** | 8% | ×1.4 | + nouveau |
+| `aromes_precis` | Pomme | **parfois** | 39% | ×1.4 | ✓ |
 
 ### Val de Loire — blanc (30 notes)
 

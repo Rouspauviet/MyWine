@@ -2062,8 +2062,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [schiste, granit, sable]
+  a_propos: >-
+    Le blanc du pays nantais, près de l'océan : léger, sec, citronné, avec une note iodée qui
+    appelle les huîtres.
   couleurs:
-    blanc: [Melon de Bourgogne]
+    blanc:
+      cepages: { Melon de Bourgogne: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Minéral: souvent, Fruits à chair blanche: parfois, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Iode: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Grasse et ronde: rarement }
+        mineralite_type: { Iode: souvent, Pierre mouillée: parfois }
+        boise: { Absent: souvent }
 
 - id: fr-aoc-muscadet-sevre-et-maine
   statut: à relire
@@ -2073,8 +2087,23 @@
   pays: France
   alias: [Muscadet Sevre et Maine, Muscadet sur Lie]
   alias_faibles: []
+  frequence: courante
+  sols: [schiste, granit]
+  a_propos: >-
+    Le cœur du Muscadet. Souvent « sur lie » : le vin reste sur ses levures, ce qui lui donne un peu
+    de gras et parfois un léger perlant.
   couleurs:
-    blanc: [Melon de Bourgogne]
+    blanc:
+      cepages: { Melon de Bourgogne: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Minéral: souvent, Fruits à chair blanche: parfois, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Iode: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        mineralite_type: { Iode: souvent, Pierre mouillée: parfois }
+        boise: { Absent: souvent }
+        longueur: { Moyenne: souvent }
 
 - id: fr-aoc-muscadet-cotes-de-grandlieu
   statut: à relire
@@ -2084,8 +2113,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [schiste, sable]
+  a_propos: >-
+    Le Muscadet du lac de Grand-Lieu, sur des sols légers : un peu plus souple et fruité que celui
+    de Sèvre et Maine.
   couleurs:
-    blanc: [Melon de Bourgogne]
+    blanc:
+      cepages: { Melon de Bourgogne: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Minéral: souvent, Fruits à chair blanche: parfois, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Iode: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Grasse et ronde: rarement }
+        mineralite_type: { Iode: souvent, Pierre mouillée: parfois }
+        boise: { Absent: souvent }
 
 - id: fr-aoc-muscadet-coteaux-de-la-loire
   statut: à relire
@@ -2095,8 +2138,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [schiste, granit]
+  a_propos: >-
+    Le Muscadet le plus à l'est, sur les coteaux de la Loire vers Ancenis : un peu plus ample, moins
+    iodé.
   couleurs:
-    blanc: [Melon de Bourgogne]
+    blanc:
+      cepages: { Melon de Bourgogne: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Minéral: souvent, Fruits à chair blanche: parfois, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pomme: souvent, Iode: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Grasse et ronde: rarement }
+        mineralite_type: { Iode: souvent, Pierre mouillée: parfois }
+        boise: { Absent: souvent }
 
 - id: fr-aoc-gros-plant-du-pays-nantais
   statut: à relire
@@ -2106,8 +2163,20 @@
   pays: France
   alias: [Gros Plant]
   alias_faibles: []
+  frequence: peu courante
+  sols: [schiste, sable]
+  a_propos: >-
+    Le plus vif des blancs nantais, issu de la Folle Blanche : très léger, acidulé, sans artifice.
   couleurs:
-    blanc: [Folle Blanche]
+    blanc:
+      cepages: { Folle Blanche: majoritaire }
+      signature:
+        robe: { Jaune pâle: toujours }
+        aromes: { Agrumes: souvent, Végétal: parfois }
+        aromes_precis: { Citron: souvent }
+        acidite: { Tranchante: souvent, Vive: souvent }
+        texture: { Légère et sèche: toujours }
+        boise: { Absent: toujours }
 
 - id: fr-aoc-fiefs-vendeens
   statut: à relire
@@ -2117,10 +2186,37 @@
   pays: France
   alias: [Fiefs Vendeens]
   alias_faibles: []
+  frequence: rare
+  sols: [schiste, granit]
+  a_propos: >-
+    Des vins de Vendée, proches de l'océan : rosés et rouges légers, blancs vifs.
   couleurs:
-    rouge: [Pinot Noir, Cabernet Franc, Gamay]
-    rose: [Pinot Noir, Gamay]
-    blanc: [Chenin Blanc, Chardonnay]
+    rose:
+      cepages: { Pinot Noir: fréquent, Gamay: fréquent, Cabernet Franc: minoritaire }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
+        corps: { Léger: souvent }
+    rouge:
+      cepages: { Pinot Noir: fréquent, Cabernet Franc: fréquent, Gamay: fréquent }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Framboise: souvent, Cerise: parfois, Poivre: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
+    blanc:
+      cepages: { Chenin Blanc: majoritaire, Chardonnay: fréquent }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Coing: souvent, Pomme: souvent, Cire d'abeille: parfois, Acacia: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
 
 - id: fr-aoc-coteaux-d-ancenis
   statut: à relire
@@ -2130,10 +2226,32 @@
   pays: France
   alias: [Coteaux Ancenis]
   alias_faibles: []
+  frequence: rare
+  sols: [schiste, granit]
+  a_propos: >-
+    Des rouges et rosés de Gamay légers, et un blanc de Pinot Gris (Malvoisie) parfois moelleux.
   couleurs:
-    rouge: [Gamay]
-    rose: [Gamay]
-    blanc: [Pinot Gris]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Framboise: souvent, Cerise: parfois, Poivre: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
+    rose:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
+        corps: { Léger: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Pinot Gris: majoritaire }
 
 - id: fr-aoc-anjou
   statut: à relire
@@ -2143,9 +2261,30 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [schiste, calcaire]
+  a_propos: >-
+    L'appellation générale de l'Anjou : rouges de Cabernet souples et frais, blancs de Chenin secs
+    et fruités.
   couleurs:
-    rouge: [Cabernet Franc, Cabernet Sauvignon]
-    blanc: [Chenin Blanc]
+    rouge:
+      cepages: { Cabernet Franc: majoritaire, Cabernet Sauvignon: fréquent, Pineau d'Aunis: rare }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Poivron: souvent, Violette: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+        maturite: { Fruit frais: souvent }
+    blanc:
+      cepages: { Chenin Blanc: majoritaire, Chardonnay: rare, Sauvignon Blanc: rare }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Coing: souvent, Pomme: souvent, Cire d'abeille: parfois, Acacia: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
 
 - id: fr-aoc-anjou-gamay
   statut: à relire
@@ -2155,8 +2294,20 @@
   pays: France
   alias: [Anjou Gamay]
   alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: Un rouge de Gamay de l'Anjou, léger et fruité, à boire jeune.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Framboise: souvent, Cerise: parfois, Poivre: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
 
 - id: fr-aoc-anjou-villages
   statut: à relire
@@ -2166,8 +2317,21 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [schiste]
+  a_propos: >-
+    Les meilleurs rouges de l'Anjou : du Cabernet plus mûr et plus structuré, sur des schistes.
   couleurs:
-    rouge: [Cabernet Franc, Cabernet Sauvignon]
+    rouge:
+      cepages: { Cabernet Franc: majoritaire, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Framboise: souvent, Poivron: souvent, Violette: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        maturite: { Fruit frais: souvent }
 
 - id: fr-aoc-anjou-villages-brissac
   statut: à relire
@@ -2177,8 +2341,19 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: Un village de l'Anjou aux rouges de Cabernet plus denses, sur les schistes de l'Aubance.
   couleurs:
-    rouge: [Cabernet Franc, Cabernet Sauvignon]
+    rouge:
+      cepages: { Cabernet Franc: majoritaire, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Cassis: souvent, Mûre: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Ample: parfois, Moyen: souvent }
+        acidite: { Fraîche: souvent }
 
 - id: fr-aoc-savennieres
   statut: à relire
@@ -2188,8 +2363,22 @@
   pays: France
   alias: [Savennieres]
   alias_faibles: []
+  frequence: peu courante
+  sols: [schiste]
+  a_propos: >-
+    Un grand Chenin sec sur des schistes et du sable volcanique : austère jeune, minéral, cireux,
+    qui gagne à vieillir.
   couleurs:
-    blanc: [Chenin Blanc]
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Minéral: souvent, Miel/Cire: souvent, Fruits à chair blanche: souvent }
+        aromes_precis: { Cire d'abeille: souvent, Coing: souvent, Miel: parfois, Pierre mouillée: parfois, Amande: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Onctueuse: souvent }
+        mineralite: { Marquée: souvent }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-coteaux-du-layon
   statut: à relire
@@ -2199,8 +2388,21 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [schiste]
+  a_propos: >-
+    Le liquoreux de l'Anjou : du Chenin passerillé ou botrytisé, miel et coing, porté par une belle
+    acidité.
   couleurs:
-    blanc: [Chenin Blanc]
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: souvent }
+        aromes: { Miel/Cire: toujours, Fruits à chair blanche: souvent, Fruits tropicaux: parfois }
+        aromes_precis: { Miel: souvent, Coing: souvent, Ananas: parfois, Acacia: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        longueur: { Longue: souvent }
   doux: true
 
 - id: fr-aoc-coteaux-de-l-aubance
@@ -2211,8 +2413,19 @@
   pays: France
   alias: [Coteaux de l Aubance]
   alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: Un moelleux de Chenin plus léger que le Layon, fruité et frais.
   couleurs:
-    blanc: [Chenin Blanc]
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: souvent }
+        aromes: { Miel/Cire: souvent, Fruits à chair blanche: souvent, Agrumes: parfois }
+        aromes_precis: { Miel: souvent, Coing: souvent, Ananas: parfois, Acacia: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Onctueuse: souvent }
+        longueur: { Longue: souvent }
   doux: true
 
 - id: fr-aoc-bonnezeaux
@@ -2223,8 +2436,20 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: >-
+    Un grand liquoreux de Chenin, sur les coteaux du Layon : riche, confit, d'une grande longueur.
   couleurs:
-    blanc: [Chenin Blanc]
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Or: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits à chair blanche: souvent, Fruits tropicaux: parfois }
+        aromes_precis: { Miel: souvent, Coing: souvent, Ananas: parfois, Acacia: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        longueur: { Longue: souvent }
   doux: true
 
 - id: fr-aoc-quarts-de-chaume
@@ -2235,8 +2460,21 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: >-
+    Le grand cru des coteaux du Layon : un liquoreux de Chenin dense, confit, à la fraîcheur
+    intacte.
   couleurs:
-    blanc: [Chenin Blanc]
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Or: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits à chair blanche: souvent, Fruits tropicaux: parfois }
+        aromes_precis: { Miel: souvent, Coing: souvent, Ananas: parfois, Acacia: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        longueur: { Longue: souvent }
   doux: true
 
 - id: fr-aoc-saumur
@@ -2247,10 +2485,40 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire]
+  a_propos: >-
+    Le pays du tuffeau, un calcaire blanc : Chenin sec et tendu, rouges de Cabernet Franc, et
+    beaucoup de fines bulles.
   couleurs:
-    rouge: [Cabernet Franc]
-    blanc: [Chenin Blanc]
-    petillant: [Chenin Blanc, Chardonnay, Cabernet Franc]
+    rouge:
+      cepages: { Cabernet Franc: majoritaire, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Poivron: souvent, Violette: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+        maturite: { Fruit frais: souvent }
+    blanc:
+      cepages: { Chenin Blanc: majoritaire, Chardonnay: rare }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: parfois }
+        aromes_precis: { Coing: souvent, Pomme: souvent, Cire d'abeille: parfois, Acacia: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        mineralite_type: { Craie: parfois }
+    petillant:
+      cepages: { Chenin Blanc: majoritaire, Chardonnay: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: souvent, Brioche: parfois }
+        registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
 
 - id: fr-aoc-saumur-champigny
   statut: à relire
@@ -2258,10 +2526,25 @@
   type: AOC
   region: Loire
   pays: France
-  alias: []
+  alias: [Saumur-Champigny]
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire]
+  a_propos: >-
+    Le rouge de Saumur sur le tuffeau : Cabernet Franc fruité et frais, aux tanins fins, la
+    framboise croquante.
   couleurs:
-    rouge: [Cabernet Franc]
+    rouge:
+      cepages: { Cabernet Franc: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Cerise: parfois, Poivron: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+        maturite: { Fruit frais: souvent }
+        tanins_texture: { Soyeux: parfois }
 
 - id: fr-aoc-cremant-de-loire
   statut: à relire
@@ -2271,8 +2554,21 @@
   pays: France
   alias: [Cremant de Loire]
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire]
+  a_propos: >-
+    Le crémant de toute la Loire, souvent né dans les caves de tuffeau de Saumur : bulles fines,
+    pomme et agrumes.
   couleurs:
-    petillant: [Chenin Blanc, Chardonnay, Cabernet Franc]
+    petillant:
+      cepages: { Chenin Blanc: majoritaire, Chardonnay: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: souvent, Brioche: parfois }
+        registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
 
 - id: fr-aoc-touraine
   statut: à relire
@@ -2282,10 +2578,39 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile, silex]
+  a_propos: >-
+    Le grand vignoble de Touraine : Sauvignon vif et fruité, rouges légers de Gamay, de Côt ou de
+    Cabernet.
   couleurs:
-    blanc: [Sauvignon Blanc]
-    rouge: [Gamay, Cabernet Franc, Malbec]
-    rose: [Gamay, Cabernet Franc]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits tropicaux: parfois }
+        aromes_precis: { Pamplemousse: souvent, Buis: souvent, Silex: parfois, Fruit de la passion: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+    rouge:
+      cepages: { Gamay: fréquent, Cabernet Franc: fréquent, Malbec: fréquent }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Framboise: souvent, Cerise: parfois, Poivre: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
+    rose:
+      cepages: { Gamay: fréquent, Cabernet Franc: fréquent, Grolleau: minoritaire }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
+        corps: { Léger: souvent }
 
 - id: fr-aoc-touraine-amboise
   statut: à relire
@@ -2295,9 +2620,28 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [argile, silex]
+  a_propos: >-
+    Près d'Amboise, une spécialité de Côt (Malbec) : rouges plus sombres et poivrés que le reste de
+    la Touraine.
   couleurs:
-    rouge: [Malbec, Cabernet Franc, Gamay]
-    blanc: [Chenin Blanc]
+    rouge:
+      cepages: { Malbec: majoritaire, Cabernet Franc: fréquent, Gamay: minoritaire }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Mûre: parfois, Poivre: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Coing: souvent, Pomme: souvent, Cire d'abeille: parfois, Acacia: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
 
 - id: fr-aoc-touraine-azay-le-rideau
   statut: à relire
@@ -2307,9 +2651,27 @@
   pays: France
   alias: [Touraine Azay le Rideau]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Un petit village de Touraine : Chenin sec et délicat, et un rosé de Grolleau.
   couleurs:
-    blanc: [Chenin Blanc]
-    rose: [Grolleau]
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Coing: souvent, Pomme: souvent, Cire d'abeille: parfois, Acacia: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+    rose:
+      cepages: { Grolleau: majoritaire }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
+        corps: { Léger: souvent }
 
 - id: fr-aoc-touraine-mesland
   statut: à relire
@@ -2319,9 +2681,30 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [argile, silex, sable]
+  a_propos: >-
+    Au nord-est de Touraine : rouges d'assemblage Gamay–Cabernet–Côt souples et fruités, blancs de
+    Chenin.
   couleurs:
-    rouge: [Gamay, Cabernet Franc, Malbec]
-    blanc: [Chenin Blanc]
+    rouge:
+      cepages: { Gamay: majoritaire, Cabernet Franc: fréquent, Malbec: minoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Framboise: souvent, Cerise: parfois, Poivre: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Coing: souvent, Pomme: souvent, Cire d'abeille: parfois, Acacia: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
 
 - id: fr-aoc-vouvray
   statut: à relire
@@ -2331,9 +2714,29 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile, silex]
+  a_propos: >-
+    Le grand Chenin de Touraine, du sec au moelleux selon l'année, et en fines bulles : coing, miel,
+    et toujours de l'acidité.
   couleurs:
-    blanc: [Chenin Blanc]
-    petillant: [Chenin Blanc]
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Miel/Cire: souvent, Floral: parfois }
+        aromes_precis: { Coing: souvent, Miel: parfois, Acacia: parfois, Pomme: parfois }
+        acidite: { Vive: souvent }
+        texture: { Onctueuse: souvent, Souple: parfois }
+    petillant:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: parfois, Brioche: parfois }
+        registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent, Demi-sec: parfois }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
 
 - id: fr-aoc-montlouis-sur-loire
   statut: à relire
@@ -2343,9 +2746,30 @@
   pays: France
   alias: [Montlouis sur Loire, Montlouis]
   alias_faibles: []
+  frequence: peu courante
+  sols: [argile, silex, calcaire]
+  a_propos: >-
+    La voisine de Vouvray, de l'autre côté de la Loire : Chenin plus vif et plus tendu, souvent en
+    sec et en fines bulles.
   couleurs:
-    blanc: [Chenin Blanc]
-    petillant: [Chenin Blanc]
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Minéral: parfois }
+        aromes_precis: { Coing: souvent, Pomme: souvent, Cire d'abeille: parfois, Acacia: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        mineralite_type: { Silex: parfois }
+    petillant:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: souvent, Brioche: parfois }
+        registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
 
 - id: fr-aoc-chinon
   statut: à relire
@@ -2355,10 +2779,40 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, sable, graves]
+  a_propos: >-
+    Le grand rouge de Cabernet Franc de Touraine : sur les sables, léger et fruité ; sur le tuffeau,
+    plus profond, avec la violette et le poivron.
   couleurs:
-    rouge: [Cabernet Franc]
-    rose: [Cabernet Franc]
-    blanc: [Chenin Blanc]
+    rouge:
+      cepages: { Cabernet Franc: majoritaire, Cabernet Sauvignon: rare }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Fruits noirs: parfois, Terreux: parfois }
+        aromes_precis: { Framboise: souvent, Poivron: souvent, Violette: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+        maturite: { Fruit frais: souvent }
+    rose:
+      frequence: peu courante
+      cepages: { Cabernet Franc: majoritaire }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
+        corps: { Léger: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Coing: souvent, Pomme: souvent, Cire d'abeille: parfois, Acacia: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
 
 - id: fr-aoc-bourgueil
   statut: à relire
@@ -2368,8 +2822,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, graves, sable]
+  a_propos: >-
+    Le Cabernet Franc de la rive droite de la Loire : plus charpenté que ses voisins, mûre et
+    framboise, tanins présents.
   couleurs:
-    rouge: [Cabernet Franc]
+    rouge:
+      cepages: { Cabernet Franc: majoritaire, Cabernet Sauvignon: rare }
+      signature:
+        robe: { Pourpre: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Végétal: souvent }
+        aromes_precis: { Framboise: souvent, Poivron: souvent, Violette: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+        maturite: { Fruit frais: souvent }
 
 - id: fr-aoc-saint-nicolas-de-bourgueil
   statut: à relire
@@ -2379,8 +2847,22 @@
   pays: France
   alias: [Saint Nicolas de Bourgueil, St-Nicolas-de-Bourgueil]
   alias_faibles: []
+  frequence: peu courante
+  sols: [sable, graves]
+  a_propos: >-
+    Le voisin de Bourgueil, sur des sables et graviers : Cabernet Franc plus léger et gourmand, à
+    boire jeune.
   couleurs:
-    rouge: [Cabernet Franc]
+    rouge:
+      cepages: { Cabernet Franc: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Poivron: souvent, Violette: parfois }
+        tanins: { Discrets: souvent, Présents: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+        maturite: { Fruit frais: souvent }
 
 - id: fr-aoc-cheverny
   statut: à relire
@@ -2390,9 +2872,31 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [sable, argile, silex]
+  a_propos: >-
+    Près de Blois : un blanc assemblé, Sauvignon vif adouci de Chardonnay, et des rouges légers de
+    Pinot Noir et de Gamay.
   couleurs:
-    blanc: [Sauvignon Blanc, Chardonnay]
-    rouge: [Pinot Noir, Gamay]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Chardonnay: fréquent, Chenin Blanc: rare }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Minéral: souvent }
+        aromes_precis: { Pamplemousse: souvent, Buis: souvent, Silex: parfois, Fruit de la passion: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+    rouge:
+      cepages: { Pinot Noir: majoritaire, Gamay: fréquent, Malbec: rare }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: rarement }
+        aromes_precis: { Cerise: souvent, Groseille: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        tanins_texture: { Soyeux: parfois }
 
 - id: fr-aoc-cour-cheverny
   statut: à relire
@@ -2402,8 +2906,19 @@
   pays: France
   alias: [Cour Cheverny]
   alias_faibles: []
+  frequence: rare
+  sols: [sable, argile]
+  a_propos: >-
+    Une curiosité : le Romorantin, cépage local, en blanc sec très vif, miellé et cireux avec l'âge.
   couleurs:
-    blanc: [Romorantin]
+    blanc:
+      cepages: { Romorantin: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Agrumes: souvent, Miel/Cire: souvent, Minéral: parfois }
+        aromes_precis: { Citron: souvent, Cire d'abeille: souvent, Coing: parfois }
+        acidite: { Tranchante: souvent, Vive: souvent }
+        texture: { Légère et sèche: parfois, Souple: parfois }
 
 - id: fr-aoc-valencay
   statut: à relire
@@ -2413,9 +2928,30 @@
   pays: France
   alias: [Valencay]
   alias_faibles: []
+  frequence: rare
+  sols: [argile, silex]
+  a_propos: >-
+    À l'est de la Touraine : Sauvignon vif et rouges légers d'assemblage (Gamay, Pinot, Côt).
   couleurs:
-    blanc: [Sauvignon Blanc]
-    rouge: [Gamay, Pinot Noir, Malbec]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Chardonnay: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Minéral: souvent }
+        aromes_precis: { Pamplemousse: souvent, Buis: souvent, Silex: parfois, Fruit de la passion: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+    rouge:
+      cepages: { Gamay: fréquent, Pinot Noir: fréquent, Malbec: fréquent }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Framboise: souvent, Cerise: parfois, Poivre: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
 
 - id: fr-aoc-orleans
   statut: à relire
@@ -2425,9 +2961,25 @@
   pays: France
   alias: [Orleans]
   alias_faibles: []
+  frequence: rare
+  sols: [sable, graves]
+  a_propos: >-
+    Le vignoble d'Orléans : rouges légers où domine le Pinot Meunier, rare en vin tranquille, et un
+    blanc de Chardonnay.
   couleurs:
-    rouge: [Pinot Meunier, Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Meunier: majoritaire, Pinot Noir: fréquent }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: rarement }
+        aromes_precis: { Cerise: souvent, Groseille: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        tanins_texture: { Soyeux: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire, Pinot Gris: minoritaire }
 
 - id: fr-aoc-orleans-clery
   statut: à relire
@@ -2437,8 +2989,21 @@
   pays: France
   alias: [Orleans Clery]
   alias_faibles: []
+  frequence: rare
+  sols: [sable, graves]
+  a_propos: >-
+    Un rouge de Cabernet Franc des bords de Loire, près d'Orléans : léger et frais.
   couleurs:
-    rouge: [Cabernet Franc]
+    rouge:
+      cepages: { Cabernet Franc: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Poivron: souvent, Violette: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+        maturite: { Fruit frais: souvent }
 
 - id: fr-aoc-pouilly-fume
   statut: à relire
@@ -2448,8 +3013,24 @@
   pays: France
   alias: [Pouilly Fume, Pouilly sur Loire]
   alias_faibles: []
+  frequence: courante
+  sols: [silex, calcaire, argile]
+  a_propos: >-
+    Le Sauvignon de la rive droite, face à Sancerre : sur les silex, une note de pierre à fusil et
+    de fumé, des agrumes, une grande tension.
   couleurs:
-    blanc: [Sauvignon Blanc]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Minéral: souvent }
+        aromes_precis: { Silex: souvent, Pamplemousse: souvent, Buis: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+        mineralite: { Marquée: souvent, Présente: souvent }
+        mineralite_type: { Silex: souvent, Fumé: souvent }
+        longueur: { Longue: parfois }
 
 - id: fr-aoc-sancerre
   statut: à relire
@@ -2459,10 +3040,43 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: très courante
+  sols: [calcaire, silex, argile]
+  a_propos: >-
+    Le plus connu des Sauvignons : agrumes, buis, pierre à fusil, très vif. Aussi des rouges et
+    rosés légers de Pinot Noir.
   couleurs:
-    blanc: [Sauvignon Blanc]
-    rouge: [Pinot Noir]
-    rose: [Pinot Noir]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Minéral: souvent }
+        aromes_precis: { Pamplemousse: souvent, Buis: souvent, Silex: parfois, Fruit de la passion: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+        mineralite: { Présente: souvent }
+        mineralite_type: { Silex: parfois, Craie: parfois }
+    rouge:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Groseille: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        tanins_texture: { Soyeux: parfois }
+    rose:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
+        corps: { Léger: souvent }
 
 - id: fr-aoc-menetou-salon
   statut: à relire
@@ -2472,9 +3086,31 @@
   pays: France
   alias: [Menetou Salon]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le voisin de Sancerre, un peu plus souple et fruité : Sauvignon aux agrumes, et rouges légers de
+    Pinot Noir.
   couleurs:
-    blanc: [Sauvignon Blanc]
-    rouge: [Pinot Noir]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits tropicaux: parfois }
+        aromes_precis: { Pamplemousse: souvent, Buis: souvent, Silex: parfois, Fruit de la passion: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent }
+        boise: { Absent: souvent }
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: rarement }
+        aromes_precis: { Cerise: souvent, Groseille: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        tanins_texture: { Soyeux: parfois }
 
 - id: fr-aoc-quincy
   statut: à relire
@@ -2484,8 +3120,20 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [sable, graves]
+  a_propos: >-
+    Un Sauvignon du Berry sur des sables et graviers : très aromatique, vif et léger.
   couleurs:
-    blanc: [Sauvignon Blanc]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits tropicaux: parfois, Minéral: rarement }
+        aromes_precis: { Pamplemousse: souvent, Buis: souvent, Silex: parfois, Fruit de la passion: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
 
 - id: fr-aoc-reuilly
   statut: à relire
@@ -2495,10 +3143,38 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [sable, calcaire]
+  a_propos: >-
+    Près de Quincy : Sauvignon vif, rouges légers de Pinot Noir, et un rosé original de Pinot Gris.
   couleurs:
-    blanc: [Sauvignon Blanc]
-    rouge: [Pinot Noir]
-    rose: [Pinot Gris]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Minéral: souvent }
+        aromes_precis: { Pamplemousse: souvent, Buis: souvent, Silex: parfois, Fruit de la passion: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: rarement }
+        aromes_precis: { Cerise: souvent, Groseille: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        tanins_texture: { Soyeux: parfois }
+    rose:
+      cepages: { Pinot Gris: majoritaire, Pinot Noir: fréquent }
+      signature:
+        robe: { Rose saumon: souvent, Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
+        corps: { Léger: souvent }
 
 - id: fr-aoc-coteaux-du-giennois
   statut: à relire
@@ -2508,9 +3184,30 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [silex, calcaire]
+  a_propos: >-
+    Au nord de Pouilly : Sauvignon léger et vif, rouges d'assemblage Pinot Noir–Gamay.
   couleurs:
-    blanc: [Sauvignon Blanc]
-    rouge: [Pinot Noir, Gamay]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Minéral: souvent }
+        aromes_precis: { Pamplemousse: souvent, Buis: souvent, Silex: parfois, Fruit de la passion: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+    rouge:
+      cepages: { Pinot Noir: fréquent, Gamay: fréquent }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: rarement }
+        aromes_precis: { Cerise: souvent, Groseille: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        tanins_texture: { Soyeux: parfois }
 
 - id: fr-aoc-cote-roannaise
   statut: à relire
@@ -2520,8 +3217,22 @@
   pays: France
   alias: [Cote Roannaise]
   alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Un Gamay des coteaux granitiques de la haute Loire, proche du Beaujolais : fruit croquant et
+    poivre.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: souvent }
+        aromes_precis: { Framboise: souvent, Poivre: souvent }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
 
 - id: fr-aoc-saint-pourcain
   statut: à relire
@@ -2531,9 +3242,29 @@
   pays: France
   alias: [Saint Pourcain]
   alias_faibles: []
+  frequence: rare
+  sols: [argile, granit, sable]
+  a_propos: >-
+    Un vieux vignoble de l'Allier : rouges Gamay–Pinot légers, et un blanc où le Tressallier, cépage
+    local, apporte une note florale.
   couleurs:
-    rouge: [Gamay, Pinot Noir]
-    blanc: [Chardonnay, Tressallier]
+    rouge:
+      cepages: { Gamay: majoritaire, Pinot Noir: fréquent }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Framboise: souvent, Cerise: parfois, Poivre: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
+    blanc:
+      cepages: { Chardonnay: majoritaire, Tressallier: fréquent, Sauvignon Blanc: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Floral: souvent }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent }
 
 - id: fr-aoc-languedoc
   statut: à relire
@@ -3524,6 +4255,17 @@
   pays: France
   alias: [IGP Val de Loire]
   alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Les vins de pays de toute la vallée de la Loire, souvent de cépage : Sauvignon, Chardonnay,
+    Gamay, Cabernet.
+  couleurs:
+    blanc:
+      cepages: { Sauvignon Blanc: fréquent, Chardonnay: fréquent, Chenin Blanc: fréquent }
+    rouge:
+      cepages: { Gamay: fréquent, Cabernet Franc: fréquent, Pinot Noir: minoritaire }
+    rose:
+      cepages: { Gamay: fréquent, Cabernet Franc: fréquent, Grolleau: fréquent }
 
 - id: fr-igp-mediterranee
   statut: à relire
@@ -3704,6 +4446,15 @@
   pays: France
   alias: [IGP Charentes]
   alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Les vins de pays du pays du Cognac : surtout des blancs vifs (Ugni Blanc, Colombard) et quelques
+    rouges.
+  couleurs:
+    blanc:
+      cepages: { Ugni Blanc: fréquent, Colombard: fréquent, Sauvignon Blanc: fréquent, Chardonnay: minoritaire }
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent, Cabernet Franc: minoritaire }
 
 - id: fr-igp-ile-de-beaute
   statut: à relire
@@ -3893,6 +4644,14 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Petits vins de pays du Berry : Sauvignon, Gamay, Pinot.
+  couleurs:
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Chardonnay: minoritaire }
+    rouge:
+      cepages: { Gamay: fréquent, Pinot Noir: fréquent }
 
 - id: fr-igp-vin-de-pays-ile-de-france
   statut: à relire
@@ -3902,3 +4661,71 @@
   pays: France
   alias: [Vin de Pays de l Ile de France]
   alias_faibles: []
+
+- id: fr-aoc-rose-d-anjou
+  statut: à relire
+  nom: Rosé d'Anjou
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Rose d Anjou, Rosé d Anjou]
+  alias_faibles: []
+  frequence: très courante
+  sols: [schiste, calcaire]
+  a_propos: >-
+    Un des rosés les plus vendus de France : tendre, légèrement sucré, aux fruits rouges et au
+    bonbon, surtout de Grolleau.
+  couleurs:
+    rose:
+      cepages: { Grolleau: majoritaire, Cabernet Franc: fréquent, Gamay: minoritaire, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: souvent }
+        sucrosite: { Légèrement sucré: souvent, Demi-sec: parfois, Sec: rarement }
+        vivacite: { Souple: souvent }
+        corps: { Léger: souvent }
+
+- id: fr-aoc-cabernet-d-anjou
+  statut: à relire
+  nom: Cabernet d'Anjou
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Cabernet d Anjou]
+  alias_faibles: []
+  frequence: courante
+  sols: [schiste, calcaire]
+  a_propos: >-
+    Le rosé demi-sec de l'Anjou, à base de Cabernet : plus coloré et plus fruité que le Rosé
+    d'Anjou, framboise et fraise.
+  couleurs:
+    rose:
+      cepages: { Cabernet Franc: majoritaire, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Rose framboise: souvent, Rose foncé: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: souvent }
+        sucrosite: { Demi-sec: souvent, Légèrement sucré: souvent, Sec: jamais }
+        vivacite: { Souple: souvent }
+        corps: { Léger: souvent }
+
+- id: fr-aoc-rose-de-loire
+  statut: à relire
+  nom: Rosé de Loire
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Rose de Loire]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste, calcaire]
+  a_propos: >-
+    Le rosé sec de l'Anjou et de la Touraine : vif, léger, aux petits fruits rouges.
+  couleurs:
+    rose:
+      cepages: { Cabernet Franc: fréquent, Grolleau: fréquent, Gamay: fréquent, Pineau d'Aunis: rare }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
+        corps: { Léger: souvent }
