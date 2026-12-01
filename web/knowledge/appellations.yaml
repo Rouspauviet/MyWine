@@ -909,7 +909,7 @@
       cepages: { Pinot Noir: majoritaire, Gamay: rare }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -974,7 +974,7 @@
       cepages: { Gamay: majoritaire, Pinot Noir: fréquent }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent }
         tanins_texture: { Soyeux: parfois }
@@ -1451,7 +1451,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -1486,7 +1486,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -1521,7 +1521,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -1592,7 +1592,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -1627,7 +1627,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -1662,7 +1662,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent, Veloutés: parfois }
@@ -1747,7 +1747,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -1784,7 +1784,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -1819,7 +1819,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -1855,7 +1855,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -1891,7 +1891,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -1927,7 +1927,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -1961,7 +1961,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Présents: souvent, Marqués: parfois }
         tanins_texture: { Soyeux: souvent }
@@ -1996,7 +1996,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Présents: souvent, Marqués: parfois }
         tanins_texture: { Soyeux: souvent }
@@ -2031,7 +2031,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Discrets: souvent, Présents: souvent }
         tanins_texture: { Soyeux: souvent }
@@ -2309,7 +2309,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Présents: souvent }
         tanins_texture: { Soyeux: parfois, Granuleux: parfois }
@@ -2344,7 +2344,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Présents: souvent, Marqués: parfois }
         tanins_texture: { Soyeux: parfois, Granuleux: parfois }
@@ -2378,7 +2378,7 @@
       cepages: { Pinot Noir: majoritaire }
       signature:
         robe: { Rubis: souvent, Rubis clair: souvent }
-        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois, Floral: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
         tanins: { Présents: souvent }
         tanins_texture: { Soyeux: parfois, Granuleux: parfois }
@@ -3617,8 +3617,8 @@
   frequence: peu courante
   sols: [galets, sable, calcaire]
   a_propos: >-
-    Le seul grand cru de rosé : un rosé foncé, vineux, qui se boit à table, presque comme un rouge
-    léger.
+    La seule appellation du Rhône consacrée au rosé : un rosé foncé et vineux, qui se boit à table,
+    presque comme un rouge léger.
   couleurs:
     rose:
       cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: minoritaire, Mourvèdre: minoritaire, Clairette: rare }
@@ -5232,8 +5232,8 @@
   frequence: rare
   sols: [calcaire]
   a_propos: >-
-    Un massif calcaire au bord de la mer, près de Narbonne : des blancs de Bourboulenc salins et des
-    rouges frais pour la région.
+    Un massif calcaire au bord de la mer, près de Narbonne (appellation à part entière, « La Clape
+    », depuis 2015) : des blancs de Bourboulenc salins et des rouges frais pour la région.
   couleurs:
     rouge:
       cepages: { Syrah: fréquent, Grenache: fréquent, Mourvèdre: fréquent, Carignan: minoritaire }
@@ -5267,8 +5267,8 @@
   frequence: peu courante
   sols: [calcaire, argile]
   a_propos: >-
-    Au nord de Montpellier, au pied d'un piton calcaire, au climat plus frais : des rouges où la
-    Syrah domine, frais, poivrés, élégants.
+    Au nord de Montpellier, au pied d'un piton calcaire, au climat plus frais (appellation à part
+    entière depuis 2017) : des rouges où la Syrah domine, frais, poivrés, élégants.
   couleurs:
     rouge:
       cepages: { Syrah: majoritaire, Grenache: fréquent, Mourvèdre: fréquent }
@@ -5569,7 +5569,7 @@
   alias: [Corbieres Boutenac, Boutenac]
   alias_faibles: []
   frequence: rare
-  sols: [argile, galets]
+  sols: [argile, calcaire]
   a_propos: >-
     Le cru des Corbières, autour de Boutenac : de vieux Carignans profonds et de garde.
   couleurs:
@@ -7356,7 +7356,8 @@
   frequence: rare
   sols: [calcaire, argile]
   a_propos: >-
-    Sur la rive du Léman : un Chasselas léger, parfois perlant, très sec.
+    Sur la rive du Léman : un Chasselas léger, parfois perlant, très sec. Intégré depuis 2018 à
+    l'AOC Vin de Savoie (« Vin de Savoie Crépy »).
   couleurs:
     blanc:
       cepages: { Chasselas: majoritaire }

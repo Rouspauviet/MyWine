@@ -19,28 +19,20 @@ en `statut: relu` et rayez la ligne ici.
 - Nouvelles appellations ajoutées (réelles, absentes de la base) : Rosé d'Anjou, Cabernet d'Anjou, Rosé de Loire.
 - Nouveaux sols ajoutés à sols.yaml : silex, craie, marnes, galets (proposés au Confirmé). À valider.
 
-## Rhône — 2026-12-03
-
-- Région : Grenache et Syrah tous deux « majoritaire » (le Grenache domine en volume, la Syrah au nord) — à arbitrer.
-- Villages du sud (Cairanne, Vinsobres, Vacqueyras, Rasteau, Lirac, Beaumes-de-Venise) : signatures proches, peu distinctives ; c'est la réalité de la dégustation, à affiner par un œnologue.
-- Contrôle par les notes Wine Enthusiast : retenus le fumé de la Syrah du nord (Côte-Rôtie, Crozes, Saint-Joseph), le cuir du Châteauneuf, le boisé et le miel de certains Condrieu, la noix de l'Hermitage blanc âgé. Non retenus : Cornas et Hermitage « boisé, vanille, cèdre » (style d'élevage moderne, à discuter) ; blancs du sud « ananas, minéral ».
-- Counoise citée (Châteauneuf, région) sans fiche cépage : rare, laissé tel quel.
-- Costières de Nîmes rattachée au Rhône dans la base (administrativement Rhône, géographiquement Languedoc) : signature écrite en conséquence.
-
-## Bourgogne — 2026-12-03
-
-- Côte de Nuits et Côte de Beaune : beaucoup de villages ont des signatures proches (c'est la réalité de la dégustation à l'aveugle) ; les cas ne demandent l'appellation que dans les 4 ou 5 premières pistes.
-- Grands crus (Chambertin, Musigny, Romanée-Conti, Montrachet…) : fréquence « rare » ; signatures dérivées de leur village, avec « Longue : toujours ».
-- Mâcon avec nom de village (Mâcon-Azé, Mâcon-Lugny…) : lu comme « Mâcon » ; faut-il des alias par village ?
-- Contrôle par les notes Wine Enthusiast : très cohérent ; retenus la fraise du Pinot (parfois), les épices et la prune de Gevrey. Non retenus : « fruits tropicaux » de Corton-Charlemagne et Rully (mot du dégustateur, à discuter).
-- Chablis : « Boisé : rarement » vrai pour la majorité, pas pour certains premiers et grands crus élevés en fût.
-
 ## Beaujolais, Champagne, Alsace — 2026-12-03
 
 - Beaujolais : les crus « Moulin-à-Vent » et « Morgon » sont proches (structurés), de même que « Fleurie » et « Chiroubles » (floraux).
 - Champagne : les trois cépages tous « majoritaire » (les volumes réels : Meunier et Pinot Noir devant le Chardonnay). Les styles (blanc de blancs, blanc de noirs, rosé) ne sont pas distingués dans la base.
 - Alsace : une seule appellation pour tous les cépages ; la signature est donc générale, le cépage se devine par sa fiche. Faut-il distinguer « Alsace Riesling », « Alsace Gewurztraminer »… ?
 - Alsace : vendanges tardives et sélections de grains nobles non distinguées.
+
+## Rhône — 2026-12-03
+
+- Région : Grenache « majoritaire », Syrah « fréquent » (le Grenache domine en volume ; la Syrah règne seule au nord).
+- Villages du sud (Cairanne, Vinsobres, Vacqueyras, Rasteau, Lirac, Beaumes-de-Venise) : signatures proches, peu distinctives ; c'est la réalité de la dégustation, à affiner par un œnologue.
+- Contrôle par les notes Wine Enthusiast : retenus le fumé de la Syrah du nord (Côte-Rôtie, Crozes, Saint-Joseph), le cuir du Châteauneuf, le boisé et le miel de certains Condrieu, la noix de l'Hermitage blanc âgé. Non retenus : Cornas et Hermitage « boisé, vanille, cèdre » (style d'élevage moderne, à discuter) ; blancs du sud « ananas, minéral ».
+- Counoise citée (Châteauneuf, région) sans fiche cépage : rare, laissé tel quel.
+- Costières de Nîmes rattachée au Rhône dans la base (administrativement Rhône, géographiquement Languedoc) : signature écrite en conséquence.
 
 ## Languedoc, Roussillon, Provence — 2026-12-03
 
@@ -59,3 +51,18 @@ en `statut: relu` et rayez la ligne ici.
 - Corse : les dénominations (Calvi, Figari, Porto-Vecchio, Sartène) partagent une signature générale, peu distinctive.
 - Cas « vin jaune » sans région : le Jura est bien retrouvé, mais pas le Savagnin (cépage rare, le Chardonnay passe devant) ; avec le Jura choisi, Savagnin et Château-Chalon sortent. Normal ?
 - Fiches cépage ajoutées aussi pour Petit Verdot et Muscadelle (cités par Bordeaux).
+
+## Bourgogne — 2026-12-03
+
+- Côte de Nuits et Côte de Beaune : beaucoup de villages ont des signatures proches (c'est la réalité de la dégustation à l'aveugle) ; les cas ne demandent l'appellation que dans les 4 ou 5 premières pistes.
+- Grands crus (Chambertin, Musigny, Romanée-Conti, Montrachet…) : fréquence « rare » ; signatures dérivées de leur village, avec « Longue : toujours ».
+- Mâcon avec nom de village (Mâcon-Azé, Mâcon-Lugny…) : lu comme « Mâcon » ; faut-il des alias par village ?
+- Contrôle par les notes Wine Enthusiast : très cohérent ; retenus la fraise du Pinot (parfois), les épices et la prune de Gevrey. Non retenus : « fruits tropicaux » de Corton-Charlemagne et Rully (mot du dégustateur, à discuter).
+- Relecture : « Fruits rouges : toujours » ramené à « souvent » pour le Pinot (un vieux Bourgogne peut n'avoir plus que sous-bois et épices).
+- Chablis : « Boisé : rarement » vrai pour la majorité, pas pour certains premiers et grands crus élevés en fût.
+
+## Relecture par l'IA (œnologue) — 2026-12-03
+
+Relecture d'ensemble des 14 régions après rédaction. Vérifié : aucune couleur, aucun cépage, aucune mention « doux » perdus par rapport à la base d'origine ; les parts et les cépages autorisés sont cohérents avec les cahiers des charges connus.
+Corrigé : Tavel (« seule appellation du Rhône consacrée au rosé », pas un « grand cru ») ; Syrah « fréquent » et non « majoritaire » pour le Rhône rouge ; sols de Corbières-Boutenac (argilo-calcaires) ; Crépy intégré à Vin de Savoie depuis 2018 ; La Clape (2015) et Pic Saint-Loup (2017) devenues appellations à part entière ; « Fruits rouges : toujours » ramené à « souvent » pour le Pinot de Bourgogne.
+Reste pour les œnologues humains : les noms officiels de La Clape et Pic Saint-Loup (la base garde « Languedoc La Clape », « Languedoc Pic Saint-Loup », avec les noms courts en alias), et les points listés région par région ci-dessus.

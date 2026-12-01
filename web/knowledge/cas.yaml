@@ -172,6 +172,45 @@
   choisi: { region: Loire }
   attendu: { cepage: Gamay }
 
+# ── Beaujolais, Champagne, Alsace ──
+
+- nom: "Sans rien choisir : rouge très léger, fraise, violacé → Beaujolais"
+  notes: { type: rouge, robe: Rubis clair, tanins: Quasi absents, acidite: Fraîche, corps: Léger, maturite: Fruit frais, aromes: [Fruits rouges], aromes_precis: [Fraise, Framboise] }
+  attendu: { cepage: Gamay }
+
+- nom: "Fleurie"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, tanins_texture: [Soyeux], acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette] }
+  choisi: { region: Beaujolais }
+  attendu: { appellation: Fleurie, dans_les: 4 }
+
+- nom: "Morgon"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Moyen, maturite: Fruit mûr, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune] }
+  choisi: { region: Beaujolais }
+  attendu: { appellation: Morgon, dans_les: 4 }
+
+- nom: "Beaujolais simple"
+  notes: { type: rouge, robe: Rubis clair, tanins: Quasi absents, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges], aromes_precis: [Fraise] }
+  choisi: { region: Beaujolais }
+  attendu: { appellation: Beaujolais, dans_les: 4 }
+
+- nom: "Champagne brut"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Très fines et persistantes, dosage: Brut, registre: Levure/Brioche, vivacite: Fraîche, aromes: [Brioche, Pomme/Poire, Toast] }
+  attendu: { region: Champagne }
+
+- nom: "Crémant d'Alsace"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, aromes: [Pomme/Poire] }
+  choisi: { region: Alsace }
+  attendu: { appellation: Crémant d'Alsace }
+
+- nom: "Gewurztraminer d'Alsace"
+  notes: { type: blanc, robe: Jaune doré, acidite: Souple, texture: Onctueuse, aromes: [Floral, Fruits tropicaux], aromes_precis: [Rose, Litchi] }
+  attendu: { cepage: Gewurztraminer }
+
+- nom: "Riesling d'Alsace"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Légère et sèche, boise: Absent, mineralite: Présente, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Pierre mouillée] }
+  choisi: { region: Alsace }
+  attendu: { cepage: Riesling }
+
 # ── Rhône ──
 
 - nom: "Sans rien choisir : rouge sombre, poivre, mûre → Rhône"
@@ -246,110 +285,6 @@
   notes: { type: rouge, robe: Grenat, tanins: Marqués, corps: Ample, maturite: Fruit cuit/confit, aromes: [Fruits noirs, Épices], aromes_precis: [Réglisse, Prune] }
   choisi: { region: Rhône }
   attendu: { appellation: Rasteau, dans_les: 5 }
-
-# ── Bourgogne ──
-
-- nom: "Sans rien choisir : rouge clair, cerise, soyeux → Bourgogne"
-  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, tanins_texture: [Soyeux], acidite: Fraîche, corps: Léger, aromes: [Fruits rouges], aromes_precis: [Cerise, Framboise] }
-  attendu: { region: Bourgogne, cepage: Pinot Noir }
-
-- nom: "Sans rien choisir : blanc beurré et grillé → Bourgogne"
-  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Grasse et ronde, boise: Présent, aromes: [Fruits à chair blanche, Boisé], aromes_precis: [Grillé, Noix] }
-  attendu: { cepage: Chardonnay }
-
-- nom: "Chablis"
-  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, mineralite: Marquée, mineralite_type: [Craie], aromes: [Agrumes, Minéral], aromes_precis: [Citron, Craie] }
-  choisi: { region: Bourgogne }
-  attendu: { appellation: Chablis, dans_les: 4 }
-
-- nom: "Meursault"
-  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Grasse et ronde, boise: Présent, longueur: Longue, aromes: [Fruits à chair blanche, Boisé, Miel/Cire], aromes_precis: [Noix, Grillé] }
-  choisi: { region: Bourgogne }
-  attendu: { appellation: Meursault, dans_les: 4 }
-
-- nom: "Puligny-Montrachet"
-  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Onctueuse, mineralite: Présente, aromes: [Agrumes, Fruits à chair blanche, Minéral], aromes_precis: [Citron, Fleurs blanches] }
-  choisi: { region: Bourgogne }
-  attendu: { appellation: Puligny-Montrachet, dans_les: 5 }
-
-- nom: "Pouilly-Fuissé"
-  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Onctueuse, boise: Présent, aromes: [Fruits à chair blanche, Fruits tropicaux, Boisé], aromes_precis: [Pêche, Ananas] }
-  choisi: { region: Bourgogne }
-  attendu: { appellation: Pouilly-Fuissé, dans_les: 4 }
-
-- nom: "Mâcon-Villages"
-  notes: { type: blanc, robe: Jaune citrin, acidite: Fraîche, texture: Souple, boise: Absent, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Pomme, Fleurs blanches] }
-  choisi: { region: Bourgogne }
-  attendu: { appellation: Mâcon Villages, dans_les: 5 }
-
-- nom: "Bourgogne Aligoté"
-  notes: { type: blanc, robe: Jaune pâle, acidite: Tranchante, texture: Légère et sèche, boise: Absent, aromes: [Agrumes], aromes_precis: [Citron, Pomme] }
-  choisi: { region: Bourgogne }
-  attendu: { cepage: Aligoté }
-
-- nom: "Gevrey-Chambertin"
-  notes: { type: rouge, robe: Grenat, tanins: Marqués, acidite: Fraîche, corps: Ample, longueur: Longue, aromes: [Fruits noirs, Terreux], aromes_precis: [Cerise, Sous-bois] }
-  choisi: { region: Bourgogne }
-  attendu: { appellation: Gevrey-Chambertin, dans_les: 5 }
-
-- nom: "Chambolle-Musigny"
-  notes: { type: rouge, robe: Rubis, tanins: Présents, tanins_texture: [Soyeux], acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette] }
-  choisi: { region: Bourgogne }
-  attendu: { appellation: Chambolle-Musigny, dans_les: 5 }
-
-- nom: "Pommard"
-  notes: { type: rouge, robe: Grenat, tanins: Marqués, tanins_texture: [Granuleux], corps: Ample, aromes: [Fruits noirs, Terreux] }
-  choisi: { region: Bourgogne }
-  attendu: { appellation: Pommard, dans_les: 5 }
-
-- nom: "Volnay"
-  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, tanins_texture: [Soyeux], acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette] }
-  choisi: { region: Bourgogne }
-  attendu: { appellation: Volnay, dans_les: 5 }
-
-- nom: "Crémant de Bourgogne"
-  notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, vivacite: Fraîche, aromes: [Pomme/Poire, Agrumes, Brioche] }
-  choisi: { region: Bourgogne }
-  attendu: { appellation: Crémant de Bourgogne }
-
-# ── Beaujolais, Champagne, Alsace ──
-
-- nom: "Sans rien choisir : rouge très léger, fraise, violacé → Beaujolais"
-  notes: { type: rouge, robe: Rubis clair, tanins: Quasi absents, acidite: Fraîche, corps: Léger, maturite: Fruit frais, aromes: [Fruits rouges], aromes_precis: [Fraise, Framboise] }
-  attendu: { cepage: Gamay }
-
-- nom: "Fleurie"
-  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, tanins_texture: [Soyeux], acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette] }
-  choisi: { region: Beaujolais }
-  attendu: { appellation: Fleurie, dans_les: 4 }
-
-- nom: "Morgon"
-  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Moyen, maturite: Fruit mûr, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune] }
-  choisi: { region: Beaujolais }
-  attendu: { appellation: Morgon, dans_les: 4 }
-
-- nom: "Beaujolais simple"
-  notes: { type: rouge, robe: Rubis clair, tanins: Quasi absents, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges], aromes_precis: [Fraise] }
-  choisi: { region: Beaujolais }
-  attendu: { appellation: Beaujolais, dans_les: 4 }
-
-- nom: "Champagne brut"
-  notes: { type: petillant, robe: Jaune pâle, bulles: Très fines et persistantes, dosage: Brut, registre: Levure/Brioche, vivacite: Fraîche, aromes: [Brioche, Pomme/Poire, Toast] }
-  attendu: { region: Champagne }
-
-- nom: "Crémant d'Alsace"
-  notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, aromes: [Pomme/Poire] }
-  choisi: { region: Alsace }
-  attendu: { appellation: Crémant d'Alsace }
-
-- nom: "Gewurztraminer d'Alsace"
-  notes: { type: blanc, robe: Jaune doré, acidite: Souple, texture: Onctueuse, aromes: [Floral, Fruits tropicaux], aromes_precis: [Rose, Litchi] }
-  attendu: { cepage: Gewurztraminer }
-
-- nom: "Riesling d'Alsace"
-  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Légère et sèche, boise: Absent, mineralite: Présente, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Pierre mouillée] }
-  choisi: { region: Alsace }
-  attendu: { cepage: Riesling }
 
 # ── Languedoc, Roussillon, Provence ──
 
@@ -476,3 +411,68 @@
   notes: { type: blanc, robe: Jaune pâle, acidite: Fraîche, texture: Souple, aromes: [Agrumes, Floral], aromes_precis: [Citron, Amande] }
   choisi: { region: Corse }
   attendu: { cepage: Vermentino }
+
+# ── Bourgogne ──
+
+- nom: "Sans rien choisir : rouge clair, cerise, soyeux → Bourgogne"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, tanins_texture: [Soyeux], acidite: Fraîche, corps: Léger, aromes: [Fruits rouges], aromes_precis: [Cerise, Framboise] }
+  attendu: { region: Bourgogne, cepage: Pinot Noir }
+
+- nom: "Sans rien choisir : blanc beurré et grillé → Bourgogne"
+  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Grasse et ronde, boise: Présent, aromes: [Fruits à chair blanche, Boisé], aromes_precis: [Grillé, Noix] }
+  attendu: { cepage: Chardonnay }
+
+- nom: "Chablis"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, mineralite: Marquée, mineralite_type: [Craie], aromes: [Agrumes, Minéral], aromes_precis: [Citron, Craie] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Chablis, dans_les: 4 }
+
+- nom: "Meursault"
+  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Grasse et ronde, boise: Présent, longueur: Longue, aromes: [Fruits à chair blanche, Boisé, Miel/Cire], aromes_precis: [Noix, Grillé] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Meursault, dans_les: 4 }
+
+- nom: "Puligny-Montrachet"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Onctueuse, mineralite: Présente, aromes: [Agrumes, Fruits à chair blanche, Minéral], aromes_precis: [Citron, Fleurs blanches] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Puligny-Montrachet, dans_les: 5 }
+
+- nom: "Pouilly-Fuissé"
+  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Onctueuse, boise: Présent, aromes: [Fruits à chair blanche, Fruits tropicaux, Boisé], aromes_precis: [Pêche, Ananas] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Pouilly-Fuissé, dans_les: 4 }
+
+- nom: "Mâcon-Villages"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Fraîche, texture: Souple, boise: Absent, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Pomme, Fleurs blanches] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Mâcon Villages, dans_les: 5 }
+
+- nom: "Bourgogne Aligoté"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Tranchante, texture: Légère et sèche, boise: Absent, aromes: [Agrumes], aromes_precis: [Citron, Pomme] }
+  choisi: { region: Bourgogne }
+  attendu: { cepage: Aligoté }
+
+- nom: "Gevrey-Chambertin"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, acidite: Fraîche, corps: Ample, longueur: Longue, aromes: [Fruits noirs, Terreux], aromes_precis: [Cerise, Sous-bois] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Gevrey-Chambertin, dans_les: 5 }
+
+- nom: "Chambolle-Musigny"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, tanins_texture: [Soyeux], acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Chambolle-Musigny, dans_les: 5 }
+
+- nom: "Pommard"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, tanins_texture: [Granuleux], corps: Ample, aromes: [Fruits noirs, Terreux] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Pommard, dans_les: 5 }
+
+- nom: "Volnay"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, tanins_texture: [Soyeux], acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Volnay, dans_les: 5 }
+
+- nom: "Crémant de Bourgogne"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, vivacite: Fraîche, aromes: [Pomme/Poire, Agrumes, Brioche] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Crémant de Bourgogne }

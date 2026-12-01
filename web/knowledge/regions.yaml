@@ -307,7 +307,7 @@
     Syrah seule au nord, plus tendue ; assemblages à base de Grenache au sud, plus chaleureux.
   par_couleur:
     rouge:
-      cepages: { Grenache: majoritaire, Syrah: majoritaire, Mourvèdre: fréquent, Cinsault: minoritaire, Carignan: minoritaire, Counoise: rare }
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent, Cinsault: minoritaire, Carignan: minoritaire, Counoise: rare }
       petit_cours: >-
         Deux Rhône. Au nord (Côte-Rôtie, Hermitage, Crozes-Hermitage, Saint-Joseph, Cornas) : la
         Syrah seule, robe sombre, mûre, violette et poivre, une bouche fraîche. Au sud (Châteauneuf-
