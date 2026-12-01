@@ -51,7 +51,10 @@ Checklist de test manuelle. Pas de tests automatisés pour l'instant.
 - [ ] Sommeil : quatre niveaux, le dernier choisi est présélectionné la fois suivante
 - [ ] Débutant, rouge ou blanc, étape Hypothèses : rappel des notes, trois marches (climat, style, cépage), chaque cépage dit en quoi il colle ou s'écarte
 - [ ] Débutant en solo : 4 cépages compatibles puis "Voir d'autres cépages" ; rosé ou pétillant : cépages à cocher, sans marches
-- [ ] Amateur : "Aide-moi à raisonner" → notes, climat, trois pistes ; "aide au raisonnement" apparaît dans le résultat
+- [ ] v3 — Amateur : « D'où vient-il ? » (région ou pays) → pays et climat affichés comme déduits ; pistes « D'après tes notes, pense à… » ; cépage pas à pas ; « As-tu pensé à… » pour l'appellation
+- [ ] v3 — Confirmé : aucune piste tant qu'il ne touche pas « Demander une piste à l'app » ; « pistes de l'app » apparaît alors dans le résultat
+- [ ] v3 — Révélation : « Tu as aimé ? » avant de voir l'étiquette ; photo → lecture sur le téléphone (2ᵉ photo de près si besoin) ; « Pour comprendre » : appellation, sols, millésime
+- [ ] Base de connaissances : `npm run check:knowledge` → 0 erreur, tous les cas réussis
 - [ ] Confirmé : pas de bouton d'aide ; Expert : ni bouton ni indices
 - [ ] À plusieurs, bouteille d'assemblage : aucun autre cépage de la bouteille parmi les propositions, même écrit autrement ("Grenache noir")
 - [ ] Débutant : Structure réduite à 2–3 champs avec aides ouvertes ; Hypothèses en choix à cocher ; Style réduit

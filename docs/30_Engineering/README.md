@@ -16,6 +16,8 @@ Architecture technique, routes, pièges. Modèle de données → [Data_Model.md]
 | Chiffrement | Web Crypto (`crypto.subtle`) | AES-GCM, clé dérivée du code par PBKDF2 — `web/src/utils/session.js` |
 | Style | CSS vanilla : `tokens.css` + `app.css` | Aucune valeur en dur hors `tokens.css` |
 | Hors ligne | Service worker écrit à la main | `web/public/sw.js` |
+| Base de connaissances | Fichiers YAML (`web/knowledge/`), lus par le paquet `yaml` à la construction | Plugin Vite `mywine-knowledge` dans `vite.config.js` |
+| Lecture d'étiquette | `tesseract.js` + modèle français compact, servis par l'app (`ocr/`) | Chargés à la première photo — plugin Vite `mywine-ocr-files` |
 
 Pas de store global : chaque écran charge ce dont il a besoin depuis IndexedDB (`useAsync`).
 
@@ -23,7 +25,13 @@ Pas de store global : chaque écran charge ce dont il a besoin depuis IndexedDB 
 
 ```
 index.html                 ← métadonnées PWA / iOS
-vite.config.js
+vite.config.js             ← plugins : base de connaissances (YAML → modules), fichiers de lecture d'étiquette (ocr/)
+knowledge/                 ← BASE DE CONNAISSANCES (contenu vin, YAML) — guide : knowledge/README.md
+  cepages · regions · pays · appellations · styles · aromes · climats · assemblages · sols
+  millesimes · producteurs · autres-cepages · cas (cas de test) .yaml ; A_RELIRE.md (doutes)
+scripts/
+  check-knowledge.mjs      ← vérification de la base, rejeu des cas, couverture (npm run check:knowledge)
+  node-loader.mjs, register-loader.mjs ← permettent à Node d'importer le code de l'app (YAML, imports sans extension)
 public/
   manifest.webmanifest · sw.js · icônes
 src/
@@ -35,12 +43,18 @@ src/
   db/
     db.js                  ← modèle (newRecord, emptyReality…) + accès IndexedDB
   data/
-    wineData.js            ← vocabulaire de dégustation par type de vin
-    grapeVarieties.js      ← ~100 cépages (autocomplétion)
-    appellationsFR.json    ← 299 appellations françaises avec région
+    wineData.js            ← vocabulaire du formulaire par type de vin (ce que l'on peut cocher)
+    vocabulary.js          ← ce même vocabulaire, vu par la base : champs des signatures, mots de fréquence
+    knowledgeBase.js       ← POINT D'ENTRÉE UNIQUE de la base (import des YAML, parts des cépages)
+    wineKnowledge.js       ← vue « cépages, régions, pays, styles » de la base (findGrape, grapeKey…)
+    grapeProfiles.js       ← vue « profils fins (1 à 5), arômes précis » de la base
+    regionGrapes.js        ← vue « cépages et petit cours par région et couleur »
+    appellationProfiles.js ← vue « couleurs et cépages par appellation »
+    appellationList.js     ← liste des appellations (forme attendue par les écrans)
     appellations.js        ← recherche d'appellation, liste des régions
-    levels.js              ← niveaux, préférences (niveau, prénom), cépages courants par couleur
-    wineKnowledge.js       ← profils typiques des cépages, repères par région et pays
+    grapeVarieties.js      ← noms de cépages pour l'autocomplétion (tirés de la base)
+    levels.js              ← niveaux, préférences (niveau, prénom), cépages courants par couleur (tirés de la base)
+    sensory.js, franceMap.js ← jetons de couleur de la saisie sensorielle, carte de France
   utils/
     text.js                ← normalize, dates, prix, libellés, titres de fiche
     comparison.js          ← computeComparison() + indices
@@ -48,15 +62,24 @@ src/
     backup.js              ← export / import complet
     session.js             ← dégustation à plusieurs : invitation chiffrée, choix multiples, indices, révélation
     pedagogy.js            ← fiche "Pour comprendre" (calculée à l'affichage)
-    ai.js                  ← assistant IA optionnel : clé locale, lecture d'étiquette, profil attendu
+    ai.js                  ← assistant IA optionnel : clé locale (et clé refusée), lecture d'étiquette, profil attendu
+    engine.js              ← MOTEUR DE PISTES : cépages, régions, appellations classés d'après les notes
+    knowledge.js           ← déductions (appellation, origine) et lecture du texte d'une étiquette
+    ocr.js                 ← lecture de la photo d'étiquette sur l'appareil (Tesseract)
+    reasoning.js           ← raisonnement guidé (notes en mots, climat, âge) bâti sur le moteur
+    profile.js, palate.js, shareCard.js, aiShare.js ← v3 : profil comparé, Mon palais, image de résultat, prêt de l'assistant
   components/
     Layout.jsx             ← Screen, Header, Body, Footer, Card, InfoRow, ConfirmModal, useAsync
     Inputs.jsx             ← Field, TextField, ChipGroup, TagInput, SuggestInput, Slider, RatingStars, Switch
-    Forms.jsx              ← PhotoPicker, BottleForm, ImpressionForm, AppellationInput
+    Forms.jsx              ← PhotoPicker, LabelReader (lecture d'étiquette), BottleForm, ImpressionForm, AppellationInput
+    Hypotheses.jsx         ← écran Hypothèses par niveau : origine et déductions, pistes, petit cours, assemblages
+    Reasoning.jsx          ← cépage pas à pas (Amateur), GrapeChoice, Insight
     LevelPicker.jsx        ← choix du niveau
+    Sensory.jsx, FlavorMap.jsx, FranceMap.jsx, Charts.jsx, RevealSequence.jsx, QrScanner.jsx ← v3 visuelle
   screens/
-    Home · Sleep · Tasting · Reveal · Comparison · RecordEdit · Journal · Entry · Settings
-    HostNew · HostSession · Join   ← dégustation à plusieurs
+    Home · Sleep · Tasting · Reveal · Comparison · Souvenir · RecordEdit · Journal · Entry · Settings
+    HostNew · HostSession · Join · Group · JoinScan   ← dégustation à plusieurs
+    Palate · Grape · Quiz · AssistantJoin            ← Mon palais, fiche cépage, entraînement, prêt de l'assistant
 ```
 
 ## Routes
@@ -65,9 +88,10 @@ src/
 |---|---|---|
 | `/` | Home | — |
 | `/sleep` | Sleep — rituel, crée le brouillon | Aveugle |
-| `/tasting/:id` | Tasting — type + wizard 4 étapes | Aveugle |
-| `/reveal/:id` | Reveal — moment de vérité + formulaire bouteille | Aveugle |
-| `/comparison/:id` | Comparison | Aveugle |
+| `/tasting/:id` | Tasting — type + wizard 3 étapes (Perception, Structure, Hypothèses) | Aveugle |
+| `/reveal/:id` | Reveal — « Tu as aimé ? », moment de vérité + formulaire bouteille (lecture de la photo) | Aveugle |
+| `/comparison/:id` | Comparison — mise en scène, puis hypothèses vs réalité, « Pour comprendre » | Aveugle |
+| `/souvenir/:id` | Souvenir — coup de cœur, impression, ressenti, occasion, accords | Aveugle |
 | `/group` | Group — choix : faire deviner une bouteille ou rejoindre | À plusieurs |
 | `/join` | JoinScan — lecteur de QR code (`components/QrScanner.jsx`, `jsqr` chargé à la demande) ou lien collé | À plusieurs |
 | `/host/new` | HostNew — l'hôte saisit la bouteille | À plusieurs |
@@ -100,19 +124,31 @@ src/
 - Chez l'invité, `Join` copie le jeton dans `record.session` ; `Reveal` appelle `revealInvitation(session, code)` qui renvoie la bouteille, ou `null` si le code est faux (échec d'authentification AES-GCM).
 - `buildMcq()` fabrique les choix multiples : bonne réponse + 3 leurres, mélangés.
 
-Le niveau (`record.level`) est lu par `Tasting.jsx` : `STRUCTURE_FIELDS` marque les champs gardés au niveau Débutant (`beginner: true`), `BeginnerHypotheses` remplace la saisie libre par des choix à cocher.
+Le niveau (`record.level`) est lu par `Tasting.jsx` : `STRUCTURE_FIELDS` marque les champs gardés au niveau Débutant (`beginner: true`) ; l'écran Hypothèses (`components/Hypotheses.jsx`) a une variante par niveau.
 
-## Base de connaissances et pédagogie
+## Base de connaissances et moteur
 
-**Raisonnement embarqué** (`utils/reasoning.js`, `components/Reasoning.jsx`) : `reason(record)` lit les notes du joueur sur trois axes communs (tanins, corps, acidité) plus les familles aromatiques et la maturité du fruit, et renvoie `noted` (ses notes en mots), `climate` (frais / tempéré / chaud, avec les raisons), `candidates` (cépages de la couleur classés par compatibilité, avec `fits` et `gaps`), `styles` et `fitOf(nom)`. Il ne lit jamais `record.reality` ni l'invitation : c'est ce qui garantit qu'il ne révèle rien. Limité aux rouges et aux blancs (`available`), et il lui faut au moins deux signaux (`enough`). `grapeKey()` dans `wineKnowledge.js` donne l'identité d'un cépage quel que soit son nom ("Grenache noir", "Cabernet-Sauvignon") : à utiliser pour toute comparaison de cépages.
+Décisions : [moteur de connaissances](../60_Decisions/2026-12-01-moteur-de-connaissances.md), [base éditable](../60_Decisions/2026-12-01-base-de-connaissances-editable.md), [modèle probabiliste](../60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md). Guide pour écrire le contenu : [`web/knowledge/README.md`](../../web/knowledge/README.md).
 
-`data/wineKnowledge.js` décrit une trentaine de cépages (couleur, tanins, corps, acidité, familles aromatiques, style, cépages qu'on confond avec lui) et les régions et pays (climat, voisins). Trois usages :
+**Règle** : aucun contenu vin dans le code. Tout est dans `web/knowledge/*.yaml` ; `data/knowledgeBase.js` les importe (le plugin Vite les transforme en modules à la construction) et les modules de `data/` en présentent des vues.
 
-- `utils/pedagogy.js` → `buildLesson(record)` : texte sur le cépage et la région, et lignes de rapprochement avec la perception. Calculé à l'affichage, rien n'est stocké.
-- `session.js` → `withDecoys()` prend d'abord les leurres plausibles (`confusables`, `neighbors`).
-- `session.js` → `buildClueData()` / `buildClues()` : l'invitation ne transporte que des codes (`c` climat, `s` style, `i` initiale, `x` positions de deux leurres) ; les phrases sont reconstruites chez l'invité.
+**Le moteur** (`utils/engine.js`) :
 
-Ajouter un cépage : une entrée dans `GRAPES`, avec des familles aromatiques **prises dans `AROMA_FAMILIES_BY_TYPE`** de `wineData.js` (sinon le rapprochement des arômes ne fonctionne pas).
+- `observe(record)` : les notes du dégustateur dans le vocabulaire commun (`data/vocabulary.js`, tiré du formulaire, pour les six types de vin).
+- Chaque piste a une **fréquence** (`COMMONNESS`) et une **signature** : `{ champ: { valeur: fréquence } }`, fréquences en mots (`FREQUENCIES` : toujours 0,95 → jamais 0,02). Score = log(fréquence) + log(part du cépage dans la région choisie) + Σ log(p(observation) / 0,3). Pour un champ à échelle, une valeur voisine de celle décrite compte à moitié ; une valeur non citée vaut `unlisted`.
+- Signatures composées : un cépage a une signature tirée de son profil (notes 1 à 5, robe, arômes) puis corrigée par `signature` ; une appellation sans signature prend celle de ses cépages (pondérés par leur part), puis celle de sa région ; une région sans signature combine celles de ses appellations, puis de ses cépages.
+- `rankGrapes`, `rankRegions`, `rankAppellations` → `[{ name, score, share, fits, gaps }]` ; `blendsWith` (assemblages) ; `appellationInfo`, `soilNamed`, `vintageInfo` (révélation).
+- **Anti-révélation** : le moteur ne lit que les notes et les choix du joueur, jamais `record.reality` ni l'invitation.
+
+**Qui s'en sert** : `components/Hypotheses.jsx` (pistes selon le niveau), `utils/reasoning.js` (`reason(record)` : notes en mots, climat, âge, candidats — bâti sur le moteur, utilisé par le cépage pas à pas et la carte des saveurs), `screens/Comparison.jsx` (appellation, sols, millésime), `utils/session.js` (leurres et indices de la dégustation à plusieurs), `utils/pedagogy.js` (« Pour comprendre »).
+
+**Déductions et étiquette** (`utils/knowledge.js`) : `completeFromAppellation` (région, pays, couleur unique ; jamais les cépages), `withOrigin` (origine → pays et climat déduits, `hypotheses.deduced`), `parseLabelText` (appellation par mention légale, ligne seule ou correspondance approchée qui ne devine pas dans le doute ; millésime, degré, producteur — y compris ceux de `producteurs.yaml` —, type, cépages). `utils/ocr.js` lit la photo (Tesseract, agrandissement et niveaux de gris) ; `LabelReader` (`Forms.jsx`) enchaîne lecture et compréhension à chaque photo ajoutée, ou passe par l'assistant IA si une clé valide existe.
+
+**Vérification** : `npm run check:knowledge` (lancée par `npm run build` et par `.github/workflows/knowledge.yml`) — vocabulaire, références croisées, doublons, rejeu de `cas.yaml` par le moteur ; `--avertissements` (liste de travail), `--couverture` (avancement par région, entrées relues). Les entrées portent `statut: à relire | relu`.
+
+**Rédiger la base** : skill `oenologue` (`.claude/skills/oenologue/SKILL.md`), une région par lot, Bordeaux servant de référence.
+
+`grapeKey()` dans `wineKnowledge.js` donne l'identité d'un cépage quel que soit son nom ("Grenache noir", "Cabernet-Sauvignon") : à utiliser pour toute comparaison de cépages.
 
 ## Expérience visuelle
 
@@ -146,7 +182,8 @@ Les valeurs enregistrées par la saisie sensorielle sont les mêmes libellés qu
 - **Lecture automatique** : `LabelReader` lance `readLabel` dès qu'une photo *nouvelle* est ajoutée (pas pour les photos déjà enregistrées d'une fiche qu'on modifie), une seule fois par photo.
 - **Anti-révélation** : `revealsBottle(text, reality)` dans `session.js` écarte tout indice ou piste qui nommerait la bouteille. À conserver absolument : ces textes voyagent en clair.
 - **Erreurs** : converties en `AiError` avec un message en français (clé refusée, pas de crédit, limite atteinte, pas de connexion, refus du modèle).
-- **Sans clé** : `hasApiKey()` est faux, aucun bouton ni carte IA n'apparaît hors des paramètres.
+- **Sans clé** : `hasApiKey()` est faux, aucun bouton ni carte IA n'apparaît hors des paramètres ; la lecture d'étiquette se fait sur l'appareil.
+- **Clé refusée** (expirée, supprimée, sans crédit) : `askClaude` enregistre son empreinte (`mywine.apiKeyRefused`) ; `canUseAssistant()` devient faux, plus aucun appel automatique jusqu'au changement de clé ; les paramètres le signalent.
 
 Tester sans dépenser : remplacer `window.fetch` pour les URL `api.anthropic.com` par une réponse simulée (voir la section "Vérifié" de [40_QA](../40_QA/README.md)).
 
@@ -174,3 +211,6 @@ Le service worker n'est enregistré qu'en production et exige HTTPS (ou `localho
 | Blob dans IndexedDB peu fiable sur d'anciens Safari | Photos stockées en `ArrayBuffer` |
 | Composant défini dans un composant | Toujours définir au niveau module (sinon perte de focus à chaque frappe) |
 | Évolution du modèle | Fusionner avec les valeurs par défaut à la lecture (`{ ...emptyReality(), ...r.reality }`), ne jamais supposer qu'un champ existe |
+| YAML : un texte qui contient « : » | L'écrire après `>-`, sur la ligne suivante ; sinon le fichier est illisible (la vérification le dit en clair) |
+| Exécuter le code de l'app dans Node (tests, vérification) | `node --import ./scripts/register-loader.mjs …` : gère les `.yaml` et les imports sans extension |
+| Barre d'état iPhone en mode app installée | iOS floute une bande sous l'heure : le haut des écrans utilise `--safe-top` (zone sûre + marge en `display-mode: standalone`) |

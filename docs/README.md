@@ -2,9 +2,55 @@
 
 ## Démarrer ici
 
-Nouveau sur le projet ? Lis d'abord [`00_Project/Overview.md`](00_Project/Overview.md) — vision, 2 modes, architecture, fichiers clés.
+Nouveau sur le projet ? Lis d'abord [`00_Project/Overview.md`](00_Project/Overview.md) — vision, modes, architecture, fichiers clés. Puis la section **Où en est-on** ci-dessous.
 
 > Le projet a pivoté le 2026-11-13 d'une app native (Expo + OCR) vers une **webapp PWA** — voir la [décision](60_Decisions/2026-11-13-pivot-webapp.md). Tout ce qui concernait l'app native et l'OCR a été supprimé de ce dépôt et reste archivé dans le dépôt privé `MyWine-archive`.
+
+---
+
+## Carte du dépôt
+
+```
+MyWine/
+├── CLAUDE.md                ← règles non négociables et état, pour les agents IA (à lire en premier par un agent)
+├── README.md                ← présentation courte, lien vers l'app
+├── .github/workflows/
+│   ├── deploy.yml           ← publie main sur GitHub Pages, et l'aperçu /v3/ figé sur un commit de v3-visuel
+│   └── knowledge.yml        ← vérifie la base de connaissances sur chaque proposition de modification
+├── .claude/skills/oenologue/ ← skill « oenologue » : rédige la base de connaissances, lot par lot
+├── docs/                    ← cette documentation (streams ci-dessous)
+└── web/                     ← l'application (seul code du dépôt)
+    ├── knowledge/           ← BASE DE CONNAISSANCES : tout le contenu vin, en YAML, écrit par des œnologues
+    │   ├── README.md        ← guide de contribution (format, mots permis, ce qui a de l'effet)
+    │   └── A_RELIRE.md      ← journal des doutes à trancher par les œnologues
+    ├── scripts/             ← vérification de la base (check-knowledge.mjs) et chargeur Node
+    ├── public/              ← manifeste PWA, service worker, icônes
+    └── src/                 ← React : screens, components, data, utils, db, styles
+```
+
+Architecture détaillée de `web/src/` → [30_Engineering/README.md](30_Engineering/README.md).
+
+## Branches et publication
+
+| Branche | Rôle | En ligne |
+|---|---|---|
+| `main` | Version publiée (v2.5) | https://rouspauviet.github.io/MyWine/ |
+| `v3-visuel` | **Travail en cours** (v3 : expérience visuelle, niveaux revus, moteur de connaissances, lecture d'étiquette sur l'appareil) | Aperçu https://rouspauviet.github.io/MyWine/v3/, figé sur un commit choisi (voir [50_Release](50_Release/README.md#aperçu-v3)) |
+
+La v3 sera fusionnée dans `main` une fois validée sur iPhone.
+
+## Où en est-on (2026-12-02)
+
+| Chantier | État | Référence |
+|---|---|---|
+| Webapp v2 — Aveugle, Mémoire, journal, photos, sauvegarde, PWA | ✅ En ligne | [Overview](00_Project/Overview.md) |
+| Niveaux + dégustation à plusieurs sans serveur | ✅ À valider en conditions réelles | [Group.md](10_Product_UX/Flows/Group.md) |
+| v3 : expérience visuelle (révélation mise en scène, cartes, Mon palais, saisie sensorielle) | 🚧 `v3-visuel`, en test sur iPhone | [décision](60_Decisions/2026-11-14-experience-visuelle.md) |
+| v3 : dégustation en 3 étapes, « Tu as aimé ? » avant la révélation, page « Ton souvenir » | 🚧 `v3-visuel` | [décision](60_Decisions/2026-12-01-region-d-abord-et-souvenir.md) |
+| v3 : écran Hypothèses qui raisonne (origine → pays et climat déduits, aide selon le niveau) | 🚧 `v3-visuel` | [décision](60_Decisions/2026-12-01-hypotheses-qui-raisonnent.md) |
+| v3 : lecture de la photo d'étiquette sur le téléphone, sans IA | 🚧 À valider sur de vraies bouteilles | [décision](60_Decisions/2026-12-01-lecture-photo-sur-l-appareil.md) |
+| v3 : base de connaissances éditable + moteur de pistes (signatures, fréquences, cas de test) | 🚧 Bordeaux décrit en lot de référence ; 13 régions à rédiger (skill `oenologue`), puis relecture par des œnologues | [décision](60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md), [guide](../web/knowledge/README.md) |
+| Prochaines étapes | Test iPhone de la v3 ; rédaction de la base région par région ; fusion dans `main` | [Roadmap](70_Backlog/Roadmap.md) |
 
 ---
 
@@ -32,6 +78,9 @@ Nouveau sur le projet ? Lis d'abord [`00_Project/Overview.md`](00_Project/Overvi
 | Parcours Mémoire | [`10_Product_UX/Flows/Memory.md`](10_Product_UX/Flows/Memory.md) |
 | Parcours À plusieurs et niveaux de dégustateur | [`10_Product_UX/Flows/Group.md`](10_Product_UX/Flows/Group.md) |
 | Grammaires de dégustation par type de vin | [`10_Product_UX/Tasting_Grammars.md`](10_Product_UX/Tasting_Grammars.md) |
+| **Contenu vin** (cépages, régions, appellations, signatures, cas de test) | [`web/knowledge/`](../web/knowledge/README.md) — jamais dans le code |
+| Vocabulaire du formulaire (ce que l'on peut cocher) | `web/src/data/wineData.js`, repris par `web/src/data/vocabulary.js` |
+| Moteur de pistes et lecture d'étiquette | [`30_Engineering/README.md`](30_Engineering/README.md#base-de-connaissances-et-moteur) |
 | Intentions UX & rituels | [`10_Product_UX/UX_Workbench.md`](10_Product_UX/UX_Workbench.md) |
 | Textes affichés (micro-copy) | Directement dans `web/src/screens/` — ton : tutoiement, phrases courtes, jamais de jugement |
 | Tokens & règles visuelles | [`20_Design_UI/Design_System_v2.md`](20_Design_UI/Design_System_v2.md) → implémentés dans `web/src/styles/tokens.css` |
@@ -56,14 +105,5 @@ En cas de contradiction entre un doc et le code de `web/`, le code fait foi et l
 3. [`10_Product_UX/Tasting_Grammars.md`](10_Product_UX/Tasting_Grammars.md) — pourquoi le formulaire change selon le type de vin
 4. [`20_Design_UI/Design_System_v2.md`](20_Design_UI/Design_System_v2.md)
 5. [`30_Engineering/README.md`](30_Engineering/README.md)
-
----
-
-## État
-
-| Étape | État |
-|---|---|
-| **Webapp v2** — Aveugle + Mémoire, journal, photos, prix, sauvegarde | ✅ |
-| Mise en ligne sur GitHub Pages | ✅ |
-| Niveaux + dégustation à plusieurs (sans serveur) | ✅ Codé, à valider en conditions réelles |
-| Test sur iPhone à plusieurs | ⏳ Prochain chantier |
+6. [`web/knowledge/README.md`](../web/knowledge/README.md) — la base de connaissances et la façon de l'enrichir
+7. [`60_Decisions/README.md`](60_Decisions/README.md) — l'historique des choix, du plus ancien au plus récent

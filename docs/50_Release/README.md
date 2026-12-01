@@ -42,6 +42,14 @@ Le workflow [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml)
 - Le site publié ne contient que le code de l'app. Les fiches et photos restent sur l'appareil de chaque visiteur.
 - **Changer d'adresse = repartir d'un stockage vide.** Le stockage du navigateur est lié à l'adresse du site : avant de changer d'hébergement, exporter le journal, puis l'importer sur la nouvelle adresse.
 
+## Aperçu v3
+
+Pendant le développement de la v3 (branche `v3-visuel`), le même workflow publie un **aperçu** dans le sous-dossier `/v3/` : https://rouspauviet.github.io/MyWine/v3/. Il est **figé sur un commit précis** de la branche (ligne `ref:` de `deploy.yml` sur `main`), pour qu'un push sur la branche ne change pas l'app pendant un test.
+
+Pour rafraîchir l'aperçu : remplacer l'identifiant de commit dans `deploy.yml` sur `main`, puis pousser `main` (cela republie aussi la version principale, inchangée). À retirer quand `v3-visuel` sera fusionnée.
+
+Sur iPhone, après une mise à jour qui touche l'affichage du haut de l'écran : supprimer l'icône de l'écran d'accueil et la réinstaller.
+
 ## Installer sur iPhone
 
 1. Ouvrir l'adresse HTTPS dans **Safari**.

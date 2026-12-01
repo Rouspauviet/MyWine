@@ -117,7 +117,7 @@ La comparaison porte sur des faits (cépage, région, millésime), pas sur la pe
 
 ## 5. Hypothèses à tester
 
-### H1 — Wizard 4 étapes vs 3
+### H1 — Wizard 4 étapes vs 3 *(tranché le 2026-12-01 : 3 étapes, voir [décision](../60_Decisions/2026-12-01-region-d-abord-et-souvenir.md))*
 Fusionner Perception et Structure réduirait la friction.
 - Contre : la distinction est œnologique, elle sert l'apprentissage
 - À observer : où les gens décrochent pendant une vraie dégustation

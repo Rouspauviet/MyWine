@@ -4,7 +4,9 @@ Webapp (PWA) de dégustation de vin — un journal par appareil, données 100% l
 
 Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté à son niveau, **faire deviner une bouteille à ses invités**, et **garder un souvenir des bouteilles bues** (étiquette, prix, impression).
 
-→ **Lire en premier** : [docs/README.md](docs/README.md) — index complet, sources de vérité, ordre de lecture
+→ **Lire en premier** : [docs/README.md](docs/README.md) — carte du dépôt, branches, où en est-on, sources de vérité, ordre de lecture
+
+**Branches** : `main` = version en ligne ; `v3-visuel` = travail en cours (aperçu `/v3/` figé sur un commit). Travailler sur la branche indiquée par la session, sinon sur `v3-visuel`.
 
 | Doc essentiel | Lien |
 |---|---|
@@ -46,18 +48,19 @@ Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté �
 ```bash
 cd web
 npm install
-npm run dev      # http://localhost:5173 (accessible aussi depuis le téléphone sur le même Wi-Fi)
-npm run build    # génère web/dist
+npm run dev              # http://localhost:5173 (accessible aussi depuis le téléphone sur le même Wi-Fi)
+npm run build            # vérifie la base de connaissances puis génère web/dist
+npm run check:knowledge  # vérifie la base, rejoue les cas de test (-- --avertissements, -- --couverture)
 ```
 
-## État actuel (2026-11-14)
+## État actuel (2026-12-02)
 
 | Étape | État |
 |---|---|
 | App native Expo + OCR (phases 4 → 5.x) | 🗄️ Abandonnée et supprimée — décision [`2026-11-13`](docs/60_Decisions/2026-11-13-pivot-webapp.md) |
 | Webapp v2 — parcours Aveugle + Mémoire, journal, photos, prix, sauvegarde | ✅ En ligne : https://rouspauviet.github.io/MyWine/ |
 | Niveaux (Débutant / Amateur / Confirmé / Expert) + dégustation à plusieurs sans serveur | ✅ À valider en conditions réelles |
-| Guidage par niveau — décision [`2026-11-14`](docs/60_Decisions/2026-11-14-guidage-par-niveau.md) | 🚧 Étape 1 faite (raisonnement embarqué, écran Hypothèses) ; restent les relances de l'assistant par écran, le dossier enrichi au scan, la Comparaison par niveau |
+| Guidage par niveau — décisions [`2026-11-14`](docs/60_Decisions/2026-11-14-guidage-par-niveau.md), [`2026-12-01`](docs/60_Decisions/2026-12-01-hypotheses-qui-raisonnent.md) | 🚧 Sur `v3-visuel` : région d'abord, écran Hypothèses qui raisonne, pistes du moteur par niveau ; reste la Comparaison par niveau |
 | Fiche "Pour comprendre", leurres plausibles, indices, mot de l'hôte | ✅ |
 | Partage de l'assistant avec un ami (lien chiffré + code de 8 lettres) | ✅ À valider entre deux iPhone |
 | Assistant IA optionnel (lecture d'étiquette, profil attendu) | ✅ Testé contre la vraie API sur une étiquette simple ; étiquettes difficiles à valider |

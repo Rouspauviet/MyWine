@@ -1,6 +1,6 @@
 # Roadmap — MyWine
 
-*Mise à jour : 2026-11-13*
+*Mise à jour : 2026-12-02*
 
 ## Historique
 
@@ -41,6 +41,24 @@
 - Carte des saveurs, fiche cépage, base de cépages sur cinq crans, arômes précis, repère du Débutant, entraînement
 - À valider sur iPhone avant fusion dans `main` ; la 2.5 reste en ligne d'ici là
 
+## v3 — dégustation repensée et moteur de connaissances — sur `v3-visuel` 🚧
+
+- Dégustation en 3 étapes ; « Tu as aimé ? » avant la révélation ; page « Ton souvenir » avec le Ressenti
+- Niveaux revus : la région d'abord, petit cours du Débutant, cépage pas à pas de l'Amateur, piste sur demande du Confirmé
+- Écran Hypothèses qui raisonne : une question d'origine, pays et climat déduits
+- Base de connaissances éditable par des œnologues (`web/knowledge/`), signatures et fréquences, moteur de pistes, cas de test, couverture, statut de relecture
+- Lecture de la photo d'étiquette sur le téléphone, sans IA ; clé d'API refusée gérée
+- Skill `oenologue` pour rédiger la base région par région
+
+| Priorité | Tâche |
+|---|---|
+| P0 | Tester la v3 sur iPhone (`/v3/`) : haut d'écran, lecture de vraies étiquettes, Hypothèses à chaque niveau |
+| P0 | Rédiger la base région par région (skill `oenologue`), en commençant par la Loire ; relecture par les œnologues |
+| P1 | Ajuster les seuils du moteur (valeurs des fréquences, « piste forte ») sur des dégustations réelles |
+| P1 | Fusionner `v3-visuel` dans `main`, retirer l'aperçu `/v3/` |
+| P2 | Aperçu de l'app par proposition de modification de la base, pour les œnologues |
+| P2 | Écran caché « Base de connaissances » pour relire le contenu tel qu'il est affiché |
+
 ## Prochain chantier — validation en conditions réelles ⏳
 
 | Priorité | Tâche |
@@ -66,7 +84,7 @@
 | P2 | Session multi-bouteilles | Plusieurs vins à l'aveugle dans une même soirée, révélation groupée |
 | P2 | Export lisible | CSV ou PDF d'une fiche |
 | P2 | Synchronisation entre appareils | Nécessite une nouvelle décision (remet en cause "données locales") |
-| P1 | Étendre la base de connaissances | Cépages et régions hors de France, vins doux et mutés |
+| P1 | Étendre la base de connaissances | Régions françaises d'abord (skill `oenologue`), puis hors de France, vins doux et mutés |
 | P2 | Commentaire personnalisé par invité | Demande une clé chez chaque invité ou un serveur relais |
 | P1 | Session en direct | Salle d'attente, révélation simultanée, vue de groupe (consensus de la table). Demande un serveur |
 | P2 | Transmettre la photo de l'hôte aux invités | Impossible dans un lien ; viendrait avec le serveur |

@@ -25,7 +25,7 @@ Deux magasins :
   session: null | { … },           // dégustation à plusieurs, voir plus bas
 
   // ── Mode Aveugle uniquement (valeurs par défaut inertes en mode Mémoire) ──
-  step: 0..4,                      // 0 = choix du type
+  step: 0..3,                      // 0 = choix du type ; un ancien brouillon à 4 reprend à 3
   wineType: 'rouge' | 'blanc' | 'rose' | 'petillant' | 'orange' | 'clairet' | 'autre' | null,  // hypothèse
   perception: { robe: [], aromaIntensity: 1..5, aromaFamilies: [], notes: '' },   // robe et arômes stockés en libellés
   structure: { v: 2, wineType, data: { … } } | {},                                 // clés selon le type, voir wineData.js
@@ -34,6 +34,8 @@ Deux magasins :
     appellation: '', vintage: '', producer: '', climate: null, soil: null,
     styleGuess: null,              // style supposé (clé de STYLE_LABELS) — raisonnement guidé du Débutant ; absent des anciennes fiches
     vintageRange: null | { label, min, max },   // millésime donné en tranche (Débutant) ; exclusif avec vintage
+    deduced: [],                   // v3 : champs déduits par l'app de l'origine choisie ('country', 'climate')
+    pistesAsked: false,            // v3 : le Confirmé a demandé une piste au moteur (compté dans l'aide)
   },
   comparison: {
     matches: { type, grapes, country, region, appellation, vintage, producer },   // 'exact' | 'close' | 'miss', clé absente si non comparable
@@ -41,10 +43,13 @@ Deux magasins :
   },
   // perception.aromaNotes: []      arômes précis (Confirmé, Expert) ; absent des anciennes fiches
   cluesUsed: 0,                    // indices demandés pendant une dégustation à plusieurs
-  reasoningUsed: false,            // "Aide-moi à raisonner" ouverte (Amateur) ; absent des anciennes fiches
+  reasoningUsed: false,            // ancien bouton « Aide-moi à raisonner » (Amateur, v2) ; seulement lu sur les anciennes fiches
 
   // ── Commun aux deux modes ──
-  style: { category: null, overallImpression: '', rating: 1..5 | null, favorite: false, pairings: [], context: '' },
+  style: { category: null, feel: [], overallImpression: '', rating: 1..5 | null, favorite: false, pairings: [], context: '' },
+  //   v3 : rating demandé avant la révélation (« Tu as aimé ? ») ; le reste sur la page « Ton souvenir »
+  //   feel : Ressenti (léger, frais, gourmand, puissant, élégant, complexe, rustique, surprenant)
+  //   category : ancien « Style » (v2), plus saisi, seulement affiché
   reality: {
     type: null, cuvee: '', producer: '', vignerons: '', vintage: '',
     grapes: [], appellation: '', region: '', country: '', abv: '',
@@ -56,7 +61,8 @@ Deux magasins :
 
 Notes :
 
-- `style.overallImpression` = "Impression globale" (Aveugle) / "Commentaire" (Mémoire). `style.context` = "Occasion". `style.category` n'est saisi que dans le wizard.
+- `style.overallImpression` = « Ton impression, en une phrase ». `style.context` = « Occasion ». `style.category` n'est plus saisi (v3) ; il reste affiché sur les anciennes fiches.
+- Aucune donnée de la base de connaissances n'est stockée sur une fiche : tout est recalculé à l'affichage.
 - `wineType` (hypothèse) et `reality.type` (vérité) sont deux champs distincts ; leur comparaison donne `matches.type`.
 - `price` et `abv` sont des chaînes saisies librement (virgule acceptée) ; `formatPrice()` gère l'affichage.
 - Une fiche à l'aveugle "bouteille inconnue" a une `reality` vide et `comparison.matches` vide.
