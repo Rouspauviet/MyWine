@@ -36,7 +36,7 @@ L'app part de ce que le joueur a noté aux étapes Perception et Structure, jama
 2. *Quel style de vin ?* — léger et fruité, rond et souple, structuré, puissant et épicé (ou vif, ample, très parfumé pour un blanc).
 3. *Quel cépage ?* — chaque proposition indique son style et **en quoi elle colle ou non avec ses notes** ("Colle avec tes notes : tanins, fruits rouges", "S'en écarte : corps").
 
-- À plusieurs : 4 propositions préparées par l'app de l'hôte — la bonne réponse + 3 leurres **plausibles** (cépages qu'on confond réellement), complétés au hasard si besoin. Pour un assemblage, la bonne réponse est le cépage dominant, et aucun autre cépage de la bouteille ne figure parmi les leurres.
+- À plusieurs : 4 propositions préparées par l'app de l'hôte — le cépage dominant + 3 leurres **plausibles** (cépages qu'on confond réellement). **Plusieurs cépages peuvent toujours être choisis** (assemblages) : après un premier choix, une seconde série apparaît — les autres cépages de la bouteille (2 au plus), 2 des 3 leurres de la première série, et de nouveaux leurres. Aucun autre cépage de la bouteille ne figure parmi les leurres.
 - En solo (pas de vérité connue) : les 4 cépages les plus compatibles avec ses notes, puis "Voir d'autres cépages".
 - Rosé, pétillant, orange : pas de marches (la base de cépages ne décrit pas ces vins), le cépage reste un choix à cocher.
 - L'origine : région si le vin est français, sinon pays ; à plusieurs, la bonne réponse + 3 voisins.

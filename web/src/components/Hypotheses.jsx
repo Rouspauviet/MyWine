@@ -213,7 +213,11 @@ function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange, re
   const choices = originChoices(mcq, wineType)
   const lesson = value.region ? typicalGrapes(value.region, wineType) : null
   const sessionGrapes = mcq?.grape ? mcq.grape.filter(g => !removedGrapes.includes(g)) : null
-  const grapeOptions = sessionGrapes ?? lesson?.grapes ?? commonGrapesFor(wineType)
+  // À plusieurs : la première série de l'hôte, puis la seconde après un premier choix (assemblage)
+  const sessionMore = mcq?.grape2 ? mcq.grape2.filter(g => !removedGrapes.includes(g)) : null
+  const grapeOptions = sessionGrapes
+    ? [...new Set([...sessionGrapes, ...((value.grapes ?? []).length && sessionMore ? sessionMore : [])])]
+    : lesson?.grapes ?? commonGrapesFor(wineType)
   // Avec assez de notes, chaque cépage dit en quoi il colle (ou non) avec ce que le joueur a noté,
   // et les plus proches de ses notes passent devant
   const withNotes = reasoning.available && reasoning.enough
@@ -221,7 +225,7 @@ function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange, re
     ? [...grapeOptions].sort((x, y) => (reasoning.fitOf(y)?.score ?? -1) - (reasoning.fitOf(x)?.score ?? -1))
     : grapeOptions
   const chosen = value.grapes ?? []
-  const multi = !sessionGrapes   // en solo, plusieurs cépages (assemblage) ; à plusieurs, une seule proposition est la bonne
+  const multi = true   // toujours plusieurs cépages possibles (assemblages), à tous les niveaux
 
   return (
     <>
@@ -242,7 +246,7 @@ function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange, re
 
       <Field label={multi ? 'Bonus : et les cépages ?' : 'Bonus : et le cépage ?'} optional hintOpen
         hint={sessionGrapes
-          ? 'Le cépage est la variété de raisin. Une seule proposition est la bonne. Si tu ne sais pas, laisse vide : ce n\'est pas grave.'
+          ? 'Le cépage est la variété de raisin. Commence par le cépage principal ; si tu penses à un assemblage, d\'autres propositions apparaissent. Si tu ne sais pas, laisse vide.'
           : lesson
             ? `Le cépage est la variété de raisin. Voici ceux qu'on trouve le plus en ${lesson.region} ; tu peux en choisir plusieurs, beaucoup de vins sont des assemblages. Si tu ne sais pas, laisse vide.`
             : 'Le cépage est la variété de raisin. Choisis d\'abord d\'où vient le vin : on te dira lesquels y poussent.'}>
@@ -304,14 +308,15 @@ function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange, rec
       )}
 
       {reasoning.available ? (
-        <GuidedGrape reasoning={reasoning} grapeOptions={sessionGrapes} fallbackGrapes={commonGrapesFor(wineType)}
+        <GuidedGrape reasoning={reasoning} grapeOptions={sessionGrapes} moreOptions={mcq?.grape2 ? mcq.grape2.filter(g => !removedGrapes.includes(g)) : null} fallbackGrapes={commonGrapesFor(wineType)}
           value={value} onChange={onChange} knownClimate={knownClimate} typical={sessionGrapes ? null : typical} />
       ) : (
         <Field label="Quel cépage ?" optional hint="Le cépage est la variété de raisin. C'est lui qui donne l'essentiel du goût." hintOpen>
-          {sessionGrapes && <p className="banner">Une seule proposition est la bonne. Fie-toi à ce que tu as senti.</p>}
-          <ChipGroup options={asOptions(sessionGrapes ?? [...new Set([...(typical?.grapes ?? []), ...commonGrapesFor(wineType)])])}
-            multi={!sessionGrapes} value={sessionGrapes ? (value.grapes?.[0] ?? null) : (value.grapes ?? [])}
-            onChange={v => set({ grapes: sessionGrapes ? (v ? [v] : []) : v })} />
+          {sessionGrapes && <p className="banner">Commence par le cépage principal ; si tu penses à un assemblage, d'autres propositions apparaissent.</p>}
+          <ChipGroup options={asOptions(sessionGrapes
+            ? [...new Set([...sessionGrapes, ...((value.grapes ?? []).length && mcq?.grape2 ? mcq.grape2.filter(g => !removedGrapes.includes(g)) : [])])]
+            : [...new Set([...(typical?.grapes ?? []), ...commonGrapesFor(wineType)])])}
+            multi value={value.grapes ?? []} onChange={v => set({ grapes: v })} />
         </Field>
       )}
 

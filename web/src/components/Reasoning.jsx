@@ -40,7 +40,8 @@ export function GrapeChoice({ name, fit, typicalOf, selected, onPick, multi = fa
 // `grapeOptions` : propositions de l'invitation (à plusieurs), sinon null (solo)
 // `knownClimate` : { value, from } quand l'origine choisie donne le climat — la 1ʳᵉ marche saute
 // `typical` : { place, grapes } — cépages typiques de l'origine choisie, remontés en tête en solo
-export function GuidedGrape({ reasoning, grapeOptions, fallbackGrapes, value, onChange, knownClimate = null, typical = null }) {
+// `moreOptions` : à plusieurs, la seconde série de l'hôte, montrée après un premier choix (assemblage)
+export function GuidedGrape({ reasoning, grapeOptions, moreOptions = null, fallbackGrapes, value, onChange, knownClimate = null, typical = null }) {
   const set = (patch) => onChange(prev => ({ ...prev, ...patch }))
   const [showAll, setShowAll] = useState(false)
   const { noted, climate, styles, candidates, color } = reasoning
@@ -53,7 +54,7 @@ export function GuidedGrape({ reasoning, grapeOptions, fallbackGrapes, value, on
   const isTypical = (name) => !!typical?.grapes.some(g => g.toLowerCase() === name.toLowerCase())
   // Classement du moteur de pistes : notes, fréquence du cépage, et sa part dans la région choisie
   const suggested = candidates.slice(0, SOLO_CHOICES + (typical ? 1 : 0)).map(c => c.grape.name)
-  const names = !solo ? grapeOptions
+  const names = !solo ? [...new Set([...grapeOptions, ...(chosen.length && moreOptions ? moreOptions : [])])]
     : showAll || !suggested.length ? [...new Set([...suggested, ...fallbackGrapes])]
     : [...new Set([...suggested, ...chosen])]
 
@@ -93,18 +94,20 @@ export function GuidedGrape({ reasoning, grapeOptions, fallbackGrapes, value, on
             <FlavorMap color={color} you={reasoning.point} near={names} />
           </>
         )}
-        {solo && <p className="muted left">Plusieurs choix possibles : beaucoup de vins sont des assemblages.</p>}
-        <div className="level-list" role={solo ? 'group' : 'radiogroup'} aria-label="Cépage">
+        <p className="muted left">{solo || !moreOptions
+          ? 'Plusieurs choix possibles : beaucoup de vins sont des assemblages.'
+          : 'Commence par le cépage principal ; si tu penses à un assemblage, d\'autres propositions apparaissent.'}</p>
+        <div className="level-list" role="group" aria-label="Cépage">
           {names.map(name => (
             <GrapeChoice
               key={name}
-              multi={solo}
+              multi
               name={name}
               fit={reasoning.fitOf(name)}
               typicalOf={solo && isTypical(name) ? typical.place : null}
               selected={chosen.includes(name)}
-              // En solo, plusieurs cépages (assemblage) ; à plusieurs, une seule proposition est la bonne
-              onPick={() => set({ grapes: toggleGrape(chosen, name, solo) })}
+              // Toujours plusieurs cépages possibles : beaucoup de vins sont des assemblages
+              onPick={() => set({ grapes: toggleGrape(chosen, name, true) })}
             />
           ))}
         </div>
