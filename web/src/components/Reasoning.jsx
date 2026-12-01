@@ -12,12 +12,12 @@ import FlavorMap from './FlavorMap'
 
 const SOLO_CHOICES = 4 // en solo, nombre de cépages proposés d'abord (les plus compatibles avec les notes)
 
-function Insight({ children }) {
+export function Insight({ children }) {
   return <p className="insight"><Lightbulb size={16} /><span>{children}</span></p>
 }
 
 // Une proposition de cépage : son style, et en quoi elle colle ou non avec les notes du joueur
-function GrapeChoice({ name, fit, typicalOf, selected, onPick }) {
+export function GrapeChoice({ name, fit, typicalOf, selected, onPick }) {
   const grape = findGrape(name)
   return (
     <button type="button" role="radio" aria-checked={selected} className={`level-card ${selected ? 'active' : ''}`} onClick={onPick}>
@@ -42,14 +42,16 @@ export function GuidedGrape({ reasoning, grapeOptions, fallbackGrapes, value, on
 
   // À plusieurs : les propositions de l'hôte. En solo : les cépages les plus compatibles, puis tous.
   const solo = !grapeOptions
-  const isTypical = (name) => typical?.grapes.some(g => g.toLowerCase() === name.toLowerCase())
-  const fromNotes = candidates.slice(0, SOLO_CHOICES).map(c => c.grape.name)
-  // Les cépages typiques de l'origine d'abord (ceux qui collent aux notes en premier), puis les autres
-  const suggested = [...new Set([
-    ...candidates.map(c => c.grape.name).filter(isTypical),
-    ...(typical?.grapes ?? []),
-    ...fromNotes,
-  ])].slice(0, Math.max(SOLO_CHOICES, typical?.grapes.length ?? 0))
+  const isTypical = (name) => !!typical?.grapes.some(g => g.toLowerCase() === name.toLowerCase())
+  // Classement : ce que disent les notes (robe, tanins, corps, acidité, arômes), plus un bonus pour
+  // les cépages typiques de l'origine choisie. Les deux comptent : l'origine ne masque pas les notes.
+  const TYPICAL_BONUS = 0.3
+  const ranked = candidates.map(c => ({ name: c.grape.name, score: c.score + (isTypical(c.grape.name) ? TYPICAL_BONUS : 0) }))
+  for (const g of typical?.grapes ?? []) {
+    if (!ranked.some(r => r.name.toLowerCase() === g.toLowerCase())) ranked.push({ name: g, score: TYPICAL_BONUS })
+  }
+  ranked.sort((x, y) => y.score - x.score)
+  const suggested = ranked.slice(0, SOLO_CHOICES + (typical ? 1 : 0)).map(r => r.name)
   const names = !solo ? grapeOptions
     : showAll || !suggested.length ? [...new Set([...suggested, ...fallbackGrapes])]
     : [...new Set([...suggested, ...(picked ? [picked] : [])])]
@@ -81,7 +83,7 @@ export function GuidedGrape({ reasoning, grapeOptions, fallbackGrapes, value, on
       <Field label={`${knownClimate ? 2 : 3} · Quel cépage ?`} optional hintOpen
         hint={solo
           ? typical
-            ? `Le cépage est la variété de raisin. D'abord ceux qu'on trouve en ${typical.place}, puis ceux qui collent avec tes notes.`
+            ? `Le cépage est la variété de raisin. Classés d'après tes notes (robe, bouche, arômes) et ce qu'on trouve en ${typical.place}.`
             : 'Le cépage est la variété de raisin. Voici ceux qui collent le mieux avec ce que tu as noté.'
           : 'Le cépage est la variété de raisin. Une seule proposition est la bonne : regarde laquelle colle le mieux avec ce que tu as noté.'}>
         {reasoning.point && (

@@ -10,7 +10,7 @@ import { useState } from 'react'
 import { ChevronDown, ChevronUp, GraduationCap, Check, MapPin } from 'lucide-react'
 import { Field, TextField, ChipGroup, TagInput, SuggestInput, Slider } from './Inputs'
 import { AppellationInput } from './Forms'
-import { GuidedGrape } from './Reasoning'
+import { GuidedGrape, GrapeChoice, Insight } from './Reasoning'
 import { CLIMATE_OPTIONS, SOIL_OPTIONS, COUNTRIES } from '../data/wineData'
 import { GRAPE_VARIETIES_SORTED } from '../data/grapeVarieties'
 import { commonGrapesFor } from '../data/levels'
@@ -134,10 +134,12 @@ function OriginChips({ choices, value, onChange, label = 'De quelle région vien
 
 // ─── Âge et confiance ─────────────────────────────────────────────────────────
 
-function AgeRange({ value, onChange }) {
+// `age` : ce que la robe et les arômes notés disent de l'âge (Débutant, Amateur), ou null
+function AgeRange({ value, onChange, age = null }) {
   const ranges = vintageRanges()
   return (
     <Field label="Quel âge ?" optional hint="Un vin jeune a des arômes de fruit frais. Avec l'âge viennent le sous-bois, le cuir, les fruits secs.">
+      {age && <Insight>Tu as noté {listInWords(age.reasons)} : ça fait penser à un vin {age.value === 'jeune' ? 'plutôt jeune' : 'qui a déjà vieilli'}.</Insight>}
       <ChipGroup
         options={ranges.map(r => ({ value: r.label, label: r.label }))}
         value={value.vintageRange?.label ?? null}
@@ -172,12 +174,19 @@ function Bonus({ label, open: initiallyOpen, children }) {
 // L'origine d'abord ; une fois la région choisie, un petit cours dit quels cépages on y trouve,
 // et le cépage devient un bonus à choisir parmi eux.
 
-function Beginner({ wineType, mcq, removedGrapes, value, onChange }) {
+function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange }) {
   const set = (patch) => onChange(prev => ({ ...prev, ...patch }))
   const choices = originChoices(mcq, wineType)
   const lesson = value.region ? typicalGrapes(value.region, wineType) : null
   const sessionGrapes = mcq?.grape ? mcq.grape.filter(g => !removedGrapes.includes(g)) : null
   const grapeOptions = sessionGrapes ?? lesson?.grapes ?? commonGrapesFor(wineType)
+  // Avec assez de notes, chaque cépage dit en quoi il colle (ou non) avec ce que le joueur a noté,
+  // et les plus proches de ses notes passent devant
+  const withNotes = reasoning.available && reasoning.enough
+  const ordered = withNotes
+    ? [...grapeOptions].sort((x, y) => (reasoning.fitOf(y)?.score ?? -1) - (reasoning.fitOf(x)?.score ?? -1))
+    : grapeOptions
+  const picked = value.grapes?.[0] ?? null
 
   return (
     <>
@@ -198,10 +207,19 @@ function Beginner({ wineType, mcq, removedGrapes, value, onChange }) {
           : lesson
             ? `Le cépage est la variété de raisin. Voici ceux qu'on trouve le plus en ${lesson.region}. Si tu ne sais pas, laisse vide.`
             : 'Le cépage est la variété de raisin. Choisis d\'abord d\'où vient le vin : on te dira lesquels y poussent.'}>
-        <ChipGroup options={asOptions(grapeOptions)} value={value.grapes?.[0] ?? null} onChange={v => set({ grapes: v ? [v] : [] })} />
+        {withNotes ? (
+          <div className="level-list" role="radiogroup" aria-label="Cépage">
+            {ordered.map(name => (
+              <GrapeChoice key={name} name={name} fit={reasoning.fitOf(name)} selected={picked === name}
+                onPick={() => set({ grapes: picked === name ? [] : [name] })} />
+            ))}
+          </div>
+        ) : (
+          <ChipGroup options={asOptions(ordered)} value={picked} onChange={v => set({ grapes: v ? [v] : [] })} />
+        )}
       </Field>
 
-      <AgeRange value={value} onChange={onChange} />
+      <AgeRange value={value} onChange={onChange} age={reasoning.age ?? null} />
       <Confidence value={value} onChange={onChange} beginner />
     </>
   )
@@ -247,7 +265,7 @@ function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange }) {
         </Field>
       )}
 
-      <AgeRange value={value} onChange={onChange} />
+      <AgeRange value={value} onChange={onChange} age={reasoning.age ?? null} />
       <Confidence value={value} onChange={onChange} />
 
       {appellations.length > 0 && (
