@@ -193,6 +193,7 @@ export default function Tasting() {
             mcq={mcq}
             removedGrapes={removedGrapes}
             reasoning={reason(rec)}
+            record={rec}
             value={rec.hypotheses}
             onChange={section('hypotheses')}
           />

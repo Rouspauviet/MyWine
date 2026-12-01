@@ -10,6 +10,7 @@ import { REGION_GRAPES } from '../data/regionGrapes'
 import { GRAPES, REGIONS as KNOWN_REGIONS, COUNTRIES as KNOWN_COUNTRIES } from '../data/wineKnowledge'
 import { COUNTRIES as COUNTRY_LIST } from '../data/wineData'
 import { GRAPE_ABROAD } from '../data/grapeOrigins'
+import { KB } from '../data/knowledgeBase'
 import { normalize } from './text'
 
 // Forme de comparaison : sans accents ni casse, tirets et apostrophes changés en espaces
@@ -217,6 +218,16 @@ function detectAbv(text) {
 
 const PRODUCER_WORDS = /^(ch[aâ]teau|domaine|dom\.|clos|maison|mas|cave|caves|cellier|vignobles|famille|bodega|weingut|tenuta|cantina|quinta)\b/i
 
+// Producteurs connus de la base (producteurs.yaml) : reconnus même sans « Château » ou « Domaine »
+const KNOWN_PRODUCERS = KB.producteurs
+  // « Château Pontet-Canet » se reconnaît aussi à « Pontet-Canet » seul
+  .flatMap(p => [p.nom, ...(p.alias ?? [])].flatMap(name => [name, name.replace(PRODUCER_WORDS, '').trim()]).map(name => ({ key: flat(name), p })))
+  .filter(x => x.key.length >= 4)
+  .sort((x, y) => y.key.length - x.key.length)
+function knownProducer(all) {
+  return KNOWN_PRODUCERS.find(({ key }) => contains(all, key))?.p ?? null
+}
+
 function detectProducer(lines) {
   // « Mis en bouteille au château / par X » donne souvent le nom exact
   for (const line of lines) {
@@ -300,8 +311,11 @@ export function parseLabelText(text) {
   if (vintage) found.vintage = vintage
   const abv = detectAbv(lines.join(' '))
   if (abv) found.abv = abv
-  const producer = detectProducer(lines)
+  const known = knownProducer(all)
+  const producer = known?.nom ?? detectProducer(lines)
   if (producer) found.producer = producer
+  // Un producteur connu qui ne fait qu'une appellation la donne, si l'étiquette ne l'a pas laissé lire
+  if (!found.appellation && known?.appellations?.length === 1) found.appellation = known.appellations[0]
   const type = detectType(all)
   if (type) found.type = type
   const grapes = detectGrapes(all)

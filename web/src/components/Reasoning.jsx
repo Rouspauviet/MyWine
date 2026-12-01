@@ -43,15 +43,8 @@ export function GuidedGrape({ reasoning, grapeOptions, fallbackGrapes, value, on
   // À plusieurs : les propositions de l'hôte. En solo : les cépages les plus compatibles, puis tous.
   const solo = !grapeOptions
   const isTypical = (name) => !!typical?.grapes.some(g => g.toLowerCase() === name.toLowerCase())
-  // Classement : ce que disent les notes (robe, tanins, corps, acidité, arômes), plus un bonus pour
-  // les cépages typiques de l'origine choisie. Les deux comptent : l'origine ne masque pas les notes.
-  const TYPICAL_BONUS = 0.3
-  const ranked = candidates.map(c => ({ name: c.grape.name, score: c.score + (isTypical(c.grape.name) ? TYPICAL_BONUS : 0) }))
-  for (const g of typical?.grapes ?? []) {
-    if (!ranked.some(r => r.name.toLowerCase() === g.toLowerCase())) ranked.push({ name: g, score: TYPICAL_BONUS })
-  }
-  ranked.sort((x, y) => y.score - x.score)
-  const suggested = ranked.slice(0, SOLO_CHOICES + (typical ? 1 : 0)).map(r => r.name)
+  // Classement du moteur de pistes : notes, fréquence du cépage, et sa part dans la région choisie
+  const suggested = candidates.slice(0, SOLO_CHOICES + (typical ? 1 : 0)).map(c => c.grape.name)
   const names = !solo ? grapeOptions
     : showAll || !suggested.length ? [...new Set([...suggested, ...fallbackGrapes])]
     : [...new Set([...suggested, ...(picked ? [picked] : [])])]

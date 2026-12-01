@@ -7,11 +7,13 @@
 //   Expert   : tout ouvert, du plus large au plus précis
 // Anti-révélation : tout part des choix du joueur (et, à plusieurs, des propositions de l'hôte).
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, GraduationCap, Check, MapPin } from 'lucide-react'
+import { ChevronDown, ChevronUp, GraduationCap, Check, MapPin, Compass, Link2 } from 'lucide-react'
 import { Field, TextField, ChipGroup, TagInput, SuggestInput, Slider } from './Inputs'
 import { AppellationInput } from './Forms'
 import { GuidedGrape, GrapeChoice, Insight } from './Reasoning'
-import { CLIMATE_OPTIONS, SOIL_OPTIONS, COUNTRIES } from '../data/wineData'
+import { CLIMATE_OPTIONS, COUNTRIES } from '../data/wineData'
+import { KB } from '../data/knowledgeBase'
+import { rankRegions, rankAppellations, rankGrapes, blendsWith, evidenceOf } from '../utils/engine'
 import { GRAPE_VARIETIES_SORTED } from '../data/grapeVarieties'
 import { commonGrapesFor } from '../data/levels'
 import { typicalGrapes, regionsFor } from '../data/regionGrapes'
@@ -25,8 +27,13 @@ const ABROAD = COUNTRIES.filter(c => c !== 'France' && c !== 'Autre')
 
 const PLACE_HINT = 'Pense au climat : un vin léger et vif vient souvent du nord (Loire, Bourgogne, Alsace), un vin chaleureux et ample du sud (Rhône, Languedoc, Provence).'
 
-export default function StepHypotheses({ wineType, level, mcq, removedGrapes = [], reasoning, value, onChange }) {
-  const props = { wineType, mcq, removedGrapes, reasoning, value, onChange }
+// Les sols proposés viennent de la base (sols.yaml), plus « Je ne sais pas »
+const SOIL_OPTIONS = [...KB.sols.map(x => ({ value: x.cle, label: x.nom })), { value: 'nsp', label: 'Je ne sais pas' }]
+
+export default function StepHypotheses({ wineType, level, mcq, removedGrapes = [], reasoning, record, value, onChange }) {
+  // Le moteur lit la fiche en cours avec les hypothèses à jour (région, cépage déjà choisis)
+  const rec = { ...(record ?? {}), wineType, hypotheses: value }
+  const props = { wineType, mcq, removedGrapes, reasoning, value, onChange, rec }
   if (level === 'debutant') return <Beginner {...props} />
   if (level === 'amateur') return <Amateur {...props} />
   return <Advanced {...props} expert={level === 'expert'} />
@@ -132,6 +139,36 @@ function OriginChips({ choices, value, onChange, label = 'De quelle région vien
   )
 }
 
+// ─── Pistes du moteur ─────────────────────────────────────────────────────────
+// Une piste : son nom, sa force relative, et ce qui colle dans les notes (« tanins soyeux : souvent »).
+// Toucher une piste la choisit. Ce sont des tendances, jamais une réponse.
+
+const strength = (share) => (share >= 0.35 ? 'piste forte' : share >= 0.15 ? 'piste possible' : 'piste')
+
+function Pistes({ title, items, onPick, picked }) {
+  if (!items.length) return null
+  return (
+    <div className="pistes">
+      <p className="pistes-title"><Compass size={14} /> {title}</p>
+      {items.map(item => (
+        <button type="button" key={item.name} className={`piste ${picked === item.name ? 'active' : ''}`} onClick={() => onPick?.(item.name)}>
+          <span className="piste-name">{item.name} <small>· {strength(item.share)}</small></span>
+          {item.fits.length > 0 && <span className="piste-why">{item.fits.slice(0, 3).map(f => `${f.text} (${f.word})`).join(', ')}</span>}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+// « Souvent assemblé avec… » une fois un cépage choisi
+function Blends({ grape, color }) {
+  const blends = grape ? blendsWith(grape, color) : []
+  if (!blends.length) return null
+  return (
+    <p className="insight-line"><Link2 size={14} /> {grape} est souvent assemblé avec {listInWords(blends[0].others)} ({blends[0].nom.toLowerCase()}).</p>
+  )
+}
+
 // ─── Âge et confiance ─────────────────────────────────────────────────────────
 
 // `age` : ce que la robe et les arômes notés disent de l'âge (Débutant, Amateur), ou null
@@ -174,7 +211,7 @@ function Bonus({ label, open: initiallyOpen, children }) {
 // L'origine d'abord ; une fois la région choisie, un petit cours dit quels cépages on y trouve,
 // et le cépage devient un bonus à choisir parmi eux.
 
-function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange }) {
+function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange, rec }) {
   const set = (patch) => onChange(prev => ({ ...prev, ...patch }))
   const choices = originChoices(mcq, wineType)
   const lesson = value.region ? typicalGrapes(value.region, wineType) : null
@@ -190,6 +227,10 @@ function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange }) 
 
   return (
     <>
+      {!originOf(value) && evidenceOf(rec) >= 2 && !mcq?.country && (
+        <Pistes title="D'après tes notes, pense à :" items={rankRegions(rec, { grape: value.grapes?.[0], max: 2, among: choices.options })}
+          onPick={name => onChange(prev => withOrigin(prev, name))} />
+      )}
       <OriginChips choices={choices} value={value} onChange={onChange}
         label={mcq?.country ? 'De quel pays vient-il ?' : 'D\'où vient-il ?'} />
       <Deduced value={value} onChange={onChange} />
@@ -218,6 +259,7 @@ function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange }) 
           <ChipGroup options={asOptions(ordered)} value={picked} onChange={v => set({ grapes: v ? [v] : [] })} />
         )}
       </Field>
+      <Blends grape={picked} color={wineType} />
 
       <AgeRange value={value} onChange={onChange} age={reasoning.age ?? null} />
       <Confidence value={value} onChange={onChange} beginner />
@@ -229,7 +271,7 @@ function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange }) 
 // L'origine d'abord, puis le cépage pas à pas. Les connaissances aident dans les deux sens :
 // l'origine fait remonter ses cépages typiques ; un cépage choisi d'abord dit où il pousse.
 
-function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange }) {
+function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange, rec }) {
   const set = (patch) => onChange(prev => ({ ...prev, ...patch }))
   const choices = originChoices(mcq, wineType)
   const sessionGrapes = mcq?.grape ? mcq.grape.filter(g => !removedGrapes.includes(g)) : null
@@ -240,6 +282,13 @@ function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange }) {
   const knownClimate = value.deduced?.includes('climate') && value.climate ? { value: value.climate, from: origin } : null
   const grows = !origin && value.grapes?.[0] ? whereGrows(value.grapes[0]) : null
   const appellations = value.region && known ? appellationsOf(value.region) : []
+  const enough = evidenceOf(rec) >= 2
+  // Pistes d'origine : d'après les notes et le cépage déjà choisi (à plusieurs : parmi les propositions de l'hôte)
+  const originPistes = !origin && enough && !mcq?.country
+    ? rankRegions(rec, { grape: value.grapes?.[0], max: 3, among: mcq?.region ?? null })
+    : []
+  // « As-tu pensé à… » : les appellations de la région choisie qui collent le mieux aux notes et au cépage
+  const appPistes = value.region && known && enough ? rankAppellations(rec, { region: value.region, grape: value.grapes?.[0], max: 3 }) : []
 
   return (
     <>
@@ -247,6 +296,7 @@ function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange }) {
         ? <OriginChips choices={choices} value={value} onChange={onChange} label={mcq?.country ? 'De quel pays vient-il ?' : 'De quelle région vient-il ?'} />
         : <OriginSearch value={value} onChange={onChange} hint={PLACE_HINT} />}
       <Deduced value={value} onChange={onChange} />
+      <Pistes title="D'après tes notes, pense à :" items={originPistes} onPick={name => onChange(prev => withOrigin(prev, name))} />
       {grows && (
         <p className="insight-line"><MapPin size={14} /> Le {grows.grape} pousse surtout {listInWords([
           ...grows.regions.map(r => `en ${r}`),
@@ -265,11 +315,13 @@ function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange }) {
         </Field>
       )}
 
+      <Blends grape={value.grapes?.[0]} color={wineType} />
       <AgeRange value={value} onChange={onChange} age={reasoning.age ?? null} />
       <Confidence value={value} onChange={onChange} />
 
       {appellations.length > 0 && (
         <Bonus label={`Bonus : l'appellation en ${value.region}`} open={!!value.appellation}>
+          <Pistes title="As-tu pensé à :" items={appPistes} picked={value.appellation} onPick={name => set({ appellation: value.appellation === name ? '' : name })} />
           <Field label="Appellation" optional>
             <ChipGroup options={asOptions(appellations)} value={value.appellation || null} onChange={v => set({ appellation: v ?? '' })} scroll />
           </Field>
@@ -284,7 +336,29 @@ function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange }) {
 // seules les déductions logiques de l'origine (pays, climat) s'appliquent, corrigeables.
 // Ordre : du plus large au plus précis.
 
-function Advanced({ expert, value, onChange }) {
+// Confirmé : une piste seulement s'il la demande (elle figure ensuite dans le résultat, comme les indices)
+function AskPiste({ rec, value, onChange }) {
+  if (!value.pistesAsked) {
+    return (
+      <button type="button" className="btn btn-ghost block" onClick={() => onChange(prev => ({ ...prev, pistesAsked: true }))}>
+        <Compass size={18} /> Demander une piste à l'app
+      </button>
+    )
+  }
+  const regions = rankRegions(rec, { grape: value.grapes?.[0], max: 2 })
+  const grapes = rankGrapes(rec, { region: value.region, max: 2 })
+  const apps = value.region ? rankAppellations(rec, { region: value.region, grape: value.grapes?.[0], max: 2 }) : []
+  if (!regions.length && !grapes.length) return <p className="muted left">Note d'abord la robe, le nez et la bouche : l'app part de tes notes.</p>
+  return (
+    <>
+      <Pistes title="Région, d'après tes notes :" items={regions} />
+      <Pistes title="Cépage :" items={grapes} />
+      <Pistes title={`Appellation en ${value.region} :`} items={apps} />
+    </>
+  )
+}
+
+function Advanced({ expert, value, onChange, rec }) {
   const set = (key, val) => onChange(prev => ({ ...prev, [key]: val }))
   const vintageField = (
     <TextField label="Millésime" optional value={value.vintage}
@@ -332,6 +406,7 @@ function Advanced({ expert, value, onChange }) {
   const hasBonus = !!(value.appellation || value.producer || value.soil)
   return (
     <>
+      <AskPiste rec={rec} value={value} onChange={onChange} />
       <OriginSearch value={value} onChange={onChange} />
       <Deduced value={value} onChange={onChange} />
       {grapesField}

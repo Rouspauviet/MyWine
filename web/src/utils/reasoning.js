@@ -3,7 +3,8 @@
 // pour proposer un climat probable et des cépages compatibles, chacun avec ses raisons.
 // Rien ici ne lit la vraie bouteille : ce raisonnement ne peut donc rien révéler.
 // Ce sont des tendances : on propose des pistes, on ne corrige pas.
-import { GRAPES, findGrape } from '../data/wineKnowledge'
+import { findGrape } from '../data/wineKnowledge'
+import { rankGrapes, evidenceOf } from './engine'
 import { perceivedOf, flavorPoint } from './profile'
 
 // ─── Lecture des notes sur des axes communs ──────────────────────────────────
@@ -22,12 +23,6 @@ const ROBE_AGE = {
 // Arômes qui viennent avec le temps
 const AGED_AROMAS = ['Terreux', 'Animal', 'Oxydatif', 'Miel/Cire']
 
-const SCALES = {
-  depth: ['clair', 'moyen', 'profond'],
-  tannin: ['faible', 'moyen', 'fort'],
-  body: ['leger', 'moyen', 'ample'],
-  acidity: ['faible', 'moyenne', 'haute'],
-}
 // Comment on redit au joueur ce qu'il a noté
 const NOTE_PHRASES = {
   tannin: { faible: 'des tanins discrets', moyen: 'des tanins présents', fort: 'des tanins marqués' },
@@ -36,7 +31,6 @@ const NOTE_PHRASES = {
   maturity: { frais: 'un fruit frais', mur: 'un fruit mûr', cuit: 'un fruit cuit ou confit' },
   depth: { clair: 'une robe claire', moyen: 'une robe moyennement soutenue', profond: 'une robe sombre' },
 }
-const AXIS_LABELS = { depth: 'robe', tannin: 'tanins', body: 'corps', acidity: 'acidité' }
 
 // Le raisonnement ne vaut que pour les rouges et les blancs tranquilles : les profils de cépage
 // de la base décrivent ces vins-là.
@@ -91,48 +85,30 @@ function climateLean(notes) {
 
 // ─── Cépages ─────────────────────────────────────────────────────────────────
 
-// En quoi un cépage colle, ou non, avec les notes du joueur
-function fitGrape(grape, notes) {
-  const fits = []
-  const gaps = []
-  let score = 0
-  let axes = 0
-  for (const axis of ['depth', 'tannin', 'body', 'acidity']) {
-    const typical = axis === 'depth' ? grape.robe : grape[axis]
-    if (!notes[axis] || !typical) continue
-    axes++
-    const distance = Math.abs(SCALES[axis].indexOf(notes[axis]) - SCALES[axis].indexOf(typical))
-    if (distance === 0) { score += 2; fits.push(AXIS_LABELS[axis]) }
-    else if (distance === 1) score += 1
-    else gaps.push(AXIS_LABELS[axis])
-  }
-  const shared = notes.aromas.filter(aroma => grape.aromas.includes(aroma))
-  if (notes.aromas.length) {
-    axes++
-    score += Math.min(shared.length, 2)
-    fits.push(...shared.slice(0, 2).map(aroma => aroma.toLowerCase()))
-  }
-  return { grape, fits, gaps, score: axes ? score / (axes * 2) : 0 }
-}
-
 // Résultat du raisonnement pour une dégustation en cours.
 //   available : le raisonnement s'applique à ce type de vin
 //   enough    : le joueur a noté assez de choses pour en tirer quelque chose
 //   noted     : ses notes redites en mots · climate : { value, label, reasons } ou null
-//   candidates: cépages de la couleur, du plus au moins compatible · styles : styles des meilleurs
+//   candidates: cépages, du plus au moins probable (moteur de pistes, utils/engine.js) : ses notes, la
+//               fréquence du cépage et, si le joueur a déjà choisi une région, la part du cépage dans
+//               cette région · styles : styles des meilleurs
 export function reason(record) {
   const notes = readNotes(record)
   if (!notes.color) return { available: false, enough: false, noted: [], climate: null, candidates: [], styles: [], fitOf: () => null, age: ageLean(record) }
   const noted = notePhrases(notes)
-  const signals = ['depth', 'tannin', 'body', 'acidity'].filter(axis => notes[axis]).length + (notes.aromas.length ? 1 : 0)
-  const enough = signals >= 2
+  const enough = evidenceOf(record) >= 2
+  const region = record.hypotheses?.region ?? ''
+  const ranked = enough ? rankGrapes(record, { region, max: 40 }) : []
+  const best = ranked[0]?.share || 1
+  // score relatif au meilleur (1 = la piste la plus probable), pour comparer et ordonner
+  const toCandidate = (r) => ({ grape: findGrape(r.name), fits: r.fits.map(f => f.text), gaps: r.gaps.map(g => g.text), score: r.share / best })
+  const candidates = ranked.filter(r => findGrape(r.name)).map(toCandidate)
+  const byName = new Map(ranked.map(r => [r.name.toLowerCase(), r]))
   const fitOf = (name) => {
-    const grape = findGrape(name)
-    return grape && grape.color === notes.color && enough ? fitGrape(grape, notes) : null
+    if (!enough) return null
+    const r = byName.get(findGrape(name)?.name.toLowerCase() ?? name.toLowerCase())
+    return r ? toCandidate(r) : null
   }
-  const candidates = enough
-    ? GRAPES.filter(g => g.color === notes.color).map(g => fitGrape(g, notes)).sort((a, b) => b.score - a.score)
-    : []
   const styles = [...new Set(candidates.slice(0, 3).map(c => c.grape.style))].slice(0, 2)
   // point : où ses notes le placent sur la carte des saveurs (null s'il manque la matière ou l'acidité)
   const point = flavorPoint(perceivedOf(record), notes.color)

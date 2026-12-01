@@ -18,12 +18,14 @@ import RevealSequence from '../components/RevealSequence'
 import { MAP_REGIONS } from '../data/franceMap'
 import { usePhotoUrls } from '../utils/photos'
 import { buildShareImage } from '../utils/shareCard'
+import { appellationInfo, soilNamed, vintageInfo } from '../utils/engine'
 
 // L'aide utilisée pendant la dégustation, dite sans jugement : "2 indices, aide au raisonnement" (ou null)
 export function helpUsed(record) {
   const parts = []
   if (record.cluesUsed) parts.push(`${record.cluesUsed} indice${record.cluesUsed > 1 ? 's' : ''}`)
   if (record.reasoningUsed) parts.push('aide au raisonnement')
+  if (record.hypotheses?.pistesAsked) parts.push('pistes de l\'app')
   return parts.join(', ') || null
 }
 
@@ -117,7 +119,12 @@ export function Lesson({ record }) {
   const profile = buildProfile(record)
   // Le graphique montre déjà les points d'accord : en texte, on ne garde que l'explication des écarts
   const lines = profile ? lesson.lines.filter(line => line.kind === 'gap') : lesson.lines
-  if (!aiProfile && !lesson.grapes.length && !lesson.region) return null
+  // Ce que la base sait de l'appellation, de ses sols et de l'année (decision 2026-12-02)
+  const app = record.reality?.appellation ? appellationInfo(record.reality.appellation) : null
+  const soils = (app?.sols ?? []).map(soilNamed).filter(Boolean)
+  const guessedSoil = record.hypotheses?.soil && record.hypotheses.soil !== 'nsp' ? soilNamed(record.hypotheses.soil) : null
+  const vintage = record.reality?.vintage ? vintageInfo(record.reality?.region, record.reality.vintage) : null
+  if (!aiProfile && !lesson.grapes.length && !lesson.region && !app?.a_propos && !soils.length && !vintage) return null
   return (
     <Card title="Pour comprendre">
       {profile && <ProfileChart profile={profile} />}
@@ -132,6 +139,18 @@ export function Lesson({ record }) {
       {lesson.region && (
         <p className="lesson-text"><strong>{lesson.region.name}.</strong> {lesson.region.about}</p>
       )}
+      {app?.a_propos && <p className="lesson-text"><strong>{app.nom}.</strong> {app.a_propos}</p>}
+      {soils.length > 0 && (
+        <p className="insight">
+          {guessedSoil && soils.some(x => x.cle === guessedSoil.cle) ? <Check size={16} /> : <GraduationCap size={16} />}
+          <span>
+            Sols typiques : {soils.map(x => x.nom.toLowerCase()).join(', ')}.
+            {guessedSoil && (soils.some(x => x.cle === guessedSoil.cle) ? ' Tu l\'avais senti.' : ` Tu avais pensé : ${guessedSoil.nom.toLowerCase()}.`)}
+            {' '}{soils[0].a_propos}
+          </span>
+        </p>
+      )}
+      {vintage && <p className="lesson-text"><strong>{record.reality.vintage} en {vintage.region}.</strong> {vintage.a_propos}</p>}
       {lines.map((line, i) => (
         <p key={i} className="insight">
           {line.kind === 'match' ? <Check size={16} /> : <GraduationCap size={16} />}

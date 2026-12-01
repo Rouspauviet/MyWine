@@ -410,6 +410,13 @@ input, textarea { font: inherit; color: inherit; }
 .deduced-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); font-size: var(--f-sm); color: var(--text); }
 .deduced-line svg { color: var(--match); }
 .deduced-line .text-link { margin-left: auto; }
+.pistes { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3); background: var(--primary-subtle); border-radius: var(--r-lg); flex-shrink: 0; }
+.pistes-title { display: flex; align-items: center; gap: var(--s-2); font-size: var(--f-sm); font-weight: var(--w-semibold); color: var(--primary); }
+.piste { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); text-align: left; padding: var(--s-2) var(--s-3); background: var(--surface); border: 1px solid var(--primary-border); border-radius: var(--r-md); }
+.piste.active { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.piste-name { font-weight: var(--w-semibold); color: var(--text); }
+.piste-name small { font-weight: normal; color: var(--text-secondary); }
+.piste-why { font-size: var(--f-sm); color: var(--text-secondary); line-height: 1.4; }
 .insight-line { display: flex; align-items: center; gap: var(--s-2); font-size: var(--f-sm); color: var(--text-secondary); margin-top: calc(-1 * var(--s-2)); }
 
 /* ── Fenêtre de confirmation ───────────────────────────────────────────────── */
