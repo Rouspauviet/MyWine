@@ -690,3 +690,71 @@
   a_propos: >-
     Un vieux cépage de l'Yonne, très coloré et tannique : un peu de César donne de la couleur et de
     la fermeté à l'Irancy.
+
+- nom: Pinot Meunier
+  statut: à relire
+  synonymes: [Meunier]
+  couleur: rouge
+  frequence: courante
+  style: rouge-leger
+  robe: clair
+  tanins: 2
+  corps: 2
+  acidite: 4
+  familles: [Fruits rouges, Floral]
+  aromes: [Fraise, Cerise]
+  confusions: [Pinot Noir, Gamay]
+  regions: [Champagne, Loire]
+  etranger: [Allemagne]
+  a_propos: >-
+    Le cépage le plus planté en Champagne : il donne aux bulles du fruit, de la rondeur et de la
+    souplesse ; rare en vin tranquille.
+
+- nom: Pinot Blanc
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: courante
+  style: blanc-vif
+  corps: 3
+  acidite: 3
+  familles: [Fruits à chair blanche, Floral]
+  aromes: [Pomme, Fleurs blanches, Amande]
+  confusions: [Chardonnay, Sylvaner, Auxerrois]
+  regions: [Alsace]
+  etranger: [Allemagne, Italie, Autriche]
+  a_propos: >-
+    Un blanc d'Alsace doux et rond, pomme et fleurs, peu d'acidité ; la base du Crémant d'Alsace.
+
+- nom: Sylvaner
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Végétal, Agrumes, Fruits à chair blanche]
+  aromes: [Herbe coupée, Citron, Pomme]
+  confusions: [Pinot Blanc, Riesling]
+  regions: [Alsace]
+  etranger: [Allemagne]
+  a_propos: >-
+    Un blanc d'Alsace léger, désaltérant, un peu herbacé : le vin de comptoir alsacien.
+
+- nom: Auxerrois
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-ample
+  corps: 3
+  acidite: 2
+  familles: [Fruits à chair blanche, Miel/Cire]
+  aromes: [Poire, Miel]
+  confusions: [Pinot Blanc, Chardonnay]
+  regions: [Alsace]
+  etranger: [Luxembourg]
+  a_propos: >-
+    Un cousin du Pinot Blanc, plus rond et moins acide ; souvent assemblé avec lui sous le nom «
+    Pinot Blanc ».

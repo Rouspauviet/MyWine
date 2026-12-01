@@ -311,3 +311,42 @@
   notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, vivacite: Fraîche, aromes: [Pomme/Poire, Agrumes, Brioche] }
   choisi: { region: Bourgogne }
   attendu: { appellation: Crémant de Bourgogne }
+
+# ── Beaujolais, Champagne, Alsace ──
+
+- nom: "Sans rien choisir : rouge très léger, fraise, violacé → Beaujolais"
+  notes: { type: rouge, robe: Rubis clair, tanins: Quasi absents, acidite: Fraîche, corps: Léger, maturite: Fruit frais, aromes: [Fruits rouges], aromes_precis: [Fraise, Framboise] }
+  attendu: { cepage: Gamay }
+
+- nom: "Fleurie"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, tanins_texture: [Soyeux], acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette] }
+  choisi: { region: Beaujolais }
+  attendu: { appellation: Fleurie, dans_les: 4 }
+
+- nom: "Morgon"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Moyen, maturite: Fruit mûr, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune] }
+  choisi: { region: Beaujolais }
+  attendu: { appellation: Morgon, dans_les: 4 }
+
+- nom: "Beaujolais simple"
+  notes: { type: rouge, robe: Rubis clair, tanins: Quasi absents, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges], aromes_precis: [Fraise] }
+  choisi: { region: Beaujolais }
+  attendu: { appellation: Beaujolais, dans_les: 4 }
+
+- nom: "Champagne brut"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Très fines et persistantes, dosage: Brut, registre: Levure/Brioche, vivacite: Fraîche, aromes: [Brioche, Pomme/Poire, Toast] }
+  attendu: { region: Champagne }
+
+- nom: "Crémant d'Alsace"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, aromes: [Pomme/Poire] }
+  choisi: { region: Alsace }
+  attendu: { appellation: Crémant d'Alsace }
+
+- nom: "Gewurztraminer d'Alsace"
+  notes: { type: blanc, robe: Jaune doré, acidite: Souple, texture: Onctueuse, aromes: [Floral, Fruits tropicaux], aromes_precis: [Rose, Litchi] }
+  attendu: { cepage: Gewurztraminer }
+
+- nom: "Riesling d'Alsace"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Légère et sèche, boise: Absent, mineralite: Présente, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Pierre mouillée] }
+  choisi: { region: Alsace }
+  attendu: { cepage: Riesling }

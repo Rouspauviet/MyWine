@@ -34,3 +34,10 @@ en `statut: relu` et rayez la ligne ici.
 - Mâcon avec nom de village (Mâcon-Azé, Mâcon-Lugny…) : lu comme « Mâcon » ; faut-il des alias par village ?
 - Contrôle par les notes Wine Enthusiast : très cohérent ; retenus la fraise du Pinot (parfois), les épices et la prune de Gevrey. Non retenus : « fruits tropicaux » de Corton-Charlemagne et Rully (mot du dégustateur, à discuter).
 - Chablis : « Boisé : rarement » vrai pour la majorité, pas pour certains premiers et grands crus élevés en fût.
+
+## Beaujolais, Champagne, Alsace — 2026-12-03
+
+- Beaujolais : les crus « Moulin-à-Vent » et « Morgon » sont proches (structurés), de même que « Fleurie » et « Chiroubles » (floraux).
+- Champagne : les trois cépages tous « majoritaire » (les volumes réels : Meunier et Pinot Noir devant le Chardonnay). Les styles (blanc de blancs, blanc de noirs, rosé) ne sont pas distingués dans la base.
+- Alsace : une seule appellation pour tous les cépages ; la signature est donc générale, le cépage se devine par sa fiche. Faut-il distinguer « Alsace Riesling », « Alsace Gewurztraminer »… ?
+- Alsace : vendanges tardives et sélections de grains nobles non distinguées.

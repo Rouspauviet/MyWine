@@ -6,22 +6,25 @@
   frequence: courante
   climat: frais
   voisines: [Jura, Savoie, Loire]
-  a_propos: "Vins de cépage, surtout blancs et aromatiques, à l'abri des Vosges."
+  a_propos: Vins de cépage, surtout blancs et aromatiques, à l'abri des Vosges.
   par_couleur:
     blanc:
-      cepages: [Riesling, Gewurztraminer, Pinot Gris, Muscat]
+      cepages: { Riesling: majoritaire, Pinot Blanc: fréquent, Gewurztraminer: fréquent, Pinot Gris: fréquent, Sylvaner: minoritaire, Muscat: minoritaire, Auxerrois: minoritaire }
       petit_cours: >-
-        Des vins de cépage : son nom est souvent écrit sur l'étiquette. Riesling sec et tendu,
-        Gewurztraminer très parfumé (litchi, rose), Pinot Gris plus rond.
+        En Alsace, l'étiquette donne souvent le cépage. Riesling : vif, citron, pierre, parfois une
+        note de pétrole avec l'âge. Gewurztraminer : rose et litchi, très parfumé, souvent un peu
+        sucré. Pinot Gris : ample, fumé, fruits jaunes. Pinot Blanc et Sylvaner : plus légers et
+        simples.
     rouge:
       frequence: rare
-      cepages: [Pinot Noir]
+      cepages: { Pinot Noir: majoritaire }
       petit_cours: >-
-        Un seul cépage rouge : le Pinot Noir, pour des rouges légers et fruités.
+        Le seul rouge d'Alsace est le Pinot Noir : clair, léger, cerise.
     petillant:
       frequence: courante
-      cepages: [Pinot Blanc, Riesling, Chardonnay, Pinot Noir]
-      petit_cours: "Le Crémant d'Alsace, surtout à base de Pinot Blanc."
+      cepages: { Pinot Blanc: majoritaire, Auxerrois: fréquent, Riesling: minoritaire, Chardonnay: minoritaire, Pinot Noir: minoritaire }
+      petit_cours: >-
+        Le Crémant d'Alsace, surtout de Pinot Blanc : frais, pomme, fleurs.
 
 - nom: Beaujolais
   statut: à relire
@@ -32,13 +35,19 @@
     Le royaume du Gamay sur granit : des rouges fruités, du plus simple aux crus de garde.
   par_couleur:
     rouge:
-      cepages: [Gamay]
+      cepages: { Gamay: majoritaire, Pinot Noir: rare }
       petit_cours: >-
-        Presque tout est Gamay : un rouge fruité (fraise, framboise), léger, avec peu de tanins.
+        Le Beaujolais, c'est le Gamay : robe violacée, fraise et framboise, presque pas de tanins,
+        beaucoup de fraîcheur. Les dix crus (Morgon, Fleurie, Moulin-à-Vent…) vont du léger et
+        floral (Fleurie, Chiroubles) au plus charpenté (Morgon, Moulin-à-Vent).
     blanc:
       frequence: rare
-      cepages: [Chardonnay]
-      petit_cours: "Le blanc, rare, est du Chardonnay, comme en Bourgogne voisine."
+      cepages: { Chardonnay: majoritaire, Aligoté: rare }
+      petit_cours: Un peu de Chardonnay, souple et fruité, proche du Mâconnais voisin.
+    rose:
+      frequence: rare
+      cepages: { Gamay: majoritaire }
+      petit_cours: Des rosés de Gamay, fruités et vifs.
 
 - nom: Bordeaux
   statut: à relire
@@ -122,22 +131,27 @@
   climat: frais
   voisines: [Bourgogne, Loire, Alsace]
   a_propos: >-
-    Le vignoble le plus septentrional : Chardonnay, Pinot Noir et Meunier pour des vins
-    vifs.
+    Le vignoble le plus septentrional : Chardonnay, Pinot Noir et Meunier pour des vins vifs.
   par_couleur:
     petillant:
-      cepages: [Chardonnay, Pinot Noir, Pinot Meunier]
+      cepages: { Pinot Noir: majoritaire, Pinot Meunier: majoritaire, Chardonnay: majoritaire }
       petit_cours: >-
-        Trois cépages, souvent assemblés. « Blanc de blancs » : 100 % Chardonnay. « Blanc de
-        noirs » : Pinot Noir et Meunier.
+        Trois cépages, souvent assemblés. Le Chardonnay (« blanc de blancs ») : fin, citron, craie.
+        Le Pinot Noir : structure et fruits rouges. Le Meunier : fruit et rondeur. Le long
+        vieillissement sur lies donne la brioche, le pain grillé et la noisette ; le dosage dit le
+        sucre (brut nature, brut, demi-sec).
     blanc:
       frequence: rare
-      cepages: [Chardonnay, Pinot Noir, Pinot Meunier]
-      petit_cours: "Le vin tranquille y est rare : mêmes cépages que le Champagne."
+      cepages: { Chardonnay: majoritaire }
+      petit_cours: Un peu de vin blanc tranquille (Coteaux Champenois), très vif.
     rouge:
       frequence: rare
-      cepages: [Pinot Noir, Pinot Meunier]
-      petit_cours: "Les rares rouges (Coteaux champenois) sont surtout du Pinot Noir."
+      cepages: { Pinot Noir: majoritaire, Pinot Meunier: fréquent }
+      petit_cours: De rares rouges tranquilles de Pinot Noir, légers et acidulés (Bouzy).
+    rose:
+      frequence: rare
+      cepages: { Pinot Noir: majoritaire }
+      petit_cours: Le Rosé des Riceys, rare et vineux ; le champagne rosé, lui, est un pétillant.
 
 - nom: Corse
   statut: à relire

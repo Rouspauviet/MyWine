@@ -2610,10 +2610,41 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: très courante
+  sols: [argile, calcaire, granit]
+  a_propos: >-
+    Le Gamay du sud du Beaujolais : léger, fruité, à boire jeune et frais ; c'est aussi le
+    Beaujolais nouveau.
   couleurs:
-    rouge: [Gamay]
-    blanc: [Chardonnay]
-    rose: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: toujours, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Fraise: souvent, Cerise: parfois }
+        tanins: { Quasi absents: souvent, Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
+    rose:
+      frequence: rare
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose pâle: parfois }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois }
+        aromes_precis: { Pomme: souvent, Fleurs blanches: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+        boise: { Absent: souvent }
 
 - id: fr-aoc-beaujolais-villages
   statut: à relire
@@ -2621,12 +2652,43 @@
   type: AOC
   region: Beaujolais
   pays: France
-  alias: []
+  alias: [Beaujolais-Villages]
   alias_faibles: []
+  frequence: courante
+  sols: [granit, schiste]
+  a_propos: >-
+    Le Gamay des villages du nord, sur les granits : un peu plus de corps et de fruit que le
+    Beaujolais simple.
   couleurs:
-    rouge: [Gamay]
-    blanc: [Chardonnay]
-    rose: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: toujours, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Fraise: souvent, Cerise: parfois }
+        tanins: { Discrets: souvent, Quasi absents: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
+    rose:
+      frequence: rare
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose pâle: parfois }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois }
+        aromes_precis: { Pomme: souvent, Fleurs blanches: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+        boise: { Absent: souvent }
 
 - id: fr-aoc-brouilly
   statut: à relire
@@ -2636,8 +2698,21 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [granit, schiste]
+  a_propos: >-
+    Le plus grand des crus du Beaujolais : un Gamay fruité et gourmand, raisin et prune.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: toujours, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Fraise: souvent, Cerise: parfois }
+        tanins: { Discrets: souvent, Quasi absents: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+        maturite: { Fruit frais: souvent }
 
 - id: fr-aoc-cote-de-brouilly
   statut: à relire
@@ -2647,8 +2722,22 @@
   pays: France
   alias: [Cote de Brouilly]
   alias_faibles: []
+  frequence: rare
+  sols: [granit, schiste]
+  a_propos: >-
+    Les pentes du mont Brouilly, sur des roches volcaniques : un Gamay plus concentré et minéral que
+    Brouilly.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois, Mûre: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        maturite: { Fruit mûr: souvent }
 
 - id: fr-aoc-chenas
   statut: à relire
@@ -2658,8 +2747,21 @@
   pays: France
   alias: [Chenas]
   alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Le plus petit des crus, voisin du Moulin-à-Vent : un Gamay solide et floral.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois, Mûre: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        maturite: { Fruit mûr: souvent }
 
 - id: fr-aoc-chiroubles
   statut: à relire
@@ -2669,8 +2771,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Le cru le plus haut perché : un Gamay léger, floral, très frais.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Floral: souvent }
+        aromes_precis: { Framboise: souvent, Violette: souvent, Pivoine: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: toujours }
+        maturite: { Fruit frais: souvent }
+        tanins_texture: { Soyeux: souvent }
 
 - id: fr-aoc-fleurie
   statut: à relire
@@ -2680,8 +2796,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [granit]
+  a_propos: >-
+    Le cru le plus « féminin » : un Gamay floral (iris, violette) et soyeux.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Floral: souvent }
+        aromes_precis: { Framboise: souvent, Violette: souvent, Pivoine: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
+        tanins_texture: { Soyeux: souvent }
 
 - id: fr-aoc-julienas
   statut: à relire
@@ -2691,8 +2821,21 @@
   pays: France
   alias: [Julienas]
   alias_faibles: []
+  frequence: rare
+  sols: [granit, schiste]
+  a_propos: >-
+    Un cru au nord du Beaujolais : fruité et épicé, avec un peu de corps.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Framboise: souvent, Fraise: souvent, Cerise: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
 
 - id: fr-aoc-morgon
   statut: à relire
@@ -2702,8 +2845,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [granit, schiste]
+  a_propos: >-
+    Le cru le plus structuré avec Moulin-à-Vent, sur des roches décomposées : cerise, kirsch, et un
+    vin qui « morgonne » avec l'âge.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois, Mûre: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        maturite: { Fruit mûr: souvent }
 
 - id: fr-aoc-moulin-a-vent
   statut: à relire
@@ -2713,8 +2870,23 @@
   pays: France
   alias: [Moulin a Vent, Moulin au Vent]
   alias_faibles: []
+  frequence: peu courante
+  sols: [granit]
+  a_propos: >-
+    Le « seigneur » du Beaujolais : le Gamay le plus puissant et le plus apte à vieillir, parfois
+    élevé en fût.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: souvent, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois, Mûre: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        maturite: { Fruit mûr: souvent }
+        longueur: { Longue: parfois }
 
 - id: fr-aoc-regnie
   statut: à relire
@@ -2724,8 +2896,21 @@
   pays: France
   alias: [Regnie]
   alias_faibles: []
+  frequence: rare
+  sols: [granit, sable]
+  a_propos: >-
+    Le cru le plus récent : un Gamay léger et fruité, groseille et framboise.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: toujours, Floral: parfois }
+        aromes_precis: { Groseille: souvent, Framboise: souvent }
+        tanins: { Discrets: souvent, Quasi absents: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
 
 - id: fr-aoc-saint-amour
   statut: à relire
@@ -2735,8 +2920,21 @@
   pays: France
   alias: [Saint Amour]
   alias_faibles: []
+  frequence: rare
+  sols: [granit, schiste]
+  a_propos: >-
+    Le cru le plus au nord : un Gamay fruité et épicé.
   couleurs:
-    rouge: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Framboise: souvent, Fraise: souvent, Cerise: parfois }
+        tanins: { Discrets: souvent, Quasi absents: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
 
 - id: fr-aoc-coteaux-du-lyonnais
   statut: à relire
@@ -2746,10 +2944,40 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [granit, argile]
+  a_propos: >-
+    Les coteaux autour de Lyon : Gamay léger et fruité, quelques blancs et rosés.
   couleurs:
-    rouge: [Gamay]
-    blanc: [Chardonnay, Aligoté]
-    rose: [Gamay]
+    rouge:
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: toujours, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Fraise: souvent, Cerise: parfois }
+        tanins: { Discrets: souvent, Quasi absents: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+        maturite: { Fruit frais: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire, Aligoté: minoritaire }
+      signature:
+        robe: { Jaune citrin: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois }
+        aromes_precis: { Pomme: souvent, Fleurs blanches: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+        boise: { Absent: souvent }
+    rose:
+      frequence: rare
+      cepages: { Gamay: majoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose pâle: parfois }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
 
 - id: fr-aoc-champagne
   statut: à relire
@@ -2759,8 +2987,21 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: très courante
+  sols: [craie, marnes]
+  a_propos: >-
+    Les bulles les plus célèbres : un vin de craie, élevé longtemps sur lies, d'où la brioche et le
+    grillé ; assemblage de Chardonnay, Pinot Noir et Meunier.
   couleurs:
-    petillant: [Chardonnay, Pinot Noir, Pinot Meunier]
+    petillant:
+      cepages: { Pinot Noir: majoritaire, Pinot Meunier: majoritaire, Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Doré: parfois }
+        aromes: { Brioche: souvent, Pomme/Poire: souvent, Agrumes: souvent, Toast: parfois, Noisette: parfois }
+        bulles: { Très fines et persistantes: souvent, Fines: souvent }
+        dosage: { Brut: souvent, Brut nature: parfois }
+        registre: { Levure/Brioche: souvent, Fruit frais dominant: parfois }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
 
 - id: fr-aoc-coteaux-champenois
   statut: à relire
@@ -2770,9 +3011,28 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [craie]
+  a_propos: >-
+    Les vins tranquilles de Champagne, sans bulles : un blanc de Chardonnay très vif, des rouges
+    légers (Bouzy).
   couleurs:
-    blanc: [Chardonnay]
-    rouge: [Pinot Noir, Pinot Meunier]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Minéral: souvent }
+        acidite: { Tranchante: souvent }
+        texture: { Légère et sèche: souvent }
+        mineralite_type: { Craie: souvent }
+    rouge:
+      cepages: { Pinot Noir: majoritaire, Pinot Meunier: fréquent }
+      signature:
+        robe: { Rubis clair: souvent }
+        aromes: { Fruits rouges: souvent }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: toujours }
+        corps: { Léger: souvent }
 
 - id: fr-aoc-rose-des-riceys
   statut: à relire
@@ -2782,8 +3042,19 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [marnes, calcaire]
+  a_propos: >-
+    Un rosé tranquille et rare de l'Aube, de Pinot Noir : soutenu, vineux, de garde.
   couleurs:
-    rose: [Pinot Noir]
+    rose:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rose foncé: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        structure: { Présente: souvent }
+        sucrosite: { Sec: toujours }
+        corps: { Moyen: souvent }
 
 - id: fr-aoc-alsace
   statut: à relire
@@ -2793,9 +3064,31 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: très courante
+  sols: [marnes, calcaire, granit, schiste]
+  a_propos: >-
+    Des vins de cépage, rarement boisés, dans des flûtes : Riesling vif, Gewurztraminer exubérant
+    (rose, litchi), Pinot Gris ample, Sylvaner et Pinot Blanc légers.
   couleurs:
-    blanc: [Riesling, Gewurztraminer, Pinot Gris, Pinot Blanc, Muscat, Sylvaner]
-    rouge: [Pinot Noir]
+    blanc:
+      cepages: { Riesling: majoritaire, Gewurztraminer: fréquent, Pinot Gris: fréquent, Pinot Blanc: fréquent, Sylvaner: minoritaire, Muscat: minoritaire, Auxerrois: minoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois, Fruits tropicaux: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent }
+        mineralite: { Présente: parfois }
+    rouge:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent }
+        aromes: { Fruits rouges: souvent }
+        aromes_precis: { Cerise: souvent }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
 
 - id: fr-aoc-alsace-grand-cru
   statut: à relire
@@ -2805,8 +3098,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [marnes, calcaire, granit, schiste]
+  a_propos: >-
+    51 coteaux classés, pour quatre cépages nobles : Riesling, Gewurztraminer, Pinot Gris, Muscat.
+    Plus de concentration, parfois une pointe de sucre.
   couleurs:
-    blanc: [Riesling, Gewurztraminer, Pinot Gris, Muscat]
+    blanc:
+      cepages: { Riesling: majoritaire, Gewurztraminer: fréquent, Pinot Gris: fréquent, Muscat: minoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois, Fruits tropicaux: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Absent: souvent }
+        mineralite: { Présente: souvent, Marquée: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-cremant-d-alsace
   statut: à relire
@@ -2816,8 +3123,21 @@
   pays: France
   alias: [Cremant d'Alsace, Cremant Alsace]
   alias_faibles: []
+  frequence: courante
+  sols: [marnes, calcaire]
+  a_propos: >-
+    Les bulles d'Alsace, surtout de Pinot Blanc : fraîches, pomme et fleurs, très populaires en
+    France.
   couleurs:
-    petillant: [Pinot Blanc, Auxerrois, Riesling, Pinot Gris, Chardonnay, Pinot Noir]
+    petillant:
+      cepages: { Pinot Blanc: majoritaire, Auxerrois: fréquent, Riesling: minoritaire, Pinot Gris: minoritaire, Chardonnay: minoritaire, Pinot Noir: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: parfois, Brioche: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        registre: { Fruit frais dominant: souvent }
+        vivacite: { Fraîche: souvent }
 
 - id: fr-aoc-cote-rotie
   statut: à relire
