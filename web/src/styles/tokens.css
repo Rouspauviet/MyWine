@@ -97,6 +97,12 @@
   --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
   --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
 
+  /* Haut d'écran : la zone de l'heure et de la batterie, plus une marge en mode app installée.
+     Sur les iPhone récents, iOS floute une bande sous la barre d'état : le contenu doit commencer
+     sous ce flou, pas dedans. */
+  --edge-top: 0px;
+  --safe-top: calc(env(safe-area-inset-top) + var(--edge-top));
+
   /* ── Rayons ── */
   --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-xl: 14px; --r-full: 999px;
 
@@ -127,4 +133,9 @@
   --stroke: 2px;      /* trait des graphiques */
   --reveal-photo: 180px;
   --t-reveal: 420ms;  /* ouverture d'une carte de révélation */
+}
+
+/* App installée sur l'écran d'accueil : la bande floutée d'iOS déborde sous la barre d'état */
+@media (display-mode: standalone) {
+  :root { --edge-top: var(--s-5); }
 }

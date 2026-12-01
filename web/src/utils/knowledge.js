@@ -55,8 +55,11 @@ export function inferFromAppellation(name, wineType = null) {
   }
 }
 
-// Remplit les champs VIDES d'une fiche bouteille à partir de son appellation. Ne remplace jamais
-// ce que l'utilisateur a saisi. Renvoie { next, filled } — filled : la liste des champs ajoutés.
+// Remplit les champs VIDES d'une fiche bouteille à partir de son appellation : région, pays, et le
+// type quand l'appellation n'en produit qu'un. Ne remplace jamais ce que l'utilisateur a saisi.
+// Les cépages ne sont NI remplis NI proposés : à la Révélation on note la réalité, pas une devinette,
+// et une appellation en autorise plusieurs (un Bordeaux peut être 100 % Malbec). Seule l'étiquette fait foi.
+// Renvoie { next, filled } — filled : la liste des champs ajoutés.
 export function completeFromAppellation(reality) {
   const info = inferFromAppellation(reality.appellation, reality.type)
   if (!info) return { next: reality, filled: [] }
@@ -65,10 +68,6 @@ export function completeFromAppellation(reality) {
   if (!next.region && info.region) { next.region = info.region; filled.push('region') }
   if (!next.country && info.country) { next.country = info.country; filled.push('country') }
   if (!next.type && info.type) { next.type = info.type; filled.push('type') }
-  if (!next.grapes?.length) {
-    const grapes = inferFromAppellation(next.appellation, next.type)?.grapes ?? []
-    if (grapes.length) { next.grapes = grapes; filled.push('grapes') }
-  }
   return { next, filled }
 }
 
@@ -123,7 +122,35 @@ function detectAppellation(lines) {
     }
     if (best) return best.a
   }
-  // 2. Ailleurs dans le texte : l'appellation la plus longue citée
+  // 2. « de l'appellation Bordeaux », « AOC Pauillac », « AOP Sancerre », « Pauillac AOC » : ce qui suit
+  //    (ou précède) la mention, même sans « contrôlée ». L'appellation la plus longue qui colle.
+  for (const m of all.matchAll(/\b(?:appell?ation|aoc|aop|igp)\s+(.{3,60})/g)) {
+    const after = m[1]
+    const hit = APPELLATION_KEYS.find(({ key }) => after.startsWith(key + ' ') || after === key)
+    if (hit) return hit.a
+  }
+  for (const m of all.matchAll(/(.{3,60})\s+(?:aoc|aop|igp)\b/g)) {
+    const before = m[1]
+    const hit = APPELLATION_KEYS.find(({ key }) => before.endsWith(' ' + key) || before === key)
+    if (hit) return hit.a
+  }
+  // 3. Une ligne qui est, à quelques lettres près, un nom d'appellation : la lecture d'une photo
+  //    écorche souvent les lettres (« SauiLLAG » pour PAUILLAC). Le vocabulaire est fermé (299 noms),
+  //    donc on garde le nom le plus proche s'il l'est nettement plus que les autres.
+  for (const line of lines) {
+    const l = flat(line).replace(/[^a-z ]/g, '').trim()
+    if (l.length < 5) continue
+    let best = null
+    let second = 99
+    for (const { key, a } of APPELLATION_KEYS) {
+      if (Math.abs(key.length - l.length) > 2) continue
+      const d = distance(l, key)
+      if (!best || d < best.d) { if (best) second = Math.min(second, best.d); best = { d, a } }
+      else second = Math.min(second, d)
+    }
+    if (best && best.d > 0 && best.d <= Math.floor(l.length / 4) && second > best.d) return best.a
+  }
+  // 4. Ailleurs dans le texte : l'appellation la plus longue citée
   for (const { key, a } of APPELLATION_KEYS) {
     if (!contains(all, key)) continue
     if (!WEAK_ALONE.has(key)) return a
@@ -164,8 +191,15 @@ function detectProducer(lines) {
     // « mis en bouteille au château » seul ne dit pas lequel : il faut au moins un nom après
     if (m && PRODUCER_WORDS.test(m[1].trim()) && m[1].trim().split(/\s+/).length >= 2) return tidy(m[1])
   }
-  const line = lines.find(l => PRODUCER_WORDS.test(l.trim()) && l.trim().split(/\s+/).length <= 7)
-  return line ? tidy(line) : ''
+  const index = lines.findIndex(l => PRODUCER_WORDS.test(l.trim()) && l.trim().split(/\s+/).length <= 7)
+  if (index < 0) return ''
+  let line = lines[index].replace(/[^\p{L}\d' -]/gu, ' ').trim()
+  // « Château » seul sur sa ligne : le nom est sur la ligne suivante (fréquent sur les étiquettes)
+  if (line.split(/\s+/).length === 1 && lines[index + 1]) {
+    const nextLine = lines[index + 1].replace(/[^\p{L}\d' -]/gu, ' ').replace(/\s+/g, ' ').trim()
+    if (/\p{L}{3}/u.test(nextLine) && !/\d{4}/.test(nextLine)) line = `${line} ${nextLine}`
+  }
+  return tidy(line)
 }
 
 // Nettoie une ligne d'étiquette : espaces, et casse lisible si tout est en majuscules
