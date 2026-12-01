@@ -1,22 +1,37 @@
 // Comparaison — hypothèses vs réalité, côte à côte
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useState } from 'react'
-import { FileText, Lightbulb, Share2, Check, GraduationCap } from 'lucide-react'
+import { FileText, Lightbulb, Share2, Check, GraduationCap, Heart } from 'lucide-react'
 import { buildLesson } from '../utils/pedagogy'
 import { Screen, Header, Body, Footer, Card, Loading, useAsync } from '../components/Layout'
 import * as db from '../db/db'
 import { matchBadge } from '../utils/comparison'
 import { WINE_TYPES, CLIMATE_OPTIONS, SOIL_OPTIONS } from '../data/wineData'
-import { labelOf, hasReality, recordTitle } from '../utils/text'
+import { labelOf, hasReality, recordTitle, normalize } from '../utils/text'
 import { LEVELS } from '../data/levels'
+import { buildProfile, mainGrapeOf, perceivedOf, flavorPoint } from '../utils/profile'
+import FlavorMap from '../components/FlavorMap'
+import { grapePath } from './Grape'
+import { ProfileChart } from '../components/Charts'
+import FranceMap from '../components/FranceMap'
+import RevealSequence from '../components/RevealSequence'
+import { MAP_REGIONS } from '../data/franceMap'
+import { usePhotoUrls } from '../utils/photos'
+import { buildShareImage } from '../utils/shareCard'
+import { appellationInfo, soilNamed, vintageInfo } from '../utils/engine'
 
 // L'aide utilisée pendant la dégustation, dite sans jugement : "2 indices, aide au raisonnement" (ou null)
 export function helpUsed(record) {
   const parts = []
   if (record.cluesUsed) parts.push(`${record.cluesUsed} indice${record.cluesUsed > 1 ? 's' : ''}`)
   if (record.reasoningUsed) parts.push('aide au raisonnement')
+  if (record.hypotheses?.pistesAsked) parts.push('pistes de l\'app')
   return parts.join(', ') || null
 }
+
+// Le souvenir a-t-il déjà été noté ? (la note seule ne compte pas : elle est demandée avant la Révélation)
+const hasSouvenir = (style = {}) => !!(style.favorite || style.overallImpression || style.context || style.category
+  || style.feel?.length || style.pairings?.length)
 
 // Champs comparés, dans l'ordre d'affichage
 export const COMPARISON_FIELDS = [
@@ -56,10 +71,23 @@ export function shareText(record) {
   ].filter(Boolean).join('\n')
 }
 
+// Partage du résultat : une image quand le téléphone sait en partager une, sinon le texte
 export function ShareResultButton({ record }) {
   const [copied, setCopied] = useState(false)
   const share = async () => {
     const text = shareText(record)
+    const matches = record.comparison?.matches || {}
+    try {
+      const blob = await buildShareImage(record, {
+        rows: COMPARISON_FIELDS.filter(f => matches[f.key]).map(f => ({ label: f.label, hypo: f.hypo(record), match: matches[f.key] })),
+        summary: summarize(matches),
+        footer: [labelOf(LEVELS, record.level) && `Niveau ${labelOf(LEVELS, record.level)}`, helpUsed(record)].filter(Boolean).join(' · '),
+      })
+      const file = blob && new File([blob], 'mywine-resultat.png', { type: 'image/png' })
+      if (file && navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file] })
+    } catch (err) {
+      if (err?.name === 'AbortError') return // partage annulé
+    }
     try {
       if (navigator.share) await navigator.share({ text })
       else { await navigator.clipboard.writeText(text); setCopied(true) }
@@ -85,27 +113,88 @@ export function HostNote({ record }) {
 
 // Fiche pédagogique : le profil typique du cépage et de la région, rapproché de ce qui a été perçu
 export function Lesson({ record }) {
+  const navigate = useNavigate()
   const lesson = buildLesson(record) ?? { grapes: [], region: null, lines: [] }
   const aiProfile = record.session?.aiProfile
-  if (!aiProfile && !lesson.grapes.length && !lesson.region) return null
+  const profile = buildProfile(record)
+  // Le graphique montre déjà les points d'accord : en texte, on ne garde que l'explication des écarts
+  const lines = profile ? lesson.lines.filter(line => line.kind === 'gap') : lesson.lines
+  // Ce que la base sait de l'appellation, de ses sols et de l'année (decision 2026-12-02)
+  const app = record.reality?.appellation ? appellationInfo(record.reality.appellation) : null
+  const soils = (app?.sols ?? []).map(soilNamed).filter(Boolean)
+  const guessedSoil = record.hypotheses?.soil && record.hypotheses.soil !== 'nsp' ? soilNamed(record.hypotheses.soil) : null
+  const vintage = record.reality?.vintage ? vintageInfo(record.reality?.region, record.reality.vintage) : null
+  if (!aiProfile && !lesson.grapes.length && !lesson.region && !app?.a_propos && !soils.length && !vintage) return null
   return (
     <Card title="Pour comprendre">
+      {profile && <ProfileChart profile={profile} />}
       {aiProfile && (
         <p className="lesson-text"><strong>Ce qu'on attend de ce vin.</strong> {aiProfile} <span className="ai-tag">rédigé par l'assistant IA</span></p>
       )}
       {lesson.grapes.map(g => (
-        <p key={g.name} className="lesson-text"><strong>{g.name}.</strong> {g.about}</p>
+        <p key={g.name} className="lesson-text">
+          <button type="button" className="text-link strong" onClick={() => navigate(grapePath(g.name))}>{g.name}</button>. {g.about}
+        </p>
       ))}
       {lesson.region && (
         <p className="lesson-text"><strong>{lesson.region.name}.</strong> {lesson.region.about}</p>
       )}
-      {lesson.lines.map((line, i) => (
+      {app?.a_propos && <p className="lesson-text"><strong>{app.nom}.</strong> {app.a_propos}</p>}
+      {soils.length > 0 && (
+        <p className="insight">
+          {guessedSoil && soils.some(x => x.cle === guessedSoil.cle) ? <Check size={16} /> : <GraduationCap size={16} />}
+          <span>
+            Sols typiques : {soils.map(x => x.nom.toLowerCase()).join(', ')}.
+            {guessedSoil && (soils.some(x => x.cle === guessedSoil.cle) ? ' Tu l\'avais senti.' : ` Tu avais pensé : ${guessedSoil.nom.toLowerCase()}.`)}
+            {' '}{soils[0].a_propos}
+          </span>
+        </p>
+      )}
+      {vintage && <p className="lesson-text"><strong>{vintage.region}, {record.reality.vintage}.</strong> {vintage.a_propos}</p>}
+      {lines.map((line, i) => (
         <p key={i} className="insight">
           {line.kind === 'match' ? <Check size={16} /> : <GraduationCap size={16} />}
           <span>{line.text}</span>
         </p>
       ))}
       <p className="muted left">Repères généraux : chaque vin a le droit de s'en écarter.</p>
+    </Card>
+  )
+}
+
+// D'où vient le vin, et où le dégustateur le situait — seulement pour une région présente sur la carte
+export function OriginMap({ record }) {
+  const onMap = (name) => MAP_REGIONS.some(r => normalize(r.name) === normalize(name ?? ''))
+  const real = record.reality?.region
+  if (!onMap(real)) return null
+  const guess = record.mode === 'blind' ? (record.hypotheses?.region || null) : null
+  const right = guess && normalize(guess) === normalize(real)
+  return (
+    <Card title="D'où il vient">
+      <FranceMap real={real} guess={right ? null : guess} />
+      <div className="legend">
+        <span><span className="legend-mark real" /> La bouteille : {real}</span>
+        {guess && !right && <span><span className="legend-mark guess" /> Ton hypothèse : {guess}</span>}
+        {right && <span>Tu l'avais située au bon endroit.</span>}
+      </div>
+    </Card>
+  )
+}
+
+// La bouteille sur la carte des saveurs, et l'endroit où la perception du dégustateur le plaçait
+export function FlavorCard({ record }) {
+  const navigate = useNavigate()
+  const grape = mainGrapeOf(record)
+  if (!grape) return null
+  const you = record.mode === 'blind' && record.wineType === grape.color ? flavorPoint(perceivedOf(record), grape.color) : null
+  return (
+    <Card title="Sur la carte des saveurs">
+      <FlavorMap color={grape.color} real={grape.name} you={you} onPick={name => navigate(grapePath(name))} />
+      <div className="legend">
+        <span><span className="legend-mark real" /> Typique du cépage {grape.name}</span>
+        {you && <span><span className="legend-mark you-map" /> Ce que tu as perçu</span>}
+      </div>
+      <p className="muted left">Deux cépages proches sur la carte se ressemblent en bouche. Touche un cépage pour ouvrir sa fiche.</p>
     </Card>
   )
 }
@@ -164,6 +253,10 @@ export default function Comparison() {
   const navigate = useNavigate()
   const { id } = useParams()
   const { data: record } = useAsync(() => db.getRecord(id), [id])
+  const location = useLocation()
+  const photos = usePhotoUrls(id)
+  // La mise en scène ne joue qu'à la sortie de la Révélation, pas quand on rouvre la comparaison
+  const [revealing, setRevealing] = useState(!!location.state?.reveal)
 
   if (record === undefined) return <Loading />
   if (!record) {
@@ -177,6 +270,11 @@ export default function Comparison() {
 
   const known = hasReality(record.reality)
   const summary = summarize(record.comparison?.matches)
+
+  if (revealing && known) {
+    const done = () => { setRevealing(false); navigate(location.pathname, { replace: true }) }
+    return <RevealSequence record={record} fields={COMPARISON_FIELDS} photo={photos[0] ?? null} onDone={done} />
+  }
 
   return (
     <Screen>
@@ -194,14 +292,26 @@ export default function Comparison() {
         </section>
         <HostNote record={record} />
         <ComparisonTable record={record} />
+        <OriginMap record={record} />
+        <FlavorCard record={record} />
         <Lesson record={record} />
         <Insights record={record} />
       </Body>
       <Footer className="column">
-        {record.session && known && <ShareResultButton record={record} />}
-        <button className="btn btn-primary block" onClick={() => navigate(`/entry/${id}`, { replace: true })}>
-          <FileText size={18} /> Voir la fiche complète
-        </button>
+        {known && summary && <ShareResultButton record={record} />}
+        {/* Après les hypothèses, le côté journal : proposé tant que rien n'a été noté au-delà du « Tu as aimé ? » */}
+        {!hasSouvenir(record.style) ? (
+          <>
+            <button className="btn btn-primary block" onClick={() => navigate(`/souvenir/${id}`)}>
+              <Heart size={18} /> Garder un souvenir
+            </button>
+            <button className="link-btn" onClick={() => navigate(`/entry/${id}`, { replace: true })}>Voir la fiche complète</button>
+          </>
+        ) : (
+          <button className="btn btn-primary block" onClick={() => navigate(`/entry/${id}`, { replace: true })}>
+            <FileText size={18} /> Voir la fiche complète
+          </button>
+        )}
         <button className="link-btn" onClick={() => navigate('/', { replace: true })}>Retour à l'accueil</button>
       </Footer>
     </Screen>

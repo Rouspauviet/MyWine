@@ -4,13 +4,13 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Pencil, Trash2, Heart, Users } from 'lucide-react'
 import { Screen, Header, Body, Card, InfoRow, ConfirmModal, Loading, useAsync } from '../components/Layout'
 import { RATING_LABELS } from '../components/Inputs'
-import { ComparisonTable, Insights, summarize, ShareResultButton, HostNote, Lesson } from './Comparison'
+import { ComparisonTable, Insights, summarize, ShareResultButton, HostNote, Lesson, OriginMap, FlavorCard } from './Comparison'
 import { LEVELS } from '../data/levels'
 import * as db from '../db/db'
 import { usePhotoUrls } from '../utils/photos'
 import { formatDate, formatPrice, labelOf, labelsOf, recordTitle, hasReality } from '../utils/text'
 import {
-  WINE_TYPES, STYLE_OPTIONS,
+  WINE_TYPES, STYLE_OPTIONS, FEEL_OPTIONS,
   TANNIN_INTENSITY, TANNIN_TEXTURE, FRUIT_MATURITY, ACIDITY_RED,
   ACIDITY_5, TEXTURE_WHITE, MINERALITY, MINERALITY_TYPE, OAK,
   VIVACITY, PERCEIVED_SWEETNESS, LIGHT_STRUCTURE,
@@ -154,10 +154,12 @@ export default function Entry() {
           {style.favorite && (
             <InfoRow label="Coup de cœur"><Heart size={16} className="fav" fill="currentColor" /></InfoRow>
           )}
+          <InfoRow label="Impression" value={style.overallImpression} />
+          <InfoRow label="Ressenti" value={labelsOf(FEEL_OPTIONS, style.feel)} />
+          {/* Ancien champ « Style », gardé pour les fiches d'avant le Ressenti */}
           <InfoRow label="Style" value={labelOf(STYLE_OPTIONS, style.category)} />
-          <InfoRow label="Accords" value={style.pairings?.join(', ')} />
-          <InfoRow label="Commentaire" value={style.overallImpression} />
           <InfoRow label="Occasion" value={style.context} />
+          <InfoRow label="Accords" value={style.pairings?.join(', ')} />
         </Card>
 
         {isBlind && (
@@ -169,7 +171,9 @@ export default function Entry() {
               </section>
             )}
             <ComparisonTable record={record} />
-            {record.session && summary && <ShareResultButton record={record} />}
+            {summary && <ShareResultButton record={record} />}
+            <OriginMap record={record} />
+            <FlavorCard record={record} />
             <Lesson record={record} />
             <Insights record={record} />
 
@@ -181,6 +185,7 @@ export default function Entry() {
               <InfoRow label="Robe" value={perc.robe?.join(', ')} />
               <InfoRow label="Intensité" value={perc.aromaIntensity ? `${perc.aromaIntensity}/5` : null} />
               <InfoRow label="Arômes" value={perc.aromaFamilies?.join(', ')} />
+              <InfoRow label="Arômes précis" value={perc.aromaNotes?.join(', ')} />
               <InfoRow label="Notes" value={perc.notes} />
             </Card>
             <StructureCard structure={record.structure} />
@@ -188,6 +193,8 @@ export default function Entry() {
         )}
 
         {/* Souvenir sans dégustation à l'aveugle : la fiche pédagogique seule */}
+        {!isBlind && <OriginMap record={record} />}
+        {!isBlind && <FlavorCard record={record} />}
         {!isBlind && <Lesson record={record} />}
       </Body>
 

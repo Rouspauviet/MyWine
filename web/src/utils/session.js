@@ -137,7 +137,24 @@ export function buildMcq(reality, ai = null) {
     const plausible = [...(ai?.grapeDecoys ?? []), ...(findGrape(grape)?.confusables ?? [])]
     // Aucun autre cépage de la bouteille parmi les leurres, même écrit autrement ("Grenache noir")
     const options = withDecoys(grape, plausible, commonGrapesFor(reality.type), reality.grapes, grapeKey)
-    if (options) mcq.grape = options
+    if (options) {
+      mcq.grape = options
+      // Seconde série, montrée à l'invité après un premier choix (assemblages) : les autres cépages de la
+      // bouteille (2 au plus), 2 des 3 leurres de la première série (pour rester cohérent), complétés par
+      // de nouveaux leurres plausibles. Une bouteille d'un seul cépage n'a donc que des leurres ici.
+      const others = reality.grapes.slice(1, 3)
+      const kept = shuffle(options.filter(g => grapeKey(g) !== grapeKey(grape))).slice(0, 2)
+      const taken = new Set([...options, ...reality.grapes].map(grapeKey))
+      const fresh = []
+      for (const candidate of [...others.flatMap(g => findGrape(g)?.confusables ?? []), ...plausible, ...shuffle(commonGrapesFor(reality.type))]) {
+        if (others.length + kept.length + fresh.length >= 4) break
+        const k = grapeKey(candidate)
+        if (!k || taken.has(k)) continue
+        taken.add(k)
+        fresh.push(candidate)
+      }
+      mcq.grape2 = shuffle([...others, ...kept, ...fresh])
+    }
   }
   if (normalize(reality.country) === 'france' && reality.region) {
     const known = REGIONS.filter(r => r !== 'Île-de-France')
@@ -198,7 +215,8 @@ function buildClueData(reality, mcq) {
 }
 
 // Indices proposés à un invité, du plus vague au plus précis. Le dernier dépend du niveau :
-// le Débutant voit deux cépages écartés, les autres reçoivent une initiale.
+// le Débutant et l'Amateur (qui choisissent parmi des propositions) voient deux cépages écartés,
+// les autres reçoivent une initiale.
 export function buildClues(session, level) {
   const k = session?.k ?? {}
   const clues = []
@@ -211,7 +229,7 @@ export function buildClues(session, level) {
     if (GRAPE_STYLES[k.s]) clues.push({ text: `C'est ${GRAPE_STYLES[k.s]}.` })
   }
   const grapes = session?.mcq?.grape
-  if (level === 'debutant' && grapes && k.x?.length) {
+  if ((level === 'debutant' || level === 'amateur') && grapes && k.x?.length) {
     const removed = k.x.map(index => grapes[index]).filter(Boolean)
     clues.push({ text: `Ce n'est ni ${removed.join(' ni ')}.`, removeGrapes: removed })
   } else if (k.i) {

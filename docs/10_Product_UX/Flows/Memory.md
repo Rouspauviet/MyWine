@@ -23,6 +23,7 @@ Bouton "Mémoriser un vin" → `/memory/new`. Aucune fiche n'est créée en base
 | Champ | Détail |
 |---|---|
 | Photos | Une ou plusieurs. Sur iPhone : appareil photo ou photothèque. Compressées à 1600 px. Avec une clé d'API : la fiche se remplit toute seule à l'ajout d'une photo (champs vides uniquement), avec un bouton "Relire la photo". Sans clé, une ligne signale la fonction. |
+| Lecture de l'étiquette | Sans clé : chaque photo ajoutée est lue sur le téléphone ; l'app reconnaît l'appellation, le millésime, le producteur, le degré, le type — décision [`2026-12-01`](../../60_Decisions/2026-12-01-lecture-photo-sur-l-appareil.md). Une 2ᵉ photo de plus près complète les petites mentions. Une appellation connue complète région, pays et couleur unique, jamais les cépages. Champs vides uniquement. |
 | Type | Rouge · Blanc · Rosé · Pétillant · Orange · Clairet · Autre |
 | Cuvée / Nom du vin | |
 | Producteur / Domaine | |

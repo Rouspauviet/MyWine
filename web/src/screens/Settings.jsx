@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import QRCode from 'qrcode'
 import { Download, Upload, Trash2, ShieldCheck, Sparkles, Share2, Users } from 'lucide-react'
 import { ChipGroup } from '../components/Inputs'
-import { AI_MODELS, getApiKey, setApiKey, getAiModel, setAiModel, isKeyBorrowed } from '../utils/ai'
+import { AI_MODELS, getApiKey, setApiKey, getAiModel, setAiModel, isKeyBorrowed, isKeyRefused } from '../utils/ai'
 import { createAssistantShare, assistantShareLink, shareTokenFromLink } from '../utils/aiShare'
 import { isSessionSupported } from '../utils/session'
 import { Screen, Header, Body, Card, InfoRow, ConfirmModal, useAsync } from '../components/Layout'
@@ -179,11 +179,15 @@ export default function Settings() {
           </p>
           {savedKey ? (
             <>
+              {isKeyRefused() ? (
+                <p className="banner error">Cette clé a été refusée par Anthropic (expirée, supprimée ou sans crédit). L'app fonctionne sans : remplace-la ou retire-la quand tu veux.</p>
+              ) : (
               <p className="banner success">
                 <Sparkles size={14} /> {borrowed
                   ? 'Assistant prêté par un ami : son usage est facturé sur son compte.'
                   : `Clé enregistrée sur cet appareil (se termine par …${savedKey.slice(-4)}).`}
               </p>
+              )}
               <ChipGroup options={AI_MODELS} value={aiModel} onChange={chooseModel} />
               <p className="muted left">{AI_MODELS.find(m => m.value === aiModel)?.description}</p>
               {!borrowed && isSessionSupported() && <AssistantShare apiKey={savedKey} model={aiModel} />}

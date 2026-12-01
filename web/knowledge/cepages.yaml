@@ -1,0 +1,515 @@
+# Base de connaissances MyWine — cepages.yaml
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- nom: Pinot Noir
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: très courante
+  style: rouge-leger
+  robe: clair
+  tanins: 2
+  corps: 2
+  acidite: 4
+  familles: [Fruits rouges, Floral, Terreux]
+  aromes: [Cerise, Framboise, Sous-bois, Champignon]
+  confusions: [Gamay, Cabernet Franc, Nebbiolo]
+  regions: [Bourgogne, Champagne, Alsace, Loire, Jura]
+  etranger: [Allemagne, Nouvelle-Zélande, États-Unis, Suisse]
+  a_propos: >-
+    Robe claire, fruits rouges (cerise, framboise), tanins fins et belle fraîcheur. Avec
+    l'âge viennent le sous-bois et le champignon.
+
+- nom: Gamay
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: courante
+  style: rouge-leger
+  robe: clair
+  tanins: 1
+  corps: 2
+  acidite: 4
+  familles: [Fruits rouges, Floral]
+  aromes: [Fraise, Cerise, Pivoine, Bonbon]
+  confusions: [Pinot Noir, Cabernet Franc, Grenache]
+  regions: [Beaujolais, Loire, Savoie]
+  etranger: [Suisse]
+  a_propos: >-
+    Très fruité et gouleyant : fraise, cerise, parfois la pivoine. Peu de tanins, beaucoup
+    de fraîcheur.
+
+- nom: Cabernet Franc
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: courante
+  style: rouge-leger
+  robe: moyen
+  tanins: 3
+  corps: 3
+  acidite: 4
+  familles: [Fruits rouges, Végétal, Floral]
+  aromes: [Framboise, Violette, Poivron, Graphite]
+  confusions: [Cabernet Sauvignon, Merlot, Pinot Noir]
+  regions: [Loire, Bordeaux, Sud-Ouest]
+  etranger: [Italie, Argentine, Hongrie]
+  a_propos: >-
+    Framboise, violette et une note végétale caractéristique (poivron, feuille). Tanins
+    présents mais fins, bouche fraîche.
+
+- nom: Merlot
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: très courante
+  style: rouge-rond
+  robe: moyen
+  tanins: 3
+  corps: 4
+  acidite: 3
+  familles: [Fruits noirs, Fruits rouges, Boisé]
+  aromes: [Prune, Cerise noire, Chocolat, Vanille]
+  confusions: [Cabernet Sauvignon, Cabernet Franc, Malbec]
+  regions: [Bordeaux, Sud-Ouest, Languedoc]
+  etranger: [Italie, États-Unis, Chili, Suisse]
+  a_propos: >-
+    Rond et charnu : prune, cerise noire, tanins souples. Souvent élevé en fût, d'où des
+    notes boisées.
+
+- nom: Cabernet Sauvignon
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: très courante
+  style: rouge-structure
+  robe: profond
+  tanins: 5
+  corps: 4
+  acidite: 4
+  familles: [Fruits noirs, Végétal, Boisé, Balsamique]
+  aromes: [Cassis, Mûre, Cèdre, Poivron, Mine de crayon, Menthe]
+  confusions: [Cabernet Franc, Merlot, Malbec]
+  regions: [Bordeaux, Sud-Ouest, Languedoc, Provence]
+  etranger: [États-Unis, Chili, Australie, Afrique du Sud, Argentine]
+  a_propos: >-
+    Robe sombre, cassis et cèdre, parfois une note de poivron vert quand le raisin a manqué
+    de soleil, ou de menthe sous les climats chauds. Tanins fermes et acidité fraîche : jeune,
+    il serre un peu ; il gagne avec le temps, et s'assemble souvent au Merlot pour s'arrondir.
+
+- nom: Syrah
+  statut: à relire
+  synonymes: [Shiraz]
+  couleur: rouge
+  frequence: très courante
+  style: rouge-epice
+  robe: profond
+  tanins: 4
+  corps: 5
+  acidite: 3
+  familles: [Fruits noirs, Épices, Floral, Animal]
+  aromes: [Mûre, Poivre, Violette, Olive noire]
+  confusions: [Grenache, Mourvèdre, Malbec]
+  regions: [Rhône, Languedoc, Roussillon, Provence]
+  etranger: [Australie, Afrique du Sud, Chili, Argentine]
+  a_propos: >-
+    Fruits noirs, poivre, violette, parfois l'olive ou le lard fumé. Robe sombre, tanins
+    marqués.
+
+- nom: Grenache
+  statut: à relire
+  synonymes: [Garnacha, Grenache Noir]
+  couleur: rouge
+  frequence: très courante
+  style: rouge-rond
+  robe: clair
+  tanins: 3
+  corps: 4
+  acidite: 2
+  familles: [Fruits rouges, Épices]
+  aromes: [Fraise mûre, Garrigue, Épices douces, Réglisse]
+  confusions: [Syrah, Mourvèdre, Tempranillo]
+  regions: [Rhône, Languedoc, Roussillon, Provence]
+  etranger: [Espagne, Australie, Italie]
+  a_propos: >-
+    Généreux et chaleureux : fraise mûre, garrigue, épices douces. Peu d'acidité, alcool
+    souvent élevé.
+
+- nom: Mourvèdre
+  statut: à relire
+  synonymes: [Monastrell]
+  couleur: rouge
+  frequence: courante
+  style: rouge-epice
+  robe: profond
+  tanins: 5
+  corps: 5
+  acidite: 3
+  familles: [Fruits noirs, Animal, Épices]
+  aromes: [Mûre, Cuir, Gibier, Poivre]
+  confusions: [Syrah, Grenache, Carignan]
+  regions: [Provence, Languedoc, Roussillon, Rhône]
+  etranger: [Espagne, Australie]
+  a_propos: >-
+    Puissant et sauvage : mûre, cuir, épices. Tanins serrés qui demandent du temps.
+
+- nom: Carignan
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: courante
+  style: rouge-structure
+  robe: profond
+  tanins: 4
+  corps: 4
+  acidite: 4
+  familles: [Fruits noirs, Épices, Terreux]
+  aromes: [Fruits noirs, Garrigue, Réglisse, Terre]
+  confusions: [Syrah, Mourvèdre, Grenache]
+  regions: [Languedoc, Roussillon, Provence]
+  etranger: [Espagne, Italie, Chili, Maroc]
+  a_propos: >-
+    Coloré, tannique et vif à la fois : fruits noirs, garrigue, notes terreuses.
+
+- nom: Malbec
+  statut: à relire
+  synonymes: [Cot, Côt]
+  couleur: rouge
+  frequence: courante
+  style: rouge-structure
+  robe: profond
+  tanins: 4
+  corps: 5
+  acidite: 3
+  familles: [Fruits noirs, Floral, Épices]
+  aromes: [Prune, Mûre, Violette, Cacao]
+  confusions: [Merlot, Syrah, Tannat]
+  regions: [Sud-Ouest, Loire]
+  etranger: [Argentine, Chili]
+  a_propos: >-
+    Robe presque noire, prune, mûre et violette. Tanins présents, plus veloutés en
+    Argentine, plus fermes à Cahors.
+
+- nom: Tannat
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-structure
+  robe: profond
+  tanins: 5
+  corps: 5
+  acidite: 4
+  familles: [Fruits noirs, Épices, Boisé]
+  aromes: [Mûre, Cassis, Réglisse, Fumé]
+  confusions: [Malbec, Cabernet Sauvignon, Mourvèdre]
+  regions: [Sud-Ouest]
+  etranger: [Uruguay]
+  a_propos: >-
+    L'un des cépages les plus tanniques qui soient : fruits noirs, structure massive, belle
+    acidité.
+
+- nom: Sangiovese
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-structure
+  robe: moyen
+  tanins: 4
+  corps: 3
+  acidite: 5
+  familles: [Fruits rouges, Terreux, Épices]
+  aromes: [Cerise acidulée, Herbes sèches, Tomate séchée, Cuir]
+  confusions: [Nebbiolo, Tempranillo, Cabernet Franc]
+  regions: [Corse]
+  etranger: [Italie]
+  a_propos: >-
+    Cerise acidulée, herbes sèches, notes terreuses. Acidité vive et tanins fermes : un vin
+    de table au sens noble.
+
+- nom: Nebbiolo
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-structure
+  robe: clair
+  tanins: 5
+  corps: 4
+  acidite: 5
+  familles: [Fruits rouges, Floral, Terreux, Balsamique]
+  aromes: [Rose, Cerise, Goudron, Truffe]
+  confusions: [Sangiovese, Pinot Noir, Tempranillo]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Robe claire et trompeuse : rose, cerise, goudron, avec des tanins et une acidité très
+    marqués.
+
+- nom: Tempranillo
+  statut: à relire
+  synonymes: [Tinta Roriz, Tinto Fino]
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-rond
+  robe: moyen
+  tanins: 3
+  corps: 3
+  acidite: 3
+  familles: [Fruits rouges, Boisé, Épices]
+  aromes: [Cerise, Cuir, Tabac, Vanille]
+  confusions: [Sangiovese, Grenache, Merlot]
+  regions: []
+  etranger: [Espagne, Portugal, Argentine]
+  a_propos: >-
+    Fruits rouges, cuir, tabac. Souvent longuement élevé en fût, d'où la vanille et la noix
+    de coco.
+
+- nom: Zinfandel
+  statut: à relire
+  synonymes: [Primitivo]
+  couleur: rouge
+  frequence: rare
+  style: rouge-rond
+  robe: profond
+  tanins: 3
+  corps: 5
+  acidite: 2
+  familles: [Fruits noirs, Épices]
+  aromes: [Mûre confite, Pruneau, Poivre, Cannelle]
+  confusions: [Grenache, Syrah, Merlot]
+  regions: []
+  etranger: [États-Unis, Italie]
+  a_propos: >-
+    Très mûr, presque confituré : mûre, pruneau, épices douces. Alcool généreux.
+
+- nom: Chardonnay
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: très courante
+  style: blanc-ample
+  corps: 4
+  acidite: 3
+  familles: [Fruits à chair blanche, Agrumes, Boisé]
+  aromes: [Pomme, Citron, Beurre, Noisette]
+  confusions: [Chenin Blanc, Viognier, Pinot Gris]
+  regions: [Bourgogne, Champagne, Jura, Languedoc]
+  etranger: [États-Unis, Australie, Chili, Afrique du Sud, Nouvelle-Zélande]
+  a_propos: >-
+    Caméléon : tendu et minéral à Chablis, beurré et vanillé quand il est élevé en fût.
+    Pomme, poire, agrumes.
+
+- nom: Sauvignon Blanc
+  statut: à relire
+  synonymes: [Sauvignon]
+  couleur: blanc
+  frequence: très courante
+  style: blanc-vif
+  corps: 2
+  acidite: 5
+  familles: [Agrumes, Végétal, Fruits tropicaux, Minéral]
+  aromes: [Pamplemousse, Buis, Bourgeon de cassis, Fruit de la passion]
+  confusions: [Chenin Blanc, Riesling, Melon de Bourgogne]
+  regions: [Loire, Bordeaux, Sud-Ouest]
+  etranger: [Nouvelle-Zélande, Chili, Afrique du Sud, Autriche]
+  a_propos: >-
+    Très expressif : pamplemousse, buis, bourgeon de cassis, parfois fruit de la passion.
+    Vif et tranchant.
+
+- nom: Chenin Blanc
+  statut: à relire
+  synonymes: [Chenin]
+  couleur: blanc
+  frequence: courante
+  style: blanc-vif
+  corps: 3
+  acidite: 5
+  familles: [Fruits à chair blanche, "Miel/Cire", Floral, Minéral]
+  aromes: [Coing, Pomme, Miel, Cire]
+  confusions: [Chardonnay, Sauvignon Blanc, Riesling]
+  regions: [Loire]
+  etranger: [Afrique du Sud]
+  a_propos: >-
+    Coing, pomme, miel et cire, portés par une acidité élevée. Existe en sec, demi-sec,
+    moelleux et pétillant.
+
+- nom: Riesling
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: courante
+  style: blanc-vif
+  corps: 2
+  acidite: 5
+  familles: [Agrumes, Minéral, Floral, Fruits à chair blanche]
+  aromes: [Citron vert, Fleurs blanches, Pêche, Pétrole]
+  confusions: [Chenin Blanc, Sauvignon Blanc, Pinot Gris]
+  regions: [Alsace]
+  etranger: [Allemagne, Autriche, Australie]
+  a_propos: >-
+    Citron, fleurs blanches et, avec l'âge, une note minérale dite "de pétrole". Acidité
+    très vive.
+
+- nom: Gewurztraminer
+  statut: à relire
+  synonymes: [Gewürztraminer]
+  couleur: blanc
+  frequence: courante
+  style: blanc-aromatique
+  corps: 5
+  acidite: 2
+  familles: [Floral, Fruits tropicaux, "Miel/Cire"]
+  aromes: [Litchi, Rose, Gingembre, Miel]
+  confusions: [Muscat, Viognier, Pinot Gris]
+  regions: [Alsace]
+  etranger: [Allemagne, Italie]
+  a_propos: >-
+    Explosif au nez : rose, litchi, épices. Bouche ample, peu acide, souvent avec un peu de
+    sucre.
+
+- nom: Viognier
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: courante
+  style: blanc-aromatique
+  corps: 5
+  acidite: 2
+  familles: [Fruits à chair blanche, Floral]
+  aromes: [Abricot, Pêche, Violette, Fleur d'oranger]
+  confusions: [Gewurztraminer, Chardonnay, Muscat]
+  regions: [Rhône, Languedoc]
+  etranger: [États-Unis, Australie]
+  a_propos: "Abricot, pêche, violette. Bouche grasse et ronde, peu d'acidité."
+
+- nom: Pinot Gris
+  statut: à relire
+  synonymes: [Pinot Grigio]
+  couleur: blanc
+  frequence: courante
+  style: blanc-ample
+  corps: 4
+  acidite: 3
+  familles: [Fruits à chair blanche, "Miel/Cire"]
+  aromes: [Poire, Fruits jaunes, Fumé, Miel]
+  confusions: [Chardonnay, Gewurztraminer, Riesling]
+  regions: [Alsace]
+  etranger: [Italie, Allemagne, Nouvelle-Zélande, Hongrie]
+  a_propos: >-
+    Poire, fruits jaunes, notes fumées et miellées. Rond en Alsace, plus léger et neutre en
+    Italie.
+
+- nom: Melon de Bourgogne
+  statut: à relire
+  synonymes: [Muscadet, Melon]
+  couleur: blanc
+  frequence: courante
+  style: blanc-vif
+  corps: 1
+  acidite: 4
+  familles: [Agrumes, Minéral]
+  aromes: [Citron, Pomme verte, Iode, Levure]
+  confusions: [Sauvignon Blanc, Aligoté, Chardonnay]
+  regions: [Loire]
+  etranger: []
+  a_propos: >-
+    Le cépage du Muscadet : discret, citronné, salin, souvent avec un léger perlant.
+
+- nom: Aligoté
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Agrumes, Fruits à chair blanche]
+  aromes: [Citron, Pomme verte, Fleurs blanches, Noisette fraîche]
+  confusions: [Chardonnay, Melon de Bourgogne, Sauvignon Blanc]
+  regions: [Bourgogne]
+  etranger: []
+  a_propos: "Vif et droit : citron, pomme verte. Le blanc de soif de la Bourgogne."
+
+- nom: Sémillon
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: courante
+  style: blanc-ample
+  corps: 4
+  acidite: 2
+  familles: ["Miel/Cire", Fruits à chair blanche]
+  aromes: [Miel, Cire, Abricot, Citron confit]
+  confusions: [Chardonnay, Chenin Blanc, Viognier]
+  regions: [Bordeaux, Sud-Ouest]
+  etranger: [Australie, Afrique du Sud]
+  a_propos: >-
+    Gras et cireux : miel, fruits jaunes. Base des grands liquoreux de Bordeaux, souvent
+    assemblé au Sauvignon.
+
+- nom: Vermentino
+  statut: à relire
+  synonymes: [Rolle]
+  couleur: blanc
+  frequence: courante
+  style: blanc-vif
+  corps: 3
+  acidite: 3
+  familles: [Agrumes, Floral, Végétal]
+  aromes: [Citron, Fleurs blanches, Fenouil, Amande]
+  confusions: [Sauvignon Blanc, Viognier, Chardonnay]
+  regions: [Corse, Provence, Languedoc]
+  etranger: [Italie]
+  a_propos: >-
+    Agrumes, fleurs blanches, herbes fraîches et une pointe d'amertume en finale. Le blanc
+    de la Méditerranée.
+
+- nom: Muscat
+  statut: à relire
+  synonymes: [Muscat Blanc, Muscat à Petits Grains]
+  couleur: blanc
+  frequence: courante
+  style: blanc-aromatique
+  corps: 2
+  acidite: 3
+  familles: [Floral, Fruits tropicaux]
+  aromes: [Raisin frais, Fleur d'oranger, Rose, Litchi]
+  confusions: [Gewurztraminer, Viognier, Riesling]
+  regions: [Alsace, Roussillon, Languedoc]
+  etranger: [Italie, Grèce, Espagne, Portugal]
+  a_propos: >-
+    Le seul vin qui sent vraiment le raisin frais : fleur d'oranger, rose, raisin croquant.
+
+- nom: Romorantin
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 3
+  acidite: 4
+  familles: [Fruits à chair blanche, "Miel/Cire", Minéral]
+  aromes: [Coing, Miel, Acacia, Pierre mouillée]
+  confusions: [Chenin Blanc, Chardonnay, Sauvignon Blanc]
+  regions: [Loire]
+  etranger: []
+  a_propos: >-
+    Cépage rare, presque réservé à Cour-Cheverny : coing, miel, acacia, avec une acidité
+    vive qui le fait bien vieillir.
+
+- nom: Albariño
+  statut: à relire
+  synonymes: [Alvarinho]
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Agrumes, Fruits à chair blanche, Minéral]
+  aromes: [Pêche, Citron, Abricot, Iode]
+  confusions: [Sauvignon Blanc, Riesling, Vermentino]
+  regions: []
+  etranger: [Espagne, Portugal]
+  a_propos: "Pêche, citron et une salinité marine. Vif et parfumé."

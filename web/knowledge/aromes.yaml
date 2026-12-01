@@ -1,0 +1,47 @@
+# Base de connaissances MyWine — aromes.yaml
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- famille: Fruits noirs
+  precis: [Cassis, Mûre, Myrtille, Prune]
+
+- famille: Fruits rouges
+  precis: [Fraise, Framboise, Cerise, Groseille]
+
+- famille: Floral
+  precis: [Violette, Rose, Pivoine, Fleurs blanches, Acacia]
+
+- famille: Épices
+  precis: [Poivre, Réglisse, Clou de girofle, Cannelle]
+
+- famille: Terreux
+  precis: [Sous-bois, Champignon, Humus, Truffe]
+
+- famille: Animal
+  precis: [Cuir, Gibier, Fumé]
+
+- famille: Végétal
+  precis: [Poivron, Herbe coupée, Buis, Menthe]
+
+- famille: Boisé
+  precis: [Vanille, Grillé, Cèdre, Café]
+
+- famille: Balsamique
+  precis: [Résine, Eucalyptus, Goudron]
+
+- famille: Agrumes
+  precis: [Citron, Pamplemousse, Orange, Zeste]
+
+- famille: Fruits à chair blanche
+  precis: [Pomme, Poire, Pêche, Coing]
+
+- famille: Fruits tropicaux
+  precis: [Ananas, Mangue, Litchi, Fruit de la passion]
+
+- famille: Minéral
+  precis: [Silex, Craie, Pierre mouillée, Iode]
+
+- famille: "Miel/Cire"
+  precis: [Miel, Cire d'abeille, Amande]
+
+- famille: Oxydatif
+  precis: [Noix, Pomme blette, Curry]

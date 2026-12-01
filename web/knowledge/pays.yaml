@@ -1,0 +1,70 @@
+# Base de connaissances MyWine — pays.yaml
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- nom: France
+  climat: tempere
+  voisins: [Italie, Espagne, Allemagne]
+
+- nom: Italie
+  climat: tempere
+  voisins: [France, Espagne, Grèce]
+
+- nom: Espagne
+  climat: chaud
+  voisins: [Portugal, Italie, France]
+
+- nom: Portugal
+  climat: chaud
+  voisins: [Espagne, Italie, France]
+
+- nom: Allemagne
+  climat: frais
+  voisins: [Autriche, Suisse, France]
+
+- nom: Autriche
+  climat: frais
+  voisins: [Allemagne, Hongrie, Suisse]
+
+- nom: Suisse
+  climat: frais
+  voisins: [Autriche, Allemagne, France]
+
+- nom: Grèce
+  climat: chaud
+  voisins: [Italie, Espagne, Géorgie]
+
+- nom: Hongrie
+  climat: tempere
+  voisins: [Autriche, Allemagne, Géorgie]
+
+- nom: Géorgie
+  climat: tempere
+  voisins: [Grèce, Hongrie, Italie]
+
+- nom: États-Unis
+  climat: tempere
+  voisins: [Chili, Australie, Argentine]
+
+- nom: Argentine
+  climat: chaud
+  voisins: [Chili, États-Unis, Afrique du Sud]
+
+- nom: Chili
+  climat: tempere
+  voisins: [Argentine, États-Unis, Afrique du Sud]
+
+- nom: Afrique du Sud
+  climat: chaud
+  voisins: [Australie, Chili, Argentine]
+
+- nom: Australie
+  climat: chaud
+  voisins: [Afrique du Sud, Nouvelle-Zélande, États-Unis]
+
+- nom: Nouvelle-Zélande
+  climat: frais
+  voisins: [Australie, Chili, États-Unis]
+
+- nom: Maroc
+  climat: chaud
+  voisins: [Espagne, Portugal, Grèce]

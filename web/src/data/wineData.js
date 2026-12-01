@@ -1,4 +1,6 @@
 // Données et constantes du domaine vin — MyWine
+// Vocabulaire du formulaire (ce que l'on peut cocher). Le contenu vin (cépages, régions…) est dans web/knowledge/.
+import { KB } from './knowledgeBase'
 
 // === Étape 3 : Hypothèses ===
 
@@ -8,24 +10,27 @@ export const CLIMATE_OPTIONS = [
   { value: 'chaud', label: 'Chaud' },
 ]
 
-export const SOIL_OPTIONS = [
-  { value: 'calcaire', label: 'Calcaire' },
-  { value: 'argile', label: 'Argile' },
-  { value: 'schiste', label: 'Schiste' },
-  { value: 'sable', label: 'Sable' },
-  { value: 'granit', label: 'Granit' },
-  { value: 'nsp', label: 'Je ne sais pas' },
-]
+// Sols proposés : ceux de la base (sols.yaml), plus « Je ne sais pas »
+export const SOIL_OPTIONS = [...KB.sols.map(x => ({ value: x.cle, label: x.nom })), { value: 'nsp', label: 'Je ne sais pas' }]
 
-export const COUNTRIES = [
-  'France', 'Italie', 'Espagne', 'Portugal', 'Allemagne', 'Autriche',
-  'Grèce', 'Hongrie', 'Suisse', 'Géorgie',
-  'États-Unis', 'Argentine', 'Chili', 'Afrique du Sud',
-  'Australie', 'Nouvelle-Zélande', 'Maroc', 'Autre',
-]
+// Pays proposés : ceux de la base (pays.yaml), plus « Autre »
+export const COUNTRIES = [...KB.pays.map(p => p.nom), 'Autre']
 
 // === Étape 4 : Style ===
 
+// Ressenti — le caractère du vin, tel que tu l'as perçu (plusieurs choix possibles). Pas de bonne réponse.
+export const FEEL_OPTIONS = [
+  { value: 'leger', label: 'Léger' },
+  { value: 'frais', label: 'Frais' },
+  { value: 'gourmand', label: 'Gourmand' },
+  { value: 'puissant', label: 'Puissant' },
+  { value: 'elegant', label: 'Élégant' },
+  { value: 'complexe', label: 'Complexe' },
+  { value: 'rustique', label: 'Rustique' },
+  { value: 'surprenant', label: 'Surprenant' },
+]
+
+// Ancien champ « Style » (fiches d'avant le Ressenti) : n'est plus proposé, seulement affiché
 export const STYLE_OPTIONS = [
   { value: 'plaisir', label: 'Plaisir immédiat' },
   { value: 'gastronomique', label: 'Gastronomique' },

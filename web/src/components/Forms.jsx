@@ -1,13 +1,15 @@
 // Formulaires partagés — photos, identité de la bouteille, impression personnelle
 import { useEffect, useRef, useState } from 'react'
-import { Camera, X, Sparkles } from 'lucide-react'
-import { hasApiKey, readLabel, blobToImage, AiError } from '../utils/ai'
+import { Camera, X, Check, ScanLine } from 'lucide-react'
+import { canUseAssistant, readLabel, blobToImage } from '../utils/ai'
+import { readPhotoText } from '../utils/ocr'
 import { Field, TextField, ChipGroup, TagInput, SuggestInput, RatingStars, Switch } from './Inputs'
 import { Card } from './Layout'
-import { WINE_TYPES, COUNTRIES, PAIRING_SUGGESTIONS } from '../data/wineData'
+import { WINE_TYPES, COUNTRIES, PAIRING_SUGGESTIONS, FEEL_OPTIONS } from '../data/wineData'
 import { GRAPE_VARIETIES_SORTED } from '../data/grapeVarieties'
 import { searchAppellations, REGIONS } from '../data/appellations'
 import { normalize } from '../utils/text'
+import { completeFromAppellation, parseLabelText } from '../utils/knowledge'
 
 // Appellation avec autocomplétion : choisir une suggestion renvoie aussi région et pays
 export function AppellationInput({ value, onChange, onPickAppellation, placeholder }) {
@@ -17,7 +19,7 @@ export function AppellationInput({ value, onChange, onPickAppellation, placehold
       onChange={onChange}
       getSuggestions={searchAppellations}
       onPick={onPickAppellation}
-      renderSuggestion={a => <>{a.name} <small>· {a.region}</small></>}
+      renderSuggestion={a => <>{a.exact && <Check size={14} />} {a.name} <small>· {a.exact ? `appellation reconnue (${a.region})` : a.region}</small></>}
       placeholder={placeholder}
     />
   )
@@ -47,7 +49,7 @@ export function PhotoPicker({ draft }) {
       ))}
       <label className="photo-add">
         <Camera size={24} />
-        <span>{draft.busy ? 'Ajout…' : draft.photos.length ? 'Autre photo' : 'Ajouter une photo'}</span>
+        <span>{draft.busy ? 'Ajout…' : draft.photos.length === 1 ? 'Le dos de l\'étiquette' : draft.photos.length ? 'Autre photo' : 'Ajouter une photo'}</span>
         <input
           type="file"
           accept="image/*"
@@ -60,87 +62,131 @@ export function PhotoPicker({ draft }) {
   )
 }
 
-// Lecture de l'étiquette par l'assistant IA.
-// Avec une clé : la lecture part toute seule dès qu'une photo est ajoutée, et un bouton permet de relire.
-// Sans clé : une ligne rappelle que la fonction existe.
-// Ne remplit que les champs encore vides : ce que l'utilisateur a saisi n'est jamais écrasé.
+// La photo sert d'abord de souvenir. En bonus, l'app essaie d'y lire l'étiquette et ne remplit que les
+// champs encore vides, sans rien promettre (décision 2026-12-03-photo-souvenir-lecture-bonus).
+//   · Sans clé (ou clé refusée) : lecture SUR LE TÉLÉPHONE (utils/ocr.js) ; le moteur de connaissances
+//     comprend le texte lu. Le devant et le dos de l'étiquette se complètent : on relit tout ce qui a été lu.
+//   · Avec une clé valide : l'assistant IA lit les photos ; s'il échoue, on retombe sur le téléphone.
+// Pas de lecture pour les photos déjà enregistrées d'une fiche qu'on modifie.
 function LabelReader({ value, onChange, photoDraft }) {
   const [state, setState] = useState({ busy: false, message: null, kind: null })
-  const available = hasApiKey()
-  const seen = useRef(new Set())      // photos déjà envoyées à l'assistant
+  const seen = useRef(new Set())      // photos déjà lues
+  const texts = useRef(new Map())     // texte lu sur chaque photo (id → texte), relus ensemble
+  const filledSoFar = useRef([])     // champs déjà remplis par la lecture (devant, puis dos de l'étiquette)
   const latest = useRef(value)        // la lecture prend quelques secondes : on fusionne dans la fiche à jour
   latest.current = value
 
-  const run = async () => {
-    setState({ busy: true, message: null, kind: null })
+  // Ajoute à la fiche ce qui a été trouvé, sans rien écraser ; renvoie les champs remplis
+  const merge = (found) => {
+    const next = { ...latest.current }
+    const filled = []
+    for (const [key, val] of Object.entries(found)) {
+      const empty = Array.isArray(next[key]) ? next[key].length === 0 : !next[key]
+      const useful = Array.isArray(val) ? val.length > 0 : !!val
+      if (empty && useful) { next[key] = val; filled.push(key) }
+    }
+    latest.current = next
+    onChange(next)
+    return filled
+  }
+
+  const readOnPhone = async (photos) => {
+    for (const photo of photos) {
+      const text = await readPhotoText(photo.blob, ({ stage, progress }) => setState({
+        busy: true, kind: null,
+        message: stage === 'loading'
+          ? `Préparation de la lecture, une seule fois (environ 4 Mo)… ${Math.round(progress * 100)} %`
+          : 'Lecture de l\'étiquette sur ton téléphone…',
+      }))
+      texts.current.set(photo.id, text)
+    }
+    // Les photos encore présentes, lues ensemble (le millésime est souvent au dos, l'appellation devant)
+    const ids = new Set(photoDraft.photos.map(p => p.id))
+    const all = [...texts.current].filter(([id]) => ids.has(id)).map(([, t]) => t).join('\n')
+    return merge(parseLabelText(all))
+  }
+
+  const run = async (photos) => {
+    setState({ busy: true, message: 'Lecture de l\'étiquette…', kind: null })
+    let filled = []
     try {
-      const images = await Promise.all(photoDraft.photos.slice(0, 2).map(p => blobToImage(p.blob)))
-      const { reality: found } = await readLabel(images)
-      const next = { ...latest.current }
-      let filled = 0
-      for (const [key, val] of Object.entries(found)) {
-        const empty = Array.isArray(next[key]) ? next[key].length === 0 : !next[key]
-        const useful = Array.isArray(val) ? val.length > 0 : !!val
-        if (empty && useful) { next[key] = val; filled++ }
+      if (canUseAssistant()) {
+        try {
+          const images = await Promise.all(photoDraft.photos.slice(0, 2).map(p => blobToImage(p.blob)))
+          const { reality: found } = await readLabel(images)
+          filled = merge(found)
+        } catch {
+          filled = await readOnPhone(photos)
+        }
+      } else {
+        filled = await readOnPhone(photos)
       }
-      onChange(next)
+      filledSoFar.current = [...new Set([...filledSoFar.current, ...filled])]
+      const any = filledSoFar.current.length > 0
       setState({
         busy: false,
-        kind: filled ? 'success' : null,
-        message: filled
-          ? `${filled} champ${filled > 1 ? 's' : ''} rempli${filled > 1 ? 's' : ''} depuis la photo. Vérifie-les : l'assistant peut se tromper.`
-          : 'L\'assistant n\'a rien trouvé de plus sur cette photo.',
+        kind: any ? 'success' : 'empty',
+        message: any
+          ? `Lu sur ${photoDraft.photos.length > 1 ? 'les photos' : 'la photo'} : ${listFields(filledSoFar.current)}. Vérifie, la lecture peut se tromper.`
+          : null,
       })
-    } catch (err) {
-      setState({ busy: false, kind: 'error', message: err instanceof AiError ? err.message : `Lecture impossible : ${err.message}` })
+    } catch {
+      // Lecture impossible (moteur non chargé, hors ligne…) : la photo reste un souvenir, rien d'autre à dire
+      setState({ busy: false, message: null, kind: null })
     }
   }
 
-  // Lecture automatique à l'ajout d'une photo (pas pour les photos déjà enregistrées d'une fiche qu'on modifie)
+  // Lecture automatique à l'ajout d'une photo
   const freshIds = photoDraft.photos.filter(p => p.isNew).map(p => p.id).join(',')
   useEffect(() => {
-    if (!available || photoDraft.busy) return
+    if (photoDraft.busy || state.busy) return
     const fresh = photoDraft.photos.filter(p => p.isNew && !seen.current.has(p.id))
     if (!fresh.length) return
     fresh.forEach(p => seen.current.add(p.id))
-    run()
+    run(fresh)
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [freshIds, photoDraft.busy, available])
+  }, [freshIds, photoDraft.busy, state.busy])
 
-  if (photoDraft.photos.length === 0) return null
-  if (!available) {
-    return <p className="muted left">Astuce : avec une clé d'API Claude, ajoutée dans les paramètres, l'app remplit cette fiche toute seule depuis la photo.</p>
+  if (state.busy) return <p className="banner"><ScanLine size={14} /> {state.message}</p>
+  if (state.message) return <p className={`banner ${state.kind ?? ''}`}>{state.message}</p>
+  const fresh = photoDraft.photos.filter(p => p.isNew).length
+  if (!fresh) return <p className="muted left">Une photo pour te souvenir de la bouteille. L'app essaiera aussi d'y lire l'appellation et le millésime, sans garantie : remplis le reste à la main.</p>
+  if (state.kind === 'empty') {
+    return <p className="muted left">{fresh === 1
+      ? 'Rien de sûr lu sur cette photo. Si tu veux, ajoute le dos de l\'étiquette : le millésime y est souvent.'
+      : 'Rien de sûr lu sur ces photos : remplis la fiche à la main.'}</p>
   }
-
-  return (
-    <>
-      {state.busy
-        ? <p className="banner"><Sparkles size={14} /> Lecture de l'étiquette en cours…</p>
-        : state.message && <p className={`banner ${state.kind ?? ''}`}>{state.message}</p>}
-      <button type="button" className="btn btn-ghost block" disabled={state.busy || photoDraft.busy} onClick={run}>
-        <Sparkles size={18} /> Relire la photo
-      </button>
-    </>
-  )
+  return null
 }
+
+// Noms des champs, pour dire à l'utilisateur ce que l'app a rempli toute seule
+const FIELD_NAMES = { appellation: 'appellation', vintage: 'millésime', producer: 'producteur', abv: 'degré', type: 'type', grapes: 'cépages', region: 'région', country: 'pays' }
+const listFields = (keys) => keys.map(k => FIELD_NAMES[k] ?? k).join(', ')
 
 // Identité réelle de la bouteille — utilisée à la Révélation, en Mémoire et en modification
 export function BottleForm({ value, onChange, photoDraft }) {
-  const set = (key, val) => onChange({ ...value, [key]: val })
+  const [inferred, setInferred] = useState(null) // ce que l'appellation a permis de remplir
 
-  const pickAppellation = (a) => onChange({
-    ...value,
-    appellation: a.name,
-    region: value.region || a.region || '',
-    country: value.country || a.country || '',
-  })
+  // Toute modification passe par le moteur : une appellation connue complète les champs encore vides
+  // (région, pays, type s'il est unique, cépages typiques pour le type choisi).
+  const update = (next) => {
+    const { next: completed, filled } = completeFromAppellation(next)
+    // Le message cumule ce que la même appellation a rempli (région au choix, cépages après le type…)
+    if (filled.length) setInferred(prev => ({
+      appellation: completed.appellation,
+      fields: prev?.appellation === completed.appellation ? [...new Set([...prev.fields, ...filled])] : filled,
+    }))
+    onChange(completed)
+  }
+  const set = (key, val) => update({ ...value, [key]: val })
+  const pickAppellation = (a) => update({ ...value, appellation: a.name })
 
   return (
     <Card title="La bouteille">
       <Field label="Photos" optional>
         <PhotoPicker draft={photoDraft} />
       </Field>
-      <LabelReader value={value} onChange={onChange} photoDraft={photoDraft} />
+      <LabelReader value={value} onChange={update} photoDraft={photoDraft} />
 
       <Field label="Type">
         <ChipGroup options={WINE_TYPES} value={value.type} onChange={v => set('type', v)} dots />
@@ -157,6 +203,9 @@ export function BottleForm({ value, onChange, photoDraft }) {
           placeholder="Ex : Pommard, IGP Pays d'Oc, Barolo…"
         />
       </Field>
+      {inferred && (
+        <p className="muted left">D'après l'appellation {inferred.appellation} : {listFields(inferred.fields)} remplis.</p>
+      )}
 
       <div className="input-row">
         <Field label="Région">
@@ -186,21 +235,26 @@ export function BottleForm({ value, onChange, photoDraft }) {
   )
 }
 
-// Impression personnelle — Mémoire et modification d'une fiche
-export function ImpressionForm({ value, onChange, tastedAt, onTastedAtChange }) {
+// Impression personnelle — le côté journal : pas de bonne réponse, c'est pour s'en souvenir.
+// Utilisée en Mémoire, en modification d'une fiche, et après la Révélation (« Ton souvenir »).
+// Ordre voulu : du plus personnel au plus optionnel ; les accords tout en bas.
+export function ImpressionForm({ value, onChange, tastedAt, onTastedAtChange, title = 'Mon impression' }) {
   const set = (key, val) => onChange({ ...value, [key]: val })
   return (
-    <Card title="Mon impression">
-      <Field label="Note">
+    <Card title={title}>
+      <Field label="Tu as aimé ?">
         <RatingStars value={value.rating} onChange={v => set('rating', v)} />
       </Field>
       <Switch label="Coup de cœur" value={value.favorite} onChange={v => set('favorite', v)} />
+      <TextField label="Ton impression, en une phrase" optional multiline value={value.overallImpression} onChange={v => set('overallImpression', v)} placeholder="Ce que tu veux en retenir…" />
+      <Field label="Ressenti" optional hint="Le caractère du vin, tel que toi tu l'as perçu. Plusieurs choix possibles.">
+        <ChipGroup options={FEEL_OPTIONS} value={value.feel ?? []} onChange={v => set('feel', v)} multi />
+      </Field>
+      <TextField label="Occasion" optional value={value.context} onChange={v => set('context', v)} placeholder="Avec qui, où, à quelle occasion…" />
+      {onTastedAtChange && <TextField label="Date" type="date" value={tastedAt} onChange={onTastedAtChange} />}
       <Field label="Accords mets" optional>
         <TagInput tags={value.pairings} onChange={v => set('pairings', v)} suggestions={PAIRING_SUGGESTIONS} placeholder="Ex : Fromages, Viandes rouges…" />
       </Field>
-      <TextField label="Commentaire" optional multiline value={value.overallImpression} onChange={v => set('overallImpression', v)} placeholder="Notes libres sur ce vin…" />
-      <TextField label="Occasion" optional value={value.context} onChange={v => set('context', v)} placeholder="Avec qui, où, à quelle occasion…" />
-      <TextField label="Date" type="date" value={tastedAt} onChange={onTastedAtChange} />
     </Card>
   )
 }

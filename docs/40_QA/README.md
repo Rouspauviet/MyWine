@@ -29,12 +29,32 @@ Checklist de test manuelle. Pas de tests automatisés pour l'instant.
 - [ ] Au moins un indice dans "À retenir" (ex : rouge, tanins marqués + corps ample)
 - [ ] "Je ne connais pas la bouteille" → fiche enregistrée, "Comparaison impossible"
 
+### Expérience visuelle (v4)
+
+- [ ] Perception : nuancier (plusieurs robes possibles), roue des arômes (toucher une part la colore, le centre compte les familles)
+- [ ] Structure : jauges pour tanins, corps, acidité, longueur ; retoucher le niveau choisi l'efface ; texture des tanins et maturité restent en pastilles
+- [ ] Une fiche créée avant la v3 s'ouvre et se modifie sans perte
+- [ ] Après "Comparer et enregistrer" (ou le code, à plusieurs) : réponses dévoilées une à une, puis la bouteille et sa photo ; "Tout révéler" saute ; rouvrir la comparaison ne rejoue pas
+- [ ] Comparaison : carte "D'où il vient" (région réelle, hypothèse, trait), profil comparé en tête de "Pour comprendre"
+- [ ] "Partager mon résultat" : la feuille de partage propose une image ; en solo aussi
+- [ ] Accueil et journal → "Mon palais" : types, cépages, carte (toucher une région), préférences, reconnaissance à l'aveugle, penchants ; journal vide → message d'attente
+- [ ] Débutant, étape Hypothèses (rouge ou blanc, corps ou tanins et acidité notés) : carte des saveurs avec le point "Toi" ; Amateur : la carte dans "Aide-moi à raisonner"
+- [ ] Comparaison : carte des saveurs avec le cépage de la bouteille et la perception ; toucher un cépage ouvre sa fiche
+- [ ] Fiche cépage : profil, arômes, voisins, carte de France, bouteilles du journal ; cépage hors base → message
+- [ ] Confirmé : "Plus précisément" sous la roue ; retirer une famille retire ses arômes précis ; visibles sur la fiche
+- [ ] Débutant avec une dégustation antérieure du même type : "Par rapport à…" règle la jauge du corps
+- [ ] Entraînement : une réponse affiche la bonne, l'explication et "Un autre" ; aucun compteur
+- [ ] Réglage "Réduire les animations" de l'iPhone : la révélation s'ouvre sans animation
+
 ### Niveaux
 
 - [ ] Sommeil : quatre niveaux, le dernier choisi est présélectionné la fois suivante
 - [ ] Débutant, rouge ou blanc, étape Hypothèses : rappel des notes, trois marches (climat, style, cépage), chaque cépage dit en quoi il colle ou s'écarte
 - [ ] Débutant en solo : 4 cépages compatibles puis "Voir d'autres cépages" ; rosé ou pétillant : cépages à cocher, sans marches
-- [ ] Amateur : "Aide-moi à raisonner" → notes, climat, trois pistes ; "aide au raisonnement" apparaît dans le résultat
+- [ ] v3 — Amateur : « D'où vient-il ? » (région ou pays) → pays et climat affichés comme déduits ; pistes « D'après tes notes, pense à… » ; cépage pas à pas ; « As-tu pensé à… » pour l'appellation
+- [ ] v3 — Confirmé : aucune piste tant qu'il ne touche pas « Demander une piste à l'app » ; « pistes de l'app » apparaît alors dans le résultat
+- [ ] v3 — Révélation : « Tu as aimé ? » avant de voir l'étiquette ; photo souvenir → lecture discrète sur le téléphone ; bouton « Le dos de l'étiquette » après la 1ʳᵉ photo ; « Pour comprendre » : appellation, sols, millésime
+- [ ] Base de connaissances : `npm run check:knowledge` → 0 erreur, tous les cas réussis
 - [ ] Confirmé : pas de bouton d'aide ; Expert : ni bouton ni indices
 - [ ] À plusieurs, bouteille d'assemblage : aucun autre cépage de la bouteille parmi les propositions, même écrit autrement ("Grenache noir")
 - [ ] Débutant : Structure réduite à 2–3 champs avec aides ouvertes ; Hypothèses en choix à cocher ; Style réduit
@@ -79,7 +99,7 @@ Checklist de test manuelle. Pas de tests automatisés pour l'instant.
 
 - [ ] Sans clé : aucun bouton "Remplir depuis la photo", aucune carte IA chez l'hôte
 - [ ] Paramètres : coller la clé → "Clé enregistrée (se termine par …XXXX)", jamais affichée en entier
-- [ ] Ajouter une photo → "Lecture de l'étiquette en cours…" puis champs remplis, sans rien toucher ; **un champ déjà saisi n'est pas écrasé**
+- [ ] Ajouter une photo → "Lecture de l'étiquette…" puis « Lu sur la photo : … » ou une ligne discrète « Rien de sûr lu » ; **un champ déjà saisi n'est pas écrasé** ; durée de lecture sur iPhone à noter
 - [ ] Sans clé, avec une photo → ligne "Astuce : avec une clé d'API Claude…"
 - [ ] Modifier une fiche existante : ses photos ne déclenchent pas de nouvelle lecture
 - [ ] Hôte avec assistant : chez un invité Débutant, bandeau de piste d'attention aux étapes 1 et 2, indices rédigés pour la bouteille
@@ -154,6 +174,10 @@ Une photo de cette taille compte environ 3 300 tokens. Même jour, préparation 
 
 2026-11-14, rejoindre depuis l'app : écran de choix, collage d'un lien et arrivée vérifiés en format mobile ; décodage d'un QR code d'invitation de 760 caractères vérifié sur une image de synthèse. Le lecteur n'a pas pu être essayé avec une vraie caméra.
 
-**Reste à valider** : lecteur de QR code sur iPhone (app installée et Safari), étiquettes courbes, reflets, face + contre-étiquette, étiquettes étrangères, et l'appel depuis le navigateur d'un vrai iPhone (l'essai a été fait hors navigateur).
+2026-11-14, expérience visuelle (branche `v3-visuel`) : sur six dégustations de test, vérifiés en format mobile la mise en scène de la révélation, la carte, le profil comparé, "Mon palais" (dont un penchant détecté), le nuancier, la roue des arômes, les jauges et l'image de partage générée. Non vérifiés : la feuille de partage d'image, le toucher sur la roue et les animations sur un vrai iPhone.
+
+Même jour, second lot : carte des saveurs (comparaison, "Mon palais", étape Hypothèses), fiche cépage, entraînement, arômes précis et repère du Débutant vérifiés en format mobile sur des dégustations de test.
+
+**Reste à valider** : toute l'expérience visuelle sur iPhone, lecteur de QR code sur iPhone (app installée et Safari), étiquettes courbes, reflets, face + contre-étiquette, étiquettes étrangères, et l'appel depuis le navigateur d'un vrai iPhone (l'essai a été fait hors navigateur).
 
 **Non vérifié** : le scan réel du QR code entre deux téléphones, la feuille de partage, et tout ce qui dépend d'un vrai iPhone (appareil photo, installation, zones sûres, clavier, feuille de partage à l'export) et le mode hors ligne.

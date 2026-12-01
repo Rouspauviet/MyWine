@@ -17,18 +17,18 @@ Aucun serveur : la bouteille voyage **chiffrée dans le lien**. Chaque participa
 
 ## Les quatre niveaux
 
-Choisis par chaque dégustateur (invité, ou en solo sur l'écran Sommeil). Le dernier choix est proposé par défaut la fois suivante. Le niveau règle le **degré d'aide**, il ne juge pas — décision [`2026-11-14`](../../60_Decisions/2026-11-14-guidage-par-niveau.md).
+Choisis par chaque dégustateur (invité, ou en solo sur l'écran Sommeil). Le dernier choix est proposé par défaut la fois suivante. Le niveau règle le **degré d'aide**, il ne juge pas — décisions [`2026-11-14`](../../60_Decisions/2026-11-14-guidage-par-niveau.md), [`2026-12-01` — la région d'abord](../../60_Decisions/2026-12-01-region-d-abord-et-souvenir.md) et [`2026-12-01` — un écran qui raisonne](../../60_Decisions/2026-12-01-hypotheses-qui-raisonnent.md).
 
 | | Débutant | Amateur | Confirmé | Expert |
 |---|---|---|---|---|
 | Perception | Couleur, arômes, notes ; une consigne concrète par geste | + intensité aromatique | idem Amateur | idem Amateur |
 | Structure | 2 à 3 champs clés par type, aides affichées d'office | Grille complète, aides `?` à la demande | idem Amateur | idem Amateur |
-| Hypothèses | **Raisonnement guidé** en trois marches (climat, style, cépage), puis région ou pays et tranche d'âge à cocher | Saisie libre + bouton **"Aide-moi à raisonner"** ; section avancée repliée | Saisie libre, sans guidage ; section avancée repliée | Section avancée toujours ouverte : appellation, millésime, producteur, climat, sol |
+| Hypothèses | **D'où vient-il ?** (région ou pays, à cocher), pays et climat **déduits** ; un **petit cours** de la région ; bonus : le cépage parmi ceux de la région ; âge ; confiance | Origine (région ou pays), pays et climat déduits ; cépage **pas à pas**, ceux de l'origine en tête (« Fréquent en Loire ») ; un cépage choisi d'abord dit où il pousse ; bonus : l'appellation de la région | Origine, déductions corrigeables ; cépage(s), millésime, confiance en saisie libre, **rien n'est trié par la base** ; bonus : sol, appellation, producteur | Tout ouvert, du plus large au plus précis : origine → appellation → cépage(s) → millésime → producteur → sol → confiance |
 | Indices (à plusieurs) | Oui | Oui | Oui, sur demande | Aucun |
 | Piste de l'assistant | Oui | Oui | Non | Non |
-| Style | Note, coup de cœur, impression | Grille complète | idem Amateur | idem Amateur |
+| Souvenir (après la Comparaison) | Identique pour tous : « Tu as aimé ? » avant la Révélation, puis coup de cœur, impression, ressenti, occasion, accords | | | |
 
-**Raisonnement guidé du Débutant** (rouges et blancs tranquilles)
+**Raisonnement guidé de l'Amateur** (rouges et blancs tranquilles — c'était celui du Débutant jusqu'au 2026-12-01)
 
 L'app part de ce que le joueur a noté aux étapes Perception et Structure, jamais de la vraie bouteille :
 
@@ -36,12 +36,12 @@ L'app part de ce que le joueur a noté aux étapes Perception et Structure, jama
 2. *Quel style de vin ?* — léger et fruité, rond et souple, structuré, puissant et épicé (ou vif, ample, très parfumé pour un blanc).
 3. *Quel cépage ?* — chaque proposition indique son style et **en quoi elle colle ou non avec ses notes** ("Colle avec tes notes : tanins, fruits rouges", "S'en écarte : corps").
 
-- À plusieurs : 4 propositions préparées par l'app de l'hôte — la bonne réponse + 3 leurres **plausibles** (cépages qu'on confond réellement), complétés au hasard si besoin. Pour un assemblage, la bonne réponse est le cépage dominant, et aucun autre cépage de la bouteille ne figure parmi les leurres.
+- À plusieurs : 4 propositions préparées par l'app de l'hôte — le cépage dominant + 3 leurres **plausibles** (cépages qu'on confond réellement). **Plusieurs cépages peuvent toujours être choisis** (assemblages) : après un premier choix, une seconde série apparaît — les autres cépages de la bouteille (2 au plus), 2 des 3 leurres de la première série, et de nouveaux leurres. Aucun autre cépage de la bouteille ne figure parmi les leurres.
 - En solo (pas de vérité connue) : les 4 cépages les plus compatibles avec ses notes, puis "Voir d'autres cépages".
 - Rosé, pétillant, orange : pas de marches (la base de cépages ne décrit pas ces vins), le cépage reste un choix à cocher.
 - L'origine : région si le vin est français, sinon pays ; à plusieurs, la bonne réponse + 3 voisins.
 
-**"Aide-moi à raisonner" de l'Amateur** : un panneau replié qui redit ses notes, le climat vers lequel elles penchent et les trois cépages les plus compatibles, avec leurs raisons. L'ouvrir figure dans le résultat ("aide au raisonnement"), comme les indices.
+**Petit cours du Débutant** : une fois la région choisie, deux ou trois phrases disent quels cépages on y trouve pour ce type de vin (« Rive droite : surtout du Merlot… »), et le cépage se choisit parmi eux, en bonus. À plusieurs, les propositions de cépage restent celles de l'hôte. Contenu : `web/src/data/regionGrapes.js`, France seulement pour l'instant.
 
 - L'âge : toujours les 4 mêmes tranches de millésime, calculées sur l'année en cours.
 
@@ -98,7 +98,7 @@ Le wizard du mode Aveugle, adapté au niveau. L'en-tête rappelle "Organisée pa
 
 1. le climat d'origine ("Ce vin vient d'un climat plutôt frais.") ;
 2. le style du cépage ("C'est un cépage qui donne des rouges puissants et épicés.") ;
-3. Débutant : deux cépages sont écartés des propositions. Autres niveaux : l'initiale de la région (ou du pays).
+3. Débutant et Amateur : deux cépages sont écartés des propositions. Autres niveaux : l'initiale de la région (ou du pays).
 
 Si l'hôte a activé l'assistant, les deux premiers indices sont ceux qu'il a rédigés pour cette bouteille ; le troisième reste le même.
 
@@ -112,7 +112,7 @@ Pas de formulaire bouteille : un champ "code de révélation". Code faux → mes
 
 ### 4. Comparaison
 
-Identique au mode Aveugle, **sans score ni classement**, avec en plus le mot de l'hôte et la fiche "Pour comprendre" (profil typique du cépage et de la région, rapproché de ce que l'invité a perçu, plus le texte de l'assistant si l'hôte en a joint un). Bouton "Partager mon résultat" : résumé texte à envoyer dans la messagerie du groupe, par exemple :
+Identique au mode Aveugle (mise en scène de la révélation comprise, juste après le code), **sans score ni classement**, avec en plus le mot de l'hôte et la fiche "Pour comprendre" (profil typique du cépage et de la région, rapproché de ce que l'invité a perçu, plus le texte de l'assistant si l'hôte en a joint un). Bouton "Partager mon résultat" : une image à envoyer dans la messagerie du groupe ; à défaut, ce résumé texte :
 
 ```
 Ma dégustation à l'aveugle — Les Vignes de Test

@@ -1,0 +1,15 @@
+# Base de connaissances MyWine — producteurs.yaml
+# Domaines, châteaux et maisons connus. L'app s'en sert pour reconnaître le producteur sur une photo
+# d'étiquette, même sans le mot « Château » ou « Domaine », et pour en déduire la région.
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- nom: Château Margaux
+  region: Bordeaux
+  appellations: [Margaux]
+- nom: Château Pontet-Canet
+  region: Bordeaux
+  appellations: [Pauillac]
+- nom: Bollinger
+  alias: [Champagne Bollinger]
+  region: Champagne
+  appellations: [Champagne]

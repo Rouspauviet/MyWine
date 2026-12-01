@@ -6,6 +6,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Eye, BookOpen, KeyRound, Camera } from 'lucide-react'
 import { Screen, Header, Body, Footer, ConfirmModal, Loading } from '../components/Layout'
 import { BottleForm } from '../components/Forms'
+import { Field, RatingStars } from '../components/Inputs'
 import * as db from '../db/db'
 import { computeComparison } from '../utils/comparison'
 import { usePhotoDraft } from '../utils/photos'
@@ -33,6 +34,18 @@ export default function Reveal() {
 
   if (!rec) return <Loading />
 
+  // « Tu as aimé ? » se demande avant de voir l'étiquette : le plaisir, sans l'influence du nom ni du prix
+  const setRating = (rating) => {
+    const next = { ...rec, style: { ...db.emptyStyle(), ...rec.style, rating } }
+    setRec(next)
+    db.saveRecord(next)
+  }
+  const liked = (
+    <Field label="Avant de regarder : tu as aimé ?" optional>
+      <RatingStars value={rec.style?.rating ?? null} onChange={setRating} />
+    </Field>
+  )
+
   const finish = async (finalReality, withPhotos, extra = {}) => {
     setSaving(true)
     setError(null)
@@ -46,7 +59,8 @@ export default function Reveal() {
         comparison: computeComparison(rec, finalReality),
         thumb,
       })
-      navigate(`/comparison/${id}`, { replace: true })
+      // `reveal` : la comparaison s'ouvre sur la mise en scène, réponse après réponse
+      navigate(`/comparison/${id}`, { replace: true, state: { reveal: true } })
     } catch (err) {
       setError(`Impossible de sauvegarder : ${err.message}`)
       setSaving(false)
@@ -77,6 +91,7 @@ export default function Reveal() {
             <h1 className="hero-title">Le moment de vérité</h1>
             <p className="hero-text">{`Tu as terminé ta dégustation.\nDemande le code de révélation à ${hostName}.`}</p>
           </div>
+          {liked}
           <input
             className="input code-input"
             value={code}
@@ -112,6 +127,7 @@ export default function Reveal() {
             <h1 className="hero-title">Le moment de vérité</h1>
             <p className="hero-text">{'Tu as terminé ta dégustation.\nVa regarder la bouteille et prends son étiquette en photo : elle rejoindra ton journal.'}</p>
           </div>
+          {liked}
           {error && <p className="banner error">{error}</p>}
         </Body>
         <Footer className="column bare">

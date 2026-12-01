@@ -1,25 +1,29 @@
 {
   "name": "mywine-web",
   "private": true,
-  "version": "2.5.0",
+  "version": "4.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "npm run check:knowledge && vite build",
+    "preview": "vite preview",
+    "check:knowledge": "node --import ./scripts/register-loader.mjs scripts/check-knowledge.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
+    "@tesseract.js-data/fra": "1.0.0",
     "idb": "^8.0.4",
     "jsqr": "^1.4.0",
     "lucide-react": "^1.72.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.5"
+    "react-router-dom": "^7.18.5",
+    "tesseract.js": "6.0.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "yaml": "2.8.1"
   }
 }

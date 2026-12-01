@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { Users } from 'lucide-react'
 import { Screen, Header, Body, Footer, Card } from '../components/Layout'
 import { TextField, Switch } from '../components/Inputs'
-import { hasApiKey, prepareTasting } from '../utils/ai'
+import { canUseAssistant, prepareTasting } from '../utils/ai'
 import { BottleForm } from '../components/Forms'
 import * as db from '../db/db'
 import { usePhotoDraft } from '../utils/photos'
@@ -16,7 +16,7 @@ export default function HostNew() {
   const [rec, setRec] = useState(() => db.newRecord('memory'))
   const [hostName, setHostName] = useState(getPreferredName())
   const [note, setNote] = useState('')
-  const aiAvailable = hasApiKey()
+  const aiAvailable = canUseAssistant() // une clé refusée ne doit pas bloquer la création de l'invitation
   const [withAi, setWithAi] = useState(aiAvailable)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)

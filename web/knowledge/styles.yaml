@@ -1,0 +1,31 @@
+# Base de connaissances MyWine — styles.yaml
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- cle: rouge-leger
+  nom: Léger et fruité
+  indice: >-
+    un cépage qui donne des rouges plutôt légers, portés par le fruit et la fraîcheur
+
+- cle: rouge-rond
+  nom: Rond et souple
+  indice: un cépage qui donne des rouges ronds et souples
+
+- cle: rouge-structure
+  nom: "Structuré, tannique"
+  indice: "un cépage qui donne des rouges structurés, aux tanins fermes"
+
+- cle: rouge-epice
+  nom: Puissant et épicé
+  indice: un cépage qui donne des rouges puissants et épicés
+
+- cle: blanc-vif
+  nom: Vif et tendu
+  indice: un cépage qui donne des blancs vifs et tendus
+
+- cle: blanc-ample
+  nom: Ample et rond
+  indice: un cépage qui donne des blancs amples et ronds
+
+- cle: blanc-aromatique
+  nom: Très parfumé
+  indice: "un cépage très aromatique, reconnaissable au nez"

@@ -1,0 +1,3904 @@
+# Base de connaissances MyWine — appellations.yaml
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: fr-aoc-bordeaux
+  statut: à relire
+  nom: Bordeaux
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: très courante
+  sols: [argile, calcaire, graves]
+  a_propos: >-
+    L'appellation de toute la région : des vins de tous les jours, souples et fruités, en
+    rouge surtout, mais aussi en blanc sec, en rosé et en clairet.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: fréquent, Malbec: rare, Petit Verdot: rare }
+      signature:
+        robe: { Rubis: souvent, Grenat: souvent }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent }
+        tanins: { Discrets: parfois, Présents: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+        longueur: { Courte: parfois, Moyenne: souvent }
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+    rose:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        vivacite: { Fraîche: souvent }
+    clairet:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Rose foncé: souvent, Rouge rosé: souvent }
+        aromes: { Cerise: souvent, Framboise: souvent, Cassis léger: parfois }
+
+- id: fr-aoc-bordeaux-superieur
+  statut: à relire
+  nom: Bordeaux Supérieur
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Des rouges plus concentrés que le Bordeaux, souvent élevés en barriques ; aussi quelques
+    blancs moelleux.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent }
+        tanins: { Présents: souvent, Marqués: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: souvent, Fruits à chair blanche: souvent }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
+
+- id: fr-aoc-medoc
+  statut: à relire
+  nom: Médoc
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [graves, argile, calcaire]
+  a_propos: >-
+    Le nord de la presqu'île, sur des sols plus argileux que le Haut-Médoc : des rouges
+    structurés mais accessibles, où le Merlot compte autant que le Cabernet.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Présents: souvent, Marqués: souvent }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        longueur: { Moyenne: souvent }
+
+- id: fr-aoc-haut-medoc
+  statut: à relire
+  nom: Haut-Médoc
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Haut Medoc]
+  alias_faibles: []
+  frequence: courante
+  sols: [graves, argile]
+  a_propos: >-
+    La rive gauche des grands crus classés : Cabernet Sauvignon et Merlot sur des croupes de
+    graves, des rouges droits, cassis et cèdre, faits pour la garde.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+
+- id: fr-aoc-pauillac
+  statut: à relire
+  nom: Pauillac
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [graves]
+  a_propos: >-
+    Le plus puissant des Médoc : des Cabernet Sauvignon sombres, cassis, cèdre et mine de
+    crayon, aux tanins serrés qui demandent du temps.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: fréquent, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: souvent, Goudron: parfois }
+        tanins: { Très marqués: souvent, Marqués: souvent }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        corps: { Ample: souvent }
+        longueur: { Longue: souvent }
+
+- id: fr-aoc-saint-estephe
+  statut: à relire
+  nom: Saint-Estèphe
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Saint Estephe, St-Estèphe]
+  alias_faibles: []
+  frequence: courante
+  sols: [argile, graves, calcaire]
+  a_propos: >-
+    Le plus au nord des grands Médoc : des sols plus argileux et frais, plus de Merlot, des
+    rouges robustes, aux tanins fermes, parfois un peu rustiques jeunes.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Terreux: parfois, Boisé: souvent }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Très marqués: souvent, Marqués: souvent }
+        acidite: { Fraîche: souvent }
+        tanins_texture: { Anguleux: parfois, Granuleux: parfois }
+
+- id: fr-aoc-saint-julien
+  statut: à relire
+  nom: Saint-Julien
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Saint Julien, St-Julien]
+  alias_faibles: []
+  frequence: courante
+  sols: [graves]
+  a_propos: >-
+    Entre Pauillac et Margaux, l'équilibre du Médoc : de la puissance sans dureté, des
+    tanins fins et une grande longueur.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        tanins_texture: { Soyeux: souvent }
+        longueur: { Longue: souvent }
+        corps: { Moyen: souvent, Ample: souvent }
+
+- id: fr-aoc-margaux
+  statut: à relire
+  nom: Margaux
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [graves]
+  a_propos: >-
+    La plus « féminine » des appellations du Médoc : des graves maigres et profondes donnent
+    des tanins fins et soyeux, et un nez floral (violette) sur le cassis.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Floral: souvent, Boisé: souvent }
+        aromes_precis: { Violette: souvent, Cassis: souvent }
+        tanins: { Présents: souvent, Marqués: souvent }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        tanins_texture: { Soyeux: souvent, Veloutés: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-moulis-en-medoc
+  statut: à relire
+  nom: Moulis-en-Médoc
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: [Moulis]
+  frequence: peu courante
+  sols: [graves, argile, calcaire]
+  a_propos: >-
+    Une petite appellation du centre du Médoc, aux sols variés : des rouges charnus, où le
+    Merlot arrondit le Cabernet.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Présents: souvent, Marqués: souvent }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        tanins_texture: { Veloutés: parfois }
+
+- id: fr-aoc-listrac-medoc
+  statut: à relire
+  nom: Listrac-Médoc
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: [Listrac]
+  frequence: peu courante
+  sols: [argile, calcaire, graves]
+  a_propos: >-
+    Le point le plus haut du Médoc, sur argile et calcaire : des rouges plus frais et plus
+    fermes, où le Merlot domine souvent.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        acidite: { Fraîche: souvent }
+        tanins_texture: { Anguleux: parfois }
+
+- id: fr-aoc-saint-emilion
+  statut: à relire
+  nom: Saint-Émilion
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Saint Emilion, St-Emilion, St Emilion]
+  alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile, sable]
+  a_propos: >-
+    La rive droite et son village perché : des rouges de Merlot, ronds et fruités, plus
+    simples que les Grands Crus.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+
+- id: fr-aoc-saint-emilion-grand-cru
+  statut: à relire
+  nom: Saint-Émilion Grand Cru
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Saint Emilion Grand Cru]
+  alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile, sable]
+  a_propos: >-
+    Le plateau calcaire et ses côtes : Merlot et Cabernet Franc, des rouges amples et
+    veloutés, souvent boisés, avec la fraîcheur du calcaire.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: souvent }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        longueur: { Longue: souvent, Moyenne: parfois }
+
+- id: fr-aoc-pomerol
+  statut: à relire
+  nom: Pomerol
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile, graves]
+  a_propos: >-
+    Une toute petite appellation sur argile et graves : des Merlot opulents, veloutés, aux
+    arômes de prune et de truffe.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: rare }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Terreux: souvent, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Truffe: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: toujours }
+        corps: { Ample: toujours }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        longueur: { Longue: souvent }
+
+- id: fr-aoc-lalande-de-pomerol
+  statut: à relire
+  nom: Lalande-de-Pomerol
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Lalande de Pomerol]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [graves, sable, argile]
+  a_propos: >-
+    La voisine de Pomerol : le même style rond et fruité, en plus simple.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+
+- id: fr-aoc-fronsac
+  statut: à relire
+  nom: Fronsac
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Des coteaux au-dessus de la Dordogne : des Merlot plus tanniques et plus rustiques que
+    leurs voisins, qui gagnent à attendre.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Marqués: souvent, Présents: souvent }
+        tanins_texture: { Granuleux: parfois, Veloutés: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+
+- id: fr-aoc-canon-fronsac
+  statut: à relire
+  nom: Canon-Fronsac
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Canon Fronsac]
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le cœur de Fronsac, sur le calcaire : le même caractère, avec plus de fraîcheur et de
+    finesse.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: souvent }
+
+- id: fr-aoc-graves
+  statut: à relire
+  nom: Graves
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [graves, sable]
+  a_propos: >-
+    Le sud de Bordeaux, qui a donné son nom à ses sols de galets : des rouges fins aux notes
+    fumées, et des blancs secs où le Sémillon apporte du gras.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Animal: parfois, Boisé: souvent }
+        aromes_precis: { Fumé: souvent, Cassis: souvent }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        tanins_texture: { Soyeux: parfois }
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Discret: parfois, Présent: parfois, Absent: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+
+- id: fr-aoc-pessac-leognan
+  statut: à relire
+  nom: Pessac-Léognan
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Pessac Leognan]
+  alias_faibles: []
+  frequence: courante
+  sols: [graves, sable]
+  a_propos: >-
+    Le berceau des Graves, aux portes de Bordeaux : des rouges fins et fumés, et de grands
+    blancs élevés en barriques, gras et vifs à la fois.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Animal: souvent, Boisé: souvent }
+        aromes_precis: { Fumé: souvent, Cassis: souvent }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        tanins_texture: { Soyeux: souvent }
+        longueur: { Longue: souvent }
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: souvent }
+        aromes: { Agrumes: souvent, Boisé: souvent, Fruits à chair blanche: parfois }
+        boise: { Présent: souvent, Dominant: parfois, Discret: parfois, Absent: rarement }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois, Légère et sèche: rarement }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        longueur: { Longue: souvent }
+
+- id: fr-aoc-sauternes
+  statut: à relire
+  nom: Sauternes
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  doux: true
+  sols: [graves, argile, calcaire]
+  a_propos: >-
+    Le grand liquoreux de Bordeaux : le brouillard d'automne du Ciron fait naître la
+    pourriture noble sur le Sémillon. Miel, abricot confit, safran.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        longueur: { Longue: toujours }
+
+- id: fr-aoc-barsac
+  statut: à relire
+  nom: Barsac
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  doux: true
+  sols: [calcaire, argile]
+  a_propos: >-
+    La voisine de Sauternes, sur un plateau calcaire : des liquoreux un peu plus vifs et
+    plus légers.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Fraîche: souvent, Souple: parfois }
+
+- id: fr-aoc-entre-deux-mers
+  statut: à relire
+  nom: Entre-Deux-Mers
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Entre Deux Mers]
+  alias_faibles: []
+  frequence: courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Entre Garonne et Dordogne : des blancs secs vifs et désaltérants, Sauvignon en tête,
+    rarement boisés.
+  couleurs:
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Onctueuse: rarement }
+        boise: { Absent: souvent, Présent: rarement, Dominant: jamais }
+        acidite: { Fraîche: souvent, Vive: souvent }
+
+- id: fr-aoc-blaye-cotes-de-bordeaux
+  statut: à relire
+  nom: Blaye Côtes de Bordeaux
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: [Blaye]
+  frequence: courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    La rive droite de l'estuaire : des rouges de Merlot souples et fruités, à boire assez
+    jeunes.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: minoritaire, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+
+- id: fr-aoc-cotes-de-bourg
+  statut: à relire
+  nom: Côtes de Bourg
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: [Bourg]
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Des coteaux face au Médoc : des rouges colorés et charnus, où le Malbec garde une petite
+    place.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: minoritaire, Malbec: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Marqués: souvent, Présents: souvent }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+
+- id: fr-aoc-castillon-cotes-de-bordeaux
+  statut: à relire
+  nom: Castillon Côtes de Bordeaux
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Côtes de Castillon, Cotes de Castillon]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le prolongement de Saint-Émilion vers l'est : le même calcaire, des Merlot fruités et
+    frais, souvent de belles affaires.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: souvent, Moyenne: parfois }
+
+- id: fr-aoc-francs-cotes-de-bordeaux
+  statut: à relire
+  nom: Francs Côtes de Bordeaux
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Côtes de Francs, Cotes de Francs]
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: >-
+    Les coteaux les plus à l'est de la rive droite : des rouges frais et fruités.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+
+- id: fr-aoc-cotes-de-bordeaux
+  statut: à relire
+  nom: Côtes de Bordeaux
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    L'appellation des coteaux de la rive droite et de la Garonne : des rouges de Merlot
+    ronds et fruités.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+
+- id: fr-aoc-loupiac
+  statut: à relire
+  nom: Loupiac
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  doux: true
+  sols: [argile, calcaire]
+  a_propos: >-
+    Face à Sauternes, sur l'autre rive : des liquoreux plus légers et fruités.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
+
+- id: fr-aoc-sainte-croix-du-mont
+  statut: à relire
+  nom: Sainte-Croix-du-Mont
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Sainte Croix du Mont]
+  alias_faibles: []
+  frequence: rare
+  doux: true
+  sols: [calcaire, argile]
+  a_propos: >-
+    Des coteaux calcaires face à Sauternes : des liquoreux fins, au fruit frais.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
+
+- id: fr-aoc-cadillac
+  statut: à relire
+  nom: Cadillac
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  doux: true
+  sols: [argile, calcaire, graves]
+  a_propos: >-
+    Des liquoreux et moelleux des Côtes de Bordeaux, légers et faciles.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
+
+- id: fr-aoc-cerons
+  statut: à relire
+  nom: Cérons
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: [Cerons]
+  alias_faibles: []
+  frequence: rare
+  doux: true
+  sols: [graves, calcaire]
+  a_propos: >-
+    Une enclave des Graves : des liquoreux délicats, entre Sauternes et blancs secs.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
+
+- id: fr-aoc-graves-de-vayres
+  statut: à relire
+  nom: Graves de Vayres
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [graves, sable]
+  a_propos: >-
+    Une petite enclave de graves dans l'Entre-deux-Mers : des rouges souples et des blancs
+    secs.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+
+- id: fr-aoc-sainte-foy-bordeaux
+  statut: à relire
+  nom: Sainte-Foy-Bordeaux
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: >-
+    L'extrême est du Bordelais, aux portes de Bergerac : des rouges de Merlot et quelques
+    blancs moelleux.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+
+- id: fr-aoc-cremant-de-bordeaux
+  statut: à relire
+  nom: Crémant de Bordeaux
+  type: AOC
+  region: Bordeaux
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Les bulles de Bordeaux, en méthode traditionnelle : Sémillon et Sauvignon pour le blanc,
+    Cabernet Franc et Merlot pour le rosé.
+  couleurs:
+    petillant:
+      cepages: { Sémillon: fréquent, Sauvignon Blanc: fréquent, Cabernet Franc: fréquent, Merlot: fréquent }
+      signature:
+        bulles: { Fines: souvent, Moyennes: parfois }
+        aromes: { Agrumes: souvent, Pomme/Poire: souvent, Brioche: parfois }
+        registre: { Fruit frais dominant: souvent }
+        dosage: { Brut: souvent }
+
+- id: fr-aoc-bourgogne
+  statut: à relire
+  nom: Bourgogne
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: [Burgundy]
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+    rose: [Pinot Noir]
+
+- id: fr-aoc-bourgogne-aligote
+  statut: à relire
+  nom: Bourgogne Aligoté
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Bourgogne Aligote]
+  alias_faibles: []
+  couleurs:
+    blanc: [Aligoté]
+
+- id: fr-aoc-bourgogne-passe-tout-grains
+  statut: à relire
+  nom: Bourgogne Passe-Tout-Grains
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Bourgogne Passetoutgrains]
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay, Pinot Noir]
+    rose: [Gamay, Pinot Noir]
+
+- id: fr-aoc-cremant-de-bourgogne
+  statut: à relire
+  nom: Crémant de Bourgogne
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    petillant: [Chardonnay, Pinot Noir, Aligoté, Gamay]
+
+- id: fr-aoc-petit-chablis
+  statut: à relire
+  nom: Petit Chablis
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-chablis
+  statut: à relire
+  nom: Chablis
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-chablis-premier-cru
+  statut: à relire
+  nom: Chablis Premier Cru
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Chablis 1er Cru]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-chablis-grand-cru
+  statut: à relire
+  nom: Chablis Grand Cru
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-irancy
+  statut: à relire
+  nom: Irancy
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir, César]
+
+- id: fr-aoc-saint-bris
+  statut: à relire
+  nom: Saint-Bris
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Saint Bris]
+  alias_faibles: []
+  couleurs:
+    blanc: [Sauvignon Blanc]
+
+- id: fr-aoc-marsannay
+  statut: à relire
+  nom: Marsannay
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    rose: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-fixin
+  statut: à relire
+  nom: Fixin
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-gevrey-chambertin
+  statut: à relire
+  nom: Gevrey-Chambertin
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Gevrey Chambertin]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-morey-saint-denis
+  statut: à relire
+  nom: Morey-Saint-Denis
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Morey Saint Denis]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-chambolle-musigny
+  statut: à relire
+  nom: Chambolle-Musigny
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Chambolle Musigny]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-vougeot
+  statut: à relire
+  nom: Vougeot
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-vosne-romanee
+  statut: à relire
+  nom: Vosne-Romanée
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Vosne Romanee, Vosne-Romanee]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-nuits-saint-georges
+  statut: à relire
+  nom: Nuits-Saint-Georges
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Nuits Saint Georges]
+  alias_faibles: [NSG]
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-cote-de-nuits-villages
+  statut: à relire
+  nom: Côte de Nuits-Villages
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Cote de Nuits Villages]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-ladoix
+  statut: à relire
+  nom: Ladoix
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-pernand-vergelesses
+  statut: à relire
+  nom: Pernand-Vergelesses
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Pernand Vergelesses]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-aloxe-corton
+  statut: à relire
+  nom: Aloxe-Corton
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Aloxe Corton]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-savigny-les-beaune
+  statut: à relire
+  nom: Savigny-lès-Beaune
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Savigny les Beaune, Savigny-les-Beaune]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-chorey-les-beaune
+  statut: à relire
+  nom: Chorey-lès-Beaune
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Chorey les Beaune]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-beaune
+  statut: à relire
+  nom: Beaune
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-pommard
+  statut: à relire
+  nom: Pommard
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-volnay
+  statut: à relire
+  nom: Volnay
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-monthelie
+  statut: à relire
+  nom: Monthélie
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Monthelie]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-saint-aubin
+  statut: à relire
+  nom: Saint-Aubin
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Saint Aubin]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-auxey-duresses
+  statut: à relire
+  nom: Auxey-Duresses
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Auxey Duresses]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-meursault
+  statut: à relire
+  nom: Meursault
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-puligny-montrachet
+  statut: à relire
+  nom: Puligny-Montrachet
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Puligny Montrachet]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-chassagne-montrachet
+  statut: à relire
+  nom: Chassagne-Montrachet
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Chassagne Montrachet]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-santenay
+  statut: à relire
+  nom: Santenay
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-maranges
+  statut: à relire
+  nom: Maranges
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-cote-de-beaune-villages
+  statut: à relire
+  nom: Côte de Beaune-Villages
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Cote de Beaune Villages]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-corton
+  statut: à relire
+  nom: Corton
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-corton-charlemagne
+  statut: à relire
+  nom: Corton-Charlemagne
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Corton Charlemagne]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-montrachet
+  statut: à relire
+  nom: Montrachet
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-chambertin
+  statut: à relire
+  nom: Chambertin
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-clos-de-vougeot
+  statut: à relire
+  nom: Clos de Vougeot
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Clos Vougeot]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-musigny
+  statut: à relire
+  nom: Musigny
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-richebourg
+  statut: à relire
+  nom: Richebourg
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-romanee-conti
+  statut: à relire
+  nom: Romanée-Conti
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Romanee-Conti, Romanée Conti]
+  alias_faibles: [DRC]
+  couleurs:
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-bouzeron
+  statut: à relire
+  nom: Bouzeron
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Aligoté]
+
+- id: fr-aoc-rully
+  statut: à relire
+  nom: Rully
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-mercurey
+  statut: à relire
+  nom: Mercurey
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-givry
+  statut: à relire
+  nom: Givry
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-montagny
+  statut: à relire
+  nom: Montagny
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-macon
+  statut: à relire
+  nom: Mâcon
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Macon]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+    rouge: [Gamay, Pinot Noir]
+    rose: [Gamay, Pinot Noir]
+
+- id: fr-aoc-macon-villages
+  statut: à relire
+  nom: Mâcon Villages
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Macon Villages]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-pouilly-fuisse
+  statut: à relire
+  nom: Pouilly-Fuissé
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Pouilly Fuisse]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-pouilly-loche
+  statut: à relire
+  nom: Pouilly-Loché
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Pouilly Loche]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-pouilly-vinzelles
+  statut: à relire
+  nom: Pouilly-Vinzelles
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Pouilly Vinzelles]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-saint-veran
+  statut: à relire
+  nom: Saint-Véran
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Saint Veran, Saint-Veran]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-vire-clesse
+  statut: à relire
+  nom: Viré-Clessé
+  type: AOC
+  region: Bourgogne
+  pays: France
+  alias: [Vire Clesse]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+
+- id: fr-aoc-beaujolais
+  statut: à relire
+  nom: Beaujolais
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+    blanc: [Chardonnay]
+    rose: [Gamay]
+
+- id: fr-aoc-beaujolais-villages
+  statut: à relire
+  nom: Beaujolais Villages
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+    blanc: [Chardonnay]
+    rose: [Gamay]
+
+- id: fr-aoc-brouilly
+  statut: à relire
+  nom: Brouilly
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-cote-de-brouilly
+  statut: à relire
+  nom: Côte de Brouilly
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: [Cote de Brouilly]
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-chenas
+  statut: à relire
+  nom: Chénas
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: [Chenas]
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-chiroubles
+  statut: à relire
+  nom: Chiroubles
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-fleurie
+  statut: à relire
+  nom: Fleurie
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-julienas
+  statut: à relire
+  nom: Juliénas
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: [Julienas]
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-morgon
+  statut: à relire
+  nom: Morgon
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-moulin-a-vent
+  statut: à relire
+  nom: Moulin-à-Vent
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: [Moulin a Vent, Moulin au Vent]
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-regnie
+  statut: à relire
+  nom: Régnié
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: [Regnie]
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-saint-amour
+  statut: à relire
+  nom: Saint-Amour
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: [Saint Amour]
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-coteaux-du-lyonnais
+  statut: à relire
+  nom: Coteaux du Lyonnais
+  type: AOC
+  region: Beaujolais
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+    blanc: [Chardonnay, Aligoté]
+    rose: [Gamay]
+
+- id: fr-aoc-champagne
+  statut: à relire
+  nom: Champagne
+  type: AOC
+  region: Champagne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    petillant: [Chardonnay, Pinot Noir, Pinot Meunier]
+
+- id: fr-aoc-coteaux-champenois
+  statut: à relire
+  nom: Coteaux Champenois
+  type: AOC
+  region: Champagne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay]
+    rouge: [Pinot Noir, Pinot Meunier]
+
+- id: fr-aoc-rose-des-riceys
+  statut: à relire
+  nom: Rosé des Riceys
+  type: AOC
+  region: Champagne
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rose: [Pinot Noir]
+
+- id: fr-aoc-alsace
+  statut: à relire
+  nom: Alsace
+  type: AOC
+  region: Alsace
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Riesling, Gewurztraminer, Pinot Gris, Pinot Blanc, Muscat, Sylvaner]
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-alsace-grand-cru
+  statut: à relire
+  nom: Alsace Grand Cru
+  type: AOC
+  region: Alsace
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Riesling, Gewurztraminer, Pinot Gris, Muscat]
+
+- id: fr-aoc-cremant-d-alsace
+  statut: à relire
+  nom: Crémant d'Alsace
+  type: AOC
+  region: Alsace
+  pays: France
+  alias: [Cremant d'Alsace, Cremant Alsace]
+  alias_faibles: []
+  couleurs:
+    petillant: [Pinot Blanc, Auxerrois, Riesling, Pinot Gris, Chardonnay, Pinot Noir]
+
+- id: fr-aoc-cote-rotie
+  statut: à relire
+  nom: Côte Rôtie
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Cote Rotie]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Viognier]
+
+- id: fr-aoc-condrieu
+  statut: à relire
+  nom: Condrieu
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Viognier]
+
+- id: fr-aoc-chateau-grillet
+  statut: à relire
+  nom: Château-Grillet
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Chateau Grillet]
+  alias_faibles: []
+  couleurs:
+    blanc: [Viognier]
+
+- id: fr-aoc-saint-joseph
+  statut: à relire
+  nom: Saint-Joseph
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Saint Joseph]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah]
+    blanc: [Marsanne, Roussanne]
+
+- id: fr-aoc-crozes-hermitage
+  statut: à relire
+  nom: Crozes-Hermitage
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Crozes Hermitage]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah]
+    blanc: [Marsanne, Roussanne]
+
+- id: fr-aoc-hermitage
+  statut: à relire
+  nom: Hermitage
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah]
+    blanc: [Marsanne, Roussanne]
+
+- id: fr-aoc-cornas
+  statut: à relire
+  nom: Cornas
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah]
+
+- id: fr-aoc-saint-peray
+  statut: à relire
+  nom: Saint-Péray
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Saint Peray]
+  alias_faibles: []
+  couleurs:
+    blanc: [Marsanne, Roussanne]
+    petillant: [Marsanne, Roussanne]
+
+- id: fr-aoc-chateauneuf-du-pape
+  statut: à relire
+  nom: Châteauneuf-du-Pape
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Chateauneuf-du-Pape, Chateauneuf du Pape]
+  alias_faibles: [CDP]
+  couleurs:
+    rouge: [Grenache, Syrah, Mourvèdre, Cinsault]
+    blanc: [Grenache Blanc, Clairette, Roussanne, Bourboulenc]
+
+- id: fr-aoc-gigondas
+  statut: à relire
+  nom: Gigondas
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah, Mourvèdre]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-vacqueyras
+  statut: à relire
+  nom: Vacqueyras
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah, Mourvèdre]
+    blanc: [Grenache Blanc, Clairette, Roussanne, Marsanne, Bourboulenc, Viognier]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-beaumes-de-venise
+  statut: à relire
+  nom: Beaumes-de-Venise
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Beaumes de Venise]
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah, Mourvèdre]
+
+- id: fr-aoc-muscat-de-beaumes-de-venise
+  statut: à relire
+  nom: Muscat de Beaumes-de-Venise
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Muscat de Beaumes de Venise]
+  alias_faibles: []
+  couleurs:
+    blanc: [Muscat]
+  doux: true
+
+- id: fr-aoc-rasteau
+  statut: à relire
+  nom: Rasteau
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah, Mourvèdre]
+
+- id: fr-aoc-lirac
+  statut: à relire
+  nom: Lirac
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah, Mourvèdre, Cinsault]
+    blanc: [Grenache Blanc, Clairette, Roussanne, Marsanne, Bourboulenc, Viognier]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-tavel
+  statut: à relire
+  nom: Tavel
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rose: [Grenache, Cinsault, Syrah, Mourvèdre]
+
+- id: fr-aoc-cairanne
+  statut: à relire
+  nom: Cairanne
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah, Mourvèdre]
+    blanc: [Grenache Blanc, Clairette, Roussanne, Marsanne, Bourboulenc, Viognier]
+
+- id: fr-aoc-vinsobres
+  statut: à relire
+  nom: Vinsobres
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah, Mourvèdre]
+
+- id: fr-aoc-cotes-du-rhone
+  statut: à relire
+  nom: Côtes du Rhône
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Cotes du Rhone]
+  alias_faibles: [CDR]
+  couleurs:
+    rouge: [Grenache, Syrah, Mourvèdre, Carignan, Cinsault]
+    blanc: [Grenache Blanc, Clairette, Roussanne, Marsanne, Bourboulenc, Viognier]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-cotes-du-rhone-villages
+  statut: à relire
+  nom: Côtes du Rhône Villages
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Cotes du Rhone Villages]
+  alias_faibles: [CDRV]
+  couleurs:
+    rouge: [Grenache, Syrah, Mourvèdre]
+    blanc: [Grenache Blanc, Clairette, Roussanne, Marsanne, Bourboulenc, Viognier]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-ventoux
+  statut: à relire
+  nom: Ventoux
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah, Carignan, Cinsault]
+    rose: [Grenache, Cinsault, Syrah]
+    blanc: [Clairette, Bourboulenc, Grenache Blanc]
+
+- id: fr-aoc-luberon
+  statut: à relire
+  nom: Luberon
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah]
+    rose: [Grenache, Cinsault, Syrah]
+    blanc: [Vermentino, Grenache Blanc, Clairette]
+
+- id: fr-aoc-grignan-les-adhemar
+  statut: à relire
+  nom: Grignan-les-Adhémar
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Grignan les Adhemar, Coteaux du Tricastin]
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah]
+    blanc: [Viognier, Grenache Blanc, Marsanne]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-costieres-de-nimes
+  statut: à relire
+  nom: Costières de Nîmes
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Costieres de Nimes]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Grenache, Mourvèdre]
+    rose: [Grenache, Cinsault, Syrah]
+    blanc: [Grenache Blanc, Roussanne]
+
+- id: fr-aoc-clairette-de-die
+  statut: à relire
+  nom: Clairette de Die
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    petillant: [Muscat, Clairette]
+
+- id: fr-aoc-muscadet
+  statut: à relire
+  nom: Muscadet
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Melon de Bourgogne]
+
+- id: fr-aoc-muscadet-sevre-et-maine
+  statut: à relire
+  nom: Muscadet Sèvre et Maine
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Muscadet Sevre et Maine, Muscadet sur Lie]
+  alias_faibles: []
+  couleurs:
+    blanc: [Melon de Bourgogne]
+
+- id: fr-aoc-muscadet-cotes-de-grandlieu
+  statut: à relire
+  nom: Muscadet Côtes de Grandlieu
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Melon de Bourgogne]
+
+- id: fr-aoc-muscadet-coteaux-de-la-loire
+  statut: à relire
+  nom: Muscadet Coteaux de la Loire
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Melon de Bourgogne]
+
+- id: fr-aoc-gros-plant-du-pays-nantais
+  statut: à relire
+  nom: Gros Plant du Pays Nantais
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Gros Plant]
+  alias_faibles: []
+  couleurs:
+    blanc: [Folle Blanche]
+
+- id: fr-aoc-fiefs-vendeens
+  statut: à relire
+  nom: Fiefs Vendéens
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Fiefs Vendeens]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Noir, Cabernet Franc, Gamay]
+    rose: [Pinot Noir, Gamay]
+    blanc: [Chenin Blanc, Chardonnay]
+
+- id: fr-aoc-coteaux-d-ancenis
+  statut: à relire
+  nom: Coteaux d'Ancenis
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Coteaux Ancenis]
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+    rose: [Gamay]
+    blanc: [Pinot Gris]
+
+- id: fr-aoc-anjou
+  statut: à relire
+  nom: Anjou
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Cabernet Franc, Cabernet Sauvignon]
+    blanc: [Chenin Blanc]
+
+- id: fr-aoc-anjou-gamay
+  statut: à relire
+  nom: Anjou-Gamay
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Anjou Gamay]
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-anjou-villages
+  statut: à relire
+  nom: Anjou Villages
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Cabernet Franc, Cabernet Sauvignon]
+
+- id: fr-aoc-anjou-villages-brissac
+  statut: à relire
+  nom: Anjou Villages Brissac
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Cabernet Franc, Cabernet Sauvignon]
+
+- id: fr-aoc-savennieres
+  statut: à relire
+  nom: Savennières
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Savennieres]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chenin Blanc]
+
+- id: fr-aoc-coteaux-du-layon
+  statut: à relire
+  nom: Coteaux du Layon
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chenin Blanc]
+  doux: true
+
+- id: fr-aoc-coteaux-de-l-aubance
+  statut: à relire
+  nom: Coteaux de l'Aubance
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Coteaux de l Aubance]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chenin Blanc]
+  doux: true
+
+- id: fr-aoc-bonnezeaux
+  statut: à relire
+  nom: Bonnezeaux
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chenin Blanc]
+  doux: true
+
+- id: fr-aoc-quarts-de-chaume
+  statut: à relire
+  nom: Quarts de Chaume
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chenin Blanc]
+  doux: true
+
+- id: fr-aoc-saumur
+  statut: à relire
+  nom: Saumur
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Cabernet Franc]
+    blanc: [Chenin Blanc]
+    petillant: [Chenin Blanc, Chardonnay, Cabernet Franc]
+
+- id: fr-aoc-saumur-champigny
+  statut: à relire
+  nom: Saumur Champigny
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Cabernet Franc]
+
+- id: fr-aoc-cremant-de-loire
+  statut: à relire
+  nom: Crémant de Loire
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Cremant de Loire]
+  alias_faibles: []
+  couleurs:
+    petillant: [Chenin Blanc, Chardonnay, Cabernet Franc]
+
+- id: fr-aoc-touraine
+  statut: à relire
+  nom: Touraine
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Sauvignon Blanc]
+    rouge: [Gamay, Cabernet Franc, Malbec]
+    rose: [Gamay, Cabernet Franc]
+
+- id: fr-aoc-touraine-amboise
+  statut: à relire
+  nom: Touraine Amboise
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Malbec, Cabernet Franc, Gamay]
+    blanc: [Chenin Blanc]
+
+- id: fr-aoc-touraine-azay-le-rideau
+  statut: à relire
+  nom: Touraine Azay-le-Rideau
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Touraine Azay le Rideau]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chenin Blanc]
+    rose: [Grolleau]
+
+- id: fr-aoc-touraine-mesland
+  statut: à relire
+  nom: Touraine Mesland
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay, Cabernet Franc, Malbec]
+    blanc: [Chenin Blanc]
+
+- id: fr-aoc-vouvray
+  statut: à relire
+  nom: Vouvray
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chenin Blanc]
+    petillant: [Chenin Blanc]
+
+- id: fr-aoc-montlouis-sur-loire
+  statut: à relire
+  nom: Montlouis-sur-Loire
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Montlouis sur Loire, Montlouis]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chenin Blanc]
+    petillant: [Chenin Blanc]
+
+- id: fr-aoc-chinon
+  statut: à relire
+  nom: Chinon
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Cabernet Franc]
+    rose: [Cabernet Franc]
+    blanc: [Chenin Blanc]
+
+- id: fr-aoc-bourgueil
+  statut: à relire
+  nom: Bourgueil
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Cabernet Franc]
+
+- id: fr-aoc-saint-nicolas-de-bourgueil
+  statut: à relire
+  nom: Saint-Nicolas-de-Bourgueil
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Saint Nicolas de Bourgueil, St-Nicolas-de-Bourgueil]
+  alias_faibles: []
+  couleurs:
+    rouge: [Cabernet Franc]
+
+- id: fr-aoc-cheverny
+  statut: à relire
+  nom: Cheverny
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Sauvignon Blanc, Chardonnay]
+    rouge: [Pinot Noir, Gamay]
+
+- id: fr-aoc-cour-cheverny
+  statut: à relire
+  nom: Cour-Cheverny
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Cour Cheverny]
+  alias_faibles: []
+  couleurs:
+    blanc: [Romorantin]
+
+- id: fr-aoc-valencay
+  statut: à relire
+  nom: Valençay
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Valencay]
+  alias_faibles: []
+  couleurs:
+    blanc: [Sauvignon Blanc]
+    rouge: [Gamay, Pinot Noir, Malbec]
+
+- id: fr-aoc-orleans
+  statut: à relire
+  nom: Orléans
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Orleans]
+  alias_faibles: []
+  couleurs:
+    rouge: [Pinot Meunier, Pinot Noir]
+    blanc: [Chardonnay]
+
+- id: fr-aoc-orleans-clery
+  statut: à relire
+  nom: Orléans-Cléry
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Orleans Clery]
+  alias_faibles: []
+  couleurs:
+    rouge: [Cabernet Franc]
+
+- id: fr-aoc-pouilly-fume
+  statut: à relire
+  nom: Pouilly-Fumé
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Pouilly Fume, Pouilly sur Loire]
+  alias_faibles: []
+  couleurs:
+    blanc: [Sauvignon Blanc]
+
+- id: fr-aoc-sancerre
+  statut: à relire
+  nom: Sancerre
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Sauvignon Blanc]
+    rouge: [Pinot Noir]
+    rose: [Pinot Noir]
+
+- id: fr-aoc-menetou-salon
+  statut: à relire
+  nom: Menetou-Salon
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Menetou Salon]
+  alias_faibles: []
+  couleurs:
+    blanc: [Sauvignon Blanc]
+    rouge: [Pinot Noir]
+
+- id: fr-aoc-quincy
+  statut: à relire
+  nom: Quincy
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Sauvignon Blanc]
+
+- id: fr-aoc-reuilly
+  statut: à relire
+  nom: Reuilly
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Sauvignon Blanc]
+    rouge: [Pinot Noir]
+    rose: [Pinot Gris]
+
+- id: fr-aoc-coteaux-du-giennois
+  statut: à relire
+  nom: Coteaux du Giennois
+  type: AOC
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Sauvignon Blanc]
+    rouge: [Pinot Noir, Gamay]
+
+- id: fr-aoc-cote-roannaise
+  statut: à relire
+  nom: Côte Roannaise
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Cote Roannaise]
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay]
+
+- id: fr-aoc-saint-pourcain
+  statut: à relire
+  nom: Saint-Pourçain
+  type: AOC
+  region: Loire
+  pays: France
+  alias: [Saint Pourcain]
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay, Pinot Noir]
+    blanc: [Chardonnay, Tressallier]
+
+- id: fr-aoc-languedoc
+  statut: à relire
+  nom: Languedoc
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Grenache, Mourvèdre, Carignan, Cinsault]
+    blanc: [Grenache Blanc, Roussanne, Marsanne, Vermentino, Bourboulenc]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-languedoc-la-clape
+  statut: à relire
+  nom: Languedoc La Clape
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [La Clape]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Grenache, Mourvèdre, Carignan]
+    blanc: [Bourboulenc, Grenache Blanc, Roussanne]
+
+- id: fr-aoc-languedoc-pic-saint-loup
+  statut: à relire
+  nom: Languedoc Pic Saint-Loup
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Pic Saint-Loup, Pic Saint Loup]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Grenache, Mourvèdre]
+
+- id: fr-aoc-languedoc-pezenas
+  statut: à relire
+  nom: Languedoc Pézenas
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Languedoc Pezenas, Pezenas]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Grenache, Mourvèdre, Carignan]
+
+- id: fr-aoc-languedoc-terrasses-du-larzac
+  statut: à relire
+  nom: Languedoc Terrasses du Larzac
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Terrasses du Larzac]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Grenache, Mourvèdre, Carignan]
+
+- id: fr-aoc-faugeres
+  statut: à relire
+  nom: Faugères
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Faugeres]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Grenache, Mourvèdre, Carignan]
+    blanc: [Grenache Blanc, Roussanne, Marsanne, Vermentino, Bourboulenc]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-saint-chinian
+  statut: à relire
+  nom: Saint-Chinian
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Saint Chinian]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Grenache, Mourvèdre, Carignan]
+    blanc: [Grenache Blanc, Roussanne, Marsanne, Vermentino, Bourboulenc]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-fitou
+  statut: à relire
+  nom: Fitou
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Carignan, Grenache, Syrah]
+
+- id: fr-aoc-minervois
+  statut: à relire
+  nom: Minervois
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Grenache, Carignan, Mourvèdre]
+    blanc: [Grenache Blanc, Roussanne, Marsanne, Vermentino, Bourboulenc]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-minervois-la-liviniere
+  statut: à relire
+  nom: Minervois La Livinière
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Minervois La Liviniere]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Grenache, Carignan, Mourvèdre]
+
+- id: fr-aoc-corbieres
+  statut: à relire
+  nom: Corbières
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Corbieres]
+  alias_faibles: []
+  couleurs:
+    rouge: [Carignan, Grenache, Syrah, Mourvèdre]
+    blanc: [Grenache Blanc, Roussanne, Marsanne, Vermentino, Bourboulenc]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-corbieres-boutenac
+  statut: à relire
+  nom: Corbières Boutenac
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Corbieres Boutenac]
+  alias_faibles: []
+  couleurs:
+    rouge: [Carignan, Grenache, Syrah, Mourvèdre]
+
+- id: fr-aoc-malepere
+  statut: à relire
+  nom: Malepère
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Malepere]
+  alias_faibles: []
+  couleurs:
+    rouge: [Merlot, Cabernet Franc, Malbec]
+
+- id: fr-aoc-cabardes
+  statut: à relire
+  nom: Cabardès
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Cabardes]
+  alias_faibles: []
+  couleurs:
+    rouge: [Merlot, Cabernet Sauvignon, Syrah, Grenache]
+
+- id: fr-aoc-limoux
+  statut: à relire
+  nom: Limoux
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay, Chenin Blanc, Mauzac]
+    rouge: [Merlot]
+
+- id: fr-aoc-cremant-de-limoux
+  statut: à relire
+  nom: Crémant de Limoux
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Cremant de Limoux]
+  alias_faibles: []
+  couleurs:
+    petillant: [Chardonnay, Chenin Blanc, Mauzac, Pinot Noir]
+
+- id: fr-aoc-blanquette-de-limoux
+  statut: à relire
+  nom: Blanquette de Limoux
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    petillant: [Mauzac]
+
+- id: fr-aoc-clairette-du-languedoc
+  statut: à relire
+  nom: Clairette du Languedoc
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Clairette]
+
+- id: fr-aoc-muscat-de-frontignan
+  statut: à relire
+  nom: Muscat de Frontignan
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Muscat]
+  doux: true
+
+- id: fr-aoc-muscat-de-mireval
+  statut: à relire
+  nom: Muscat de Mireval
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Muscat]
+  doux: true
+
+- id: fr-aoc-muscat-de-lunel
+  statut: à relire
+  nom: Muscat de Lunel
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Muscat]
+  doux: true
+
+- id: fr-aoc-muscat-de-saint-jean-de-minervois
+  statut: à relire
+  nom: Muscat de Saint-Jean-de-Minervois
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Muscat Saint Jean de Minervois]
+  alias_faibles: []
+  couleurs:
+    blanc: [Muscat]
+  doux: true
+
+- id: fr-aoc-cotes-du-roussillon
+  statut: à relire
+  nom: Côtes du Roussillon
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: [Cotes du Roussillon]
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Carignan, Syrah, Mourvèdre]
+    blanc: [Grenache Blanc, Macabeo]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-cotes-du-roussillon-villages
+  statut: à relire
+  nom: Côtes du Roussillon Villages
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: [Cotes du Roussillon Villages]
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Carignan, Syrah, Mourvèdre]
+
+- id: fr-aoc-maury
+  statut: à relire
+  nom: Maury
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache]
+  doux: true
+
+- id: fr-aoc-banyuls
+  statut: à relire
+  nom: Banyuls
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache]
+  doux: true
+
+- id: fr-aoc-collioure
+  statut: à relire
+  nom: Collioure
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Mourvèdre, Syrah, Carignan]
+    rose: [Grenache, Cinsault, Syrah]
+    blanc: [Grenache Blanc]
+
+- id: fr-aoc-muscat-de-rivesaltes
+  statut: à relire
+  nom: Muscat de Rivesaltes
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Muscat]
+  doux: true
+
+- id: fr-aoc-rivesaltes
+  statut: à relire
+  nom: Rivesaltes
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache]
+    blanc: [Grenache Blanc, Macabeo]
+  doux: true
+
+- id: fr-aoc-cotes-de-provence
+  statut: à relire
+  nom: Côtes de Provence
+  type: AOC
+  region: Provence
+  pays: France
+  alias: [Cotes de Provence]
+  alias_faibles: []
+  couleurs:
+    rose: [Grenache, Cinsault, Syrah, Mourvèdre]
+    rouge: [Grenache, Syrah, Mourvèdre, Cinsault]
+    blanc: [Vermentino, Ugni Blanc, Clairette, Sémillon]
+
+- id: fr-aoc-coteaux-d-aix-en-provence
+  statut: à relire
+  nom: Coteaux d'Aix-en-Provence
+  type: AOC
+  region: Provence
+  pays: France
+  alias: [Coteaux d Aix en Provence]
+  alias_faibles: []
+  couleurs:
+    rose: [Grenache, Cinsault, Syrah]
+    rouge: [Grenache, Syrah, Cabernet Sauvignon]
+    blanc: [Vermentino]
+
+- id: fr-aoc-palette
+  statut: à relire
+  nom: Palette
+  type: AOC
+  region: Provence
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Mourvèdre, Grenache, Cinsault]
+    blanc: [Clairette]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-cassis
+  statut: à relire
+  nom: Cassis
+  type: AOC
+  region: Provence
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Marsanne, Clairette, Ugni Blanc]
+    rose: [Grenache, Cinsault, Syrah]
+
+- id: fr-aoc-bandol
+  statut: à relire
+  nom: Bandol
+  type: AOC
+  region: Provence
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Mourvèdre, Grenache, Cinsault]
+    rose: [Mourvèdre, Grenache, Cinsault]
+    blanc: [Clairette, Ugni Blanc, Bourboulenc]
+
+- id: fr-aoc-les-baux-de-provence
+  statut: à relire
+  nom: Les Baux-de-Provence
+  type: AOC
+  region: Provence
+  pays: France
+  alias: [Baux de Provence, Les Baux]
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah, Cabernet Sauvignon]
+    rose: [Grenache, Cinsault, Syrah]
+    blanc: [Vermentino, Clairette]
+
+- id: fr-aoc-coteaux-varois-en-provence
+  statut: à relire
+  nom: Coteaux Varois en Provence
+  type: AOC
+  region: Provence
+  pays: France
+  alias: [Coteaux Varois]
+  alias_faibles: []
+  couleurs:
+    rose: [Grenache, Cinsault, Syrah]
+    rouge: [Grenache, Syrah, Mourvèdre]
+    blanc: [Vermentino]
+
+- id: fr-aoc-coteaux-de-pierrevert
+  statut: à relire
+  nom: Coteaux de Pierrevert
+  type: AOC
+  region: Provence
+  pays: France
+  alias: [Pierrevert]
+  alias_faibles: []
+  couleurs:
+    rouge: [Grenache, Syrah]
+    rose: [Grenache, Cinsault, Syrah]
+    blanc: [Vermentino, Grenache Blanc]
+
+- id: fr-aoc-bergerac
+  statut: à relire
+  nom: Bergerac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon, Malbec]
+    blanc: [Sauvignon Blanc, Sémillon, Muscadelle]
+    rose: [Merlot, Cabernet Franc]
+
+- id: fr-aoc-cotes-de-bergerac
+  statut: à relire
+  nom: Côtes de Bergerac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Cotes de Bergerac]
+  alias_faibles: []
+  couleurs:
+    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc]
+    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+
+- id: fr-aoc-pecharmant
+  statut: à relire
+  nom: Pécharmant
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Pecharmant]
+  alias_faibles: []
+  couleurs:
+    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon, Malbec]
+
+- id: fr-aoc-monbazillac
+  statut: à relire
+  nom: Monbazillac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+  doux: true
+
+- id: fr-aoc-rosette
+  statut: à relire
+  nom: Rosette
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+  doux: true
+
+- id: fr-aoc-saussignac
+  statut: à relire
+  nom: Saussignac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+  doux: true
+
+- id: fr-aoc-montravel
+  statut: à relire
+  nom: Montravel
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Sauvignon Blanc, Sémillon]
+    rouge: [Merlot, Cabernet Sauvignon]
+
+- id: fr-aoc-cotes-du-marmandais
+  statut: à relire
+  nom: Côtes du Marmandais
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Cotes du Marmandais]
+  alias_faibles: [Marmandais]
+  couleurs:
+    rouge: [Merlot, Cabernet Franc, Abouriou, Syrah]
+
+- id: fr-aoc-duras
+  statut: à relire
+  nom: Duras
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Côtes de Duras, Cotes de Duras]
+  alias_faibles: []
+  couleurs:
+    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc]
+    blanc: [Sauvignon Blanc, Sémillon]
+
+- id: fr-aoc-buzet
+  statut: à relire
+  nom: Buzet
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc]
+
+- id: fr-aoc-cahors
+  statut: à relire
+  nom: Cahors
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Malbec, Merlot, Tannat]
+
+- id: fr-aoc-gaillac
+  statut: à relire
+  nom: Gaillac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Duras, Fer Servadou, Syrah]
+    blanc: [Mauzac, Len de l'El]
+    petillant: [Mauzac]
+
+- id: fr-aoc-fronton
+  statut: à relire
+  nom: Fronton
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Côtes du Frontonnais, Cotes du Frontonnais]
+  alias_faibles: []
+  couleurs:
+    rouge: [Négrette, Syrah, Cabernet Franc]
+    rose: [Négrette]
+
+- id: fr-aoc-marcillac
+  statut: à relire
+  nom: Marcillac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Fer Servadou]
+
+- id: fr-aoc-entraygues-le-fel
+  statut: à relire
+  nom: Entraygues-Le Fel
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Entraygues Le Fel]
+  alias_faibles: []
+  couleurs:
+    rouge: [Fer Servadou, Cabernet Franc]
+    blanc: [Chenin Blanc]
+
+- id: fr-aoc-estaing
+  statut: à relire
+  nom: Estaing
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Fer Servadou, Gamay]
+    blanc: [Chenin Blanc]
+
+- id: fr-aoc-saint-sardos
+  statut: à relire
+  nom: Saint-Sardos
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Saint Sardos]
+  alias_faibles: []
+  couleurs:
+    rouge: [Syrah, Tannat]
+
+- id: fr-aoc-jurancon
+  statut: à relire
+  nom: Jurançon
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Jurancon]
+  alias_faibles: []
+  couleurs:
+    blanc: [Petit Manseng, Gros Manseng]
+  doux: true
+
+- id: fr-aoc-jurancon-sec
+  statut: à relire
+  nom: Jurançon Sec
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Jurancon Sec]
+  alias_faibles: []
+  couleurs:
+    blanc: [Gros Manseng, Petit Manseng]
+
+- id: fr-aoc-madiran
+  statut: à relire
+  nom: Madiran
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Tannat, Cabernet Franc, Cabernet Sauvignon]
+
+- id: fr-aoc-pacherenc-du-vic-bilh
+  statut: à relire
+  nom: Pacherenc du Vic-Bilh
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Pacherenc du Vic Bilh]
+  alias_faibles: [Pacherenc]
+  couleurs:
+    blanc: [Petit Manseng, Gros Manseng, Courbu]
+
+- id: fr-aoc-irouleguy
+  statut: à relire
+  nom: Irouléguy
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Irouleguy]
+  alias_faibles: []
+  couleurs:
+    rouge: [Tannat, Cabernet Franc]
+    rose: [Tannat, Cabernet Franc]
+    blanc: [Gros Manseng, Petit Manseng]
+
+- id: fr-aoc-tursan
+  statut: à relire
+  nom: Tursan
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Tannat, Cabernet Franc]
+    blanc: [Baroque]
+    rose: [Tannat, Cabernet Franc]
+
+- id: fr-aoc-bearn
+  statut: à relire
+  nom: Béarn
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Bearn]
+  alias_faibles: []
+  couleurs:
+    rouge: [Tannat, Cabernet Franc]
+    rose: [Tannat, Cabernet Franc]
+
+- id: fr-aoc-arbois
+  statut: à relire
+  nom: Arbois
+  type: AOC
+  region: Jura
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay, Savagnin]
+    rouge: [Poulsard, Trousseau, Pinot Noir]
+
+- id: fr-aoc-chateau-chalon
+  statut: à relire
+  nom: Château-Chalon
+  type: AOC
+  region: Jura
+  pays: France
+  alias: [Chateau Chalon, Château Chalon]
+  alias_faibles: []
+  couleurs:
+    blanc: [Savagnin]
+
+- id: fr-aoc-l-etoile
+  statut: à relire
+  nom: L'Étoile
+  type: AOC
+  region: Jura
+  pays: France
+  alias: [L'Etoile]
+  alias_faibles: [Etoile]
+  couleurs:
+    blanc: [Chardonnay, Savagnin]
+
+- id: fr-aoc-cotes-du-jura
+  statut: à relire
+  nom: Côtes du Jura
+  type: AOC
+  region: Jura
+  pays: France
+  alias: [Cotes du Jura]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay, Savagnin]
+    rouge: [Poulsard, Trousseau, Pinot Noir]
+
+- id: fr-aoc-cremant-du-jura
+  statut: à relire
+  nom: Crémant du Jura
+  type: AOC
+  region: Jura
+  pays: France
+  alias: [Cremant du Jura]
+  alias_faibles: []
+  couleurs:
+    petillant: [Chardonnay, Pinot Noir, Poulsard]
+
+- id: fr-aoc-macvin-du-jura
+  statut: à relire
+  nom: Macvin du Jura
+  type: AOC
+  region: Jura
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Chardonnay, Savagnin]
+  doux: true
+
+- id: fr-aoc-vin-de-savoie
+  statut: à relire
+  nom: Vin de Savoie
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: []
+  alias_faibles: [Savoie]
+  couleurs:
+    blanc: [Jacquère, Altesse, Chasselas, Chardonnay]
+    rouge: [Mondeuse, Gamay, Pinot Noir]
+
+- id: fr-aoc-roussette-de-savoie
+  statut: à relire
+  nom: Roussette de Savoie
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Altesse]
+
+- id: fr-aoc-seyssel
+  statut: à relire
+  nom: Seyssel
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Altesse, Molette]
+    petillant: [Altesse, Molette]
+
+- id: fr-aoc-bugey
+  statut: à relire
+  nom: Bugey
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Gamay, Pinot Noir, Mondeuse]
+    blanc: [Chardonnay]
+    petillant: [Chardonnay, Gamay]
+
+- id: fr-aoc-roussette-du-bugey
+  statut: à relire
+  nom: Roussette du Bugey
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Altesse]
+
+- id: fr-aoc-crepy
+  statut: à relire
+  nom: Crépy
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: [Crepy]
+  alias_faibles: []
+  couleurs:
+    blanc: [Chasselas]
+
+- id: fr-aoc-ajaccio
+  statut: à relire
+  nom: Ajaccio
+  type: AOC
+  region: Corse
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Sciaccarellu, Grenache]
+    rose: [Sciaccarellu, Grenache]
+    blanc: [Vermentino]
+
+- id: fr-aoc-patrimonio
+  statut: à relire
+  nom: Patrimonio
+  type: AOC
+  region: Corse
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Niellucciu]
+    blanc: [Vermentino]
+    rose: [Niellucciu]
+
+- id: fr-aoc-muscat-du-cap-corse
+  statut: à relire
+  nom: Muscat du Cap Corse
+  type: AOC
+  region: Corse
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    blanc: [Muscat]
+  doux: true
+
+- id: fr-aoc-vin-de-corse
+  statut: à relire
+  nom: Vin de Corse
+  type: AOC
+  region: Corse
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Niellucciu, Sciaccarellu, Grenache]
+    rose: [Niellucciu, Sciaccarellu, Grenache]
+    blanc: [Vermentino]
+
+- id: fr-aoc-vin-de-corse-calvi
+  statut: à relire
+  nom: Vin de Corse Calvi
+  type: AOC
+  region: Corse
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Niellucciu, Sciaccarellu, Grenache]
+    rose: [Niellucciu, Sciaccarellu, Grenache]
+    blanc: [Vermentino]
+
+- id: fr-aoc-vin-de-corse-figari
+  statut: à relire
+  nom: Vin de Corse Figari
+  type: AOC
+  region: Corse
+  pays: France
+  alias: []
+  alias_faibles: []
+  couleurs:
+    rouge: [Sciaccarellu, Niellucciu, Grenache]
+    rose: [Niellucciu, Sciaccarellu, Grenache]
+    blanc: [Vermentino]
+
+- id: fr-aoc-vin-de-corse-porto-vecchio
+  statut: à relire
+  nom: Vin de Corse Porto-Vecchio
+  type: AOC
+  region: Corse
+  pays: France
+  alias: [Vin de Corse Porto Vecchio]
+  alias_faibles: []
+  couleurs:
+    rouge: [Niellucciu, Sciaccarellu, Grenache]
+    rose: [Niellucciu, Sciaccarellu, Grenache]
+    blanc: [Vermentino]
+
+- id: fr-aoc-vin-de-corse-sartene
+  statut: à relire
+  nom: Vin de Corse Sartène
+  type: AOC
+  region: Corse
+  pays: France
+  alias: [Vin de Corse Sartene]
+  alias_faibles: []
+  couleurs:
+    rouge: [Sciaccarellu, Grenache]
+    rose: [Niellucciu, Sciaccarellu, Grenache]
+    blanc: [Vermentino]
+
+- id: fr-igp-pays-d-oc
+  statut: à relire
+  nom: Pays d'Oc
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [IGP Pays d'Oc, Vin de Pays d'Oc, IGP Pays d Oc]
+  alias_faibles: []
+
+- id: fr-igp-val-de-loire
+  statut: à relire
+  nom: Val de Loire
+  type: IGP
+  region: Loire
+  pays: France
+  alias: [IGP Val de Loire]
+  alias_faibles: []
+
+- id: fr-igp-mediterranee
+  statut: à relire
+  nom: Méditerranée
+  type: IGP
+  region: Provence
+  pays: France
+  alias: [IGP Méditerranée, IGP Mediterranee]
+  alias_faibles: []
+
+- id: fr-igp-gard
+  statut: à relire
+  nom: Gard
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [IGP Gard]
+  alias_faibles: []
+
+- id: fr-igp-herault
+  statut: à relire
+  nom: Hérault
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [IGP Hérault, IGP Herault]
+  alias_faibles: []
+
+- id: fr-igp-aude
+  statut: à relire
+  nom: Aude
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [IGP Aude]
+  alias_faibles: []
+
+- id: fr-igp-pyrenees-orientales
+  statut: à relire
+  nom: Pyrénées-Orientales
+  type: IGP
+  region: Roussillon
+  pays: France
+  alias: [Pyrenees-Orientales]
+  alias_faibles: []
+
+- id: fr-igp-cotes-catalanes
+  statut: à relire
+  nom: Côtes Catalanes
+  type: IGP
+  region: Roussillon
+  pays: France
+  alias: [Cotes Catalanes, IGP Côtes Catalanes, IGP Cotes Catalanes]
+  alias_faibles: []
+
+- id: fr-igp-var
+  statut: à relire
+  nom: Var
+  type: IGP
+  region: Provence
+  pays: France
+  alias: [IGP Var]
+  alias_faibles: []
+
+- id: fr-igp-bouches-du-rhone
+  statut: à relire
+  nom: Bouches-du-Rhône
+  type: IGP
+  region: Provence
+  pays: France
+  alias: [Bouches du Rhone]
+  alias_faibles: []
+
+- id: fr-igp-alpilles
+  statut: à relire
+  nom: Alpilles
+  type: IGP
+  region: Provence
+  pays: France
+  alias: [IGP Alpilles]
+  alias_faibles: []
+
+- id: fr-igp-vaucluse
+  statut: à relire
+  nom: Vaucluse
+  type: IGP
+  region: Rhône
+  pays: France
+  alias: [IGP Vaucluse]
+  alias_faibles: []
+
+- id: fr-igp-ardeche
+  statut: à relire
+  nom: Ardèche
+  type: IGP
+  region: Rhône
+  pays: France
+  alias: [IGP Ardèche, IGP Ardeche]
+  alias_faibles: []
+
+- id: fr-igp-drome
+  statut: à relire
+  nom: Drôme
+  type: IGP
+  region: Rhône
+  pays: France
+  alias: [IGP Drôme, IGP Drome]
+  alias_faibles: []
+
+- id: fr-igp-ain
+  statut: à relire
+  nom: Ain
+  type: IGP
+  region: Savoie
+  pays: France
+  alias: [IGP Ain]
+  alias_faibles: []
+
+- id: fr-igp-gers
+  statut: à relire
+  nom: Gers
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Gers, Côtes de Gascogne, Cotes de Gascogne]
+  alias_faibles: []
+
+- id: fr-igp-landes
+  statut: à relire
+  nom: Landes
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Landes]
+  alias_faibles: []
+
+- id: fr-igp-pyrenees-atlantiques
+  statut: à relire
+  nom: Pyrénées-Atlantiques
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [Pyrenees-Atlantiques]
+  alias_faibles: [IGP Atlantique]
+
+- id: fr-igp-lot
+  statut: à relire
+  nom: Lot
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Lot]
+  alias_faibles: []
+
+- id: fr-igp-lot-et-garonne
+  statut: à relire
+  nom: Lot-et-Garonne
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Lot et Garonne]
+  alias_faibles: []
+
+- id: fr-igp-dordogne
+  statut: à relire
+  nom: Dordogne
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Dordogne]
+  alias_faibles: [Périgord, Perigord]
+
+- id: fr-igp-charentes
+  statut: à relire
+  nom: Charentes
+  type: IGP
+  region: Loire
+  pays: France
+  alias: [IGP Charentes]
+  alias_faibles: []
+
+- id: fr-igp-ile-de-beaute
+  statut: à relire
+  nom: Île de Beauté
+  type: IGP
+  region: Corse
+  pays: France
+  alias: [Ile de Beaute, IGP Ile de Beaute]
+  alias_faibles: []
+
+- id: fr-igp-haute-vallee-de-l-aude
+  statut: à relire
+  nom: Haute Vallée de l'Aude
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Haute Vallee de l Aude]
+  alias_faibles: []
+
+- id: fr-igp-pays-cathare
+  statut: à relire
+  nom: Pays Cathare
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+
+- id: fr-igp-duche-d-uzes
+  statut: à relire
+  nom: Duché d'Uzès
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Duche d Uzes]
+  alias_faibles: []
+
+- id: fr-igp-cevennes
+  statut: à relire
+  nom: Cévennes
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Cevennes, IGP Cévennes]
+  alias_faibles: []
+
+- id: fr-igp-mont-baudile
+  statut: à relire
+  nom: Mont Baudile
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+
+- id: fr-igp-cotes-de-thau
+  statut: à relire
+  nom: Côtes de Thau
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Cotes de Thau]
+  alias_faibles: []
+
+- id: fr-igp-val-de-cesse
+  statut: à relire
+  nom: Val de Cesse
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+
+- id: fr-igp-val-de-dagne
+  statut: à relire
+  nom: Val de Dagne
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+
+- id: fr-igp-sables-de-camargue
+  statut: à relire
+  nom: Sables de Camargue
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+
+- id: fr-igp-coteaux-flaviens
+  statut: à relire
+  nom: Coteaux Flaviens
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+
+- id: fr-igp-terre-de-sommieres
+  statut: à relire
+  nom: Terre de Sommières
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Terre de Sommieres]
+  alias_faibles: []
+
+- id: fr-igp-saint-guilhem-le-desert
+  statut: à relire
+  nom: Saint-Guilhem-le-Désert
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Saint Guilhem le Desert]
+  alias_faibles: []
+
+- id: fr-igp-comte-tolosan
+  statut: à relire
+  nom: Comté Tolosan
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [Comte Tolosan]
+  alias_faibles: []
+
+- id: fr-igp-coteaux-du-quercy
+  statut: à relire
+  nom: Coteaux du Quercy
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+
+- id: fr-igp-coteaux-du-verdon
+  statut: à relire
+  nom: Coteaux du Verdon
+  type: IGP
+  region: Provence
+  pays: France
+  alias: []
+  alias_faibles: []
+
+- id: fr-igp-haute-vallee-de-l-orb
+  statut: à relire
+  nom: Haute Vallée de l'Orb
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Haute Vallee de l Orb]
+  alias_faibles: []
+
+- id: fr-igp-vallee-du-paradis
+  statut: à relire
+  nom: Vallée du Paradis
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Vallee du Paradis]
+  alias_faibles: []
+
+- id: fr-igp-cotes-de-brian
+  statut: à relire
+  nom: Côtes de Brian
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Cotes de Brian]
+  alias_faibles: []
+
+- id: fr-igp-coteaux-de-glanes
+  statut: à relire
+  nom: Coteaux de Glanes
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+
+- id: fr-igp-coteaux-du-cher-et-de-l-arnon
+  statut: à relire
+  nom: Coteaux du Cher et de l'Arnon
+  type: IGP
+  region: Loire
+  pays: France
+  alias: []
+  alias_faibles: []
+
+- id: fr-igp-vin-de-pays-ile-de-france
+  statut: à relire
+  nom: Vin de Pays de l'Île de France
+  type: IGP
+  region: Île-de-France
+  pays: France
+  alias: [Vin de Pays de l Ile de France]
+  alias_faibles: []

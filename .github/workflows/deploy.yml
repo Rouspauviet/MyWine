@@ -32,21 +32,6 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      # ── Aperçu de la branche v3-visuel, publié dans le sous-dossier /v3/ ──────────
-      # Sert à tester la v3 sur iPhone sans toucher à la version en ligne. Un échec ici
-      # n'empêche pas la publication de main. À retirer quand la branche sera fusionnée.
-      # L'aperçu est figé sur un commit précis de la branche, pas sur la branche elle-même :
-      # pour le rafraîchir, remplacer l'identifiant ci-dessous par celui du nouveau commit.
-      - uses: actions/checkout@v4
-        continue-on-error: true
-        with:
-          ref: cee2e74e7961f894f20776237a68842ae5131f18
-          path: preview
-      - name: Construire l'aperçu v3
-        continue-on-error: true
-        working-directory: preview/web
-        run: npm ci && npm run build -- --outDir ../../web/dist/v3 --emptyOutDir
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

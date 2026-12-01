@@ -4,7 +4,9 @@ Webapp (PWA) de dégustation de vin — un journal par appareil, données 100% l
 
 Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté à son niveau, **faire deviner une bouteille à ses invités**, et **garder un souvenir des bouteilles bues** (étiquette, prix, impression).
 
-→ **Lire en premier** : [docs/README.md](docs/README.md) — index complet, sources de vérité, ordre de lecture
+→ **Lire en premier** : [docs/README.md](docs/README.md) — carte du dépôt, branches, où en est-on, sources de vérité, ordre de lecture
+
+**Branches** : `main` = version en ligne (v4, ex-v3 fusionnée le 2026-12-03) ; on repart de `main`. Travailler sur la branche indiquée par la session ; une étape testée est proposée à la fusion dans `main`. L'ancienne v3 des derniers tests est gardée sous l'étiquette `v3-derniers-tests`, la v2.5 sous `v2.5`.
 
 | Doc essentiel | Lien |
 |---|---|
@@ -17,6 +19,7 @@ Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté �
 | Engineering | [docs/30_Engineering/README.md](docs/30_Engineering/README.md) |
 | Décisions | [docs/60_Decisions/](docs/60_Decisions/) |
 | Assistant IA | [docs/30_Engineering/README.md](docs/30_Engineering/README.md#assistant-ia-optionnel) |
+| Base de connaissances (contenu vin, éditable par des œnologues) | [web/knowledge/README.md](web/knowledge/README.md) |
 
 ## Règles non négociables
 
@@ -27,10 +30,10 @@ Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté �
 5. **Deux modes = deux intentions** — ne jamais mélanger Aveugle et Mémoire. La dégustation à plusieurs est un mode Aveugle dont la vérité vient de l'hôte.
 6. **Anti-objectif révélation** — en mode Aveugle, jamais d'info réelle avant l'étape Révélation. Chez un invité, la bouteille reste chiffrée jusqu'au code.
 9. **Pas de score ni de classement** — la comparaison est bienveillante ; le niveau adapte le formulaire, il ne juge pas.
-7. **Pas de pipeline OCR maison** — abandonné. La lecture d'étiquette passe par l'assistant IA optionnel (`web/src/utils/ai.js`).
+7. **Lecture d'étiquette sur l'appareil, au vocabulaire fermé** — la photo est lue sur le téléphone (`web/src/utils/ocr.js`) et le moteur de connaissances (`web/src/utils/knowledge.js`) n'y cherche que ce qu'il connaît (appellations, millésime, producteur) ; dans le doute, il ne devine pas. La photo est d'abord un souvenir : la lecture ne promet rien et ne remplit que les champs vides. L'assistant IA (`web/src/utils/ai.js`) n'est qu'un bonus — décisions [`2026-12-01`](docs/60_Decisions/2026-12-01-lecture-photo-sur-l-appareil.md), [`2026-12-03`](docs/60_Decisions/2026-12-03-photo-souvenir-lecture-bonus.md).
 10. **Aucun secret dans le dépôt** — il est public. La clé d'API de l'utilisateur vit dans le navigateur de son appareil, jamais dans un fichier, un test ou un commit. Elle n'en sort que s'il la prête lui-même à un ami, chiffrée dans un lien (jamais dans une invitation de dégustation).
 11. **L'app fonctionne entièrement sans clé d'API** — l'assistant IA n'ajoute que du confort.
-12. **Tendances, pas vérités** — ce que disent la base de connaissances et l'assistant est présenté comme typique ; un écart n'est jamais une faute.
+12. **Tendances, pas vérités** — ce que disent la base de connaissances et l'assistant est présenté comme typique ; un écart n'est jamais une faute. Le contenu vin vit dans `web/knowledge/*.yaml`, jamais en dur dans le code (`npm run check:knowledge`).
 8. **Toute évolution du modèle de données reste compatible** avec les fiches et les sauvegardes existantes (valeurs par défaut à la lecture).
 
 ## Rôle attendu (IA)
@@ -45,23 +48,26 @@ Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté �
 ```bash
 cd web
 npm install
-npm run dev      # http://localhost:5173 (accessible aussi depuis le téléphone sur le même Wi-Fi)
-npm run build    # génère web/dist
+npm run dev              # http://localhost:5173 (accessible aussi depuis le téléphone sur le même Wi-Fi)
+npm run build            # vérifie la base de connaissances puis génère web/dist
+npm run check:knowledge  # vérifie la base, rejoue les cas de test (-- --avertissements, -- --couverture)
 ```
 
-## État actuel (2026-11-13)
+## État actuel (2026-12-02)
 
 | Étape | État |
 |---|---|
 | App native Expo + OCR (phases 4 → 5.x) | 🗄️ Abandonnée et supprimée — décision [`2026-11-13`](docs/60_Decisions/2026-11-13-pivot-webapp.md) |
 | Webapp v2 — parcours Aveugle + Mémoire, journal, photos, prix, sauvegarde | ✅ En ligne : https://rouspauviet.github.io/MyWine/ |
 | Niveaux (Débutant / Amateur / Confirmé / Expert) + dégustation à plusieurs sans serveur | ✅ À valider en conditions réelles |
-| Guidage par niveau — décision [`2026-11-14`](docs/60_Decisions/2026-11-14-guidage-par-niveau.md) | 🚧 Étape 1 faite (raisonnement embarqué, écran Hypothèses) ; restent les relances de l'assistant par écran, le dossier enrichi au scan, la Comparaison par niveau |
+| Guidage par niveau — décisions [`2026-11-14`](docs/60_Decisions/2026-11-14-guidage-par-niveau.md), [`2026-12-01`](docs/60_Decisions/2026-12-01-hypotheses-qui-raisonnent.md) | ✅ En ligne (v4) : région d'abord, écran Hypothèses qui raisonne, pistes du moteur par niveau ; reste la Comparaison par niveau |
 | Fiche "Pour comprendre", leurres plausibles, indices, mot de l'hôte | ✅ |
 | Partage de l'assistant avec un ami (lien chiffré + code de 8 lettres) | ✅ À valider entre deux iPhone |
 | Assistant IA optionnel (lecture d'étiquette, profil attendu) | ✅ Testé contre la vraie API sur une étiquette simple ; étiquettes difficiles à valider |
 | Test sur iPhone à plusieurs (QR code, code de révélation, partage) | ⏳ **Prochain chantier** |
-| Statistiques, mode sombre | Backlog — voir [Roadmap](docs/70_Backlog/Roadmap.md) |
+| Expérience visuelle v3 — décision [`2026-11-14`](docs/60_Decisions/2026-11-14-experience-visuelle.md) | ✅ En ligne (v4) : révélation mise en scène, profil comparé, cartes (France, saveurs), "Mon palais", fiche cépage, saisie sensorielle, entraînement, résultat en image. À valider sur iPhone avec d'autres utilisateurs |
+| Moteur de connaissances — décisions [`2026-12-01`](docs/60_Decisions/2026-12-01-moteur-de-connaissances.md), [`2026-12-02`](docs/60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md) | ✅ En ligne (v4) : base YAML éditable par des œnologues, signatures et fréquences, moteur de pistes, photo souvenir avec lecture d'étiquette en bonus ; Bordeaux en lot de référence, autres régions à décrire |
+| Mode sombre, suite des statistiques | Backlog — voir [Roadmap](docs/70_Backlog/Roadmap.md) |
 
 L'ancien code (`mobile/`, pipeline OCR) et tout l'historique d'avant le pivot sont conservés dans le dépôt privé `MyWine-archive`. Ce dépôt-ci repart d'un historique vierge.
 
@@ -71,5 +77,5 @@ L'ancien code (`mobile/`, pipeline OCR) et tout l'historique d'avant le pivot so
 
 **Décision structurante** : créer `docs/60_Decisions/YYYY-MM-DD-titre-court.md` avec `## Contexte / ## Décision / ## Conséquences`.
 
-**Commit** : jamais en auto — demander confirmation.
+**Commit** : l'IA peut commiter et pousser sur la branche de travail sans demander, par lots cohérents (une étape terminée et testée), pas à chaque petite modification. Toujours demander avant de pousser sur `main` ou de fusionner.
 **Langue** : Français pour les échanges et les commentaires de code.

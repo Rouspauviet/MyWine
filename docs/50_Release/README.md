@@ -42,6 +42,15 @@ Le workflow [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml)
 - Le site publié ne contient que le code de l'app. Les fiches et photos restent sur l'appareil de chaque visiteur.
 - **Changer d'adresse = repartir d'un stockage vide.** Le stockage du navigateur est lié à l'adresse du site : avant de changer d'hébergement, exporter le journal, puis l'importer sur la nouvelle adresse.
 
+## Versions de côté
+
+- `v3-derniers-tests` (étiquette git) : la v3 telle qu'aux derniers tests sur iPhone, avant la fusion.
+- `v2.5` (étiquette git) : la version en ligne avant la v4.
+
+L'aperçu `/v3/` a été retiré à la fusion (2026-12-03).
+
+Sur iPhone, après une mise à jour qui touche l'affichage du haut de l'écran : supprimer l'icône de l'écran d'accueil et la réinstaller.
+
 ## Installer sur iPhone
 
 1. Ouvrir l'adresse HTTPS dans **Safari**.
@@ -64,7 +73,9 @@ Version dans `web/package.json`, affichée en bas des paramètres.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 4.0.0 | 2026-12-03 | **Fusion de la v3 dans `main`.** Expérience visuelle, dégustation en 3 étapes avec « Tu as aimé ? » et « Ton souvenir », région d'abord, écran Hypothèses qui raisonne selon le niveau, plusieurs cépages à tous les niveaux, base de connaissances éditable par des œnologues (moteur de pistes, Bordeaux en référence), photo souvenir avec lecture d'étiquette en bonus (dos facultatif) |
 | 2.0.0 | 2026-11-13 | Réécriture en webapp : parcours Aveugle et Mémoire, photos, prix, fiche modifiable, sauvegarde complète |
+| 3.0.0 | 2026-11-14 | **Branche `v3-visuel`, publiée en 4.0.0.** Révélation mise en scène, profil comparé, carte de France, écran "Mon palais", saisie sensorielle (nuancier, roue des arômes, jauges), résultat partagé en image ; carte des saveurs, fiche cépage, base de cépages sur cinq crans, arômes précis, repère du Débutant, entraînement |
 | 2.5.0 | 2026-11-14 | Rejoindre une dégustation depuis l'app (lecteur de QR code, lien à coller) ; aveugle en solo : textes du Sommeil et de la Révélation revus, photo de l'étiquette proposée d'emblée |
 | 2.4.0 | 2026-11-14 | Niveau Confirmé ; Débutant guidé en trois marches à partir de ses notes ; "Aide-moi à raisonner" pour l'Amateur ; leurres de cépage corrigés pour les assemblages |
 | 2.3.0 | 2026-11-14 | Partage de l'assistant avec un ami : lien chiffré et code de 8 lettres |

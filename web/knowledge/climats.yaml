@@ -1,0 +1,11 @@
+# Base de connaissances MyWine — climats.yaml
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- cle: frais
+  indice: "Ce vin vient d'un climat plutôt frais."
+
+- cle: tempere
+  indice: "Ce vin vient d'un climat tempéré."
+
+- cle: chaud
+  indice: "Ce vin vient d'un climat plutôt chaud et ensoleillé."

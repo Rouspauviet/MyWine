@@ -1,0 +1,25 @@
+# Base de connaissances MyWine — sols.yaml
+# Les sols proposés au dégustateur (bonus « terroir ») et ce qu'ils changent dans le verre.
+# Les appellations citent leurs sols typiques avec ces clés (champ « sols »).
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- cle: calcaire
+  nom: Calcaire
+  a_propos: Donne de la tension, de la fraîcheur et une sensation saline, surtout aux blancs.
+- cle: argile
+  nom: Argile
+  a_propos: Garde l'eau et donne des vins plus amples, plus ronds, à la matière dense.
+- cle: graves
+  nom: Graves (galets)
+  a_propos: >-
+    Des galets qui drainent et renvoient la chaleur : ils font mûrir le Cabernet Sauvignon et
+    donnent des tanins fins.
+- cle: schiste
+  nom: Schiste
+  a_propos: Sols pauvres et chauds qui donnent des vins concentrés, parfois fumés.
+- cle: sable
+  nom: Sable
+  a_propos: Donne des vins plus légers et fruités, aux tanins souples.
+- cle: granit
+  nom: Granit
+  a_propos: Donne du fruit croquant, de la fraîcheur et une finale tendue (Beaujolais, Rhône nord).
