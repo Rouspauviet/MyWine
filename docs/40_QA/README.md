@@ -151,6 +151,12 @@ Checklist de test manuelle. Pas de tests automatisés pour l'instant.
 - [ ] Aucun zoom automatique en touchant un champ
 - [ ] Clavier ouvert : le champ en cours de saisie reste visible
 
+## Vérifié le 2026-12-03 (v4, navigateur, format mobile 393×852)
+
+- **Assistant IA avec une fausse API** (aucune vraie clé ; requêtes interceptées) : clé enregistrée et affichée masquée ; modèle choisi envoyé ; sortie structurée ; fiche remplie depuis une photo ; un champ saisi n'est pas écrasé ; 2ᵉ photo → les deux envoyées ; invitation préparée par l'assistant ; clé refusée (401) → marquée refusée, lecture sur le téléphone en repli, plus aucun appel, bandeau dans les Paramètres, option masquée pour l'invitation. Note : le SDK 1.8.0 envoie la clé dans l'en-tête `Authorization: Bearer`, pas `x-api-key` (normal). Non vérifié : appel réel, iPhone.
+- **Photo souvenir** : 53 photos réelles passées dans l'app ; appellation 31/43, millésime 27/41, ~2,5 s par photo sur ordinateur ; devant puis dos → « Lu sur les photos ».
+- **Fin de parcours** : « Mon journal » / « Accueil » sur la comparaison et sur la fiche juste après un ajout ; absents quand la fiche est ouverte depuis le journal.
+
 ## Vérifié le 2026-11-13 (navigateur de bureau, viewport 375×812)
 
 Parcours Aveugle complet (rouge), autocomplétion cépages et appellation, photo compressée, comparaison et indices, modification de fiche avec recalcul, parcours Mémoire et validation, journal avec filtres et vignette, aller-retour export → effacement → import, reprise de brouillon.

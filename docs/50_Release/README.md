@@ -81,6 +81,7 @@ Version dans `web/package.json`, affichée en bas des paramètres.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 4.0.1 | à venir | Fin de parcours : boutons « Mon journal » et « Accueil » (retour testeur) |
 | 4.0.0 | 2026-12-03 | **Fusion de la v3 dans `main`.** Expérience visuelle, dégustation en 3 étapes avec « Tu as aimé ? » et « Ton souvenir », région d'abord, écran Hypothèses qui raisonne selon le niveau, plusieurs cépages à tous les niveaux, base de connaissances éditable par des œnologues (moteur de pistes, Bordeaux en référence), photo souvenir avec lecture d'étiquette en bonus (dos facultatif) |
 | 2.0.0 | 2026-11-13 | Réécriture en webapp : parcours Aveugle et Mémoire, photos, prix, fiche modifiable, sauvegarde complète |
 | 3.0.0 | 2026-11-14 | **Branche `v3-visuel`, publiée en 4.0.0.** Révélation mise en scène, profil comparé, carte de France, écran "Mon palais", saisie sensorielle (nuancier, roue des arômes, jauges), résultat partagé en image ; carte des saveurs, fiche cépage, base de cépages sur cinq crans, arômes précis, repère du Débutant, entraînement |

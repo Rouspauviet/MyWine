@@ -58,12 +58,28 @@
 | P2 | Aperçu de l'app par proposition de modification de la base, pour les œnologues |
 | P2 | Écran caché « Base de connaissances » pour relire le contenu tel qu'il est affiché |
 
+## Piste — WineSensed 💡
+
+[WineSensed](https://data.dtu.dk/articles/dataset/WineSensed_Learning_to_Taste_A_Multimodal_Wine_Dataset/23376560) (NeurIPS 2023) : ~897 000 photos d'étiquettes prises par des utilisateurs de Vivino, ~824 000 avis, et pour chaque vin millésime, région, cépages, degré, prix.
+
+| Piste | Ce que ça change | Limites |
+|---|---|---|
+| **Reconnaître la bouteille par l'image** (comme Vivino) : comparer la photo à un index d'étiquettes, sur le téléphone | Lève le plafond de la lecture (1 étiquette sur 5 n'a pas d'appellation sur le devant) : Pitray, Inama… reconnus avec toute leur fiche | Seulement les vins du jeu ; index et petit modèle à embarquer (~5 à 15 Mo, à limiter à la France) ; **licence** |
+| **Statistiques pour la base** : cépages et arômes par appellation, tirés des avis | Des signatures chiffrées proposées aux œnologues au lieu d'une page blanche | Fréquences agrégées, réécrites et relues : le plus défendable côté licence |
+| Lecteur spécialisé entraîné sur [Roboflow wine-labels](https://universe.roboflow.com/roboflow-100/wine-labels/dataset/2) (zones appellation, année) | Meilleure lecture | Ne lève pas le plafond ; écarté |
+
+- **Licence** : CC BY-NC 4.0 sur le site de DTU, CC BY-NC-ND 4.0 dans l'article et sur la page du projet. Usage non commercial (c'est le cas de MyWine). Prototyper et mesurer sans rien publier : permis. Embarquer un index dérivé des photos dans l'app : interdit si « ND » s'applique → à clarifier, ou trouver un autre jeu.
+- **Accès** : hôtes `huggingface.co` (et ses serveurs de fichiers) et `data.dtu.dk` à autoriser dans l'environnement des sessions cloud. Aucun compte : téléchargement anonyme de fichiers publics depuis la machine cloud ; rien de l'utilisateur ni du projet n'est transmis, et les utilisateurs de l'app ne contactent jamais ces sites.
+- **Essai proposé** (une session) : licence, sous-ensemble France, reconnaissance testée sur les 53 photos de test, premières fréquences pour Bordeaux comparées à la base écrite à la main. Puis décision écrite.
+
 ## Prochain chantier — validation en conditions réelles ⏳
 
 | Priorité | Tâche |
 |---|---|
 | ✅ | Mise en ligne sur GitHub Pages : https://rouspauviet.github.io/MyWine/ |
-| P0 | Tester l'assistant IA sur des étiquettes difficiles (courbes, reflets, recto/verso) depuis l'iPhone ; confirmer le modèle par défaut |
+| P0 | Testeurs extérieurs sur l'adresse stable (règle 13) : recueillir et traiter leurs retours |
+| ✅ | Fin de parcours : « Mon journal » / « Accueil » (1er retour testeur) — à mettre en ligne |
+| P0 | Tester l'assistant IA avec une vraie clé depuis l'iPhone : étiquette, recto/verso, invitation préparée vue chez un invité ; confirmer le modèle par défaut |
 | P0 | Une vraie dégustation à plusieurs : scan du QR code, lisibilité, compréhension par des débutants |
 | P0 | Dérouler la [checklist QA](../40_QA/README.md) sur un vrai iPhone : appareil photo, installation, zones sûres, clavier, export, hors ligne |
 | P1 | Corriger ce que le test iPhone révèle |

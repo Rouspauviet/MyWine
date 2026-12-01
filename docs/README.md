@@ -40,7 +40,7 @@ Architecture détaillée de `web/src/` → [30_Engineering/README.md](30_Enginee
 
 La v3 sera fusionnée dans `main` une fois validée sur iPhone.
 
-## Où en est-on (2026-12-02)
+## Où en est-on (2026-12-03)
 
 | Chantier | État | Référence |
 |---|---|---|
@@ -51,7 +51,10 @@ La v3 sera fusionnée dans `main` une fois validée sur iPhone.
 | v3 : écran Hypothèses qui raisonne (origine → pays et climat déduits, aide selon le niveau) | ✅ v4, en ligne | [décision](60_Decisions/2026-12-01-hypotheses-qui-raisonnent.md) |
 | v3 : photo souvenir ; lecture de l'étiquette sur le téléphone en simple bonus, sans promesse (dos de l'étiquette facultatif) | ✅ Mesurée sur 58 vraies photos ; stable | [décision](60_Decisions/2026-12-03-photo-souvenir-lecture-bonus.md) |
 | v3 : base de connaissances éditable + moteur de pistes (signatures, fréquences, cas de test) | 🚧 Bordeaux décrit en lot de référence ; 13 régions à rédiger (skill `oenologue`), puis relecture par des œnologues | [décision](60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md), [guide](../web/knowledge/README.md) |
-| Prochaines étapes | Test iPhone de la v3 ; rédaction de la base région par région ; fusion dans `main` | [Roadmap](70_Backlog/Roadmap.md) |
+| v4 sur `main`, adresse stable pour les testeurs (règle 13 de `CLAUDE.md`) | ✅ En ligne ; retours en cours | [50_Release](50_Release/README.md#une-adresse-stable-pour-les-testeurs) |
+| Fin de parcours : « Mon journal » / « Accueil » | ✅ Branche de travail, à mettre en ligne | [Memory.md](10_Product_UX/Flows/Memory.md) |
+| Piste WineSensed : reconnaître la bouteille par l'image, statistiques pour la base | 💡 À explorer (licence et accès réseau à régler) | [Roadmap](70_Backlog/Roadmap.md#piste--winesensed) |
+| Prochaines étapes | Retours des testeurs ; essai réel de la clé d'API sur iPhone ; rédaction de la base région par région ; essai WineSensed | [Roadmap](70_Backlog/Roadmap.md) |
 
 ---
 

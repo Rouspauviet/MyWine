@@ -40,6 +40,7 @@ Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté �
 ## Rôle attendu (IA)
 
 - Raisonner en termes d'**intention utilisateur** avant d'écrans.
+- **Prendre du recul avant d'avancer sur la lancée** : quand une ressource, une contrainte ou un résultat nouveau apparaît (un jeu de données, un plafond mesuré, un retour de test), présenter les pistes possibles et leurs enjeux, avec une recommandation, plutôt que de seulement prolonger ce qui existe. Exemple : un jeu de 900 000 étiquettes sert d'abord à envisager de *reconnaître* les bouteilles et de nourrir la base, pas seulement à re-mesurer notre lecture.
 - Poser des questions si une décision UX a un **impact structurel**.
 - Respecter le Design System v2.
 - Tester dans le navigateur (viewport mobile) avant de dire que c'est fini.
@@ -54,7 +55,7 @@ npm run build            # vérifie la base de connaissances puis génère web/d
 npm run check:knowledge  # vérifie la base, rejoue les cas de test (-- --avertissements, -- --couverture)
 ```
 
-## État actuel (2026-12-02)
+## État actuel (2026-12-03)
 
 | Étape | État |
 |---|---|
@@ -65,7 +66,11 @@ npm run check:knowledge  # vérifie la base, rejoue les cas de test (-- --averti
 | Fiche "Pour comprendre", leurres plausibles, indices, mot de l'hôte | ✅ |
 | Partage de l'assistant avec un ami (lien chiffré + code de 8 lettres) | ✅ À valider entre deux iPhone |
 | Assistant IA optionnel (lecture d'étiquette, profil attendu) | ✅ Testé contre la vraie API sur une étiquette simple ; étiquettes difficiles à valider |
-| Test sur iPhone à plusieurs (QR code, code de révélation, partage) | ⏳ **Prochain chantier** |
+| v4 en ligne sur `main` ; testeurs extérieurs (dont un avec sa propre clé d'API) sur l'adresse stable — règle 13 | ⏳ **En cours** : retours des testeurs traités sur la branche de travail, puis mis en ligne sur demande |
+| Parcours « clé d'API » de la v4 | ✅ Testé avec une fausse API (lecture d'étiquette, 2 photos, invitation préparée, clé refusée) ; reste un essai réel sur iPhone |
+| Fin de parcours : boutons « Mon journal » / « Accueil » | ✅ Sur la branche de travail, pas encore sur `main` |
+| Piste WineSensed (900 000 photos d'étiquettes Vivino) : reconnaître la bouteille, nourrir la base | 💡 À explorer — voir [Roadmap](docs/70_Backlog/Roadmap.md#piste--winesensed) |
+| Test sur iPhone à plusieurs (QR code, code de révélation, partage) | ⏳ Avec les testeurs |
 | Expérience visuelle v3 — décision [`2026-11-14`](docs/60_Decisions/2026-11-14-experience-visuelle.md) | ✅ En ligne (v4) : révélation mise en scène, profil comparé, cartes (France, saveurs), "Mon palais", fiche cépage, saisie sensorielle, entraînement, résultat en image. À valider sur iPhone avec d'autres utilisateurs |
 | Moteur de connaissances — décisions [`2026-12-01`](docs/60_Decisions/2026-12-01-moteur-de-connaissances.md), [`2026-12-02`](docs/60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md) | ✅ En ligne (v4) : base YAML éditable par des œnologues, signatures et fréquences, moteur de pistes, photo souvenir avec lecture d'étiquette en bonus ; Bordeaux en lot de référence, autres régions à décrire |
 | Mode sombre, suite des statistiques | Backlog — voir [Roadmap](docs/70_Backlog/Roadmap.md) |
