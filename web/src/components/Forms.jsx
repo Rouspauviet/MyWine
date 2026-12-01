@@ -1,7 +1,7 @@
 // Formulaires partagés — photos, identité de la bouteille, impression personnelle
 import { useEffect, useRef, useState } from 'react'
 import { Camera, X, Check, ScanLine } from 'lucide-react'
-import { canUseAssistant, readLabel, blobToImage, AiError } from '../utils/ai'
+import { canUseAssistant, readLabel, blobToImage } from '../utils/ai'
 import { readPhotoText } from '../utils/ocr'
 import { Field, TextField, ChipGroup, TagInput, SuggestInput, RatingStars, Switch } from './Inputs'
 import { Card } from './Layout'
@@ -49,7 +49,7 @@ export function PhotoPicker({ draft }) {
       ))}
       <label className="photo-add">
         <Camera size={24} />
-        <span>{draft.busy ? 'Ajout…' : draft.photos.length ? 'Autre photo' : 'Ajouter une photo'}</span>
+        <span>{draft.busy ? 'Ajout…' : draft.photos.length === 1 ? 'Le dos de l\'étiquette' : draft.photos.length ? 'Autre photo' : 'Ajouter une photo'}</span>
         <input
           type="file"
           accept="image/*"
@@ -62,16 +62,17 @@ export function PhotoPicker({ draft }) {
   )
 }
 
-// Lecture de l'étiquette dès qu'une photo est ajoutée — ne remplit que les champs encore vides.
-//   · Sans clé (ou clé refusée) : lecture SUR LE TÉLÉPHONE (utils/ocr.js), photo par photo ; le moteur
-//     de connaissances comprend le texte lu. Plusieurs photos se complètent (entière, puis de près).
-//   · Avec une clé valide : l'assistant IA lit les photos (bonus de confort) ; s'il échoue, on retombe
-//     sur la lecture sur le téléphone.
+// La photo sert d'abord de souvenir. En bonus, l'app essaie d'y lire l'étiquette et ne remplit que les
+// champs encore vides, sans rien promettre (décision 2026-12-03-photo-souvenir-lecture-bonus).
+//   · Sans clé (ou clé refusée) : lecture SUR LE TÉLÉPHONE (utils/ocr.js) ; le moteur de connaissances
+//     comprend le texte lu. Le devant et le dos de l'étiquette se complètent : on relit tout ce qui a été lu.
+//   · Avec une clé valide : l'assistant IA lit les photos ; s'il échoue, on retombe sur le téléphone.
 // Pas de lecture pour les photos déjà enregistrées d'une fiche qu'on modifie.
 function LabelReader({ value, onChange, photoDraft }) {
   const [state, setState] = useState({ busy: false, message: null, kind: null })
   const seen = useRef(new Set())      // photos déjà lues
-  const lastText = useRef('')         // texte brut lu sur les photos : montré en cas d'échec, pour comprendre
+  const texts = useRef(new Map())     // texte lu sur chaque photo (id → texte), relus ensemble
+  const filledSoFar = useRef([])     // champs déjà remplis par la lecture (devant, puis dos de l'étiquette)
   const latest = useRef(value)        // la lecture prend quelques secondes : on fusionne dans la fiche à jour
   latest.current = value
 
@@ -90,52 +91,48 @@ function LabelReader({ value, onChange, photoDraft }) {
   }
 
   const readOnPhone = async (photos) => {
-    const filled = []
-    lastText.current = ''
-    for (const [index, photo] of photos.entries()) {
-      const label = photos.length > 1 ? ` (photo ${index + 1}/${photos.length})` : ''
+    for (const photo of photos) {
       const text = await readPhotoText(photo.blob, ({ stage, progress }) => setState({
         busy: true, kind: null,
         message: stage === 'loading'
           ? `Préparation de la lecture, une seule fois (environ 4 Mo)… ${Math.round(progress * 100)} %`
-          : `Lecture de l'étiquette sur ton téléphone${label}…`,
-      }), (text) => { const found = parseLabelText(text); return !!(found.appellation && found.vintage) })
-      lastText.current += (lastText.current ? '\n— photo suivante —\n' : '') + text.trim()
-      filled.push(...merge(parseLabelText(text)))
+          : 'Lecture de l\'étiquette sur ton téléphone…',
+      }))
+      texts.current.set(photo.id, text)
     }
-    return filled
+    // Les photos encore présentes, lues ensemble (le millésime est souvent au dos, l'appellation devant)
+    const ids = new Set(photoDraft.photos.map(p => p.id))
+    const all = [...texts.current].filter(([id]) => ids.has(id)).map(([, t]) => t).join('\n')
+    return merge(parseLabelText(all))
   }
 
   const run = async (photos) => {
     setState({ busy: true, message: 'Lecture de l\'étiquette…', kind: null })
     let filled = []
-    let aiError = null
     try {
       if (canUseAssistant()) {
         try {
           const images = await Promise.all(photoDraft.photos.slice(0, 2).map(p => blobToImage(p.blob)))
           const { reality: found } = await readLabel(images)
           filled = merge(found)
-        } catch (err) {
-          aiError = err instanceof AiError ? err.message : `Lecture par l'assistant impossible : ${err.message}`
+        } catch {
           filled = await readOnPhone(photos)
         }
       } else {
         filled = await readOnPhone(photos)
       }
+      filledSoFar.current = [...new Set([...filledSoFar.current, ...filled])]
+      const any = filledSoFar.current.length > 0
       setState({
         busy: false,
-        raw: lastText.current,
-        kind: filled.length ? 'success' : null,
-        message: [
-          aiError,
-          filled.length
-            ? `Rempli depuis la photo : ${listFields([...new Set(filled)])}. Vérifie, la lecture peut se tromper.`
-            : 'Je n\'ai pas pu lire l\'étiquette. Ajoute une photo de plus près, sur l\'appellation et le millésime.',
-        ].filter(Boolean).join(' '),
+        kind: any ? 'success' : 'empty',
+        message: any
+          ? `Lu sur ${photoDraft.photos.length > 1 ? 'les photos' : 'la photo'} : ${listFields(filledSoFar.current)}. Vérifie, la lecture peut se tromper.`
+          : null,
       })
-    } catch (err) {
-      setState({ busy: false, kind: 'error', message: `Lecture impossible : ${err.message}. Remplis la fiche à la main, rien n'est perdu.` })
+    } catch {
+      // Lecture impossible (moteur non chargé, hors ligne…) : la photo reste un souvenir, rien d'autre à dire
+      setState({ busy: false, message: null, kind: null })
     }
   }
 
@@ -150,23 +147,16 @@ function LabelReader({ value, onChange, photoDraft }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [freshIds, photoDraft.busy, state.busy])
 
-  if (!photoDraft.photos.some(p => p.isNew) && !state.message) {
-    return <p className="muted left">Prends l'étiquette en photo : l'app lit l'appellation, le millésime et le domaine. Pour les petites mentions, ajoute une 2ᵉ photo de plus près.</p>
-  }
   if (state.busy) return <p className="banner"><ScanLine size={14} /> {state.message}</p>
-  if (!state.message) return null
-  return (
-    <>
-      <p className={`banner ${state.kind ?? ''}`}>{state.message}</p>
-      {state.kind !== 'success' && <p className="muted left">Astuce : une photo bien droite, sans reflet, l'étiquette remplissant l'écran.</p>}
-      {state.raw != null && state.kind !== 'success' && (
-        <details className="raw-text">
-          <summary>Ce que le téléphone a lu</summary>
-          <pre>{state.raw || '(aucun texte reconnu)'}</pre>
-        </details>
-      )}
-    </>
-  )
+  if (state.message) return <p className={`banner ${state.kind ?? ''}`}>{state.message}</p>
+  const fresh = photoDraft.photos.filter(p => p.isNew).length
+  if (!fresh) return <p className="muted left">Une photo pour te souvenir de la bouteille. L'app essaiera aussi d'y lire l'appellation et le millésime, sans garantie : remplis le reste à la main.</p>
+  if (state.kind === 'empty') {
+    return <p className="muted left">{fresh === 1
+      ? 'Rien de sûr lu sur cette photo. Si tu veux, ajoute le dos de l\'étiquette : le millésime y est souvent.'
+      : 'Rien de sûr lu sur ces photos : remplis la fiche à la main.'}</p>
+  }
+  return null
 }
 
 // Noms des champs, pour dire à l'utilisateur ce que l'app a rempli toute seule

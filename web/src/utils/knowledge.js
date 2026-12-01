@@ -87,7 +87,7 @@ const APPELLATION_KEYS = APPELLATIONS
 // Mots trop courants pour signer une appellation à eux seuls quand ils sont noyés dans le texte
 // (« Bourgogne » dans une adresse, « Champagne » dans « méthode champagne »…) : ils ne comptent
 // que s'ils sont sur une ligne courte ou après le mot « appellation ».
-const WEAK_ALONE = new Set(['bordeaux', 'bourgogne', 'alsace', 'champagne', 'beaujolais', 'macon', 'beaune', 'loupiac'])
+const WEAK_ALONE = new Set(['bordeaux', 'bourgogne', 'alsace', 'champagne', 'beaujolais', 'macon', 'beaune', 'loupiac', 'cassis'])
 
 const contains = (haystack, needle) => (' ' + haystack + ' ').includes(' ' + needle + ' ')
 
@@ -114,7 +114,12 @@ function distance(a, b) {
 // Mots qui ne signent rien à eux seuls : on cherche les mots propres à une appellation
 const COMMON_WORDS = new Set(['cotes', 'coteaux', 'grand', 'grands', 'premier', 'villages', 'saint', 'sainte',
   'superieur', 'superieure', 'rouge', 'blanc', 'blancs', 'classe', 'classico', 'origine', 'vins', 'pays', 'haut', 'hautes',
-  'loire', 'rhone', 'france', 'bordeaux', 'bourgogne', 'champagne', 'alsace', 'chateau', 'domaine', 'clos', 'vieilles', 'sables', 'francs'])
+  'loire', 'rhone', 'france', 'bordeaux', 'bourgogne', 'champagne', 'alsace', 'chateau', 'domaine', 'clos', 'vieilles', 'sables', 'francs',
+  // mots de tous les jours, prénoms et cépages, qu'on lit dans les textes d'une contre-étiquette
+  'entre', 'amour', 'beaute', 'canon', 'croix', 'maine', 'paradis', 'passe', 'petit', 'plant', 'quarts', 'terre',
+  'terrasses', 'rosette', 'vallee', 'moulin', 'grains', 'salon', 'etoile', 'haute', 'landes', 'cassis', 'muscat',
+  'gamay', 'aligote', 'clairette', 'roussette', 'nicolas', 'denis', 'georges', 'joseph', 'julien', 'desert',
+  'orientales', 'atlantiques', 'catalanes', 'mediterranee'])
 const SIGNATURE_WORDS = (() => {
   const index = new Map() // mot → appellations qui le portent
   for (const { key, a } of APPELLATION_KEYS) {
@@ -230,7 +235,7 @@ function detectAppellation(lines) {
   if (bySignature) return bySignature
   // 6. En dernier recours, un nom très courant cité dans une phrase (« Grand vin de Bordeaux »)
   for (const { key, a } of APPELLATION_KEYS) {
-    if (WEAK_ALONE.has(key) && contains(all, key)) return a
+    if (WEAK_ALONE.has(key) && key !== 'cassis' && contains(all, key)) return a // « notes de cassis » n'est pas une appellation
   }
   return null
 }

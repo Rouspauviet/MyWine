@@ -47,7 +47,7 @@
 - Niveaux revus : la région d'abord, petit cours du Débutant, cépage pas à pas de l'Amateur, piste sur demande du Confirmé
 - Écran Hypothèses qui raisonne : une question d'origine, pays et climat déduits
 - Base de connaissances éditable par des œnologues (`web/knowledge/`), signatures et fréquences, moteur de pistes, cas de test, couverture, statut de relecture
-- Lecture de la photo d'étiquette sur le téléphone, sans IA ; clé d'API refusée gérée
+- Lecture de la photo d'étiquette sur le téléphone, sans IA, en bonus sans promesse (devant + dos facultatif) ; clé d'API refusée gérée
 - Skill `oenologue` pour rédiger la base région par région
 
 | Priorité | Tâche |

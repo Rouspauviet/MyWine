@@ -48,7 +48,7 @@ La v3 sera fusionnée dans `main` une fois validée sur iPhone.
 | v3 : expérience visuelle (révélation mise en scène, cartes, Mon palais, saisie sensorielle) | 🚧 `v3-visuel`, en test sur iPhone | [décision](60_Decisions/2026-11-14-experience-visuelle.md) |
 | v3 : dégustation en 3 étapes, « Tu as aimé ? » avant la révélation, page « Ton souvenir » | 🚧 `v3-visuel` | [décision](60_Decisions/2026-12-01-region-d-abord-et-souvenir.md) |
 | v3 : écran Hypothèses qui raisonne (origine → pays et climat déduits, aide selon le niveau) | 🚧 `v3-visuel` | [décision](60_Decisions/2026-12-01-hypotheses-qui-raisonnent.md) |
-| v3 : lecture de la photo d'étiquette sur le téléphone, sans IA | 🚧 À valider sur de vraies bouteilles | [décision](60_Decisions/2026-12-01-lecture-photo-sur-l-appareil.md) |
+| v3 : photo souvenir ; lecture de l'étiquette sur le téléphone en simple bonus, sans promesse (dos de l'étiquette facultatif) | ✅ Mesurée sur 58 vraies photos ; stable | [décision](60_Decisions/2026-12-03-photo-souvenir-lecture-bonus.md) |
 | v3 : base de connaissances éditable + moteur de pistes (signatures, fréquences, cas de test) | 🚧 Bordeaux décrit en lot de référence ; 13 régions à rédiger (skill `oenologue`), puis relecture par des œnologues | [décision](60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md), [guide](../web/knowledge/README.md) |
 | Prochaines étapes | Test iPhone de la v3 ; rédaction de la base région par région ; fusion dans `main` | [Roadmap](70_Backlog/Roadmap.md) |
 

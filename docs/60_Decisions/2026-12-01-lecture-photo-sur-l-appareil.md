@@ -40,3 +40,9 @@ Chaque zone est lue de deux façons (lignes en colonne, texte épars) ; la lectu
 
 Résultat : photo 1 → Château Margaux, Margaux, Bordeaux, France, 1990, rouge ; photo 2 (plus de biais, millésime en partie masqué) → tout sauf le millésime. Environ 2,5 à 3 s par photo sur ordinateur, **plus sur iPhone, à mesurer**. Sous un échec, « Ce que le téléphone a lu » montre le texte brut, pour diagnostiquer.
 
+
+## Remplacé en partie (2026-12-03)
+
+Après un essai sur 58 vraies photos, le repérage d'étiquette et le canal minimum ont été abandonnés au profit
+de deux lectures de la photo entière, et la lecture est devenue un bonus sans promesse : voir
+[2026-12-03 — La photo est un souvenir](2026-12-03-photo-souvenir-lecture-bonus.md).

@@ -53,7 +53,7 @@ Checklist de test manuelle. Pas de tests automatisés pour l'instant.
 - [ ] Débutant en solo : 4 cépages compatibles puis "Voir d'autres cépages" ; rosé ou pétillant : cépages à cocher, sans marches
 - [ ] v3 — Amateur : « D'où vient-il ? » (région ou pays) → pays et climat affichés comme déduits ; pistes « D'après tes notes, pense à… » ; cépage pas à pas ; « As-tu pensé à… » pour l'appellation
 - [ ] v3 — Confirmé : aucune piste tant qu'il ne touche pas « Demander une piste à l'app » ; « pistes de l'app » apparaît alors dans le résultat
-- [ ] v3 — Révélation : « Tu as aimé ? » avant de voir l'étiquette ; photo → lecture sur le téléphone (2ᵉ photo de près si besoin) ; « Pour comprendre » : appellation, sols, millésime
+- [ ] v3 — Révélation : « Tu as aimé ? » avant de voir l'étiquette ; photo souvenir → lecture discrète sur le téléphone ; bouton « Le dos de l'étiquette » après la 1ʳᵉ photo ; « Pour comprendre » : appellation, sols, millésime
 - [ ] Base de connaissances : `npm run check:knowledge` → 0 erreur, tous les cas réussis
 - [ ] Confirmé : pas de bouton d'aide ; Expert : ni bouton ni indices
 - [ ] À plusieurs, bouteille d'assemblage : aucun autre cépage de la bouteille parmi les propositions, même écrit autrement ("Grenache noir")
@@ -99,7 +99,7 @@ Checklist de test manuelle. Pas de tests automatisés pour l'instant.
 
 - [ ] Sans clé : aucun bouton "Remplir depuis la photo", aucune carte IA chez l'hôte
 - [ ] Paramètres : coller la clé → "Clé enregistrée (se termine par …XXXX)", jamais affichée en entier
-- [ ] Ajouter une photo → "Lecture de l'étiquette en cours…" puis champs remplis, sans rien toucher ; **un champ déjà saisi n'est pas écrasé**
+- [ ] Ajouter une photo → "Lecture de l'étiquette…" puis « Lu sur la photo : … » ou une ligne discrète « Rien de sûr lu » ; **un champ déjà saisi n'est pas écrasé** ; durée de lecture sur iPhone à noter
 - [ ] Sans clé, avec une photo → ligne "Astuce : avec une clé d'API Claude…"
 - [ ] Modifier une fiche existante : ses photos ne déclenchent pas de nouvelle lecture
 - [ ] Hôte avec assistant : chez un invité Débutant, bandeau de piste d'attention aux étapes 1 et 2, indices rédigés pour la bouteille

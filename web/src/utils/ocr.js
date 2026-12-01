@@ -27,152 +27,86 @@ function getWorker() {
 }
 
 // ─── Préparation de la photo ───────────────────────────────────────────────────
-// Une photo de bouteille n'est pas un document : l'étiquette n'en occupe qu'une partie, au milieu
-// de la cuisine, et les lettres sont souvent dorées ou rouges sur papier crème. Deux étapes :
-//   1. repérer l'étiquette (la plus grande zone claire et peu colorée, proche du centre) et la recadrer ;
-//   2. lire par le « canal minimum » (le plus faible de rouge, vert, bleu) : l'or, le rouge et le noir y
-//      sont sombres, le papier crème reste clair — là où le simple gris confond l'or et le crème.
+// Réglage retenu après un essai sur 53 vraies photos (décision 2026-12-03-photo-souvenir-lecture-bonus) :
+// la photo entière, ramenée à 1600 px, lue deux fois en mode « texte épars » —
+//   1. en noir et blanc net (seuil local de Sauvola : chaque pixel comparé à son voisinage, ce qui
+//      résiste aux reflets, au papier crème et aux lettres dorées) ;
+//   2. en gris, agrandie une fois et demie (les petites mentions).
+// Les deux textes se complètent ; le moteur de connaissances n'y cherche que ce qu'il connaît.
+// Recadrer l'étiquette, lire plus de variantes ou plus grand n'apportait presque rien pour 2 à 3 fois plus de temps.
 
-const ANALYSIS = 320     // taille de l'image d'analyse (repérage de l'étiquette)
-const TARGET = 2200      // taille de l'étiquette recadrée, pour lire les petites mentions
+const BASE = 1600
 
-function draw(bitmap, w, h) {
+function draw(bitmap, scale) {
+  const k = Math.min(1, BASE / Math.max(bitmap.width, bitmap.height)) * scale
+  const w = Math.round(bitmap.width * k), h = Math.round(bitmap.height * k)
   const canvas = document.createElement('canvas')
   canvas.width = w
   canvas.height = h
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
   ctx.imageSmoothingQuality = 'high'
   ctx.drawImage(bitmap, 0, 0, w, h)
-  return { canvas, ctx }
+  return { canvas, ctx, w, h }
 }
 
-// Zone de l'étiquette dans l'image : { x, y, w, h } en proportions, ou null si rien de convaincant
-function findLabel(bitmap) {
-  const scale = ANALYSIS / Math.max(bitmap.width, bitmap.height)
-  const w = Math.round(bitmap.width * scale)
-  const h = Math.round(bitmap.height * scale)
-  const { ctx } = draw(bitmap, w, h)
-  const px = ctx.getImageData(0, 0, w, h).data
-  // Pixel « papier » : clair et peu saturé (le crème, le blanc ; pas le verre sombre ni le bois)
-  const paper = new Uint8Array(w * h)
-  for (let i = 0; i < w * h; i++) {
-    const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2]
-    const max = Math.max(r, g, b), min = Math.min(r, g, b)
-    paper[i] = max > 150 && max - min < 70 ? 1 : 0
-  }
-  // Composantes connexes (4-voisins) ; on garde la plus grande, pondérée par sa proximité du centre
-  const seen = new Int32Array(w * h).fill(-1)
-  let best = null
-  const stack = []
-  for (let start = 0; start < w * h; start++) {
-    if (!paper[start] || seen[start] !== -1) continue
-    let area = 0, minX = w, minY = h, maxX = 0, maxY = 0
-    stack.push(start)
-    seen[start] = start
-    while (stack.length) {
-      const i = stack.pop()
-      const x = i % w, y = (i / w) | 0
-      area++
-      if (x < minX) minX = x
-      if (x > maxX) maxX = x
-      if (y < minY) minY = y
-      if (y > maxY) maxY = y
-      for (const j of [i - 1, i + 1, i - w, i + w]) {
-        if (j < 0 || j >= w * h || seen[j] !== -1 || !paper[j]) continue
-        if ((j === i - 1 && x === 0) || (j === i + 1 && x === w - 1)) continue
-        seen[j] = start
-        stack.push(j)
-      }
-    }
-    const bw = maxX - minX + 1, bh = maxY - minY + 1
-    // Une étiquette est assez grande, remplit bien son cadre, et n'est pas toute l'image (un mur, un plan de travail)
-    const fill = area / (bw * bh)
-    if (area < w * h * 0.03 || fill < 0.45 || bw > w * 0.95) continue
-    const cx = (minX + maxX) / 2 / w - 0.5
-    const cy = (minY + maxY) / 2 / h - 0.5
-    const score = area * fill * (1 - Math.min(0.8, Math.hypot(cx, cy)))
-    if (!best || score > best.score) best = { score, minX, minY, maxX, maxY }
-  }
-  if (!best) return null
-  const margin = 0.02
-  const x = Math.max(0, best.minX / w - margin)
-  const y = Math.max(0, best.minY / h - margin)
-  return { x, y, w: Math.min(1 - x, (best.maxX - best.minX + 1) / w + 2 * margin), h: Math.min(1 - y, (best.maxY - best.minY + 1) / h + 2 * margin) }
-}
-
-// Une zone de la photo, agrandie, passée au canal minimum, contraste étiré (2 % des extrêmes ignorés)
-function render(bitmap, zone) {
-  const sx = zone.x * bitmap.width, sy = zone.y * bitmap.height
-  const sw = zone.w * bitmap.width, sh = zone.h * bitmap.height
-  const scale = TARGET / Math.max(sw, sh)
-  const w = Math.round(sw * scale), h = Math.round(sh * scale)
-  const canvas = document.createElement('canvas')
-  canvas.width = w
-  canvas.height = h
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })
-  ctx.imageSmoothingQuality = 'high'
-  ctx.drawImage(bitmap, sx, sy, sw, sh, 0, 0, w, h)
-  const img = ctx.getImageData(0, 0, w, h)
-  const px = img.data
-  const hist = new Uint32Array(256)
+function toGray(px) {
   for (let i = 0; i < px.length; i += 4) {
-    const v = Math.min(px[i], px[i + 1], px[i + 2])
-    px[i] = v
-    hist[v]++
-  }
-  const total = px.length / 4
-  let lo = 0, hi = 255, acc = 0
-  for (; lo < 255 && (acc += hist[lo]) < total * 0.02; lo++);
-  acc = 0
-  for (; hi > 0 && (acc += hist[hi]) < total * 0.02; hi--);
-  const range = Math.max(1, hi - lo)
-  for (let i = 0; i < px.length; i += 4) {
-    const v = Math.max(0, Math.min(255, ((px[i] - lo) / range) * 255))
+    const v = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]
     px[i] = px[i + 1] = px[i + 2] = v
   }
-  ctx.putImageData(img, 0, 0)
-  return trimDark(canvas)
 }
 
-// Retire les bandes sombres autour de l'étiquette (le verre de la bouteille, le fond) : laissées, elles
-// faussent le seuil noir/blanc du moteur de lecture, qui efface alors le texte avec le papier.
-function trimDark(canvas) {
-  const { width: W, height: H } = canvas
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })
-  const px = ctx.getImageData(0, 0, W, H).data
-  const medianOf = (values) => { values.sort((a, b) => a - b); return values[values.length >> 1] }
-  const rows = Array.from({ length: H }, (_, y) => { const v = []; for (let x = 0; x < W; x += 4) v.push(px[(y * W + x) * 4]); return medianOf(v) })
-  const cols = Array.from({ length: W }, (_, x) => { const v = []; for (let y = 0; y < H; y += 4) v.push(px[(y * W + x) * 4]); return medianOf(v) })
-  // la plus longue suite de lignes « papier » (claires), en tolérant de petits trous
-  const span = (values) => {
-    const level = [...values].sort((a, b) => a - b)[Math.floor(values.length * 0.9)]
-    const ok = values.map(v => v > level * 0.6)
-    const gap = Math.max(2, Math.round(values.length * 0.03))
-    let best = [0, values.length - 1], bestLen = 0, start = -1, holes = 0
-    for (let i = 0; i <= ok.length; i++) {
-      if (i < ok.length && ok[i]) { if (start < 0) start = i; holes = 0; continue }
-      if (start >= 0 && i < ok.length && ++holes <= gap) continue
-      if (start >= 0) { const end = i - holes - (i < ok.length ? 0 : 0); if (end - start > bestLen) { bestLen = end - start; best = [start, end] } }
-      start = -1; holes = 0
+// Gris, agrandi
+function grayVersion(bitmap) {
+  const { canvas, ctx, w, h } = draw(bitmap, 1.5)
+  const img = ctx.getImageData(0, 0, w, h)
+  toGray(img.data)
+  ctx.putImageData(img, 0, 0)
+  return canvas
+}
+
+// Noir et blanc par seuil local (Sauvola) : un pixel est noir s'il est nettement plus sombre que la
+// moyenne de son voisinage, compte tenu du contraste de ce voisinage
+function sauvolaVersion(bitmap, win = 31, k = 0.15) {
+  const { canvas, ctx, w: W, h: H } = draw(bitmap, 1)
+  const img = ctx.getImageData(0, 0, W, H)
+  const px = img.data
+  toGray(px)
+  // sommes cumulées (valeurs et carrés) pour la moyenne et l'écart-type de chaque fenêtre
+  const S = new Float64Array((W + 1) * (H + 1)), S2 = new Float64Array((W + 1) * (H + 1))
+  for (let y = 1; y <= H; y++) {
+    let row = 0, row2 = 0
+    for (let x = 1; x <= W; x++) {
+      const v = px[((y - 1) * W + x - 1) * 4]
+      row += v
+      row2 += v * v
+      S[y * (W + 1) + x] = S[(y - 1) * (W + 1) + x] + row
+      S2[y * (W + 1) + x] = S2[(y - 1) * (W + 1) + x] + row2
     }
-    return bestLen > values.length * 0.25 ? best : [0, values.length - 1]
   }
-  const [y0, y1] = span(rows)
-  const [x0, x1] = span(cols)
-  if (y0 === 0 && x0 === 0 && y1 >= H - 2 && x1 >= W - 2) return canvas
-  const out = document.createElement('canvas')
-  out.width = x1 - x0 + 1
-  out.height = y1 - y0 + 1
-  out.getContext('2d').drawImage(canvas, x0, y0, out.width, out.height, 0, 0, out.width, out.height)
-  return out
+  const r = win >> 1
+  const at = (T, x, y) => T[y * (W + 1) + x]
+  const out = new Uint8Array(W * H)
+  for (let y = 0; y < H; y++) {
+    const ya = Math.max(0, y - r), yb = Math.min(H, y + r + 1)
+    for (let x = 0; x < W; x++) {
+      const xa = Math.max(0, x - r), xb = Math.min(W, x + r + 1)
+      const n = (xb - xa) * (yb - ya)
+      const sum = at(S, xb, yb) - at(S, xa, yb) - at(S, xb, ya) + at(S, xa, ya)
+      const sum2 = at(S2, xb, yb) - at(S2, xa, yb) - at(S2, xb, ya) + at(S2, xa, ya)
+      const mean = sum / n
+      const sd = Math.sqrt(Math.max(0, sum2 / n - mean * mean))
+      out[y * W + x] = px[(y * W + x) * 4] > mean * (1 + k * (sd / 128 - 1)) ? 255 : 0
+    }
+  }
+  for (let i = 0; i < W * H; i++) px[i * 4] = px[i * 4 + 1] = px[i * 4 + 2] = out[i]
+  ctx.putImageData(img, 0, 0)
+  return canvas
 }
 
 // Texte lu sur une photo (chaîne brute, lignes séparées par des retours à la ligne).
-// On lit l'étiquette recadrée, puis la photo entière si le repérage a échoué : les deux textes
-// sont donnés ensemble au moteur de connaissances, qui n'y cherche que ce qu'il connaît.
 // onProgress({ stage: 'loading' | 'reading', progress: 0..1 })
-// isEnough(texte lu jusqu'ici) : vrai quand l'essentiel est trouvé → on arrête de relire (gain de temps sur iPhone)
-export async function readPhotoText(blob, onProgress, isEnough = () => false) {
+export async function readPhotoText(blob, onProgress) {
   progressListener = (m) => {
     if (!onProgress) return
     const loading = /load|initializ/i.test(m.status ?? '')
@@ -180,24 +114,13 @@ export async function readPhotoText(blob, onProgress, isEnough = () => false) {
   }
   try {
     const worker = await getWorker()
+    await worker.setParameters({ tessedit_pageseg_mode: '11' }) // « texte épars » : une étiquette n'est pas une page
     const bitmap = await createImageBitmap(blob)
-    const label = findLabel(bitmap)
-    // L'étiquette repérée, et une bande centrale de secours (le repérage peut se tromper de zone claire)
-    const zones = [...(label ? [label] : []), { x: 0.12, y: 0.2, w: 0.76, h: 0.8 }]
-    // Deux façons de découper le texte : en colonne (lignes d'une étiquette) et « texte épars »
-    const modes = ['4', '11']
     const texts = []
-    for (const zone of zones) {
-      const canvas = render(bitmap, zone)
-      // En développement : garder les images préparées pour comprendre un échec
-      if (import.meta.env.DEV) (window.__ocrDebug ??= []).push({ zone, image: canvas.toDataURL('image/jpeg', 0.7) })
-      for (const mode of modes) {
-        await worker.setParameters({ tessedit_pageseg_mode: mode })
-        const { data } = await worker.recognize(canvas)
-        texts.push(data.text ?? '')
-      }
-      // les deux modes d'une zone se complètent (le producteur mieux lu par l'un, le millésime par l'autre)
-      if (isEnough(texts.join('\n'))) break
+    for (const version of [sauvolaVersion, grayVersion]) {
+      const canvas = version(bitmap)
+      const { data } = await worker.recognize(canvas)
+      texts.push(data.text ?? '')
     }
     bitmap.close?.()
     return texts.join('\n')

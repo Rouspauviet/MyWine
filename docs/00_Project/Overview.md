@@ -55,7 +55,7 @@ Après la révélation, une fiche "Pour comprendre" donne le profil typique du c
 
 Tout le contenu vin vit dans `web/knowledge/*.yaml`, écrit par des œnologues (décisions [`2026-12-01`](../60_Decisions/2026-12-01-moteur-de-connaissances.md), [`2026-12-02`](../60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md)). Chaque cépage, région et appellation y a une **fréquence** et une **signature** écrite avec les mots du formulaire (« tanins soyeux : souvent »). Un moteur (`web/src/utils/engine.js`) croise les deux avec les notes du dégustateur et propose des **pistes** avec leurs raisons : « D'après tes notes, pense à : Bordeaux », puis « As-tu pensé à Margaux ? ». Des **cas de test** écrits dans la base vérifient à chaque modification que les pistes restent justes.
 
-La même base sert à **lire la photo d'une étiquette sur le téléphone** : le téléphone lit les lettres, même approximativement, et le moteur n'y cherche que ce qu'il connaît (appellations, producteurs, millésime). L'assistant IA n'est qu'un bonus.
+La photo d'une bouteille sert d'abord de **souvenir**. En bonus, sans rien promettre, la même base aide à **lire l'étiquette sur le téléphone** : le téléphone lit les lettres, même approximativement, et le moteur n'y cherche que ce qu'il connaît (appellations, producteurs, millésime). Elle ne remplit que les champs vides ; le reste se remplit à la main ([décision](../60_Decisions/2026-12-03-photo-souvenir-lecture-bonus.md)). L'assistant IA n'est qu'un bonus.
 
 ### Voir plutôt que lire (v3, branche `v3-visuel`)
 
