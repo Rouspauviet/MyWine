@@ -118,4 +118,4 @@ Pour savoir si la base « marche », les œnologues écrivent aussi des **cas** 
 - Étiquette : producteurs connus reconnus, et leur appellation déduite.
 - Lot de référence : Bordeaux (région et 33 appellations) ; 16 cas de test, tous réussis.
 - Limites connues : les autres régions n'ont encore que des fréquences et des listes de cépages ; les pistes y sont plus floues tant que leurs signatures ne sont pas écrites.
-
+- **2026-12-03** : toutes les régions françaises rédigées par le skill `oenologue` (304 appellations, 63 cépages, 109 cas réussis), contrôlées par les propositions chiffrées tirées des notes Wine Enthusiast ; tout reste « à relire ».

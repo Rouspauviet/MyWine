@@ -410,3 +410,69 @@
   notes: { type: rouge, robe: Grenat, tanins: Présents, corps: Ample, acidite: Moyenne, maturite: Fruit cuit/confit, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Réglisse] }
   choisi: { region: Roussillon }
   attendu: { appellation: Côtes du Roussillon, dans_les: 4 }
+
+# ── Sud-Ouest, Jura, Savoie, Corse ──
+
+- nom: "Cahors"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, corps: Ample, aromes: [Fruits noirs], aromes_precis: [Mûre, Prune] }
+  choisi: { region: Sud-Ouest }
+  attendu: { appellation: Cahors, cepage: Malbec }
+
+- nom: "Madiran"
+  notes: { type: rouge, robe: Pourpre, tanins: Très marqués, tanins_texture: [Granuleux], corps: Ample, acidite: Fraîche, aromes: [Fruits noirs], aromes_precis: [Mûre] }
+  choisi: { region: Sud-Ouest }
+  attendu: { appellation: Madiran, cepage: Tannat }
+
+- nom: "Jurançon moelleux"
+  notes: { type: blanc, robe: Jaune doré, acidite: Vive, texture: Grasse et ronde, aromes: [Fruits tropicaux, Miel/Cire], aromes_precis: [Ananas, Mangue] }
+  choisi: { region: Sud-Ouest }
+  attendu: { appellation: Jurançon, dans_les: 3 }
+
+- nom: "Monbazillac"
+  notes: { type: blanc, robe: Or, acidite: Souple, texture: Grasse et ronde, aromes: [Miel/Cire, Fruits à chair blanche], aromes_precis: [Miel] }
+  choisi: { region: Sud-Ouest }
+  attendu: { appellation: Monbazillac, dans_les: 4 }
+
+- nom: "Fronton"
+  notes: { type: rouge, robe: Pourpre, tanins: Discrets, corps: Moyen, aromes: [Fruits rouges, Floral], aromes_precis: [Violette] }
+  choisi: { region: Sud-Ouest }
+  attendu: { appellation: Fronton, dans_les: 4 }
+
+- nom: "Vin jaune (Château-Chalon)"
+  notes: { type: blanc, robe: Or, acidite: Vive, longueur: Longue, aromes: [Oxydatif], aromes_precis: [Noix, Curry] }
+  attendu: { region: Jura }
+
+- nom: "Vin jaune, Jura choisi → Savagnin"
+  notes: { type: blanc, robe: Or, acidite: Vive, longueur: Longue, aromes: [Oxydatif], aromes_precis: [Noix, Curry] }
+  choisi: { region: Jura }
+  attendu: { cepage: Savagnin, appellation: Château-Chalon }
+
+- nom: "Poulsard du Jura"
+  notes: { type: rouge, robe: Rubis clair, tanins: Quasi absents, corps: Léger, acidite: Fraîche, aromes: [Fruits rouges, Épices], aromes_precis: [Groseille] }
+  choisi: { region: Jura }
+  attendu: { cepage: Poulsard, dans_les: 4 }
+
+- nom: "Jacquère de Savoie"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, aromes: [Agrumes, Fruits à chair blanche], aromes_precis: [Citron, Pomme] }
+  choisi: { region: Savoie }
+  attendu: { appellation: Vin de Savoie, cepage: Jacquère, dans_les: 4 }
+
+- nom: "Mondeuse"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Épices], aromes_precis: [Poivre, Framboise] }
+  choisi: { region: Savoie }
+  attendu: { cepage: Mondeuse, dans_les: 4 }
+
+- nom: "Patrimonio rouge"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, corps: Moyen, aromes: [Fruits rouges, Épices, Balsamique], aromes_precis: [Cerise, Réglisse] }
+  choisi: { region: Corse }
+  attendu: { appellation: Patrimonio, cepage: Niellucciu, dans_les: 4 }
+
+- nom: "Ajaccio, Sciaccarellu"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, corps: Léger, aromes: [Fruits rouges, Épices], aromes_precis: [Framboise, Poivre] }
+  choisi: { region: Corse }
+  attendu: { cepage: Sciaccarellu, dans_les: 4 }
+
+- nom: "Vermentino corse"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Fraîche, texture: Souple, aromes: [Agrumes, Floral], aromes_precis: [Citron, Amande] }
+  choisi: { region: Corse }
+  attendu: { cepage: Vermentino }

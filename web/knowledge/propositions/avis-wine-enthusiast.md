@@ -950,77 +950,77 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Prune | **souvent** | 33% | ×1.9 | |
-| `corps` | Ample | **souvent** | 53% | ×1.6 | |
+| `aromes_precis` | Prune | **souvent** | 33% | ×1.9 | + nouveau |
+| `corps` | Ample | **souvent** | 53% | ×1.6 | ✓ |
 
 ### Gaillac — rouge (60 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Cerise | **parfois** | 10% | ×3.5 | |
-| `aromes` | Fruits rouges | **souvent** | 30% | ×2.6 | |
-| `tanins` | Discrets | **parfois** | 8% | ×2.3 | |
-| `acidite` | Fraîche | **parfois** | 13% | ×1.7 | |
-| `aromes` | Épices | **souvent** | 33% | ×1.6 | |
-| `aromes_precis` | Fumé | **parfois** | 8% | ×1.6 | |
+| `aromes_precis` | Cerise | **parfois** | 10% | ×3.5 | + nouveau |
+| `aromes` | Fruits rouges | **souvent** | 30% | ×2.6 | ✓ |
+| `tanins` | Discrets | **parfois** | 8% | ×2.3 | + nouveau |
+| `acidite` | Fraîche | **parfois** | 13% | ×1.7 | ✓ |
+| `aromes` | Épices | **souvent** | 33% | ×1.6 | ✓ |
+| `aromes_precis` | Fumé | **parfois** | 8% | ×1.6 | + nouveau |
 
 ### Fronton — rouge (52 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes` | Floral | **parfois** | 15% | ×28.0 | |
-| `aromes_precis` | Cerise | **parfois** | 10% | ×3.2 | |
-| `aromes` | Fruits rouges | **souvent** | 35% | ×3.1 | |
-| `aromes` | Épices | **souvent** | 38% | ×1.9 | |
-| `acidite` | Fraîche | **parfois** | 12% | ×1.4 | |
+| `aromes` | Floral | **parfois** | 15% | ×28.0 | ✓ |
+| `aromes_precis` | Cerise | **parfois** | 10% | ×3.2 | + nouveau |
+| `aromes` | Fruits rouges | **souvent** | 35% | ×3.1 | ✓ |
+| `aromes` | Épices | **souvent** | 38% | ×1.9 | ✓ |
+| `acidite` | Fraîche | **parfois** | 12% | ×1.4 | + nouveau |
 
 ### Jurançon — blanc (52 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Ananas | **parfois** | 12% | ×2.8 | |
-| `aromes` | Miel/Cire | **souvent** | 69% | ×2.3 | |
-| `aromes_precis` | Miel | **souvent** | 69% | ×2.3 | |
-| `aromes_precis` | Pêche | **parfois** | 15% | ×1.6 | |
-| `aromes` | Fruits tropicaux | **parfois** | 19% | ×1.5 | |
+| `aromes_precis` | Ananas | **parfois** | 12% | ×2.8 | ✓ |
+| `aromes` | Miel/Cire | **souvent** | 69% | ×2.3 | ✓ |
+| `aromes_precis` | Miel | **souvent** | 69% | ×2.3 | + nouveau |
+| `aromes_precis` | Pêche | **parfois** | 15% | ×1.6 | + nouveau |
+| `aromes` | Fruits tropicaux | **parfois** | 19% | ×1.5 | ✓ |
 
 ### Bergerac — rouge (50 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Cerise | **parfois** | 8% | ×2.6 | |
-| `aromes_precis` | Fumé | **parfois** | 12% | ×2.4 | |
-| `acidite` | Fraîche | **parfois** | 16% | ×2.1 | |
-| `aromes` | Fruits rouges | **souvent** | 24% | ×2.0 | |
-| `aromes_precis` | Mûre | **parfois** | 16% | ×1.7 | |
+| `aromes_precis` | Cerise | **parfois** | 8% | ×2.6 | + nouveau |
+| `aromes_precis` | Fumé | **parfois** | 12% | ×2.4 | + nouveau |
+| `acidite` | Fraîche | **parfois** | 16% | ×2.1 | ✓ |
+| `aromes` | Fruits rouges | **souvent** | 24% | ×2.0 | ✓ |
+| `aromes_precis` | Mûre | **parfois** | 16% | ×1.7 | + nouveau |
 
 ### Jurançon Sec — blanc (43 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Grillé | **parfois** | 12% | ×4.4 | |
-| `aromes_precis` | Pêche | **souvent** | 23% | ×2.7 | |
-| `aromes` | Boisé | **parfois** | 19% | ×2.3 | |
-| `boise` | Présent | **parfois** | 19% | ×2.3 | |
-| `mineralite` | Présente | **souvent** | 21% | ×2.3 | |
-| `aromes` | Minéral | **souvent** | 21% | ×2.2 | |
-| `texture` | Grasse et ronde | **souvent** | 56% | ×1.7 | |
-| `aromes_precis` | Zeste | **parfois** | 12% | ×1.5 | |
-| `aromes_precis` | Poire | **parfois** | 12% | ×1.5 | |
-| `aromes` | Fruits à chair blanche | **parfois** | 63% | ×1.5 | |
+| `aromes_precis` | Grillé | **parfois** | 12% | ×4.4 | + nouveau |
+| `aromes_precis` | Pêche | **souvent** | 23% | ×2.7 | + nouveau |
+| `aromes` | Boisé | **parfois** | 19% | ×2.3 | + nouveau |
+| `boise` | Présent | **parfois** | 19% | ×2.3 | + nouveau |
+| `mineralite` | Présente | **souvent** | 21% | ×2.3 | + nouveau |
+| `aromes` | Minéral | **souvent** | 21% | ×2.2 | + nouveau |
+| `texture` | Grasse et ronde | **souvent** | 56% | ×1.7 | + nouveau |
+| `aromes_precis` | Zeste | **parfois** | 12% | ×1.5 | + nouveau |
+| `aromes_precis` | Poire | **parfois** | 12% | ×1.5 | + nouveau |
+| `aromes` | Fruits à chair blanche | **parfois** | 63% | ×1.5 | + nouveau |
 
 ### Gaillac — blanc (32 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Vanille | **parfois** | 9% | ×18.8 | |
-| `aromes_precis` | Grillé | **parfois** | 16% | ×6.1 | |
-| `aromes` | Boisé | **souvent** | 34% | ×5.1 | |
-| `boise` | Présent | **souvent** | 34% | ×5.1 | |
-| `texture` | Onctueuse | **parfois** | 19% | ×2.7 | |
-| `aromes_precis` | Poire | **parfois** | 19% | ×2.6 | |
-| `mineralite` | Présente | **souvent** | 22% | ×2.3 | |
-| `aromes` | Minéral | **souvent** | 22% | ×2.2 | |
+| `aromes_precis` | Vanille | **parfois** | 9% | ×18.8 | + nouveau |
+| `aromes_precis` | Grillé | **parfois** | 16% | ×6.1 | + nouveau |
+| `aromes` | Boisé | **souvent** | 34% | ×5.1 | + nouveau |
+| `boise` | Présent | **souvent** | 34% | ×5.1 | + nouveau |
+| `texture` | Onctueuse | **parfois** | 19% | ×2.7 | + nouveau |
+| `aromes_precis` | Poire | **parfois** | 19% | ×2.6 | ✓ |
+| `mineralite` | Présente | **souvent** | 22% | ×2.3 | + nouveau |
+| `aromes` | Minéral | **souvent** | 22% | ×2.2 | + nouveau |
 
 ### Gers — rouge (31 notes)
 
@@ -1036,9 +1036,9 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Grillé | **parfois** | 13% | ×2.5 | |
-| `aromes_precis` | Mûre | **souvent** | 23% | ×2.4 | |
-| `aromes_precis` | Cassis | **parfois** | 16% | ×2.2 | |
-| `aromes` | Boisé | **souvent** | 55% | ×1.7 | |
-| `acidite` | Fraîche | **parfois** | 13% | ×1.6 | |
+| `aromes_precis` | Grillé | **parfois** | 13% | ×2.5 | + nouveau |
+| `aromes_precis` | Mûre | **souvent** | 23% | ×2.4 | + nouveau |
+| `aromes_precis` | Cassis | **parfois** | 16% | ×2.2 | ✓ |
+| `aromes` | Boisé | **souvent** | 55% | ×1.7 | + nouveau |
+| `acidite` | Fraîche | **parfois** | 13% | ×1.6 | ✓ |
 

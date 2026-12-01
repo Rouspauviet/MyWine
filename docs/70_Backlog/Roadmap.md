@@ -53,7 +53,9 @@
 | Priorité | Tâche |
 |---|---|
 | P0 | Tester la v4 sur iPhone avec d'autres utilisateurs : haut d'écran, durée de lecture d'une photo, Hypothèses à chaque niveau |
-| P0 | Rédiger la base région par région (skill `oenologue`, appuyé sur `knowledge/propositions/`), en commençant par la Loire ; relecture par les œnologues |
+| ✅ | Base rédigée pour toute la France (skill `oenologue`) |
+| P0 | Relecture de la base par les œnologues, en partant de `web/knowledge/A_RELIRE.md` |
+| P2 | Pays étrangers (Italie, Espagne…) : appellations et signatures |
 | P1 | Ajuster les seuils du moteur (valeurs des fréquences, « piste forte ») sur des dégustations réelles |
 | P2 | Aperçu de l'app par proposition de modification de la base, pour les œnologues |
 | P2 | Écran caché « Base de connaissances » pour relire le contenu tel qu'il est affiché |

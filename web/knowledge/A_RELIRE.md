@@ -49,3 +49,13 @@ en `statut: relu` et rayez la ligne ici.
 - Vins doux naturels rouges (Banyuls, Maury, Rivesaltes) : le formulaire des rouges n'a pas de champ « sucre » ; décrits par le fruit confit, le corps et la robe tuilée. Faut-il un type « vin doux » ?
 - IGP : seulement fréquences et cépages (pas de signature), comme prévu.
 - Provence rosé : Grenache et Cinsault « majoritaire » à égalité ; Tibouren cité sans fiche.
+
+## Sud-Ouest, Jura, Savoie, Corse — 2026-12-03
+
+- Sud-Ouest : cépages rares cités sans fiche (Abouriou, Duras, Len de l'El, Courbu, Baroque) ; à décrire si utile.
+- Nouvelle IGP ajoutée : Côtes de Gascogne (réelle, très courante, absente de la base).
+- Jura : la distinction « ouillé / sous voile » n'existe pas dans le formulaire ; les blancs mélangent les deux styles dans leur signature (Oxydatif : parfois/souvent).
+- Savoie : crus (Apremont, Chignin, Abymes…) non distingués ; seule l'appellation Vin de Savoie.
+- Corse : les dénominations (Calvi, Figari, Porto-Vecchio, Sartène) partagent une signature générale, peu distinctive.
+- Cas « vin jaune » sans région : le Jura est bien retrouvé, mais pas le Savagnin (cépage rare, le Chardonnay passe devant) ; avec le Jura choisi, Savagnin et Château-Chalon sortent. Normal ?
+- Fiches cépage ajoutées aussi pour Petit Verdot et Muscadelle (cités par Bordeaux).

@@ -158,19 +158,23 @@
   frequence: peu courante
   climat: chaud
   voisines: [Provence, Languedoc, Roussillon]
-  a_propos: >-
-    Cépages locaux (Niellucciu, Sciaccarellu, Vermentinu) entre mer et montagne.
+  a_propos: Cépages locaux (Niellucciu, Sciaccarellu, Vermentinu) entre mer et montagne.
   par_couleur:
     rouge:
-      cepages: [Niellucciu, Sciaccarellu, Grenache]
+      cepages: { Niellucciu: majoritaire, Sciaccarellu: fréquent, Grenache: fréquent, Syrah: minoritaire }
       petit_cours: >-
-        Des cépages qu'on ne trouve presque qu'ici : le Niellucciu (cousin du Sangiovese) au
-        nord, le Sciaccarellu, plus léger et poivré, au sud.
+        Deux cépages corses. Le Niellucciu (cousin du Sangiovese), au nord à Patrimonio : cerise,
+        réglisse, tanins fermes. Le Sciaccarellu, au sud : rouge clair, framboise et poivre. Et
+        toujours une note de maquis.
     blanc:
       frequence: peu courante
-      cepages: [Vermentino]
+      cepages: { Vermentino: majoritaire }
       petit_cours: >-
-        Le blanc corse, c'est le Vermentinu (Vermentino) : frais, agrumes, une pointe amère.
+        Le Vermentino : agrumes, fleurs, amande, une note saline de bord de mer.
+    rose:
+      frequence: courante
+      cepages: { Sciaccarellu: fréquent, Niellucciu: fréquent, Grenache: fréquent }
+      petit_cours: Des rosés pâles et frais, poivrés.
 
 - nom: Jura
   statut: à relire
@@ -178,22 +182,25 @@
   climat: frais
   voisines: [Bourgogne, Savoie, Alsace]
   a_propos: >-
-    Petite région singulière : Savagnin, vins oxydatifs, rouges clairs de Poulsard et
-    Trousseau.
+    Petite région singulière : Savagnin, vins oxydatifs, rouges clairs de Poulsard et Trousseau.
   par_couleur:
     blanc:
-      cepages: [Chardonnay, Savagnin]
+      cepages: { Chardonnay: majoritaire, Savagnin: fréquent }
       petit_cours: >-
-        Le Savagnin donne les vins « jaunes », au goût de noix. Le Chardonnay y est souvent plus
-        vif qu'en Bourgogne.
+        Le Jura a deux sortes de blancs. « Ouillés », comme ailleurs : frais et minéraux. « Sous
+        voile » (le vin jaune et ses cousins) : élevés au contact de l'air sous une pellicule de
+        levures, ils sentent la noix, le curry, la pomme blette. Le Savagnin est le cépage du vin
+        jaune.
     rouge:
-      cepages: [Poulsard, Trousseau, Pinot Noir]
+      frequence: peu courante
+      cepages: { Poulsard: fréquent, Trousseau: fréquent, Pinot Noir: fréquent }
       petit_cours: >-
-        Des rouges très clairs et légers : Poulsard surtout, Trousseau un peu plus coloré.
+        Des rouges très clairs, presque rosés pour le Poulsard : groseille, épices, peu de tanins,
+        beaucoup de fraîcheur.
     petillant:
       frequence: peu courante
-      cepages: [Chardonnay, Pinot Noir]
-      petit_cours: "Le Crémant du Jura, surtout à base de Chardonnay."
+      cepages: { Chardonnay: majoritaire, Pinot Noir: fréquent }
+      petit_cours: Le Crémant du Jura, frais et fin.
 
 - nom: Languedoc
   statut: à relire
@@ -352,15 +359,24 @@
   frequence: peu courante
   climat: frais
   voisines: [Jura, Alsace, Bourgogne]
-  a_propos: "Vins de montagne, légers et vifs : Jacquère, Altesse, Mondeuse."
+  a_propos: >-
+    Vins de montagne, légers et vifs : Jacquère, Altesse, Mondeuse.
   par_couleur:
     blanc:
-      cepages: [Jacquère, Altesse, Chasselas]
-      petit_cours: "Des blancs de montagne, légers et vifs : la Jacquère surtout."
+      cepages: { Jacquère: majoritaire, Altesse: fréquent, Chasselas: fréquent, Roussanne: minoritaire, Chardonnay: minoritaire }
+      petit_cours: >-
+        Des blancs de montagne : la Jacquère, très légère, citronnée, sans bois, le vin de la fondue
+        ; l'Altesse (Roussette), plus parfumée ; le Chasselas, près du lac Léman.
     rouge:
       frequence: peu courante
-      cepages: [Mondeuse, Gamay, Pinot Noir]
-      petit_cours: "La Mondeuse, cépage local poivré, et du Gamay."
+      cepages: { Mondeuse: fréquent, Gamay: fréquent, Pinot Noir: fréquent }
+      petit_cours: >-
+        La Mondeuse, le rouge savoyard : violet, poivré, fruits rouges, tanins présents et belle
+        fraîcheur.
+    petillant:
+      frequence: rare
+      cepages: { Altesse: fréquent, Molette: fréquent, Gamay: fréquent }
+      petit_cours: Des bulles légères à Seyssel, et le Cerdon du Bugey, rosé et doux.
 
 - nom: Sud-Ouest
   statut: à relire
@@ -371,11 +387,18 @@
     Une mosaïque de cépages locaux : Malbec à Cahors, Tannat à Madiran, Manseng à Jurançon.
   par_couleur:
     rouge:
-      cepages: [Malbec, Tannat, Cabernet Franc, Négrette]
+      cepages: { Merlot: fréquent, Malbec: fréquent, Tannat: fréquent, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Négrette: minoritaire, Fer Servadou: minoritaire, Syrah: minoritaire }
       petit_cours: >-
-        Un cépage par appellation, souvent : le Malbec à Cahors (sombre, tannique), le Tannat à
-        Madiran (très tannique), la Négrette à Fronton.
+        Une mosaïque. Près de Bordeaux (Bergerac, Buzet) : les mêmes cépages, des rouges souples. À
+        Cahors, le Malbec, très sombre, prune et fruits noirs. À Madiran, le Tannat, aux tanins très
+        puissants. À Fronton, la Négrette, violette et fruits rouges.
     blanc:
-      cepages: [Petit Manseng, Gros Manseng, Colombard, Sauvignon Blanc]
+      cepages: { Sauvignon Blanc: fréquent, Sémillon: fréquent, Colombard: fréquent, Gros Manseng: fréquent, Petit Manseng: fréquent, Mauzac: minoritaire, Muscadelle: minoritaire }
       petit_cours: >-
-        Les Manseng à Jurançon, secs ou moelleux ; le Colombard en Gascogne, frais et fruité.
+        Des Sauvignons vifs à Bergerac, des blancs de Gascogne fruités (Colombard), et les Manseng
+        du Béarn (Jurançon) : fruits exotiques et grande vivacité, en sec comme en moelleux. Et le
+        Monbazillac, liquoreux miellé.
+    rose:
+      frequence: peu courante
+      cepages: { Merlot: fréquent, Cabernet Franc: fréquent, Négrette: fréquent, Tannat: minoritaire }
+      petit_cours: Des rosés fruités, de Bergerac à Fronton.

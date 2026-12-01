@@ -6382,10 +6382,39 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [argile, calcaire, graves]
+  a_propos: >-
+    Le voisin de Bordeaux, en Dordogne : mêmes cépages, des rouges souples et fruités et des blancs
+    vifs, souvent à petit prix.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon, Malbec]
-    blanc: [Sauvignon Blanc, Sémillon, Muscadelle]
-    rose: [Merlot, Cabernet Franc]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pamplemousse: souvent, Buis: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+    rose:
+      frequence: peu courante
+      cepages: { Merlot: fréquent, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
 
 - id: fr-aoc-cotes-de-bergerac
   statut: à relire
@@ -6395,9 +6424,28 @@
   pays: France
   alias: [Cotes de Bergerac]
   alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: Des Bergerac plus concentrés en rouge, et des blancs moelleux.
   couleurs:
-    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc]
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: souvent }
+        aromes: { Miel/Cire: souvent, Fruits à chair blanche: souvent }
+        aromes_precis: { Miel: souvent, Pêche: parfois, Ananas: parfois }
+        texture: { Onctueuse: souvent }
+        acidite: { Souple: souvent, Fraîche: parfois }
 
 - id: fr-aoc-pecharmant
   statut: à relire
@@ -6407,8 +6455,20 @@
   pays: France
   alias: [Pecharmant]
   alias_faibles: []
+  frequence: rare
+  sols: [sable, graves, argile]
+  a_propos: >-
+    Le cru rouge de Bergerac, sur une colline au sable ferrugineux : plus tannique et de garde.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon, Malbec]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Marqués: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
 
 - id: fr-aoc-monbazillac
   statut: à relire
@@ -6418,8 +6478,19 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le grand liquoreux de Bergerac, cousin du Sauternes : miel, abricot, fruits confits.
   couleurs:
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+    blanc:
+      cepages: { Sémillon: majoritaire, Muscadelle: fréquent, Sauvignon Blanc: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: souvent }
+        aromes: { Miel/Cire: toujours, Fruits à chair blanche: souvent, Fruits tropicaux: parfois }
+        aromes_precis: { Miel: souvent, Pêche: parfois, Ananas: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        acidite: { Souple: souvent, Fraîche: parfois }
   doux: true
 
 - id: fr-aoc-rosette
@@ -6430,8 +6501,18 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [argile, sable]
+  a_propos: Un petit moelleux léger de Bergerac, délicat.
   couleurs:
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: souvent }
+        aromes: { Miel/Cire: souvent, Floral: parfois }
+        aromes_precis: { Miel: souvent, Pêche: parfois, Ananas: parfois }
+        texture: { Onctueuse: souvent }
+        acidite: { Souple: souvent, Fraîche: parfois }
   doux: true
 
 - id: fr-aoc-saussignac
@@ -6442,8 +6523,18 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: Un liquoreux rare de Bergerac, riche et confit.
   couleurs:
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: souvent }
+        aromes: { Miel/Cire: toujours, Fruits à chair blanche: souvent, Fruits tropicaux: parfois }
+        aromes_precis: { Miel: souvent, Pêche: parfois, Ananas: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        acidite: { Souple: souvent, Fraîche: parfois }
   doux: true
 
 - id: fr-aoc-montravel
@@ -6454,9 +6545,29 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: >-
+    L'ouest de Bergerac, à la frontière de Saint-Émilion : blancs secs vifs et rouges de Merlot.
   couleurs:
-    blanc: [Sauvignon Blanc, Sémillon]
-    rouge: [Merlot, Cabernet Sauvignon]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pamplemousse: souvent, Buis: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+    rouge:
+      frequence: rare
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
 
 - id: fr-aoc-cotes-du-marmandais
   statut: à relire
@@ -6466,8 +6577,20 @@
   pays: France
   alias: [Cotes du Marmandais]
   alias_faibles: [Marmandais]
+  frequence: rare
+  sols: [graves, sable, argile]
+  a_propos: >-
+    Entre Bordeaux et Gascogne : des rouges fruités où l'Abouriou local rejoint Merlot et Cabernet.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Abouriou, Syrah]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Abouriou: minoritaire, Syrah: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
 
 - id: fr-aoc-duras
   statut: à relire
@@ -6477,9 +6600,28 @@
   pays: France
   alias: [Côtes de Duras, Cotes de Duras]
   alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le prolongement de l'Entre-deux-Mers : rouges souples et Sauvignons vifs.
   couleurs:
-    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc]
-    blanc: [Sauvignon Blanc, Sémillon]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pamplemousse: souvent, Buis: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
 
 - id: fr-aoc-buzet
   statut: à relire
@@ -6489,8 +6631,20 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [graves, argile]
+  a_propos: >-
+    Sur la Garonne, en Lot-et-Garonne : des rouges de type bordelais, ronds et fruités.
   couleurs:
-    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
 
 - id: fr-aoc-cahors
   statut: à relire
@@ -6500,8 +6654,21 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile, graves]
+  a_propos: >-
+    Le « vin noir » du Lot : le Malbec (Côt), très sombre, fruits noirs, tanins fermes, de garde.
   couleurs:
-    rouge: [Malbec, Merlot, Tannat]
+    rouge:
+      cepages: { Malbec: majoritaire, Merlot: minoritaire, Tannat: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: toujours, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Mûre: souvent, Prune: souvent, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Granuleux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
 
 - id: fr-aoc-gaillac
   statut: à relire
@@ -6511,10 +6678,38 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile, graves]
+  a_propos: >-
+    Un des plus vieux vignobles de France, plein de cépages locaux : rouges poivrés (Duras, Fer),
+    blancs de Mauzac et de Len de l'El, et des bulles « méthode ancestrale ».
   couleurs:
-    rouge: [Duras, Fer Servadou, Syrah]
-    blanc: [Mauzac, Len de l'El]
-    petillant: [Mauzac]
+    rouge:
+      cepages: { Duras: fréquent, Fer Servadou: fréquent, Syrah: fréquent, Gamay: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: souvent }
+        aromes_precis: { Poivre: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+    blanc:
+      cepages: { Mauzac: fréquent, Len de l'El: fréquent, Sauvignon Blanc: minoritaire }
+      signature:
+        robe: { Jaune citrin: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois }
+        aromes_precis: { Pomme: souvent, Poire: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+    petillant:
+      frequence: rare
+      cepages: { Mauzac: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: toujours }
+        dosage: { Demi-sec: souvent, Brut: parfois }
+        registre: { Fruit frais dominant: souvent }
+        bulles: { Fines: souvent }
 
 - id: fr-aoc-fronton
   statut: à relire
@@ -6524,9 +6719,28 @@
   pays: France
   alias: [Côtes du Frontonnais, Cotes du Frontonnais]
   alias_faibles: []
+  frequence: peu courante
+  sols: [graves, sable]
+  a_propos: >-
+    Le vin de Toulouse, de Négrette : un rouge souple, violette et fruits rouges, à boire jeune.
   couleurs:
-    rouge: [Négrette, Syrah, Cabernet Franc]
-    rose: [Négrette]
+    rouge:
+      cepages: { Négrette: majoritaire, Syrah: fréquent, Cabernet Franc: minoritaire }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits rouges: souvent, Floral: souvent, Épices: parfois }
+        aromes_precis: { Violette: souvent, Réglisse: parfois }
+        tanins: { Discrets: souvent }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent }
+    rose:
+      cepages: { Négrette: majoritaire }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
 
 - id: fr-aoc-marcillac
   statut: à relire
@@ -6536,8 +6750,20 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [argile, schiste]
+  a_propos: >-
+    Un rouge de l'Aveyron, de Fer Servadou (Mansois) : léger, cassis et poivron, très frais.
   couleurs:
-    rouge: [Fer Servadou]
+    rouge:
+      cepages: { Fer Servadou: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Épices: parfois }
+        aromes_precis: { Cassis: parfois, Groseille: parfois, Poivron: parfois, Poivre: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
 
 - id: fr-aoc-entraygues-le-fel
   statut: à relire
@@ -6547,9 +6773,23 @@
   pays: France
   alias: [Entraygues Le Fel]
   alias_faibles: []
+  frequence: rare
+  sols: [granit, schiste]
+  a_propos: >-
+    Un minuscule vignoble de l'Aveyron : rouges légers et blancs de Chenin vifs.
   couleurs:
-    rouge: [Fer Servadou, Cabernet Franc]
-    blanc: [Chenin Blanc]
+    rouge:
+      cepages: { Fer Servadou: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Épices: parfois }
+        aromes_precis: { Cassis: parfois, Groseille: parfois, Poivron: parfois, Poivre: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Chenin Blanc: majoritaire }
 
 - id: fr-aoc-estaing
   statut: à relire
@@ -6559,9 +6799,23 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [schiste, argile]
+  a_propos: >-
+    Un autre minuscule vignoble de l'Aveyron : rouges légers, blancs de Chenin.
   couleurs:
-    rouge: [Fer Servadou, Gamay]
-    blanc: [Chenin Blanc]
+    rouge:
+      cepages: { Fer Servadou: fréquent, Gamay: fréquent }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Épices: parfois }
+        aromes_precis: { Cassis: parfois, Groseille: parfois, Poivron: parfois, Poivre: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Chenin Blanc: majoritaire }
 
 - id: fr-aoc-saint-sardos
   statut: à relire
@@ -6571,8 +6825,20 @@
   pays: France
   alias: [Saint Sardos]
   alias_faibles: []
+  frequence: rare
+  sols: [graves, argile]
+  a_propos: >-
+    Près de Toulouse : un rouge de Syrah et de Tannat.
   couleurs:
-    rouge: [Syrah, Tannat]
+    rouge:
+      cepages: { Syrah: majoritaire, Tannat: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
 
 - id: fr-aoc-jurancon
   statut: à relire
@@ -6582,8 +6848,20 @@
   pays: France
   alias: [Jurancon]
   alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le moelleux du Béarn, de Petit Manseng passerillé : fruits exotiques, miel, et une acidité
+    éclatante qui l'empêche d'être lourd.
   couleurs:
-    blanc: [Petit Manseng, Gros Manseng]
+    blanc:
+      cepages: { Petit Manseng: majoritaire, Gros Manseng: fréquent, Courbu: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: toujours, Miel/Cire: souvent, Agrumes: souvent }
+        aromes_precis: { Ananas: souvent, Mangue: parfois, Fruit de la passion: parfois, Pamplemousse: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
   doux: true
 
 - id: fr-aoc-jurancon-sec
@@ -6594,8 +6872,19 @@
   pays: France
   alias: [Jurancon Sec]
   alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le Jurançon en sec, de Gros Manseng : vif, agrumes et fruits exotiques, très tendu.
   couleurs:
-    blanc: [Gros Manseng, Petit Manseng]
+    blanc:
+      cepages: { Gros Manseng: majoritaire, Petit Manseng: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Ananas: souvent, Mangue: parfois, Fruit de la passion: parfois, Pamplemousse: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Souple: souvent }
 
 - id: fr-aoc-madiran
   statut: à relire
@@ -6605,8 +6894,23 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire, graves]
+  a_propos: >-
+    Le Tannat dans toute sa puissance : un rouge très sombre et très tannique, de longue garde, le
+    vin du cassoulet et du magret.
   couleurs:
-    rouge: [Tannat, Cabernet Franc, Cabernet Sauvignon]
+    rouge:
+      cepages: { Tannat: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire, Fer Servadou: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Mûre: souvent, Cassis: parfois, Réglisse: parfois }
+        tanins: { Très marqués: souvent, Marqués: souvent }
+        tanins_texture: { Granuleux: souvent, Anguleux: parfois }
+        corps: { Ample: souvent }
+        acidite: { Fraîche: souvent }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-pacherenc-du-vic-bilh
   statut: à relire
@@ -6616,8 +6920,19 @@
   pays: France
   alias: [Pacherenc du Vic Bilh]
   alias_faibles: [Pacherenc]
+  frequence: rare
+  sols: [argile, graves]
+  a_propos: >-
+    Le blanc de Madiran, sec ou moelleux, de Manseng : fruits exotiques et vivacité.
   couleurs:
-    blanc: [Petit Manseng, Gros Manseng, Courbu]
+    blanc:
+      cepages: { Petit Manseng: fréquent, Gros Manseng: fréquent, Courbu: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Ananas: souvent, Mangue: parfois, Fruit de la passion: parfois, Pamplemousse: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Onctueuse: souvent }
 
 - id: fr-aoc-irouleguy
   statut: à relire
@@ -6627,10 +6942,39 @@
   pays: France
   alias: [Irouleguy]
   alias_faibles: []
+  frequence: rare
+  sols: [schiste, argile]
+  a_propos: >-
+    Le vignoble basque, en terrasses : rouges de Tannat et Cabernet Franc, plus frais et moins
+    tanniques que Madiran.
   couleurs:
-    rouge: [Tannat, Cabernet Franc]
-    rose: [Tannat, Cabernet Franc]
-    blanc: [Gros Manseng, Petit Manseng]
+    rouge:
+      cepages: { Tannat: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Mûre: souvent, Cassis: parfois, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Granuleux: souvent, Anguleux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: souvent }
+    rose:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Gros Manseng: fréquent, Petit Manseng: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Ananas: souvent, Mangue: parfois, Fruit de la passion: parfois, Pamplemousse: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Onctueuse: souvent }
 
 - id: fr-aoc-tursan
   statut: à relire
@@ -6640,10 +6984,32 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [argile, sable]
+  a_propos: >-
+    Dans les Landes : rouges de Tannat, et un blanc original de Baroque.
   couleurs:
-    rouge: [Tannat, Cabernet Franc]
-    blanc: [Baroque]
-    rose: [Tannat, Cabernet Franc]
+    rouge:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Mûre: souvent, Cassis: parfois, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Granuleux: souvent, Anguleux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Baroque: majoritaire }
+    rose:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
 
 - id: fr-aoc-bearn
   statut: à relire
@@ -6653,9 +7019,28 @@
   pays: France
   alias: [Bearn]
   alias_faibles: []
+  frequence: rare
+  sols: [argile, graves]
+  a_propos: Les rouges et rosés du Béarn, de Tannat et de Cabernet.
   couleurs:
-    rouge: [Tannat, Cabernet Franc]
-    rose: [Tannat, Cabernet Franc]
+    rouge:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Mûre: souvent, Cassis: parfois, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Granuleux: souvent, Anguleux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: souvent }
+    rose:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
 
 - id: fr-aoc-arbois
   statut: à relire
@@ -6665,9 +7050,29 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [marnes, calcaire]
+  a_propos: >-
+    La capitale du Jura : rouges très clairs de Poulsard et Trousseau, blancs de Chardonnay et de
+    Savagnin, ouillés (frais) ou « sous voile » (oxydatifs, noix).
   couleurs:
-    blanc: [Chardonnay, Savagnin]
-    rouge: [Poulsard, Trousseau, Pinot Noir]
+    blanc:
+      cepages: { Chardonnay: majoritaire, Savagnin: fréquent }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Oxydatif: souvent, Minéral: parfois }
+        aromes_precis: { Noix: souvent, Pomme: parfois, Curry: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent }
+    rouge:
+      cepages: { Poulsard: fréquent, Trousseau: fréquent, Pinot Noir: fréquent }
+      signature:
+        robe: { Rubis clair: toujours }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Groseille: souvent, Cerise: parfois }
+        tanins: { Quasi absents: souvent, Discrets: souvent }
+        corps: { Léger: toujours }
+        acidite: { Fraîche: souvent }
 
 - id: fr-aoc-chateau-chalon
   statut: à relire
@@ -6677,8 +7082,20 @@
   pays: France
   alias: [Chateau Chalon, Château Chalon]
   alias_faibles: []
+  frequence: rare
+  sols: [marnes]
+  a_propos: >-
+    L'appellation du vin jaune : du Savagnin élevé six ans sous un voile de levures, sans être
+    complété. Noix, curry, épices, d'une longueur immense ; en clavelin de 62 cl.
   couleurs:
-    blanc: [Savagnin]
+    blanc:
+      cepages: { Savagnin: majoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent }
+        aromes: { Oxydatif: toujours, Minéral: parfois }
+        aromes_precis: { Noix: toujours, Curry: souvent, Amande: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        longueur: { Longue: toujours }
 
 - id: fr-aoc-l-etoile
   statut: à relire
@@ -6688,8 +7105,18 @@
   pays: France
   alias: [L'Etoile]
   alias_faibles: [Etoile]
+  frequence: rare
+  sols: [marnes]
+  a_propos: >-
+    Un petit village au sol semé de fossiles en étoile : des blancs fins de Chardonnay et Savagnin.
   couleurs:
-    blanc: [Chardonnay, Savagnin]
+    blanc:
+      cepages: { Chardonnay: majoritaire, Savagnin: fréquent }
+      signature:
+        robe: { Jaune citrin: souvent }
+        aromes: { Fruits à chair blanche: souvent, Minéral: souvent, Oxydatif: parfois }
+        aromes_precis: { Noix: parfois, Pierre mouillée: parfois }
+        acidite: { Vive: souvent }
 
 - id: fr-aoc-cotes-du-jura
   statut: à relire
@@ -6699,9 +7126,26 @@
   pays: France
   alias: [Cotes du Jura]
   alias_faibles: []
+  frequence: peu courante
+  sols: [marnes, calcaire]
+  a_propos: >-
+    L'appellation générale du Jura : tous les styles, des rouges légers aux blancs oxydatifs.
   couleurs:
-    blanc: [Chardonnay, Savagnin]
-    rouge: [Poulsard, Trousseau, Pinot Noir]
+    blanc:
+      cepages: { Chardonnay: majoritaire, Savagnin: fréquent }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Oxydatif: parfois }
+        aromes_precis: { Noix: parfois, Pomme: parfois }
+        acidite: { Vive: souvent }
+    rouge:
+      cepages: { Poulsard: fréquent, Trousseau: fréquent, Pinot Noir: fréquent }
+      signature:
+        robe: { Rubis clair: souvent }
+        aromes: { Fruits rouges: souvent }
+        tanins: { Discrets: souvent }
+        corps: { Léger: souvent }
+        acidite: { Fraîche: souvent }
 
 - id: fr-aoc-cremant-du-jura
   statut: à relire
@@ -6711,8 +7155,19 @@
   pays: France
   alias: [Cremant du Jura]
   alias_faibles: []
+  frequence: peu courante
+  sols: [marnes, calcaire]
+  a_propos: >-
+    Les bulles du Jura, surtout de Chardonnay : fines, fraîches, pomme et agrumes.
   couleurs:
-    petillant: [Chardonnay, Pinot Noir, Poulsard]
+    petillant:
+      cepages: { Chardonnay: majoritaire, Pinot Noir: fréquent, Poulsard: minoritaire, Savagnin: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: souvent }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent, Très vive: parfois }
 
 - id: fr-aoc-macvin-du-jura
   statut: à relire
@@ -6722,8 +7177,19 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [marnes]
+  a_propos: >-
+    Un apéritif du Jura : du moût de raisin muté au marc, doux, fruité, aux notes de noix et de
+    pruneau.
   couleurs:
-    blanc: [Chardonnay, Savagnin]
+    blanc:
+      cepages: { Chardonnay: fréquent, Savagnin: fréquent }
+      signature:
+        robe: { Ambré: souvent, Or: parfois }
+        aromes: { Oxydatif: souvent, Miel/Cire: parfois }
+        aromes_precis: { Noix: souvent }
+        texture: { Grasse et ronde: souvent }
   doux: true
 
 - id: fr-aoc-vin-de-savoie
@@ -6734,9 +7200,31 @@
   pays: France
   alias: []
   alias_faibles: [Savoie]
+  frequence: courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Les vins des Alpes, souvent avec le nom d'un cru (Apremont, Chignin, Abymes…) : blancs de
+    Jacquère légers et vifs, rouges poivrés de Mondeuse.
   couleurs:
-    blanc: [Jacquère, Altesse, Chasselas, Chardonnay]
-    rouge: [Mondeuse, Gamay, Pinot Noir]
+    blanc:
+      cepages: { Jacquère: majoritaire, Altesse: fréquent, Chasselas: fréquent, Roussanne: minoritaire, Chardonnay: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Floral: parfois, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Pierre mouillée: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: souvent }
+    rouge:
+      frequence: peu courante
+      cepages: { Mondeuse: fréquent, Gamay: fréquent, Pinot Noir: fréquent }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Fruits noirs: parfois }
+        aromes_precis: { Poivre: souvent, Framboise: parfois, Violette: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: parfois, Moyen: souvent }
 
 - id: fr-aoc-roussette-de-savoie
   statut: à relire
@@ -6746,8 +7234,21 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le blanc d'Altesse de Savoie : plus ample et plus parfumé que la Jacquère, fleurs et fruits
+    blancs.
   couleurs:
-    blanc: [Altesse]
+    blanc:
+      cepages: { Altesse: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Miel/Cire: parfois }
+        aromes_precis: { Pêche: parfois, Fleurs blanches: souvent, Miel: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent }
 
 - id: fr-aoc-seyssel
   statut: à relire
@@ -6757,9 +7258,29 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Sur le Rhône, au nord de la Savoie : blancs d'Altesse et bulles légères.
   couleurs:
-    blanc: [Altesse, Molette]
-    petillant: [Altesse, Molette]
+    blanc:
+      cepages: { Altesse: majoritaire, Molette: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Miel/Cire: parfois }
+        aromes_precis: { Pêche: parfois, Fleurs blanches: souvent, Miel: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent }
+    petillant:
+      frequence: rare
+      cepages: { Molette: fréquent, Altesse: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent }
 
 - id: fr-aoc-bugey
   statut: à relire
@@ -6769,10 +7290,38 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Dans l'Ain : rouges légers et bulles, dont le Cerdon, un rosé pétillant doux de Gamay.
   couleurs:
-    rouge: [Gamay, Pinot Noir, Mondeuse]
-    blanc: [Chardonnay]
-    petillant: [Chardonnay, Gamay]
+    rouge:
+      cepages: { Gamay: fréquent, Pinot Noir: fréquent, Mondeuse: fréquent }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Fruits noirs: parfois }
+        aromes_precis: { Poivre: souvent, Framboise: parfois, Violette: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Floral: parfois, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Pierre mouillée: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: souvent }
+    petillant:
+      cepages: { Chardonnay: fréquent, Gamay: fréquent, Poulsard: minoritaire }
+      signature:
+        robe: { Rosé: souvent, Jaune pâle: parfois }
+        aromes: { Fraise: souvent }
+        dosage: { Demi-sec: souvent, Doux: parfois }
+        registre: { Fruit frais dominant: souvent }
+        corps: { Léger: souvent }
 
 - id: fr-aoc-roussette-du-bugey
   statut: à relire
@@ -6782,8 +7331,19 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: L'Altesse du Bugey, florale et fraîche.
   couleurs:
-    blanc: [Altesse]
+    blanc:
+      cepages: { Altesse: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Miel/Cire: parfois }
+        aromes_precis: { Pêche: parfois, Fleurs blanches: souvent, Miel: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent }
 
 - id: fr-aoc-crepy
   statut: à relire
@@ -6793,8 +7353,20 @@
   pays: France
   alias: [Crepy]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Sur la rive du Léman : un Chasselas léger, parfois perlant, très sec.
   couleurs:
-    blanc: [Chasselas]
+    blanc:
+      cepages: { Chasselas: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois, Agrumes: parfois }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Pierre mouillée: parfois }
+        acidite: { Fraîche: souvent, Souple: parfois }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: souvent }
 
 - id: fr-aoc-ajaccio
   statut: à relire
@@ -6804,10 +7376,36 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Autour d'Ajaccio, sur granit : le Sciaccarellu, un rouge clair, poivré, aux fruits rouges.
   couleurs:
-    rouge: [Sciaccarellu, Grenache]
-    rose: [Sciaccarellu, Grenache]
-    blanc: [Vermentino]
+    rouge:
+      cepages: { Sciaccarellu: majoritaire, Grenache: fréquent }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: souvent }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Poivre: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        corps: { Léger: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    rose:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Minéral: parfois, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Amande: parfois, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
 
 - id: fr-aoc-patrimonio
   statut: à relire
@@ -6817,10 +7415,37 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, schiste]
+  a_propos: >-
+    Au nord, le seul îlot calcaire de Corse : le Niellucciu, plus structuré, et de grands
+    Vermentinos.
   couleurs:
-    rouge: [Niellucciu]
-    blanc: [Vermentino]
-    rose: [Niellucciu]
+    rouge:
+      cepages: { Niellucciu: majoritaire, Grenache: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    rose:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Minéral: parfois, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Amande: parfois, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
 
 - id: fr-aoc-muscat-du-cap-corse
   statut: à relire
@@ -6830,8 +7455,19 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: >-
+    Un muscat doux du cap Corse, sur schistes : raisin frais, fleurs, agrumes confits.
   couleurs:
-    blanc: [Muscat]
+    blanc:
+      cepages: { Muscat: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Floral: toujours, Agrumes: souvent, Miel/Cire: souvent }
+        aromes_precis: { Rose: souvent, Orange: parfois }
+        texture: { Grasse et ronde: souvent }
+        acidite: { Fraîche: parfois }
   doux: true
 
 - id: fr-aoc-vin-de-corse
@@ -6842,10 +7478,37 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [granit, schiste, argile]
+  a_propos: >-
+    L'appellation de toute l'île : rouges épicés, rosés pâles et blancs de Vermentino, à l'influence
+    de la mer et du maquis.
   couleurs:
-    rouge: [Niellucciu, Sciaccarellu, Grenache]
-    rose: [Niellucciu, Sciaccarellu, Grenache]
-    blanc: [Vermentino]
+    rouge:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent, Syrah: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Cerise: souvent, Poivre: parfois }
+        tanins: { Présents: souvent }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    rose:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Minéral: parfois, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Amande: parfois, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
 
 - id: fr-aoc-vin-de-corse-calvi
   statut: à relire
@@ -6855,10 +7518,36 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    La Balagne, au nord-ouest : vins épicés et parfumés.
   couleurs:
-    rouge: [Niellucciu, Sciaccarellu, Grenache]
-    rose: [Niellucciu, Sciaccarellu, Grenache]
-    blanc: [Vermentino]
+    rouge:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent, Syrah: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Cerise: souvent, Poivre: parfois }
+        tanins: { Présents: souvent }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    rose:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Minéral: parfois, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Amande: parfois, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
 
 - id: fr-aoc-vin-de-corse-figari
   statut: à relire
@@ -6868,10 +7557,36 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    L'extrême sud, venté : rouges solides et épicés.
   couleurs:
-    rouge: [Sciaccarellu, Niellucciu, Grenache]
-    rose: [Niellucciu, Sciaccarellu, Grenache]
-    blanc: [Vermentino]
+    rouge:
+      cepages: { Sciaccarellu: fréquent, Niellucciu: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Cerise: souvent, Poivre: parfois }
+        tanins: { Présents: souvent }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    rose:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Minéral: parfois, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Amande: parfois, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
 
 - id: fr-aoc-vin-de-corse-porto-vecchio
   statut: à relire
@@ -6881,10 +7596,36 @@
   pays: France
   alias: [Vin de Corse Porto Vecchio]
   alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Sur granit, près de Porto-Vecchio : vins fins et frais.
   couleurs:
-    rouge: [Niellucciu, Sciaccarellu, Grenache]
-    rose: [Niellucciu, Sciaccarellu, Grenache]
-    blanc: [Vermentino]
+    rouge:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent, Syrah: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Cerise: souvent, Poivre: parfois }
+        tanins: { Présents: souvent }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    rose:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Minéral: parfois, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Amande: parfois, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
 
 - id: fr-aoc-vin-de-corse-sartene
   statut: à relire
@@ -6894,10 +7635,36 @@
   pays: France
   alias: [Vin de Corse Sartene]
   alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Le sud-ouest granitique : un Sciaccarellu poivré.
   couleurs:
-    rouge: [Sciaccarellu, Grenache]
-    rose: [Niellucciu, Sciaccarellu, Grenache]
-    blanc: [Vermentino]
+    rouge:
+      cepages: { Sciaccarellu: majoritaire, Grenache: fréquent }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: souvent }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Poivre: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        corps: { Léger: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    rose:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Minéral: parfois, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Amande: parfois, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
 
 - id: fr-igp-pays-d-oc
   statut: à relire
@@ -7148,6 +7915,13 @@
   pays: France
   alias: [IGP Ain]
   alias_faibles: []
+  frequence: rare
+  a_propos: Les vins de pays de l'Ain.
+  couleurs:
+    rouge:
+      cepages: { Gamay: fréquent, Pinot Noir: fréquent }
+    blanc:
+      cepages: { Chardonnay: fréquent }
 
 - id: fr-igp-gers
   statut: à relire
@@ -7157,6 +7931,15 @@
   pays: France
   alias: [IGP Gers, Côtes de Gascogne, Cotes de Gascogne]
   alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Les vins de pays du Gers (Côtes de Gascogne) : surtout des blancs vifs et fruités de Colombard
+    et d'Ugni Blanc, parfois de Manseng.
+  couleurs:
+    rouge:
+      cepages: { Tannat: fréquent, Merlot: fréquent }
+    blanc:
+      cepages: { Colombard: fréquent, Ugni Blanc: fréquent, Gros Manseng: fréquent, Sauvignon Blanc: fréquent }
 
 - id: fr-igp-landes
   statut: à relire
@@ -7166,6 +7949,13 @@
   pays: France
   alias: [IGP Landes]
   alias_faibles: []
+  frequence: rare
+  a_propos: Les vins de pays des Landes.
+  couleurs:
+    rouge:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+    blanc:
+      cepages: { Colombard: fréquent, Gros Manseng: fréquent }
 
 - id: fr-igp-pyrenees-atlantiques
   statut: à relire
@@ -7175,6 +7965,13 @@
   pays: France
   alias: [Pyrenees-Atlantiques]
   alias_faibles: [IGP Atlantique]
+  frequence: rare
+  a_propos: Les vins de pays des Pyrénées-Atlantiques.
+  couleurs:
+    rouge:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+    blanc:
+      cepages: { Gros Manseng: fréquent, Petit Manseng: fréquent }
 
 - id: fr-igp-lot
   statut: à relire
@@ -7184,6 +7981,13 @@
   pays: France
   alias: [IGP Lot]
   alias_faibles: []
+  frequence: rare
+  a_propos: Les vins de pays du Lot, autour de Cahors.
+  couleurs:
+    rouge:
+      cepages: { Malbec: fréquent, Merlot: fréquent }
+    blanc:
+      cepages: { Chardonnay: fréquent, Sauvignon Blanc: fréquent }
 
 - id: fr-igp-lot-et-garonne
   statut: à relire
@@ -7193,6 +7997,11 @@
   pays: France
   alias: [IGP Lot et Garonne]
   alias_faibles: []
+  frequence: rare
+  a_propos: Les vins de pays du Lot-et-Garonne.
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent }
 
 - id: fr-igp-dordogne
   statut: à relire
@@ -7202,6 +8011,13 @@
   pays: France
   alias: [IGP Dordogne]
   alias_faibles: [Périgord, Perigord]
+  frequence: rare
+  a_propos: Les vins de pays de Dordogne.
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent }
+    blanc:
+      cepages: { Sauvignon Blanc: fréquent, Sémillon: fréquent }
 
 - id: fr-igp-charentes
   statut: à relire
@@ -7229,6 +8045,16 @@
   pays: France
   alias: [Ile de Beaute, IGP Ile de Beaute]
   alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Les vins de pays de Corse : cépages corses et internationaux.
+  couleurs:
+    rouge:
+      cepages: { Niellucciu: fréquent, Merlot: fréquent, Pinot Noir: minoritaire }
+    blanc:
+      cepages: { Vermentino: fréquent, Chardonnay: fréquent }
+    rose:
+      cepages: { Sciaccarellu: fréquent, Grenache: fréquent }
 
 - id: fr-igp-haute-vallee-de-l-aude
   statut: à relire
@@ -7422,6 +8248,16 @@
   pays: France
   alias: [Comte Tolosan]
   alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le grand vin de pays de tout le Sud-Ouest : rouges, rosés et blancs de cépages variés.
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent, Tannat: fréquent, Malbec: minoritaire }
+    blanc:
+      cepages: { Colombard: fréquent, Sauvignon Blanc: fréquent, Gros Manseng: fréquent }
+    rose:
+      cepages: { Merlot: fréquent, Cabernet Franc: fréquent }
 
 - id: fr-igp-coteaux-du-quercy
   statut: à relire
@@ -7431,6 +8267,12 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Au sud de Cahors : rouges de Cabernet Franc et de Malbec.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Franc: fréquent, Malbec: fréquent, Merlot: fréquent }
 
 - id: fr-igp-coteaux-du-verdon
   statut: à relire
@@ -7498,6 +8340,11 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  a_propos: Un minuscule vin de pays du Lot.
+  couleurs:
+    rouge:
+      cepages: { Gamay: fréquent, Merlot: fréquent }
 
 - id: fr-igp-coteaux-du-cher-et-de-l-arnon
   statut: à relire
@@ -7524,6 +8371,14 @@
   pays: France
   alias: [Vin de Pays de l Ile de France]
   alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    La renaissance récente des vignes d'Île-de-France : quelques domaines, vins légers.
+  couleurs:
+    rouge:
+      cepages: { Pinot Noir: fréquent, Gamay: fréquent }
+    blanc:
+      cepages: { Chardonnay: fréquent }
 
 - id: fr-aoc-rose-d-anjou
   statut: à relire
@@ -7617,3 +8472,21 @@
         texture: { Légère et sèche: souvent }
         mineralite_type: { Iode: souvent }
         boise: { Absent: toujours }
+
+- id: fr-igp-cotes-de-gascogne
+  statut: à relire
+  nom: Côtes de Gascogne
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Côtes de Gascogne, Cotes de Gascogne]
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    Les blancs de Gascogne, vifs, fruités et bon marché : Colombard, Ugni Blanc, Gros Manseng,
+    Sauvignon ; pamplemousse et fruits exotiques.
+  couleurs:
+    rouge:
+      cepages: { Tannat: fréquent, Merlot: fréquent, Cabernet Sauvignon: fréquent }
+    blanc:
+      cepages: { Colombard: majoritaire, Ugni Blanc: fréquent, Gros Manseng: fréquent, Sauvignon Blanc: fréquent }
