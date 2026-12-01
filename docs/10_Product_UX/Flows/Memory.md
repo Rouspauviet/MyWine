@@ -23,6 +23,7 @@ Bouton "Mémoriser un vin" → `/memory/new`. Aucune fiche n'est créée en base
 | Champ | Détail |
 |---|---|
 | Photos | Une ou plusieurs. Sur iPhone : appareil photo ou photothèque. Compressées à 1600 px. Avec une clé d'API : la fiche se remplit toute seule à l'ajout d'une photo (champs vides uniquement), avec un bouton "Relire la photo". Sans clé, une ligne signale la fonction. |
+| Texte de l'étiquette | Sans clé : on scanne le texte avec l'iPhone (« Scanner le texte ») ou on le colle, et « Remplir la fiche avec ce texte » reconnaît l'appellation, le millésime, le producteur, le degré, le type et les cépages écrits — décision [`2026-12-01`](../../60_Decisions/2026-12-01-etiquette-sans-ia.md). Une appellation connue (tapée ou reconnue) complète région, pays, couleur et cépages typiques, champs vides uniquement. |
 | Type | Rouge · Blanc · Rosé · Pétillant · Orange · Clairet · Autre |
 | Cuvée / Nom du vin | |
 | Producteur / Domaine | |

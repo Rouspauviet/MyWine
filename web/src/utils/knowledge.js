@@ -1,0 +1,261 @@
+// Moteur de connaissances — ce que l'app sait déduire seule, sans clé d'API ni réseau
+// (décision 2026-12-01-moteur-de-connaissances).
+//   · d'une appellation : la région, le pays, la couleur et les cépages typiques ;
+//   · du texte d'une étiquette (scanné avec le « Texte en direct » de l'iPhone, ou collé) :
+//     l'appellation, le millésime, le producteur, le degré, le type, les cépages écrits.
+// Tout ce qui sort d'ici est une tendance à vérifier (règle 12) : l'app ne remplit que les champs vides.
+import data from '../data/appellationsFR.json'
+import { APPELLATION_PROFILES } from '../data/appellationProfiles'
+import { REGION_GRAPES } from '../data/regionGrapes'
+import { GRAPES } from '../data/wineKnowledge'
+import { normalize } from './text'
+
+// Forme de comparaison : sans accents ni casse, tirets et apostrophes changés en espaces
+export const flat = (str) => normalize(str).replace(/[-‐‑'’`´.,;:!?()/\\"«»*_]+/g, ' ').replace(/\s+/g, ' ').trim()
+
+const APPELLATIONS = data.appellations.map(a => {
+  const key = a.id.replace(/^fr-(aoc|aop|igp)-/, '')
+  return {
+    id: key,
+    name: a.name,
+    kind: a.type,
+    region: a.region,
+    country: a.country,
+    profile: APPELLATION_PROFILES[key] ?? null,
+    keys: [a.name, ...(a.aliases ?? [])].map(flat).filter(Boolean),
+  }
+})
+
+// L'appellation dont le nom (ou un alias) est exactement celui-ci, ou null
+export function findAppellation(name) {
+  const key = flat(name)
+  if (!key) return null
+  return APPELLATIONS.find(a => a.keys.includes(key)) ?? null
+}
+
+// Ce qu'une appellation implique, pour remplir une fiche.
+// `wineType` : le type déjà choisi (ou null). Renvoie { appellation, region, country, type, grapes, sweet, types }
+//   type   : proposé seulement si l'appellation n'en produit qu'un (Pauillac → rouge), sinon null
+//   grapes : les cépages typiques pour ce type (ou pour le seul type possible), sinon []
+export function inferFromAppellation(name, wineType = null) {
+  const a = findAppellation(name)
+  if (!a) return null
+  const profile = a.profile
+  const types = profile?.types ?? []
+  const type = types.length === 1 ? types[0] : null
+  const target = wineType && types.includes(wineType) ? wineType : type
+  return {
+    appellation: a.name,
+    region: a.region ?? '',
+    country: a.country ?? '',
+    type,
+    types,
+    grapes: target ? [...(profile.grapes[target] ?? [])] : [],
+    sweet: !!profile?.sweet,
+  }
+}
+
+// Remplit les champs VIDES d'une fiche bouteille à partir de son appellation. Ne remplace jamais
+// ce que l'utilisateur a saisi. Renvoie { next, filled } — filled : la liste des champs ajoutés.
+export function completeFromAppellation(reality) {
+  const info = inferFromAppellation(reality.appellation, reality.type)
+  if (!info) return { next: reality, filled: [] }
+  const next = { ...reality }
+  const filled = []
+  if (!next.region && info.region) { next.region = info.region; filled.push('region') }
+  if (!next.country && info.country) { next.country = info.country; filled.push('country') }
+  if (!next.type && info.type) { next.type = info.type; filled.push('type') }
+  if (!next.grapes?.length) {
+    const grapes = inferFromAppellation(next.appellation, next.type)?.grapes ?? []
+    if (grapes.length) { next.grapes = grapes; filled.push('grapes') }
+  }
+  return { next, filled }
+}
+
+// ─── Lecture du texte d'une étiquette ───────────────────────────────────────────
+// Le texte vient du « Texte en direct » de l'iPhone (bien meilleur qu'un OCR maison sur une
+// étiquette courbe) ou d'un copier-coller. On n'y cherche que ce qu'on sait reconnaître.
+
+// Toutes les clés d'appellation, de la plus longue à la plus courte : « Saint-Émilion Grand Cru »
+// doit gagner sur « Saint-Émilion », « Côtes du Rhône Villages » sur « Côtes du Rhône ».
+const APPELLATION_KEYS = APPELLATIONS
+  .flatMap(a => a.keys.map(key => ({ key, a })))
+  .filter(({ key }) => key.length >= 4)
+  .sort((x, y) => y.key.length - x.key.length)
+
+// Mots trop courants pour signer une appellation à eux seuls quand ils sont noyés dans le texte
+// (« Bourgogne » dans une adresse, « Champagne » dans « méthode champagne »…) : ils ne comptent
+// que s'ils sont sur une ligne courte ou après le mot « appellation ».
+const WEAK_ALONE = new Set(['bordeaux', 'bourgogne', 'alsace', 'champagne', 'beaujolais', 'macon', 'beaune', 'loupiac'])
+
+const contains = (haystack, needle) => (' ' + haystack + ' ').includes(' ' + needle + ' ')
+
+// Distance d'édition (pour les petites fautes de lecture dans la mention « Appellation … Contrôlée »)
+function distance(a, b) {
+  if (Math.abs(a.length - b.length) > 3) return 99
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i)
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0]
+    row[0] = i
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = row[j]
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1))
+      prev = tmp
+    }
+  }
+  return row[b.length]
+}
+
+function detectAppellation(lines) {
+  const all = flat(lines.join(' '))
+  // 1. La mention légale : « Appellation Pauillac Contrôlée », « Appellation d'Origine Protégée … »
+  // (« appelation », « controlée »… : on tolère les fautes de lecture courantes)
+  const legal = all.match(/appell?ation (?:d origine )?(.+?) (?:controll?ee|protegee)/)
+  if (legal) {
+    const words = legal[1].replace(/^(d origine|controlee|protegee) /, '').trim()
+    const exact = APPELLATION_KEYS.find(({ key }) => contains(words, key))
+    if (exact) return exact.a
+    // petite faute de lecture : l'appellation la plus proche, si elle l'est vraiment
+    let best = null
+    for (const { key, a } of APPELLATION_KEYS) {
+      const d = distance(words, key)
+      if (d <= Math.max(1, Math.floor(key.length / 8)) && (!best || d < best.d)) best = { d, a }
+    }
+    if (best) return best.a
+  }
+  // 2. Ailleurs dans le texte : l'appellation la plus longue citée
+  for (const { key, a } of APPELLATION_KEYS) {
+    if (!contains(all, key)) continue
+    if (!WEAK_ALONE.has(key)) return a
+    // nom très courant : seulement s'il occupe presque toute une ligne
+    if (lines.some(line => { const l = flat(line); return contains(l, key) && l.length <= key.length + 12 })) return a
+  }
+  return null
+}
+
+function detectVintage(text) {
+  const year = new Date().getFullYear()
+  // (pas de « lookbehind » : il n'existe pas sur les iPhone un peu anciens)
+  const candidates = [...text.matchAll(/(^|[^\d.,])(19[5-9]\d|20[0-4]\d)(?![\d.,]|\s?(?:ml|cl|l\b|€|%))/gi)]
+    .map(m => ({ y: Number(m[2]), i: m.index + m[1].length }))
+    .filter(c => c.y <= year)
+  if (!candidates.length) return ''
+  // Si « millésime » est écrit, l'année la plus proche de ce mot ; sinon la plus fréquente, puis la plus récente
+  const label = text.search(/mill[ée]sime|vintage/i)
+  if (label >= 0) return String(candidates.sort((a, b) => Math.abs(a.i - label) - Math.abs(b.i - label))[0].y)
+  const counts = {}
+  candidates.forEach(c => { counts[c.y] = (counts[c.y] ?? 0) + 1 })
+  return String(Object.keys(counts).sort((a, b) => counts[b] - counts[a] || b - a)[0])
+}
+
+function detectAbv(text) {
+  const m = text.match(/(\d{1,2}(?:[.,]\d{1,2})?)\s*%\s*(?:vol|alc|\b)/i)
+  if (!m) return ''
+  const value = Number(m[1].replace(',', '.'))
+  return value >= 5 && value <= 23 ? m[1].replace('.', ',') : ''
+}
+
+const PRODUCER_WORDS = /^(ch[aâ]teau|domaine|dom\.|clos|maison|mas|cave|caves|cellier|vignobles|famille|bodega|weingut|tenuta|cantina|quinta)\b/i
+
+function detectProducer(lines) {
+  // « Mis en bouteille au château / par X » donne souvent le nom exact
+  for (const line of lines) {
+    const m = line.match(/mis(?:e)? en bouteilles? (?:au|à la|a la|par|pour)\s+(.+)/i)
+    // « mis en bouteille au château » seul ne dit pas lequel : il faut au moins un nom après
+    if (m && PRODUCER_WORDS.test(m[1].trim()) && m[1].trim().split(/\s+/).length >= 2) return tidy(m[1])
+  }
+  const line = lines.find(l => PRODUCER_WORDS.test(l.trim()) && l.trim().split(/\s+/).length <= 7)
+  return line ? tidy(line) : ''
+}
+
+// Nettoie une ligne d'étiquette : espaces, et casse lisible si tout est en majuscules
+function tidy(line) {
+  const clean = line.replace(/\s+/g, ' ').replace(/[,;:.]+$/, '').trim()
+  if (clean !== clean.toUpperCase()) return clean
+  return clean.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (_, sep, ch) => sep + ch.toUpperCase())
+    .replace(/\b(De|Du|Des|La|Le|Les|Et|En|Sur|Au|Aux)\b/g, w => w.toLowerCase())
+}
+
+function detectType(all) {
+  if (/\b(cremant|champagne|mousseux|petillant|methode traditionnelle|brut nature|extra brut|brut)\b/.test(all)) return 'petillant'
+  if (/\brose\b/.test(all)) return 'rose'
+  if (/\bclairet\b/.test(all)) return 'clairet'
+  if (/\bblanc\b/.test(all) && !/\bsauvignon blanc\b|\bchenin blanc\b|\bblanc de\b/.test(all)) return 'blanc'
+  if (/\brouge\b/.test(all)) return 'rouge'
+  return null
+}
+
+// Cépages écrits sur l'étiquette (fréquent en Alsace, en IGP, à l'étranger)
+const GRAPE_NAMES = [...new Set([
+  ...GRAPES.map(g => g.name),
+  ...Object.values(APPELLATION_PROFILES).flatMap(p => Object.values(p.grapes).flat()),
+  ...Object.values(REGION_GRAPES).flatMap(r => Object.values(r).flatMap(e => e.grapes)),
+])]
+const GRAPE_ALIASES = { 'shiraz': 'Syrah', 'sauvignon': 'Sauvignon Blanc', 'chenin': 'Chenin Blanc', 'cot': 'Malbec', 'rolle': 'Vermentino', 'meunier': 'Pinot Meunier', 'melon': 'Melon de Bourgogne', 'grenache noir': 'Grenache' }
+const GRAPE_KEYS = [
+  ...GRAPE_NAMES.map(name => ({ key: flat(name), name })),
+  ...Object.entries(GRAPE_ALIASES).map(([key, name]) => ({ key, name })),
+].filter(({ key }) => key.length >= 4).sort((x, y) => y.key.length - x.key.length)
+
+function detectGrapes(all) {
+  let rest = ' ' + all + ' '
+  const found = []
+  for (const { key, name } of GRAPE_KEYS) {
+    if (!rest.includes(' ' + key + ' ')) continue
+    rest = rest.replaceAll(' ' + key + ' ', ' ')
+    if (!found.includes(name)) found.push(name)
+  }
+  return found
+}
+
+// Couleur d'un cépage : d'après la base de cépages, sinon d'après les appellations qui le citent
+const GRAPE_COLOR = new Map()
+Object.values(APPELLATION_PROFILES).forEach(p => {
+  for (const color of ['rouge', 'blanc']) (p.grapes[color] ?? []).forEach(g => GRAPE_COLOR.set(g, color))
+})
+GRAPES.forEach(g => GRAPE_COLOR.set(g.name, g.color))
+
+// Type déduit des cépages lus, quand ils sont tous de la même couleur (« Riesling » → blanc)
+function typeFromGrapes(grapes) {
+  const colors = new Set(grapes.map(g => GRAPE_COLOR.get(g)).filter(Boolean))
+  return colors.size === 1 && grapes.every(g => GRAPE_COLOR.has(g)) ? [...colors][0] : null
+}
+
+// Lit le texte brut d'une étiquette. Renvoie les champs reconnus (seulement ceux-là).
+export function parseLabelText(text) {
+  const lines = String(text ?? '').split(/\r?\n/).map(l => l.trim()).filter(Boolean)
+  if (!lines.length) return {}
+  const all = flat(lines.join(' '))
+  const found = {}
+  const app = detectAppellation(lines)
+  if (app) found.appellation = app.name
+  const vintage = detectVintage(lines.join(' '))
+  if (vintage) found.vintage = vintage
+  const abv = detectAbv(lines.join(' '))
+  if (abv) found.abv = abv
+  const producer = detectProducer(lines)
+  if (producer) found.producer = producer
+  const type = detectType(all)
+  if (type) found.type = type
+  const grapes = detectGrapes(all)
+  if (grapes.length) found.grapes = grapes
+  if (!found.type && grapes.length) {
+    const fromGrapes = typeFromGrapes(grapes)
+    if (fromGrapes) found.type = fromGrapes
+  }
+  return found
+}
+
+// Lit l'étiquette puis complète avec ce qu'implique l'appellation. Ne remplit que les champs vides.
+// Renvoie { next, filled } — filled : la liste des champs ajoutés, pour le dire à l'utilisateur.
+export function fillFromLabelText(reality, text) {
+  const found = parseLabelText(text)
+  const next = { ...reality }
+  const filled = []
+  for (const [key, val] of Object.entries(found)) {
+    const empty = Array.isArray(next[key]) ? next[key].length === 0 : !next[key]
+    if (empty) { next[key] = val; filled.push(key) }
+  }
+  const completed = completeFromAppellation(next)
+  return { next: completed.next, filled: [...filled, ...completed.filled] }
+}

@@ -32,6 +32,7 @@ Qu'est-ce qui a été décidé ?
 | [2026-11-14-rejoindre-depuis-l-app.md](2026-11-14-rejoindre-depuis-l-app.md) | Écran de choix "Dégustation à plusieurs" ; lecteur de QR code intégré pour ranger la fiche dans le journal de l'app ✅ |
 | [2026-12-01-region-d-abord-et-souvenir.md](2026-12-01-region-d-abord-et-souvenir.md) | La région avant le cépage, un bonus par niveau, petit cours du Débutant ; dégustation en 3 étapes, « Tu as aimé ? » avant la Révélation, page « Ton souvenir » avec le Ressenti ✅ |
 | [2026-12-01-moteur-de-connaissances.md](2026-12-01-moteur-de-connaissances.md) | Tout ce qui aide vient d'une base de connaissances embarquée ; la clé d'API n'est qu'un bonus, une clé refusée ne gêne plus 🚧 |
+| [2026-12-01-etiquette-sans-ia.md](2026-12-01-etiquette-sans-ia.md) | Lire une étiquette sans IA : le « Texte en direct » de l'iPhone lit, le moteur de connaissances comprend (appellation, millésime, producteur…) et complète avec les profils des 255 AOC ✅ À valider sur de vraies bouteilles |
 | [2026-11-14-guidage-par-niveau.md](2026-11-14-guidage-par-niveau.md) | Quatre niveaux ; degré d'aide par écran ; raisonnement embarqué à partir des notes du joueur 🚧 |
 | [2026-11-14-partage-assistant.md](2026-11-14-partage-assistant.md) | Prêter son assistant à un ami : lien chiffré + code de 8 lettres ✅ |
 | [2026-11-13-assistant-ia-optionnel.md](2026-11-13-assistant-ia-optionnel.md) | Fiche "Pour comprendre", leurres plausibles, indices, mot de l'hôte ; assistant IA optionnel avec la clé de l'utilisateur ✅ |

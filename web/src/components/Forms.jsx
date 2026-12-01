@@ -1,6 +1,6 @@
 // Formulaires partagés — photos, identité de la bouteille, impression personnelle
 import { useEffect, useRef, useState } from 'react'
-import { Camera, X, Sparkles } from 'lucide-react'
+import { Camera, X, Sparkles, ScanText } from 'lucide-react'
 import { hasApiKey, canUseAssistant, readLabel, blobToImage, AiError } from '../utils/ai'
 import { Field, TextField, ChipGroup, TagInput, SuggestInput, RatingStars, Switch } from './Inputs'
 import { Card } from './Layout'
@@ -8,6 +8,7 @@ import { WINE_TYPES, COUNTRIES, PAIRING_SUGGESTIONS, FEEL_OPTIONS } from '../dat
 import { GRAPE_VARIETIES_SORTED } from '../data/grapeVarieties'
 import { searchAppellations, REGIONS } from '../data/appellations'
 import { normalize } from '../utils/text'
+import { completeFromAppellation, fillFromLabelText } from '../utils/knowledge'
 
 // Appellation avec autocomplétion : choisir une suggestion renvoie aussi région et pays
 export function AppellationInput({ value, onChange, onPickAppellation, placeholder }) {
@@ -128,23 +129,71 @@ function LabelReader({ value, onChange, photoDraft }) {
   )
 }
 
+// Noms des champs, pour dire à l'utilisateur ce que l'app a rempli toute seule
+const FIELD_NAMES = { appellation: 'appellation', vintage: 'millésime', producer: 'producteur', abv: 'degré', type: 'type', grapes: 'cépages', region: 'région', country: 'pays' }
+const listFields = (keys) => keys.map(k => FIELD_NAMES[k] ?? k).join(', ')
+
+// Lecture de l'étiquette SANS clé d'API : le texte vient du « Texte en direct » de l'iPhone
+// (bien plus fiable qu'un OCR maison sur une étiquette courbe) ou d'un copier-coller.
+// Le moteur de connaissances (utils/knowledge.js) y reconnaît l'appellation, le millésime, le producteur…
+function LabelText({ value, onChange }) {
+  const [text, setText] = useState('')
+  const [result, setResult] = useState(null)
+
+  const read = () => {
+    const { next, filled } = fillFromLabelText(value, text)
+    onChange(next)
+    setResult(filled.length
+      ? { kind: 'success', text: `Rempli : ${listFields(filled)}. Vérifie : les cépages sont ceux qu'on trouve d'habitude dans cette appellation.` }
+      : { kind: null, text: 'Rien de reconnu dans ce texte. Essaie de scanner la mention « Appellation … Contrôlée » ou le nom du vin.' })
+  }
+
+  return (
+    <Field label="Texte de l'étiquette" optional hintOpen={!text}
+      hint="Sur iPhone : touche le champ ci-dessous, puis « Scanner le texte » (l'icône de texte dans le clavier ou dans le menu), et vise l'étiquette. Tu peux aussi coller un texte copié depuis une photo.">
+      <textarea
+        className="input textarea"
+        rows={3}
+        value={text}
+        onChange={e => { setText(e.target.value); setResult(null) }}
+        placeholder="Ex : Château … Appellation Pauillac Contrôlée 2018"
+        aria-label="Texte de l'étiquette"
+      />
+      {text.trim() && (
+        <button type="button" className="btn btn-secondary block" onClick={read}>
+          <ScanText size={18} /> Remplir la fiche avec ce texte
+        </button>
+      )}
+      {result && <p className={`banner ${result.kind ?? ''}`}>{result.text}</p>}
+    </Field>
+  )
+}
+
 // Identité réelle de la bouteille — utilisée à la Révélation, en Mémoire et en modification
 export function BottleForm({ value, onChange, photoDraft }) {
-  const set = (key, val) => onChange({ ...value, [key]: val })
+  const [inferred, setInferred] = useState(null) // ce que l'appellation a permis de remplir
 
-  const pickAppellation = (a) => onChange({
-    ...value,
-    appellation: a.name,
-    region: value.region || a.region || '',
-    country: value.country || a.country || '',
-  })
+  // Toute modification passe par le moteur : une appellation connue complète les champs encore vides
+  // (région, pays, type s'il est unique, cépages typiques pour le type choisi).
+  const update = (next) => {
+    const { next: completed, filled } = completeFromAppellation(next)
+    // Le message cumule ce que la même appellation a rempli (région au choix, cépages après le type…)
+    if (filled.length) setInferred(prev => ({
+      appellation: completed.appellation,
+      fields: prev?.appellation === completed.appellation ? [...new Set([...prev.fields, ...filled])] : filled,
+    }))
+    onChange(completed)
+  }
+  const set = (key, val) => update({ ...value, [key]: val })
+  const pickAppellation = (a) => update({ ...value, appellation: a.name })
 
   return (
     <Card title="La bouteille">
       <Field label="Photos" optional>
         <PhotoPicker draft={photoDraft} />
       </Field>
-      <LabelReader value={value} onChange={onChange} photoDraft={photoDraft} />
+      <LabelReader value={value} onChange={update} photoDraft={photoDraft} />
+      <LabelText value={value} onChange={onChange} />
 
       <Field label="Type">
         <ChipGroup options={WINE_TYPES} value={value.type} onChange={v => set('type', v)} dots />
@@ -161,6 +210,9 @@ export function BottleForm({ value, onChange, photoDraft }) {
           placeholder="Ex : Pommard, IGP Pays d'Oc, Barolo…"
         />
       </Field>
+      {inferred && (
+        <p className="muted left">D'après l'appellation {inferred.appellation} : {listFields(inferred.fields)} remplis. Ce qui y est typique, à vérifier sur l'étiquette.</p>
+      )}
 
       <div className="input-row">
         <Field label="Région">
