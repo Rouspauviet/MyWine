@@ -42,6 +42,14 @@ Le workflow [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml)
 - Le site publié ne contient que le code de l'app. Les fiches et photos restent sur l'appareil de chaque visiteur.
 - **Changer d'adresse = repartir d'un stockage vide.** Le stockage du navigateur est lié à l'adresse du site : avant de changer d'hébergement, exporter le journal, puis l'importer sur la nouvelle adresse.
 
+## Une adresse stable pour les testeurs
+
+Des testeurs utilisent https://rouspauviet.github.io/MyWine (dans Safari, parfois installée sur l'écran d'accueil) et ne changeront pas de lien. Conséquences :
+
+- **Chaque push sur `main` arrive chez eux** à leur prochaine ouverture avec du réseau (le service worker va d'abord au réseau pour la page ; GitHub Pages peut garder l'ancienne page jusqu'à 10 minutes). Rien à réinstaller.
+- **Ne jamais casser ce qu'ils ont sur leur téléphone** : même chemin `/MyWine/`, même `sw.js`, mêmes routes, mêmes clés de stockage local (dont la clé d'API), fiches et sauvegardes toujours lisibles, liens d'invitation déjà partagés toujours ouverts.
+- **Tester avant de pousser sur `main`** (navigateur en format mobile, puis l'iPhone du responsable si besoin), et toujours demander avant.
+
 ## Versions de côté
 
 - branche `archive/v3-derniers-tests` : la v3 telle qu'aux derniers tests sur iPhone, avant la fusion.

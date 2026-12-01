@@ -35,6 +35,7 @@ Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté �
 11. **L'app fonctionne entièrement sans clé d'API** — l'assistant IA n'ajoute que du confort.
 12. **Tendances, pas vérités** — ce que disent la base de connaissances et l'assistant est présenté comme typique ; un écart n'est jamais une faute. Le contenu vin vit dans `web/knowledge/*.yaml`, jamais en dur dans le code (`npm run check:knowledge`).
 8. **Toute évolution du modèle de données reste compatible** avec les fiches et les sauvegardes existantes (valeurs par défaut à la lecture).
+13. **Une seule adresse, stable : https://rouspauviet.github.io/MyWine** — des testeurs l'ont dans Safari (et sur l'écran d'accueil) et ne peuvent pas en changer. Toute mise à jour leur arrive par un push sur `main`, à cette adresse : ne jamais changer le chemin de publication (`/MyWine/`, `base` de Vite), le nom ou la portée du service worker, les routes existantes (`#/journal`, `#/entry/:id`…), ni les clés du stockage local (`mywine.apiKey`, `mywine.aiModel`…) : leurs fiches, leur clé d'API et leur réglages doivent survivre à chaque mise à jour. Les liens déjà partagés (invitations, prêt de l'assistant) restent lisibles par les versions suivantes. Un push sur `main` est donc une mise en ligne chez eux : tester avant, et toujours demander.
 
 ## Rôle attendu (IA)
 
