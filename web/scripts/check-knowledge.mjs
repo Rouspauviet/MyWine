@@ -55,8 +55,12 @@ function unique(file, items, key, label) {
   }
   return seen
 }
+// statut : « à relire » (écrit par l'IA ou un contributeur, pas encore validé) ou « relu » (validé par un œnologue)
+const STATUSES = ['à relire', 'relu']
 function allowedKeys(file, entry, item, keys) {
+  if (item?.statut != null && !STATUSES.includes(item.statut)) err(file, entry, `statut : « à relire » ou « relu »`)
   for (const k of Object.keys(item ?? {})) {
+    if (k === 'statut') continue
     if (!keys.includes(k)) warn(file, entry, `champ « ${k} » inconnu, il sera ignoré (champs possibles : ${keys.join(', ')})`)
   }
 }
@@ -289,7 +293,8 @@ const coverage = regions.map(r => {
   const apps = appellations.filter(a => norm(a?.region) === norm(r?.nom) && a?.type !== 'IGP')
   const withSig = apps.filter(a => Object.values(a?.couleurs ?? {}).some(e => e && !Array.isArray(e) && e.signature))
   return { region: r?.nom, apps: apps.length, signatures: withSig.length, frequence: apps.filter(a => a?.frequence).length,
-    sols: apps.filter(a => a?.sols?.length).length, textes: apps.filter(a => isText(a?.a_propos)).length }
+    sols: apps.filter(a => a?.sols?.length).length, textes: apps.filter(a => isText(a?.a_propos)).length,
+    relues: apps.filter(a => a?.statut === 'relu').length }
 })
 
 // ── Liste de travail : cépages à décrire, du plus cité au moins cité ──
@@ -310,9 +315,10 @@ if (caseResults.length) {
   if (failed.length) warnings.push(`⚠ cas.yaml : ${failed.length} cas échoué(s), voir ci-dessus`)
 }
 if (showCoverage) {
-  console.log('\nCouverture des appellations (AOC/AOP) : signature · fréquence · sols · texte')
-  for (const c of coverage.filter(c => c.apps)) console.log(`  ${c.region.padEnd(12)} ${String(c.apps).padStart(3)} appellations — ${c.signatures} · ${c.frequence} · ${c.sols} · ${c.textes}`)
-  console.log(`  Cépages avec une signature écrite : ${cepages.filter(c => c?.signature).length}/${cepages.length}`)
+  console.log('\nCouverture des appellations (AOC/AOP) : signature · fréquence · sols · texte · relues par un œnologue')
+  for (const c of coverage.filter(c => c.apps)) console.log(`  ${c.region.padEnd(12)} ${String(c.apps).padStart(3)} appellations — ${c.signatures} · ${c.frequence} · ${c.sols} · ${c.textes} · ${c.relues}`)
+  console.log(`  Cépages avec une signature écrite : ${cepages.filter(c => c?.signature).length}/${cepages.length} · relus : ${cepages.filter(c => c?.statut === 'relu').length}/${cepages.length}`)
+  console.log(`  Régions relues : ${regions.filter(r => r?.statut === 'relu').length}/${regions.length}`)
 }
 if (showWarnings) warnings.forEach(w => console.log(w))
 errors.forEach(e => console.log(e))

@@ -158,6 +158,13 @@ Un cas décrit une dégustation typique avec les mots du formulaire, et ce que l
 Un cas qui échoue montre les pistes obtenues, pour comprendre ce qui manque. **Écrivez un cas pour
 chaque appellation que vous décrivez** : c'est la meilleure garantie que la description sert vraiment.
 
+## Relecture : le champ `statut`
+
+Chaque entrée porte `statut: à relire` (écrite par l'IA ou un contributeur) ou `statut: relu`
+(validée par un œnologue). Le tableau de bord (`--couverture`) compte les entrées relues ; le fichier
+`A_RELIRE.md` liste les doutes à trancher. Passez une entrée en `relu` une fois vérifiée : l'IA n'y
+touchera plus.
+
 ## Comment modifier (sans rien installer)
 
 1. Sur GitHub, ouvrez le dossier `web/knowledge/`, puis le fichier voulu, et cliquez sur le crayon ✏️.

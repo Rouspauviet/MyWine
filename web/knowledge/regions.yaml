@@ -2,6 +2,7 @@
 # Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
 
 - nom: Alsace
+  statut: à relire
   frequence: courante
   climat: frais
   voisines: [Jura, Savoie, Loire]
@@ -23,6 +24,7 @@
       petit_cours: "Le Crémant d'Alsace, surtout à base de Pinot Blanc."
 
 - nom: Beaujolais
+  statut: à relire
   frequence: courante
   climat: tempere
   voisines: [Bourgogne, Loire, Rhône]
@@ -39,6 +41,7 @@
       petit_cours: "Le blanc, rare, est du Chardonnay, comme en Bourgogne voisine."
 
 - nom: Bordeaux
+  statut: à relire
   frequence: très courante
   climat: tempere
   voisines: [Sud-Ouest, Loire, Languedoc]
@@ -80,6 +83,7 @@
         Sémillon et Sauvignon pour le blanc, Cabernet Franc et Merlot pour le rosé.
 
 - nom: Bourgogne
+  statut: à relire
   frequence: très courante
   climat: frais
   voisines: [Beaujolais, Jura, Loire]
@@ -101,6 +105,7 @@
       petit_cours: "Le Crémant de Bourgogne reprend les deux cépages de la région."
 
 - nom: Champagne
+  statut: à relire
   frequence: très courante
   climat: frais
   voisines: [Bourgogne, Loire, Alsace]
@@ -123,6 +128,7 @@
       petit_cours: "Les rares rouges (Coteaux champenois) sont surtout du Pinot Noir."
 
 - nom: Corse
+  statut: à relire
   frequence: peu courante
   climat: chaud
   voisines: [Provence, Languedoc, Roussillon]
@@ -141,6 +147,7 @@
         Le blanc corse, c'est le Vermentinu (Vermentino) : frais, agrumes, une pointe amère.
 
 - nom: Jura
+  statut: à relire
   frequence: peu courante
   climat: frais
   voisines: [Bourgogne, Savoie, Alsace]
@@ -163,6 +170,7 @@
       petit_cours: "Le Crémant du Jura, surtout à base de Chardonnay."
 
 - nom: Languedoc
+  statut: à relire
   frequence: très courante
   climat: chaud
   voisines: [Roussillon, Rhône, Provence]
@@ -179,6 +187,7 @@
       petit_cours: "Des blancs du Sud, ronds, sauf le Picpoul de Pinet, vif et salin."
 
 - nom: Loire
+  statut: à relire
   frequence: très courante
   climat: frais
   voisines: [Bourgogne, Bordeaux, Beaujolais]
@@ -201,6 +210,7 @@
       petit_cours: "Crémant de Loire et Vouvray pétillant : surtout du Chenin."
 
 - nom: Provence
+  statut: à relire
   frequence: courante
   climat: chaud
   voisines: [Rhône, Languedoc, Corse]
@@ -223,6 +233,7 @@
         Le Vermentino (appelé Rolle ici) en tête : des blancs frais et parfumés.
 
 - nom: Rhône
+  statut: à relire
   frequence: très courante
   climat: chaud
   voisines: [Languedoc, Provence, Beaujolais]
@@ -243,6 +254,7 @@
         amples, ailleurs.
 
 - nom: Roussillon
+  statut: à relire
   frequence: peu courante
   climat: chaud
   voisines: [Languedoc, Rhône, Sud-Ouest]
@@ -259,6 +271,7 @@
       petit_cours: "Des blancs du Sud, et le Muscat pour les vins doux de Rivesaltes."
 
 - nom: Savoie
+  statut: à relire
   frequence: peu courante
   climat: frais
   voisines: [Jura, Alsace, Bourgogne]
@@ -273,6 +286,7 @@
       petit_cours: "La Mondeuse, cépage local poivré, et du Gamay."
 
 - nom: Sud-Ouest
+  statut: à relire
   frequence: courante
   climat: tempere
   voisines: [Bordeaux, Languedoc, Roussillon]

@@ -2,6 +2,7 @@
 # Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
 
 - nom: Pinot Noir
+  statut: à relire
   synonymes: []
   couleur: rouge
   frequence: très courante
@@ -20,6 +21,7 @@
     l'âge viennent le sous-bois et le champignon.
 
 - nom: Gamay
+  statut: à relire
   synonymes: []
   couleur: rouge
   frequence: courante
@@ -38,6 +40,7 @@
     de fraîcheur.
 
 - nom: Cabernet Franc
+  statut: à relire
   synonymes: []
   couleur: rouge
   frequence: courante
@@ -56,6 +59,7 @@
     présents mais fins, bouche fraîche.
 
 - nom: Merlot
+  statut: à relire
   synonymes: []
   couleur: rouge
   frequence: très courante
@@ -74,6 +78,7 @@
     notes boisées.
 
 - nom: Cabernet Sauvignon
+  statut: à relire
   synonymes: []
   couleur: rouge
   frequence: très courante
@@ -93,6 +98,7 @@
     il serre un peu ; il gagne avec le temps, et s'assemble souvent au Merlot pour s'arrondir.
 
 - nom: Syrah
+  statut: à relire
   synonymes: [Shiraz]
   couleur: rouge
   frequence: très courante
@@ -111,6 +117,7 @@
     marqués.
 
 - nom: Grenache
+  statut: à relire
   synonymes: [Garnacha, Grenache Noir]
   couleur: rouge
   frequence: très courante
@@ -129,6 +136,7 @@
     souvent élevé.
 
 - nom: Mourvèdre
+  statut: à relire
   synonymes: [Monastrell]
   couleur: rouge
   frequence: courante
@@ -146,6 +154,7 @@
     Puissant et sauvage : mûre, cuir, épices. Tanins serrés qui demandent du temps.
 
 - nom: Carignan
+  statut: à relire
   synonymes: []
   couleur: rouge
   frequence: courante
@@ -163,6 +172,7 @@
     Coloré, tannique et vif à la fois : fruits noirs, garrigue, notes terreuses.
 
 - nom: Malbec
+  statut: à relire
   synonymes: [Cot, Côt]
   couleur: rouge
   frequence: courante
@@ -181,6 +191,7 @@
     Argentine, plus fermes à Cahors.
 
 - nom: Tannat
+  statut: à relire
   synonymes: []
   couleur: rouge
   frequence: peu courante
@@ -199,6 +210,7 @@
     acidité.
 
 - nom: Sangiovese
+  statut: à relire
   synonymes: []
   couleur: rouge
   frequence: peu courante
@@ -217,6 +229,7 @@
     de table au sens noble.
 
 - nom: Nebbiolo
+  statut: à relire
   synonymes: []
   couleur: rouge
   frequence: rare
@@ -235,6 +248,7 @@
     marqués.
 
 - nom: Tempranillo
+  statut: à relire
   synonymes: [Tinta Roriz, Tinto Fino]
   couleur: rouge
   frequence: peu courante
@@ -253,6 +267,7 @@
     de coco.
 
 - nom: Zinfandel
+  statut: à relire
   synonymes: [Primitivo]
   couleur: rouge
   frequence: rare
@@ -270,6 +285,7 @@
     Très mûr, presque confituré : mûre, pruneau, épices douces. Alcool généreux.
 
 - nom: Chardonnay
+  statut: à relire
   synonymes: []
   couleur: blanc
   frequence: très courante
@@ -286,6 +302,7 @@
     Pomme, poire, agrumes.
 
 - nom: Sauvignon Blanc
+  statut: à relire
   synonymes: [Sauvignon]
   couleur: blanc
   frequence: très courante
@@ -302,6 +319,7 @@
     Vif et tranchant.
 
 - nom: Chenin Blanc
+  statut: à relire
   synonymes: [Chenin]
   couleur: blanc
   frequence: courante
@@ -318,6 +336,7 @@
     moelleux et pétillant.
 
 - nom: Riesling
+  statut: à relire
   synonymes: []
   couleur: blanc
   frequence: courante
@@ -334,6 +353,7 @@
     très vive.
 
 - nom: Gewurztraminer
+  statut: à relire
   synonymes: [Gewürztraminer]
   couleur: blanc
   frequence: courante
@@ -350,6 +370,7 @@
     sucre.
 
 - nom: Viognier
+  statut: à relire
   synonymes: []
   couleur: blanc
   frequence: courante
@@ -364,6 +385,7 @@
   a_propos: "Abricot, pêche, violette. Bouche grasse et ronde, peu d'acidité."
 
 - nom: Pinot Gris
+  statut: à relire
   synonymes: [Pinot Grigio]
   couleur: blanc
   frequence: courante
@@ -380,6 +402,7 @@
     Italie.
 
 - nom: Melon de Bourgogne
+  statut: à relire
   synonymes: [Muscadet, Melon]
   couleur: blanc
   frequence: courante
@@ -395,6 +418,7 @@
     Le cépage du Muscadet : discret, citronné, salin, souvent avec un léger perlant.
 
 - nom: Aligoté
+  statut: à relire
   synonymes: []
   couleur: blanc
   frequence: peu courante
@@ -409,6 +433,7 @@
   a_propos: "Vif et droit : citron, pomme verte. Le blanc de soif de la Bourgogne."
 
 - nom: Sémillon
+  statut: à relire
   synonymes: []
   couleur: blanc
   frequence: courante
@@ -425,6 +450,7 @@
     assemblé au Sauvignon.
 
 - nom: Vermentino
+  statut: à relire
   synonymes: [Rolle]
   couleur: blanc
   frequence: courante
@@ -441,6 +467,7 @@
     de la Méditerranée.
 
 - nom: Muscat
+  statut: à relire
   synonymes: [Muscat Blanc, Muscat à Petits Grains]
   couleur: blanc
   frequence: courante
@@ -456,6 +483,7 @@
     Le seul vin qui sent vraiment le raisin frais : fleur d'oranger, rose, raisin croquant.
 
 - nom: Romorantin
+  statut: à relire
   synonymes: []
   couleur: blanc
   frequence: rare
@@ -472,6 +500,7 @@
     vive qui le fait bien vieillir.
 
 - nom: Albariño
+  statut: à relire
   synonymes: [Alvarinho]
   couleur: blanc
   frequence: rare

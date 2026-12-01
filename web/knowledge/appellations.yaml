@@ -2,6 +2,7 @@
 # Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
 
 - id: fr-aoc-bordeaux
+  statut: à relire
   nom: Bordeaux
   type: AOC
   region: Bordeaux
@@ -43,6 +44,7 @@
         aromes: { Cerise: souvent, Framboise: souvent, Cassis léger: parfois }
 
 - id: fr-aoc-bordeaux-superieur
+  statut: à relire
   nom: Bordeaux Supérieur
   type: AOC
   region: Bordeaux
@@ -72,6 +74,7 @@
         acidite: { Souple: souvent, Fraîche: parfois }
 
 - id: fr-aoc-medoc
+  statut: à relire
   nom: Médoc
   type: AOC
   region: Bordeaux
@@ -95,6 +98,7 @@
         longueur: { Moyenne: souvent }
 
 - id: fr-aoc-haut-medoc
+  statut: à relire
   nom: Haut-Médoc
   type: AOC
   region: Bordeaux
@@ -117,6 +121,7 @@
         acidite: { Fraîche: souvent, Moyenne: souvent }
 
 - id: fr-aoc-pauillac
+  statut: à relire
   nom: Pauillac
   type: AOC
   region: Bordeaux
@@ -141,6 +146,7 @@
         longueur: { Longue: souvent }
 
 - id: fr-aoc-saint-estephe
+  statut: à relire
   nom: Saint-Estèphe
   type: AOC
   region: Bordeaux
@@ -164,6 +170,7 @@
         tanins_texture: { Anguleux: parfois, Granuleux: parfois }
 
 - id: fr-aoc-saint-julien
+  statut: à relire
   nom: Saint-Julien
   type: AOC
   region: Bordeaux
@@ -189,6 +196,7 @@
         corps: { Moyen: souvent, Ample: souvent }
 
 - id: fr-aoc-margaux
+  statut: à relire
   nom: Margaux
   type: AOC
   region: Bordeaux
@@ -213,6 +221,7 @@
         corps: { Moyen: souvent }
 
 - id: fr-aoc-moulis-en-medoc
+  statut: à relire
   nom: Moulis-en-Médoc
   type: AOC
   region: Bordeaux
@@ -236,6 +245,7 @@
         tanins_texture: { Veloutés: parfois }
 
 - id: fr-aoc-listrac-medoc
+  statut: à relire
   nom: Listrac-Médoc
   type: AOC
   region: Bordeaux
@@ -259,6 +269,7 @@
         tanins_texture: { Anguleux: parfois }
 
 - id: fr-aoc-saint-emilion
+  statut: à relire
   nom: Saint-Émilion
   type: AOC
   region: Bordeaux
@@ -283,6 +294,7 @@
         acidite: { Moyenne: souvent, Fraîche: parfois }
 
 - id: fr-aoc-saint-emilion-grand-cru
+  statut: à relire
   nom: Saint-Émilion Grand Cru
   type: AOC
   region: Bordeaux
@@ -308,6 +320,7 @@
         longueur: { Longue: souvent, Moyenne: parfois }
 
 - id: fr-aoc-pomerol
+  statut: à relire
   nom: Pomerol
   type: AOC
   region: Bordeaux
@@ -333,6 +346,7 @@
         longueur: { Longue: souvent }
 
 - id: fr-aoc-lalande-de-pomerol
+  statut: à relire
   nom: Lalande-de-Pomerol
   type: AOC
   region: Bordeaux
@@ -356,6 +370,7 @@
         acidite: { Moyenne: souvent, Fraîche: parfois }
 
 - id: fr-aoc-fronsac
+  statut: à relire
   nom: Fronsac
   type: AOC
   region: Bordeaux
@@ -380,6 +395,7 @@
         acidite: { Moyenne: souvent, Fraîche: parfois }
 
 - id: fr-aoc-canon-fronsac
+  statut: à relire
   nom: Canon-Fronsac
   type: AOC
   region: Bordeaux
@@ -404,6 +420,7 @@
         acidite: { Fraîche: souvent }
 
 - id: fr-aoc-graves
+  statut: à relire
   nom: Graves
   type: AOC
   region: Bordeaux
@@ -435,6 +452,7 @@
         acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-pessac-leognan
+  statut: à relire
   nom: Pessac-Léognan
   type: AOC
   region: Bordeaux
@@ -468,6 +486,7 @@
         longueur: { Longue: souvent }
 
 - id: fr-aoc-sauternes
+  statut: à relire
   nom: Sauternes
   type: AOC
   region: Bordeaux
@@ -491,6 +510,7 @@
         longueur: { Longue: toujours }
 
 - id: fr-aoc-barsac
+  statut: à relire
   nom: Barsac
   type: AOC
   region: Bordeaux
@@ -513,6 +533,7 @@
         acidite: { Fraîche: souvent, Souple: parfois }
 
 - id: fr-aoc-entre-deux-mers
+  statut: à relire
   nom: Entre-Deux-Mers
   type: AOC
   region: Bordeaux
@@ -535,6 +556,7 @@
         acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-blaye-cotes-de-bordeaux
+  statut: à relire
   nom: Blaye Côtes de Bordeaux
   type: AOC
   region: Bordeaux
@@ -568,6 +590,7 @@
         acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-cotes-de-bourg
+  statut: à relire
   nom: Côtes de Bourg
   type: AOC
   region: Bordeaux
@@ -601,6 +624,7 @@
         acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-castillon-cotes-de-bordeaux
+  statut: à relire
   nom: Castillon Côtes de Bordeaux
   type: AOC
   region: Bordeaux
@@ -625,6 +649,7 @@
         acidite: { Fraîche: souvent, Moyenne: parfois }
 
 - id: fr-aoc-francs-cotes-de-bordeaux
+  statut: à relire
   nom: Francs Côtes de Bordeaux
   type: AOC
   region: Bordeaux
@@ -657,6 +682,7 @@
         acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-cotes-de-bordeaux
+  statut: à relire
   nom: Côtes de Bordeaux
   type: AOC
   region: Bordeaux
@@ -690,6 +716,7 @@
         acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-loupiac
+  statut: à relire
   nom: Loupiac
   type: AOC
   region: Bordeaux
@@ -711,6 +738,7 @@
         acidite: { Souple: souvent, Fraîche: parfois }
 
 - id: fr-aoc-sainte-croix-du-mont
+  statut: à relire
   nom: Sainte-Croix-du-Mont
   type: AOC
   region: Bordeaux
@@ -732,6 +760,7 @@
         acidite: { Souple: souvent, Fraîche: parfois }
 
 - id: fr-aoc-cadillac
+  statut: à relire
   nom: Cadillac
   type: AOC
   region: Bordeaux
@@ -753,6 +782,7 @@
         acidite: { Souple: souvent, Fraîche: parfois }
 
 - id: fr-aoc-cerons
+  statut: à relire
   nom: Cérons
   type: AOC
   region: Bordeaux
@@ -774,6 +804,7 @@
         acidite: { Souple: souvent, Fraîche: parfois }
 
 - id: fr-aoc-graves-de-vayres
+  statut: à relire
   nom: Graves de Vayres
   type: AOC
   region: Bordeaux
@@ -806,6 +837,7 @@
         acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-sainte-foy-bordeaux
+  statut: à relire
   nom: Sainte-Foy-Bordeaux
   type: AOC
   region: Bordeaux
@@ -838,6 +870,7 @@
         acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-cremant-de-bordeaux
+  statut: à relire
   nom: Crémant de Bordeaux
   type: AOC
   region: Bordeaux
@@ -859,6 +892,7 @@
         dosage: { Brut: souvent }
 
 - id: fr-aoc-bourgogne
+  statut: à relire
   nom: Bourgogne
   type: AOC
   region: Bourgogne
@@ -871,6 +905,7 @@
     rose: [Pinot Noir]
 
 - id: fr-aoc-bourgogne-aligote
+  statut: à relire
   nom: Bourgogne Aligoté
   type: AOC
   region: Bourgogne
@@ -881,6 +916,7 @@
     blanc: [Aligoté]
 
 - id: fr-aoc-bourgogne-passe-tout-grains
+  statut: à relire
   nom: Bourgogne Passe-Tout-Grains
   type: AOC
   region: Bourgogne
@@ -892,6 +928,7 @@
     rose: [Gamay, Pinot Noir]
 
 - id: fr-aoc-cremant-de-bourgogne
+  statut: à relire
   nom: Crémant de Bourgogne
   type: AOC
   region: Bourgogne
@@ -902,6 +939,7 @@
     petillant: [Chardonnay, Pinot Noir, Aligoté, Gamay]
 
 - id: fr-aoc-petit-chablis
+  statut: à relire
   nom: Petit Chablis
   type: AOC
   region: Bourgogne
@@ -912,6 +950,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-chablis
+  statut: à relire
   nom: Chablis
   type: AOC
   region: Bourgogne
@@ -922,6 +961,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-chablis-premier-cru
+  statut: à relire
   nom: Chablis Premier Cru
   type: AOC
   region: Bourgogne
@@ -932,6 +972,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-chablis-grand-cru
+  statut: à relire
   nom: Chablis Grand Cru
   type: AOC
   region: Bourgogne
@@ -942,6 +983,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-irancy
+  statut: à relire
   nom: Irancy
   type: AOC
   region: Bourgogne
@@ -952,6 +994,7 @@
     rouge: [Pinot Noir, César]
 
 - id: fr-aoc-saint-bris
+  statut: à relire
   nom: Saint-Bris
   type: AOC
   region: Bourgogne
@@ -962,6 +1005,7 @@
     blanc: [Sauvignon Blanc]
 
 - id: fr-aoc-marsannay
+  statut: à relire
   nom: Marsannay
   type: AOC
   region: Bourgogne
@@ -974,6 +1018,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-fixin
+  statut: à relire
   nom: Fixin
   type: AOC
   region: Bourgogne
@@ -985,6 +1030,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-gevrey-chambertin
+  statut: à relire
   nom: Gevrey-Chambertin
   type: AOC
   region: Bourgogne
@@ -995,6 +1041,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-morey-saint-denis
+  statut: à relire
   nom: Morey-Saint-Denis
   type: AOC
   region: Bourgogne
@@ -1006,6 +1053,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-chambolle-musigny
+  statut: à relire
   nom: Chambolle-Musigny
   type: AOC
   region: Bourgogne
@@ -1016,6 +1064,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-vougeot
+  statut: à relire
   nom: Vougeot
   type: AOC
   region: Bourgogne
@@ -1027,6 +1076,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-vosne-romanee
+  statut: à relire
   nom: Vosne-Romanée
   type: AOC
   region: Bourgogne
@@ -1037,6 +1087,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-nuits-saint-georges
+  statut: à relire
   nom: Nuits-Saint-Georges
   type: AOC
   region: Bourgogne
@@ -1048,6 +1099,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-cote-de-nuits-villages
+  statut: à relire
   nom: Côte de Nuits-Villages
   type: AOC
   region: Bourgogne
@@ -1059,6 +1111,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-ladoix
+  statut: à relire
   nom: Ladoix
   type: AOC
   region: Bourgogne
@@ -1070,6 +1123,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-pernand-vergelesses
+  statut: à relire
   nom: Pernand-Vergelesses
   type: AOC
   region: Bourgogne
@@ -1081,6 +1135,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-aloxe-corton
+  statut: à relire
   nom: Aloxe-Corton
   type: AOC
   region: Bourgogne
@@ -1092,6 +1147,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-savigny-les-beaune
+  statut: à relire
   nom: Savigny-lès-Beaune
   type: AOC
   region: Bourgogne
@@ -1103,6 +1159,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-chorey-les-beaune
+  statut: à relire
   nom: Chorey-lès-Beaune
   type: AOC
   region: Bourgogne
@@ -1114,6 +1171,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-beaune
+  statut: à relire
   nom: Beaune
   type: AOC
   region: Bourgogne
@@ -1125,6 +1183,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-pommard
+  statut: à relire
   nom: Pommard
   type: AOC
   region: Bourgogne
@@ -1135,6 +1194,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-volnay
+  statut: à relire
   nom: Volnay
   type: AOC
   region: Bourgogne
@@ -1145,6 +1205,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-monthelie
+  statut: à relire
   nom: Monthélie
   type: AOC
   region: Bourgogne
@@ -1156,6 +1217,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-saint-aubin
+  statut: à relire
   nom: Saint-Aubin
   type: AOC
   region: Bourgogne
@@ -1167,6 +1229,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-auxey-duresses
+  statut: à relire
   nom: Auxey-Duresses
   type: AOC
   region: Bourgogne
@@ -1178,6 +1241,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-meursault
+  statut: à relire
   nom: Meursault
   type: AOC
   region: Bourgogne
@@ -1189,6 +1253,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-puligny-montrachet
+  statut: à relire
   nom: Puligny-Montrachet
   type: AOC
   region: Bourgogne
@@ -1200,6 +1265,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-chassagne-montrachet
+  statut: à relire
   nom: Chassagne-Montrachet
   type: AOC
   region: Bourgogne
@@ -1211,6 +1277,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-santenay
+  statut: à relire
   nom: Santenay
   type: AOC
   region: Bourgogne
@@ -1222,6 +1289,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-maranges
+  statut: à relire
   nom: Maranges
   type: AOC
   region: Bourgogne
@@ -1233,6 +1301,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-cote-de-beaune-villages
+  statut: à relire
   nom: Côte de Beaune-Villages
   type: AOC
   region: Bourgogne
@@ -1243,6 +1312,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-corton
+  statut: à relire
   nom: Corton
   type: AOC
   region: Bourgogne
@@ -1254,6 +1324,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-corton-charlemagne
+  statut: à relire
   nom: Corton-Charlemagne
   type: AOC
   region: Bourgogne
@@ -1264,6 +1335,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-montrachet
+  statut: à relire
   nom: Montrachet
   type: AOC
   region: Bourgogne
@@ -1274,6 +1346,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-chambertin
+  statut: à relire
   nom: Chambertin
   type: AOC
   region: Bourgogne
@@ -1284,6 +1357,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-clos-de-vougeot
+  statut: à relire
   nom: Clos de Vougeot
   type: AOC
   region: Bourgogne
@@ -1294,6 +1368,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-musigny
+  statut: à relire
   nom: Musigny
   type: AOC
   region: Bourgogne
@@ -1305,6 +1380,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-richebourg
+  statut: à relire
   nom: Richebourg
   type: AOC
   region: Bourgogne
@@ -1315,6 +1391,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-romanee-conti
+  statut: à relire
   nom: Romanée-Conti
   type: AOC
   region: Bourgogne
@@ -1325,6 +1402,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-bouzeron
+  statut: à relire
   nom: Bouzeron
   type: AOC
   region: Bourgogne
@@ -1335,6 +1413,7 @@
     blanc: [Aligoté]
 
 - id: fr-aoc-rully
+  statut: à relire
   nom: Rully
   type: AOC
   region: Bourgogne
@@ -1346,6 +1425,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-mercurey
+  statut: à relire
   nom: Mercurey
   type: AOC
   region: Bourgogne
@@ -1357,6 +1437,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-givry
+  statut: à relire
   nom: Givry
   type: AOC
   region: Bourgogne
@@ -1368,6 +1449,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-montagny
+  statut: à relire
   nom: Montagny
   type: AOC
   region: Bourgogne
@@ -1378,6 +1460,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-macon
+  statut: à relire
   nom: Mâcon
   type: AOC
   region: Bourgogne
@@ -1390,6 +1473,7 @@
     rose: [Gamay, Pinot Noir]
 
 - id: fr-aoc-macon-villages
+  statut: à relire
   nom: Mâcon Villages
   type: AOC
   region: Bourgogne
@@ -1400,6 +1484,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-pouilly-fuisse
+  statut: à relire
   nom: Pouilly-Fuissé
   type: AOC
   region: Bourgogne
@@ -1410,6 +1495,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-pouilly-loche
+  statut: à relire
   nom: Pouilly-Loché
   type: AOC
   region: Bourgogne
@@ -1420,6 +1506,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-pouilly-vinzelles
+  statut: à relire
   nom: Pouilly-Vinzelles
   type: AOC
   region: Bourgogne
@@ -1430,6 +1517,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-saint-veran
+  statut: à relire
   nom: Saint-Véran
   type: AOC
   region: Bourgogne
@@ -1440,6 +1528,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-vire-clesse
+  statut: à relire
   nom: Viré-Clessé
   type: AOC
   region: Bourgogne
@@ -1450,6 +1539,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-beaujolais
+  statut: à relire
   nom: Beaujolais
   type: AOC
   region: Beaujolais
@@ -1462,6 +1552,7 @@
     rose: [Gamay]
 
 - id: fr-aoc-beaujolais-villages
+  statut: à relire
   nom: Beaujolais Villages
   type: AOC
   region: Beaujolais
@@ -1474,6 +1565,7 @@
     rose: [Gamay]
 
 - id: fr-aoc-brouilly
+  statut: à relire
   nom: Brouilly
   type: AOC
   region: Beaujolais
@@ -1484,6 +1576,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-cote-de-brouilly
+  statut: à relire
   nom: Côte de Brouilly
   type: AOC
   region: Beaujolais
@@ -1494,6 +1587,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-chenas
+  statut: à relire
   nom: Chénas
   type: AOC
   region: Beaujolais
@@ -1504,6 +1598,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-chiroubles
+  statut: à relire
   nom: Chiroubles
   type: AOC
   region: Beaujolais
@@ -1514,6 +1609,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-fleurie
+  statut: à relire
   nom: Fleurie
   type: AOC
   region: Beaujolais
@@ -1524,6 +1620,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-julienas
+  statut: à relire
   nom: Juliénas
   type: AOC
   region: Beaujolais
@@ -1534,6 +1631,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-morgon
+  statut: à relire
   nom: Morgon
   type: AOC
   region: Beaujolais
@@ -1544,6 +1642,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-moulin-a-vent
+  statut: à relire
   nom: Moulin-à-Vent
   type: AOC
   region: Beaujolais
@@ -1554,6 +1653,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-regnie
+  statut: à relire
   nom: Régnié
   type: AOC
   region: Beaujolais
@@ -1564,6 +1664,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-saint-amour
+  statut: à relire
   nom: Saint-Amour
   type: AOC
   region: Beaujolais
@@ -1574,6 +1675,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-coteaux-du-lyonnais
+  statut: à relire
   nom: Coteaux du Lyonnais
   type: AOC
   region: Beaujolais
@@ -1586,6 +1688,7 @@
     rose: [Gamay]
 
 - id: fr-aoc-champagne
+  statut: à relire
   nom: Champagne
   type: AOC
   region: Champagne
@@ -1596,6 +1699,7 @@
     petillant: [Chardonnay, Pinot Noir, Pinot Meunier]
 
 - id: fr-aoc-coteaux-champenois
+  statut: à relire
   nom: Coteaux Champenois
   type: AOC
   region: Champagne
@@ -1607,6 +1711,7 @@
     rouge: [Pinot Noir, Pinot Meunier]
 
 - id: fr-aoc-rose-des-riceys
+  statut: à relire
   nom: Rosé des Riceys
   type: AOC
   region: Champagne
@@ -1617,6 +1722,7 @@
     rose: [Pinot Noir]
 
 - id: fr-aoc-alsace
+  statut: à relire
   nom: Alsace
   type: AOC
   region: Alsace
@@ -1628,6 +1734,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-alsace-grand-cru
+  statut: à relire
   nom: Alsace Grand Cru
   type: AOC
   region: Alsace
@@ -1638,6 +1745,7 @@
     blanc: [Riesling, Gewurztraminer, Pinot Gris, Muscat]
 
 - id: fr-aoc-cremant-d-alsace
+  statut: à relire
   nom: Crémant d'Alsace
   type: AOC
   region: Alsace
@@ -1648,6 +1756,7 @@
     petillant: [Pinot Blanc, Auxerrois, Riesling, Pinot Gris, Chardonnay, Pinot Noir]
 
 - id: fr-aoc-cote-rotie
+  statut: à relire
   nom: Côte Rôtie
   type: AOC
   region: Rhône
@@ -1658,6 +1767,7 @@
     rouge: [Syrah, Viognier]
 
 - id: fr-aoc-condrieu
+  statut: à relire
   nom: Condrieu
   type: AOC
   region: Rhône
@@ -1668,6 +1778,7 @@
     blanc: [Viognier]
 
 - id: fr-aoc-chateau-grillet
+  statut: à relire
   nom: Château-Grillet
   type: AOC
   region: Rhône
@@ -1678,6 +1789,7 @@
     blanc: [Viognier]
 
 - id: fr-aoc-saint-joseph
+  statut: à relire
   nom: Saint-Joseph
   type: AOC
   region: Rhône
@@ -1689,6 +1801,7 @@
     blanc: [Marsanne, Roussanne]
 
 - id: fr-aoc-crozes-hermitage
+  statut: à relire
   nom: Crozes-Hermitage
   type: AOC
   region: Rhône
@@ -1700,6 +1813,7 @@
     blanc: [Marsanne, Roussanne]
 
 - id: fr-aoc-hermitage
+  statut: à relire
   nom: Hermitage
   type: AOC
   region: Rhône
@@ -1711,6 +1825,7 @@
     blanc: [Marsanne, Roussanne]
 
 - id: fr-aoc-cornas
+  statut: à relire
   nom: Cornas
   type: AOC
   region: Rhône
@@ -1721,6 +1836,7 @@
     rouge: [Syrah]
 
 - id: fr-aoc-saint-peray
+  statut: à relire
   nom: Saint-Péray
   type: AOC
   region: Rhône
@@ -1732,6 +1848,7 @@
     petillant: [Marsanne, Roussanne]
 
 - id: fr-aoc-chateauneuf-du-pape
+  statut: à relire
   nom: Châteauneuf-du-Pape
   type: AOC
   region: Rhône
@@ -1743,6 +1860,7 @@
     blanc: [Grenache Blanc, Clairette, Roussanne, Bourboulenc]
 
 - id: fr-aoc-gigondas
+  statut: à relire
   nom: Gigondas
   type: AOC
   region: Rhône
@@ -1754,6 +1872,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-vacqueyras
+  statut: à relire
   nom: Vacqueyras
   type: AOC
   region: Rhône
@@ -1766,6 +1885,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-beaumes-de-venise
+  statut: à relire
   nom: Beaumes-de-Venise
   type: AOC
   region: Rhône
@@ -1776,6 +1896,7 @@
     rouge: [Grenache, Syrah, Mourvèdre]
 
 - id: fr-aoc-muscat-de-beaumes-de-venise
+  statut: à relire
   nom: Muscat de Beaumes-de-Venise
   type: AOC
   region: Rhône
@@ -1787,6 +1908,7 @@
   doux: true
 
 - id: fr-aoc-rasteau
+  statut: à relire
   nom: Rasteau
   type: AOC
   region: Rhône
@@ -1797,6 +1919,7 @@
     rouge: [Grenache, Syrah, Mourvèdre]
 
 - id: fr-aoc-lirac
+  statut: à relire
   nom: Lirac
   type: AOC
   region: Rhône
@@ -1809,6 +1932,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-tavel
+  statut: à relire
   nom: Tavel
   type: AOC
   region: Rhône
@@ -1819,6 +1943,7 @@
     rose: [Grenache, Cinsault, Syrah, Mourvèdre]
 
 - id: fr-aoc-cairanne
+  statut: à relire
   nom: Cairanne
   type: AOC
   region: Rhône
@@ -1830,6 +1955,7 @@
     blanc: [Grenache Blanc, Clairette, Roussanne, Marsanne, Bourboulenc, Viognier]
 
 - id: fr-aoc-vinsobres
+  statut: à relire
   nom: Vinsobres
   type: AOC
   region: Rhône
@@ -1840,6 +1966,7 @@
     rouge: [Grenache, Syrah, Mourvèdre]
 
 - id: fr-aoc-cotes-du-rhone
+  statut: à relire
   nom: Côtes du Rhône
   type: AOC
   region: Rhône
@@ -1852,6 +1979,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-cotes-du-rhone-villages
+  statut: à relire
   nom: Côtes du Rhône Villages
   type: AOC
   region: Rhône
@@ -1864,6 +1992,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-ventoux
+  statut: à relire
   nom: Ventoux
   type: AOC
   region: Rhône
@@ -1876,6 +2005,7 @@
     blanc: [Clairette, Bourboulenc, Grenache Blanc]
 
 - id: fr-aoc-luberon
+  statut: à relire
   nom: Luberon
   type: AOC
   region: Rhône
@@ -1888,6 +2018,7 @@
     blanc: [Vermentino, Grenache Blanc, Clairette]
 
 - id: fr-aoc-grignan-les-adhemar
+  statut: à relire
   nom: Grignan-les-Adhémar
   type: AOC
   region: Rhône
@@ -1900,6 +2031,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-costieres-de-nimes
+  statut: à relire
   nom: Costières de Nîmes
   type: AOC
   region: Rhône
@@ -1912,6 +2044,7 @@
     blanc: [Grenache Blanc, Roussanne]
 
 - id: fr-aoc-clairette-de-die
+  statut: à relire
   nom: Clairette de Die
   type: AOC
   region: Rhône
@@ -1922,6 +2055,7 @@
     petillant: [Muscat, Clairette]
 
 - id: fr-aoc-muscadet
+  statut: à relire
   nom: Muscadet
   type: AOC
   region: Loire
@@ -1932,6 +2066,7 @@
     blanc: [Melon de Bourgogne]
 
 - id: fr-aoc-muscadet-sevre-et-maine
+  statut: à relire
   nom: Muscadet Sèvre et Maine
   type: AOC
   region: Loire
@@ -1942,6 +2077,7 @@
     blanc: [Melon de Bourgogne]
 
 - id: fr-aoc-muscadet-cotes-de-grandlieu
+  statut: à relire
   nom: Muscadet Côtes de Grandlieu
   type: AOC
   region: Loire
@@ -1952,6 +2088,7 @@
     blanc: [Melon de Bourgogne]
 
 - id: fr-aoc-muscadet-coteaux-de-la-loire
+  statut: à relire
   nom: Muscadet Coteaux de la Loire
   type: AOC
   region: Loire
@@ -1962,6 +2099,7 @@
     blanc: [Melon de Bourgogne]
 
 - id: fr-aoc-gros-plant-du-pays-nantais
+  statut: à relire
   nom: Gros Plant du Pays Nantais
   type: AOC
   region: Loire
@@ -1972,6 +2110,7 @@
     blanc: [Folle Blanche]
 
 - id: fr-aoc-fiefs-vendeens
+  statut: à relire
   nom: Fiefs Vendéens
   type: AOC
   region: Loire
@@ -1984,6 +2123,7 @@
     blanc: [Chenin Blanc, Chardonnay]
 
 - id: fr-aoc-coteaux-d-ancenis
+  statut: à relire
   nom: Coteaux d'Ancenis
   type: AOC
   region: Loire
@@ -1996,6 +2136,7 @@
     blanc: [Pinot Gris]
 
 - id: fr-aoc-anjou
+  statut: à relire
   nom: Anjou
   type: AOC
   region: Loire
@@ -2007,6 +2148,7 @@
     blanc: [Chenin Blanc]
 
 - id: fr-aoc-anjou-gamay
+  statut: à relire
   nom: Anjou-Gamay
   type: AOC
   region: Loire
@@ -2017,6 +2159,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-anjou-villages
+  statut: à relire
   nom: Anjou Villages
   type: AOC
   region: Loire
@@ -2027,6 +2170,7 @@
     rouge: [Cabernet Franc, Cabernet Sauvignon]
 
 - id: fr-aoc-anjou-villages-brissac
+  statut: à relire
   nom: Anjou Villages Brissac
   type: AOC
   region: Loire
@@ -2037,6 +2181,7 @@
     rouge: [Cabernet Franc, Cabernet Sauvignon]
 
 - id: fr-aoc-savennieres
+  statut: à relire
   nom: Savennières
   type: AOC
   region: Loire
@@ -2047,6 +2192,7 @@
     blanc: [Chenin Blanc]
 
 - id: fr-aoc-coteaux-du-layon
+  statut: à relire
   nom: Coteaux du Layon
   type: AOC
   region: Loire
@@ -2058,6 +2204,7 @@
   doux: true
 
 - id: fr-aoc-coteaux-de-l-aubance
+  statut: à relire
   nom: Coteaux de l'Aubance
   type: AOC
   region: Loire
@@ -2069,6 +2216,7 @@
   doux: true
 
 - id: fr-aoc-bonnezeaux
+  statut: à relire
   nom: Bonnezeaux
   type: AOC
   region: Loire
@@ -2080,6 +2228,7 @@
   doux: true
 
 - id: fr-aoc-quarts-de-chaume
+  statut: à relire
   nom: Quarts de Chaume
   type: AOC
   region: Loire
@@ -2091,6 +2240,7 @@
   doux: true
 
 - id: fr-aoc-saumur
+  statut: à relire
   nom: Saumur
   type: AOC
   region: Loire
@@ -2103,6 +2253,7 @@
     petillant: [Chenin Blanc, Chardonnay, Cabernet Franc]
 
 - id: fr-aoc-saumur-champigny
+  statut: à relire
   nom: Saumur Champigny
   type: AOC
   region: Loire
@@ -2113,6 +2264,7 @@
     rouge: [Cabernet Franc]
 
 - id: fr-aoc-cremant-de-loire
+  statut: à relire
   nom: Crémant de Loire
   type: AOC
   region: Loire
@@ -2123,6 +2275,7 @@
     petillant: [Chenin Blanc, Chardonnay, Cabernet Franc]
 
 - id: fr-aoc-touraine
+  statut: à relire
   nom: Touraine
   type: AOC
   region: Loire
@@ -2135,6 +2288,7 @@
     rose: [Gamay, Cabernet Franc]
 
 - id: fr-aoc-touraine-amboise
+  statut: à relire
   nom: Touraine Amboise
   type: AOC
   region: Loire
@@ -2146,6 +2300,7 @@
     blanc: [Chenin Blanc]
 
 - id: fr-aoc-touraine-azay-le-rideau
+  statut: à relire
   nom: Touraine Azay-le-Rideau
   type: AOC
   region: Loire
@@ -2157,6 +2312,7 @@
     rose: [Grolleau]
 
 - id: fr-aoc-touraine-mesland
+  statut: à relire
   nom: Touraine Mesland
   type: AOC
   region: Loire
@@ -2168,6 +2324,7 @@
     blanc: [Chenin Blanc]
 
 - id: fr-aoc-vouvray
+  statut: à relire
   nom: Vouvray
   type: AOC
   region: Loire
@@ -2179,6 +2336,7 @@
     petillant: [Chenin Blanc]
 
 - id: fr-aoc-montlouis-sur-loire
+  statut: à relire
   nom: Montlouis-sur-Loire
   type: AOC
   region: Loire
@@ -2190,6 +2348,7 @@
     petillant: [Chenin Blanc]
 
 - id: fr-aoc-chinon
+  statut: à relire
   nom: Chinon
   type: AOC
   region: Loire
@@ -2202,6 +2361,7 @@
     blanc: [Chenin Blanc]
 
 - id: fr-aoc-bourgueil
+  statut: à relire
   nom: Bourgueil
   type: AOC
   region: Loire
@@ -2212,6 +2372,7 @@
     rouge: [Cabernet Franc]
 
 - id: fr-aoc-saint-nicolas-de-bourgueil
+  statut: à relire
   nom: Saint-Nicolas-de-Bourgueil
   type: AOC
   region: Loire
@@ -2222,6 +2383,7 @@
     rouge: [Cabernet Franc]
 
 - id: fr-aoc-cheverny
+  statut: à relire
   nom: Cheverny
   type: AOC
   region: Loire
@@ -2233,6 +2395,7 @@
     rouge: [Pinot Noir, Gamay]
 
 - id: fr-aoc-cour-cheverny
+  statut: à relire
   nom: Cour-Cheverny
   type: AOC
   region: Loire
@@ -2243,6 +2406,7 @@
     blanc: [Romorantin]
 
 - id: fr-aoc-valencay
+  statut: à relire
   nom: Valençay
   type: AOC
   region: Loire
@@ -2254,6 +2418,7 @@
     rouge: [Gamay, Pinot Noir, Malbec]
 
 - id: fr-aoc-orleans
+  statut: à relire
   nom: Orléans
   type: AOC
   region: Loire
@@ -2265,6 +2430,7 @@
     blanc: [Chardonnay]
 
 - id: fr-aoc-orleans-clery
+  statut: à relire
   nom: Orléans-Cléry
   type: AOC
   region: Loire
@@ -2275,6 +2441,7 @@
     rouge: [Cabernet Franc]
 
 - id: fr-aoc-pouilly-fume
+  statut: à relire
   nom: Pouilly-Fumé
   type: AOC
   region: Loire
@@ -2285,6 +2452,7 @@
     blanc: [Sauvignon Blanc]
 
 - id: fr-aoc-sancerre
+  statut: à relire
   nom: Sancerre
   type: AOC
   region: Loire
@@ -2297,6 +2465,7 @@
     rose: [Pinot Noir]
 
 - id: fr-aoc-menetou-salon
+  statut: à relire
   nom: Menetou-Salon
   type: AOC
   region: Loire
@@ -2308,6 +2477,7 @@
     rouge: [Pinot Noir]
 
 - id: fr-aoc-quincy
+  statut: à relire
   nom: Quincy
   type: AOC
   region: Loire
@@ -2318,6 +2488,7 @@
     blanc: [Sauvignon Blanc]
 
 - id: fr-aoc-reuilly
+  statut: à relire
   nom: Reuilly
   type: AOC
   region: Loire
@@ -2330,6 +2501,7 @@
     rose: [Pinot Gris]
 
 - id: fr-aoc-coteaux-du-giennois
+  statut: à relire
   nom: Coteaux du Giennois
   type: AOC
   region: Loire
@@ -2341,6 +2513,7 @@
     rouge: [Pinot Noir, Gamay]
 
 - id: fr-aoc-cote-roannaise
+  statut: à relire
   nom: Côte Roannaise
   type: AOC
   region: Loire
@@ -2351,6 +2524,7 @@
     rouge: [Gamay]
 
 - id: fr-aoc-saint-pourcain
+  statut: à relire
   nom: Saint-Pourçain
   type: AOC
   region: Loire
@@ -2362,6 +2536,7 @@
     blanc: [Chardonnay, Tressallier]
 
 - id: fr-aoc-languedoc
+  statut: à relire
   nom: Languedoc
   type: AOC
   region: Languedoc
@@ -2374,6 +2549,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-languedoc-la-clape
+  statut: à relire
   nom: Languedoc La Clape
   type: AOC
   region: Languedoc
@@ -2385,6 +2561,7 @@
     blanc: [Bourboulenc, Grenache Blanc, Roussanne]
 
 - id: fr-aoc-languedoc-pic-saint-loup
+  statut: à relire
   nom: Languedoc Pic Saint-Loup
   type: AOC
   region: Languedoc
@@ -2395,6 +2572,7 @@
     rouge: [Syrah, Grenache, Mourvèdre]
 
 - id: fr-aoc-languedoc-pezenas
+  statut: à relire
   nom: Languedoc Pézenas
   type: AOC
   region: Languedoc
@@ -2405,6 +2583,7 @@
     rouge: [Syrah, Grenache, Mourvèdre, Carignan]
 
 - id: fr-aoc-languedoc-terrasses-du-larzac
+  statut: à relire
   nom: Languedoc Terrasses du Larzac
   type: AOC
   region: Languedoc
@@ -2415,6 +2594,7 @@
     rouge: [Syrah, Grenache, Mourvèdre, Carignan]
 
 - id: fr-aoc-faugeres
+  statut: à relire
   nom: Faugères
   type: AOC
   region: Languedoc
@@ -2427,6 +2607,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-saint-chinian
+  statut: à relire
   nom: Saint-Chinian
   type: AOC
   region: Languedoc
@@ -2439,6 +2620,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-fitou
+  statut: à relire
   nom: Fitou
   type: AOC
   region: Languedoc
@@ -2449,6 +2631,7 @@
     rouge: [Carignan, Grenache, Syrah]
 
 - id: fr-aoc-minervois
+  statut: à relire
   nom: Minervois
   type: AOC
   region: Languedoc
@@ -2461,6 +2644,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-minervois-la-liviniere
+  statut: à relire
   nom: Minervois La Livinière
   type: AOC
   region: Languedoc
@@ -2471,6 +2655,7 @@
     rouge: [Syrah, Grenache, Carignan, Mourvèdre]
 
 - id: fr-aoc-corbieres
+  statut: à relire
   nom: Corbières
   type: AOC
   region: Languedoc
@@ -2483,6 +2668,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-corbieres-boutenac
+  statut: à relire
   nom: Corbières Boutenac
   type: AOC
   region: Languedoc
@@ -2493,6 +2679,7 @@
     rouge: [Carignan, Grenache, Syrah, Mourvèdre]
 
 - id: fr-aoc-malepere
+  statut: à relire
   nom: Malepère
   type: AOC
   region: Languedoc
@@ -2503,6 +2690,7 @@
     rouge: [Merlot, Cabernet Franc, Malbec]
 
 - id: fr-aoc-cabardes
+  statut: à relire
   nom: Cabardès
   type: AOC
   region: Languedoc
@@ -2513,6 +2701,7 @@
     rouge: [Merlot, Cabernet Sauvignon, Syrah, Grenache]
 
 - id: fr-aoc-limoux
+  statut: à relire
   nom: Limoux
   type: AOC
   region: Languedoc
@@ -2524,6 +2713,7 @@
     rouge: [Merlot]
 
 - id: fr-aoc-cremant-de-limoux
+  statut: à relire
   nom: Crémant de Limoux
   type: AOC
   region: Languedoc
@@ -2534,6 +2724,7 @@
     petillant: [Chardonnay, Chenin Blanc, Mauzac, Pinot Noir]
 
 - id: fr-aoc-blanquette-de-limoux
+  statut: à relire
   nom: Blanquette de Limoux
   type: AOC
   region: Languedoc
@@ -2544,6 +2735,7 @@
     petillant: [Mauzac]
 
 - id: fr-aoc-clairette-du-languedoc
+  statut: à relire
   nom: Clairette du Languedoc
   type: AOC
   region: Languedoc
@@ -2554,6 +2746,7 @@
     blanc: [Clairette]
 
 - id: fr-aoc-muscat-de-frontignan
+  statut: à relire
   nom: Muscat de Frontignan
   type: AOC
   region: Languedoc
@@ -2565,6 +2758,7 @@
   doux: true
 
 - id: fr-aoc-muscat-de-mireval
+  statut: à relire
   nom: Muscat de Mireval
   type: AOC
   region: Languedoc
@@ -2576,6 +2770,7 @@
   doux: true
 
 - id: fr-aoc-muscat-de-lunel
+  statut: à relire
   nom: Muscat de Lunel
   type: AOC
   region: Languedoc
@@ -2587,6 +2782,7 @@
   doux: true
 
 - id: fr-aoc-muscat-de-saint-jean-de-minervois
+  statut: à relire
   nom: Muscat de Saint-Jean-de-Minervois
   type: AOC
   region: Languedoc
@@ -2598,6 +2794,7 @@
   doux: true
 
 - id: fr-aoc-cotes-du-roussillon
+  statut: à relire
   nom: Côtes du Roussillon
   type: AOC
   region: Roussillon
@@ -2610,6 +2807,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-cotes-du-roussillon-villages
+  statut: à relire
   nom: Côtes du Roussillon Villages
   type: AOC
   region: Roussillon
@@ -2620,6 +2818,7 @@
     rouge: [Grenache, Carignan, Syrah, Mourvèdre]
 
 - id: fr-aoc-maury
+  statut: à relire
   nom: Maury
   type: AOC
   region: Roussillon
@@ -2631,6 +2830,7 @@
   doux: true
 
 - id: fr-aoc-banyuls
+  statut: à relire
   nom: Banyuls
   type: AOC
   region: Roussillon
@@ -2642,6 +2842,7 @@
   doux: true
 
 - id: fr-aoc-collioure
+  statut: à relire
   nom: Collioure
   type: AOC
   region: Roussillon
@@ -2654,6 +2855,7 @@
     blanc: [Grenache Blanc]
 
 - id: fr-aoc-muscat-de-rivesaltes
+  statut: à relire
   nom: Muscat de Rivesaltes
   type: AOC
   region: Roussillon
@@ -2665,6 +2867,7 @@
   doux: true
 
 - id: fr-aoc-rivesaltes
+  statut: à relire
   nom: Rivesaltes
   type: AOC
   region: Roussillon
@@ -2677,6 +2880,7 @@
   doux: true
 
 - id: fr-aoc-cotes-de-provence
+  statut: à relire
   nom: Côtes de Provence
   type: AOC
   region: Provence
@@ -2689,6 +2893,7 @@
     blanc: [Vermentino, Ugni Blanc, Clairette, Sémillon]
 
 - id: fr-aoc-coteaux-d-aix-en-provence
+  statut: à relire
   nom: Coteaux d'Aix-en-Provence
   type: AOC
   region: Provence
@@ -2701,6 +2906,7 @@
     blanc: [Vermentino]
 
 - id: fr-aoc-palette
+  statut: à relire
   nom: Palette
   type: AOC
   region: Provence
@@ -2713,6 +2919,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-cassis
+  statut: à relire
   nom: Cassis
   type: AOC
   region: Provence
@@ -2724,6 +2931,7 @@
     rose: [Grenache, Cinsault, Syrah]
 
 - id: fr-aoc-bandol
+  statut: à relire
   nom: Bandol
   type: AOC
   region: Provence
@@ -2736,6 +2944,7 @@
     blanc: [Clairette, Ugni Blanc, Bourboulenc]
 
 - id: fr-aoc-les-baux-de-provence
+  statut: à relire
   nom: Les Baux-de-Provence
   type: AOC
   region: Provence
@@ -2748,6 +2957,7 @@
     blanc: [Vermentino, Clairette]
 
 - id: fr-aoc-coteaux-varois-en-provence
+  statut: à relire
   nom: Coteaux Varois en Provence
   type: AOC
   region: Provence
@@ -2760,6 +2970,7 @@
     blanc: [Vermentino]
 
 - id: fr-aoc-coteaux-de-pierrevert
+  statut: à relire
   nom: Coteaux de Pierrevert
   type: AOC
   region: Provence
@@ -2772,6 +2983,7 @@
     blanc: [Vermentino, Grenache Blanc]
 
 - id: fr-aoc-bergerac
+  statut: à relire
   nom: Bergerac
   type: AOC
   region: Sud-Ouest
@@ -2784,6 +2996,7 @@
     rose: [Merlot, Cabernet Franc]
 
 - id: fr-aoc-cotes-de-bergerac
+  statut: à relire
   nom: Côtes de Bergerac
   type: AOC
   region: Sud-Ouest
@@ -2795,6 +3008,7 @@
     blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
 
 - id: fr-aoc-pecharmant
+  statut: à relire
   nom: Pécharmant
   type: AOC
   region: Sud-Ouest
@@ -2805,6 +3019,7 @@
     rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon, Malbec]
 
 - id: fr-aoc-monbazillac
+  statut: à relire
   nom: Monbazillac
   type: AOC
   region: Sud-Ouest
@@ -2816,6 +3031,7 @@
   doux: true
 
 - id: fr-aoc-rosette
+  statut: à relire
   nom: Rosette
   type: AOC
   region: Sud-Ouest
@@ -2827,6 +3043,7 @@
   doux: true
 
 - id: fr-aoc-saussignac
+  statut: à relire
   nom: Saussignac
   type: AOC
   region: Sud-Ouest
@@ -2838,6 +3055,7 @@
   doux: true
 
 - id: fr-aoc-montravel
+  statut: à relire
   nom: Montravel
   type: AOC
   region: Sud-Ouest
@@ -2849,6 +3067,7 @@
     rouge: [Merlot, Cabernet Sauvignon]
 
 - id: fr-aoc-cotes-du-marmandais
+  statut: à relire
   nom: Côtes du Marmandais
   type: AOC
   region: Sud-Ouest
@@ -2859,6 +3078,7 @@
     rouge: [Merlot, Cabernet Franc, Abouriou, Syrah]
 
 - id: fr-aoc-duras
+  statut: à relire
   nom: Duras
   type: AOC
   region: Sud-Ouest
@@ -2870,6 +3090,7 @@
     blanc: [Sauvignon Blanc, Sémillon]
 
 - id: fr-aoc-buzet
+  statut: à relire
   nom: Buzet
   type: AOC
   region: Sud-Ouest
@@ -2880,6 +3101,7 @@
     rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc]
 
 - id: fr-aoc-cahors
+  statut: à relire
   nom: Cahors
   type: AOC
   region: Sud-Ouest
@@ -2890,6 +3112,7 @@
     rouge: [Malbec, Merlot, Tannat]
 
 - id: fr-aoc-gaillac
+  statut: à relire
   nom: Gaillac
   type: AOC
   region: Sud-Ouest
@@ -2902,6 +3125,7 @@
     petillant: [Mauzac]
 
 - id: fr-aoc-fronton
+  statut: à relire
   nom: Fronton
   type: AOC
   region: Sud-Ouest
@@ -2913,6 +3137,7 @@
     rose: [Négrette]
 
 - id: fr-aoc-marcillac
+  statut: à relire
   nom: Marcillac
   type: AOC
   region: Sud-Ouest
@@ -2923,6 +3148,7 @@
     rouge: [Fer Servadou]
 
 - id: fr-aoc-entraygues-le-fel
+  statut: à relire
   nom: Entraygues-Le Fel
   type: AOC
   region: Sud-Ouest
@@ -2934,6 +3160,7 @@
     blanc: [Chenin Blanc]
 
 - id: fr-aoc-estaing
+  statut: à relire
   nom: Estaing
   type: AOC
   region: Sud-Ouest
@@ -2945,6 +3172,7 @@
     blanc: [Chenin Blanc]
 
 - id: fr-aoc-saint-sardos
+  statut: à relire
   nom: Saint-Sardos
   type: AOC
   region: Sud-Ouest
@@ -2955,6 +3183,7 @@
     rouge: [Syrah, Tannat]
 
 - id: fr-aoc-jurancon
+  statut: à relire
   nom: Jurançon
   type: AOC
   region: Sud-Ouest
@@ -2966,6 +3195,7 @@
   doux: true
 
 - id: fr-aoc-jurancon-sec
+  statut: à relire
   nom: Jurançon Sec
   type: AOC
   region: Sud-Ouest
@@ -2976,6 +3206,7 @@
     blanc: [Gros Manseng, Petit Manseng]
 
 - id: fr-aoc-madiran
+  statut: à relire
   nom: Madiran
   type: AOC
   region: Sud-Ouest
@@ -2986,6 +3217,7 @@
     rouge: [Tannat, Cabernet Franc, Cabernet Sauvignon]
 
 - id: fr-aoc-pacherenc-du-vic-bilh
+  statut: à relire
   nom: Pacherenc du Vic-Bilh
   type: AOC
   region: Sud-Ouest
@@ -2996,6 +3228,7 @@
     blanc: [Petit Manseng, Gros Manseng, Courbu]
 
 - id: fr-aoc-irouleguy
+  statut: à relire
   nom: Irouléguy
   type: AOC
   region: Sud-Ouest
@@ -3008,6 +3241,7 @@
     blanc: [Gros Manseng, Petit Manseng]
 
 - id: fr-aoc-tursan
+  statut: à relire
   nom: Tursan
   type: AOC
   region: Sud-Ouest
@@ -3020,6 +3254,7 @@
     rose: [Tannat, Cabernet Franc]
 
 - id: fr-aoc-bearn
+  statut: à relire
   nom: Béarn
   type: AOC
   region: Sud-Ouest
@@ -3031,6 +3266,7 @@
     rose: [Tannat, Cabernet Franc]
 
 - id: fr-aoc-arbois
+  statut: à relire
   nom: Arbois
   type: AOC
   region: Jura
@@ -3042,6 +3278,7 @@
     rouge: [Poulsard, Trousseau, Pinot Noir]
 
 - id: fr-aoc-chateau-chalon
+  statut: à relire
   nom: Château-Chalon
   type: AOC
   region: Jura
@@ -3052,6 +3289,7 @@
     blanc: [Savagnin]
 
 - id: fr-aoc-l-etoile
+  statut: à relire
   nom: L'Étoile
   type: AOC
   region: Jura
@@ -3062,6 +3300,7 @@
     blanc: [Chardonnay, Savagnin]
 
 - id: fr-aoc-cotes-du-jura
+  statut: à relire
   nom: Côtes du Jura
   type: AOC
   region: Jura
@@ -3073,6 +3312,7 @@
     rouge: [Poulsard, Trousseau, Pinot Noir]
 
 - id: fr-aoc-cremant-du-jura
+  statut: à relire
   nom: Crémant du Jura
   type: AOC
   region: Jura
@@ -3083,6 +3323,7 @@
     petillant: [Chardonnay, Pinot Noir, Poulsard]
 
 - id: fr-aoc-macvin-du-jura
+  statut: à relire
   nom: Macvin du Jura
   type: AOC
   region: Jura
@@ -3094,6 +3335,7 @@
   doux: true
 
 - id: fr-aoc-vin-de-savoie
+  statut: à relire
   nom: Vin de Savoie
   type: AOC
   region: Savoie
@@ -3105,6 +3347,7 @@
     rouge: [Mondeuse, Gamay, Pinot Noir]
 
 - id: fr-aoc-roussette-de-savoie
+  statut: à relire
   nom: Roussette de Savoie
   type: AOC
   region: Savoie
@@ -3115,6 +3358,7 @@
     blanc: [Altesse]
 
 - id: fr-aoc-seyssel
+  statut: à relire
   nom: Seyssel
   type: AOC
   region: Savoie
@@ -3126,6 +3370,7 @@
     petillant: [Altesse, Molette]
 
 - id: fr-aoc-bugey
+  statut: à relire
   nom: Bugey
   type: AOC
   region: Savoie
@@ -3138,6 +3383,7 @@
     petillant: [Chardonnay, Gamay]
 
 - id: fr-aoc-roussette-du-bugey
+  statut: à relire
   nom: Roussette du Bugey
   type: AOC
   region: Savoie
@@ -3148,6 +3394,7 @@
     blanc: [Altesse]
 
 - id: fr-aoc-crepy
+  statut: à relire
   nom: Crépy
   type: AOC
   region: Savoie
@@ -3158,6 +3405,7 @@
     blanc: [Chasselas]
 
 - id: fr-aoc-ajaccio
+  statut: à relire
   nom: Ajaccio
   type: AOC
   region: Corse
@@ -3170,6 +3418,7 @@
     blanc: [Vermentino]
 
 - id: fr-aoc-patrimonio
+  statut: à relire
   nom: Patrimonio
   type: AOC
   region: Corse
@@ -3182,6 +3431,7 @@
     rose: [Niellucciu]
 
 - id: fr-aoc-muscat-du-cap-corse
+  statut: à relire
   nom: Muscat du Cap Corse
   type: AOC
   region: Corse
@@ -3193,6 +3443,7 @@
   doux: true
 
 - id: fr-aoc-vin-de-corse
+  statut: à relire
   nom: Vin de Corse
   type: AOC
   region: Corse
@@ -3205,6 +3456,7 @@
     blanc: [Vermentino]
 
 - id: fr-aoc-vin-de-corse-calvi
+  statut: à relire
   nom: Vin de Corse Calvi
   type: AOC
   region: Corse
@@ -3217,6 +3469,7 @@
     blanc: [Vermentino]
 
 - id: fr-aoc-vin-de-corse-figari
+  statut: à relire
   nom: Vin de Corse Figari
   type: AOC
   region: Corse
@@ -3229,6 +3482,7 @@
     blanc: [Vermentino]
 
 - id: fr-aoc-vin-de-corse-porto-vecchio
+  statut: à relire
   nom: Vin de Corse Porto-Vecchio
   type: AOC
   region: Corse
@@ -3241,6 +3495,7 @@
     blanc: [Vermentino]
 
 - id: fr-aoc-vin-de-corse-sartene
+  statut: à relire
   nom: Vin de Corse Sartène
   type: AOC
   region: Corse
@@ -3253,6 +3508,7 @@
     blanc: [Vermentino]
 
 - id: fr-igp-pays-d-oc
+  statut: à relire
   nom: Pays d'Oc
   type: IGP
   region: Languedoc
@@ -3261,6 +3517,7 @@
   alias_faibles: []
 
 - id: fr-igp-val-de-loire
+  statut: à relire
   nom: Val de Loire
   type: IGP
   region: Loire
@@ -3269,6 +3526,7 @@
   alias_faibles: []
 
 - id: fr-igp-mediterranee
+  statut: à relire
   nom: Méditerranée
   type: IGP
   region: Provence
@@ -3277,6 +3535,7 @@
   alias_faibles: []
 
 - id: fr-igp-gard
+  statut: à relire
   nom: Gard
   type: IGP
   region: Languedoc
@@ -3285,6 +3544,7 @@
   alias_faibles: []
 
 - id: fr-igp-herault
+  statut: à relire
   nom: Hérault
   type: IGP
   region: Languedoc
@@ -3293,6 +3553,7 @@
   alias_faibles: []
 
 - id: fr-igp-aude
+  statut: à relire
   nom: Aude
   type: IGP
   region: Languedoc
@@ -3301,6 +3562,7 @@
   alias_faibles: []
 
 - id: fr-igp-pyrenees-orientales
+  statut: à relire
   nom: Pyrénées-Orientales
   type: IGP
   region: Roussillon
@@ -3309,6 +3571,7 @@
   alias_faibles: []
 
 - id: fr-igp-cotes-catalanes
+  statut: à relire
   nom: Côtes Catalanes
   type: IGP
   region: Roussillon
@@ -3317,6 +3580,7 @@
   alias_faibles: []
 
 - id: fr-igp-var
+  statut: à relire
   nom: Var
   type: IGP
   region: Provence
@@ -3325,6 +3589,7 @@
   alias_faibles: []
 
 - id: fr-igp-bouches-du-rhone
+  statut: à relire
   nom: Bouches-du-Rhône
   type: IGP
   region: Provence
@@ -3333,6 +3598,7 @@
   alias_faibles: []
 
 - id: fr-igp-alpilles
+  statut: à relire
   nom: Alpilles
   type: IGP
   region: Provence
@@ -3341,6 +3607,7 @@
   alias_faibles: []
 
 - id: fr-igp-vaucluse
+  statut: à relire
   nom: Vaucluse
   type: IGP
   region: Rhône
@@ -3349,6 +3616,7 @@
   alias_faibles: []
 
 - id: fr-igp-ardeche
+  statut: à relire
   nom: Ardèche
   type: IGP
   region: Rhône
@@ -3357,6 +3625,7 @@
   alias_faibles: []
 
 - id: fr-igp-drome
+  statut: à relire
   nom: Drôme
   type: IGP
   region: Rhône
@@ -3365,6 +3634,7 @@
   alias_faibles: []
 
 - id: fr-igp-ain
+  statut: à relire
   nom: Ain
   type: IGP
   region: Savoie
@@ -3373,6 +3643,7 @@
   alias_faibles: []
 
 - id: fr-igp-gers
+  statut: à relire
   nom: Gers
   type: IGP
   region: Sud-Ouest
@@ -3381,6 +3652,7 @@
   alias_faibles: []
 
 - id: fr-igp-landes
+  statut: à relire
   nom: Landes
   type: IGP
   region: Sud-Ouest
@@ -3389,6 +3661,7 @@
   alias_faibles: []
 
 - id: fr-igp-pyrenees-atlantiques
+  statut: à relire
   nom: Pyrénées-Atlantiques
   type: IGP
   region: Sud-Ouest
@@ -3397,6 +3670,7 @@
   alias_faibles: [IGP Atlantique]
 
 - id: fr-igp-lot
+  statut: à relire
   nom: Lot
   type: IGP
   region: Sud-Ouest
@@ -3405,6 +3679,7 @@
   alias_faibles: []
 
 - id: fr-igp-lot-et-garonne
+  statut: à relire
   nom: Lot-et-Garonne
   type: IGP
   region: Sud-Ouest
@@ -3413,6 +3688,7 @@
   alias_faibles: []
 
 - id: fr-igp-dordogne
+  statut: à relire
   nom: Dordogne
   type: IGP
   region: Sud-Ouest
@@ -3421,6 +3697,7 @@
   alias_faibles: [Périgord, Perigord]
 
 - id: fr-igp-charentes
+  statut: à relire
   nom: Charentes
   type: IGP
   region: Loire
@@ -3429,6 +3706,7 @@
   alias_faibles: []
 
 - id: fr-igp-ile-de-beaute
+  statut: à relire
   nom: Île de Beauté
   type: IGP
   region: Corse
@@ -3437,6 +3715,7 @@
   alias_faibles: []
 
 - id: fr-igp-haute-vallee-de-l-aude
+  statut: à relire
   nom: Haute Vallée de l'Aude
   type: IGP
   region: Languedoc
@@ -3445,6 +3724,7 @@
   alias_faibles: []
 
 - id: fr-igp-pays-cathare
+  statut: à relire
   nom: Pays Cathare
   type: IGP
   region: Languedoc
@@ -3453,6 +3733,7 @@
   alias_faibles: []
 
 - id: fr-igp-duche-d-uzes
+  statut: à relire
   nom: Duché d'Uzès
   type: IGP
   region: Languedoc
@@ -3461,6 +3742,7 @@
   alias_faibles: []
 
 - id: fr-igp-cevennes
+  statut: à relire
   nom: Cévennes
   type: IGP
   region: Languedoc
@@ -3469,6 +3751,7 @@
   alias_faibles: []
 
 - id: fr-igp-mont-baudile
+  statut: à relire
   nom: Mont Baudile
   type: IGP
   region: Languedoc
@@ -3477,6 +3760,7 @@
   alias_faibles: []
 
 - id: fr-igp-cotes-de-thau
+  statut: à relire
   nom: Côtes de Thau
   type: IGP
   region: Languedoc
@@ -3485,6 +3769,7 @@
   alias_faibles: []
 
 - id: fr-igp-val-de-cesse
+  statut: à relire
   nom: Val de Cesse
   type: IGP
   region: Languedoc
@@ -3493,6 +3778,7 @@
   alias_faibles: []
 
 - id: fr-igp-val-de-dagne
+  statut: à relire
   nom: Val de Dagne
   type: IGP
   region: Languedoc
@@ -3501,6 +3787,7 @@
   alias_faibles: []
 
 - id: fr-igp-sables-de-camargue
+  statut: à relire
   nom: Sables de Camargue
   type: IGP
   region: Languedoc
@@ -3509,6 +3796,7 @@
   alias_faibles: []
 
 - id: fr-igp-coteaux-flaviens
+  statut: à relire
   nom: Coteaux Flaviens
   type: IGP
   region: Languedoc
@@ -3517,6 +3805,7 @@
   alias_faibles: []
 
 - id: fr-igp-terre-de-sommieres
+  statut: à relire
   nom: Terre de Sommières
   type: IGP
   region: Languedoc
@@ -3525,6 +3814,7 @@
   alias_faibles: []
 
 - id: fr-igp-saint-guilhem-le-desert
+  statut: à relire
   nom: Saint-Guilhem-le-Désert
   type: IGP
   region: Languedoc
@@ -3533,6 +3823,7 @@
   alias_faibles: []
 
 - id: fr-igp-comte-tolosan
+  statut: à relire
   nom: Comté Tolosan
   type: IGP
   region: Sud-Ouest
@@ -3541,6 +3832,7 @@
   alias_faibles: []
 
 - id: fr-igp-coteaux-du-quercy
+  statut: à relire
   nom: Coteaux du Quercy
   type: IGP
   region: Sud-Ouest
@@ -3549,6 +3841,7 @@
   alias_faibles: []
 
 - id: fr-igp-coteaux-du-verdon
+  statut: à relire
   nom: Coteaux du Verdon
   type: IGP
   region: Provence
@@ -3557,6 +3850,7 @@
   alias_faibles: []
 
 - id: fr-igp-haute-vallee-de-l-orb
+  statut: à relire
   nom: Haute Vallée de l'Orb
   type: IGP
   region: Languedoc
@@ -3565,6 +3859,7 @@
   alias_faibles: []
 
 - id: fr-igp-vallee-du-paradis
+  statut: à relire
   nom: Vallée du Paradis
   type: IGP
   region: Languedoc
@@ -3573,6 +3868,7 @@
   alias_faibles: []
 
 - id: fr-igp-cotes-de-brian
+  statut: à relire
   nom: Côtes de Brian
   type: IGP
   region: Languedoc
@@ -3581,6 +3877,7 @@
   alias_faibles: []
 
 - id: fr-igp-coteaux-de-glanes
+  statut: à relire
   nom: Coteaux de Glanes
   type: IGP
   region: Sud-Ouest
@@ -3589,6 +3886,7 @@
   alias_faibles: []
 
 - id: fr-igp-coteaux-du-cher-et-de-l-arnon
+  statut: à relire
   nom: Coteaux du Cher et de l'Arnon
   type: IGP
   region: Loire
@@ -3597,6 +3895,7 @@
   alias_faibles: []
 
 - id: fr-igp-vin-de-pays-ile-de-france
+  statut: à relire
   nom: Vin de Pays de l'Île de France
   type: IGP
   region: Île-de-France

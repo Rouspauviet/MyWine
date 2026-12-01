@@ -4,6 +4,7 @@
 # Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
 
 - nom: Assemblage bordelais
+  statut: à relire
   couleur: rouge
   cepages: [Merlot, Cabernet Sauvignon, Cabernet Franc]
   ou: [Bordeaux, Sud-Ouest]
@@ -13,6 +14,7 @@
     le Cabernet Franc la fraîcheur. Petit Verdot et Malbec n'apportent qu'une touche.
 
 - nom: Grenache – Syrah – Mourvèdre
+  statut: à relire
   couleur: rouge
   cepages: [Grenache, Syrah, Mourvèdre]
   ou: [Rhône, Languedoc, Provence, Roussillon]
@@ -22,6 +24,7 @@
     la structure et les notes animales.
 
 - nom: Blanc de Bordeaux
+  statut: à relire
   couleur: blanc
   cepages: [Sauvignon Blanc, Sémillon]
   ou: [Bordeaux, Sud-Ouest]
@@ -29,6 +32,7 @@
   a_propos: Le Sauvignon apporte la vivacité et les agrumes, le Sémillon le gras et la cire.
 
 - nom: Assemblage champenois
+  statut: à relire
   couleur: petillant
   cepages: [Chardonnay, Pinot Noir, Pinot Meunier]
   ou: [Champagne]
