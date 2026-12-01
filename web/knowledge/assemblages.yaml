@@ -40,3 +40,53 @@
   a_propos: >-
     Le Chardonnay pour la finesse et la tension, le Pinot Noir pour la structure, le Meunier
     pour le fruit.
+
+- nom: Cabernet Franc – Gamay – Côt de Touraine
+  statut: à relire
+  couleur: rouge
+  cepages: [Gamay, Cabernet Franc, Malbec]
+  ou: [Loire]
+  frequence: peu courante
+  a_propos: >-
+    Les rouges d'assemblage de Touraine : le Gamay apporte le fruit, le Cabernet Franc la fraîcheur,
+    le Côt (Malbec) la couleur et le poivre.
+
+- nom: Marsanne – Roussanne
+  statut: à relire
+  couleur: blanc
+  cepages: [Marsanne, Roussanne]
+  ou: [Rhône]
+  frequence: peu courante
+  a_propos: >-
+    Les blancs du Rhône nord : la Marsanne donne le gras et l'amande, la Roussanne la finesse et la
+    fraîcheur.
+
+- nom: Syrah – Viognier
+  statut: à relire
+  couleur: rouge
+  cepages: [Syrah, Viognier]
+  ou: [Rhône]
+  frequence: rare
+  a_propos: >-
+    À Côte-Rôtie, un peu de Viognier blanc co-fermenté avec la Syrah fixe la couleur et ajoute un
+    parfum floral.
+
+- nom: Grenache – Carignan – Syrah
+  statut: à relire
+  couleur: rouge
+  cepages: [Grenache, Carignan, Syrah]
+  ou: [Languedoc, Roussillon]
+  frequence: courante
+  a_propos: >-
+    L'assemblage du Languedoc et du Roussillon : le Grenache donne la chaleur, le Carignan la
+    fraîcheur et la rusticité, la Syrah la couleur et le poivre.
+
+- nom: Grenache – Cinsault (rosé)
+  statut: à relire
+  couleur: rose
+  cepages: [Grenache, Cinsault]
+  ou: [Provence, Languedoc, Rhône]
+  frequence: très courante
+  a_propos: >-
+    Le duo des rosés du Midi : le Grenache pour le fruit et la rondeur, le Cinsault pour la finesse
+    et la fraîcheur.

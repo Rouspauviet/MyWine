@@ -23,3 +23,23 @@
 - cle: granit
   nom: Granit
   a_propos: Donne du fruit croquant, de la fraîcheur et une finale tendue (Beaujolais, Rhône nord).
+- cle: silex
+  nom: Silex
+  a_propos: >-
+    Des cailloux de silex dans l'argile : ils donnent aux Sauvignons de Pouilly ou de Sancerre une
+    note de pierre à fusil, de fumé.
+- cle: craie
+  nom: Craie
+  a_propos: >-
+    Un calcaire tendre et blanc qui garde l'eau : vins tendus, fins, à la finale saline (Champagne,
+    Chablis, tuffeau de la Loire).
+- cle: marnes
+  nom: Marnes
+  a_propos: >-
+    Un mélange d'argile et de calcaire : des vins à la fois amples et tendus (Jura, Alsace, Côte de
+    Nuits).
+- cle: galets
+  nom: Galets roulés
+  a_propos: >-
+    Des galets qui stockent la chaleur du jour : raisins très mûrs, vins chaleureux et capiteux
+    (Châteauneuf-du-Pape).

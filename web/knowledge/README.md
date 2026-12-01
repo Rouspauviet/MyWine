@@ -141,6 +141,7 @@ Forme courte encore acceptée : `rouge: [Merlot, Cabernet Franc]` (liste du plus
 | `producteurs.yaml` | `nom`, `alias`, `region`, `appellations` |
 | `pays.yaml`, `styles.yaml`, `aromes.yaml`, `climats.yaml` | climats et voisins, styles, arômes précis, phrases d'indice |
 | `cas.yaml` | les cas de test (ci-dessous) |
+| `propositions/` | des suggestions chiffrées tirées de notes de dégustation publiques — à lire avant d'écrire une signature, jamais appliquées telles quelles |
 
 ## Les cas de test : vérifier que l'app « marche »
 
@@ -185,7 +186,7 @@ touchera plus.
 - `npm run check:knowledge -- --couverture` : pour chaque région, combien d'appellations ont une
   signature, une fréquence, des sols et un texte. C'est le tableau de bord de l'équipe.
 
-Bordeaux sert de lot de référence : région et 33 appellations entièrement décrites, avec leurs cas.
+Bordeaux sert de lot de référence. Depuis le 2026-12-03, toutes les régions françaises sont rédigées (une première version, « à relire ») : la relecture par des œnologues commence par `A_RELIRE.md`, qui liste les doutes région par région.
 Pour une nouvelle région, le plus efficace est de suivre le même ordre :
 1. fréquences et parts des cépages ;
 2. signatures, en commençant par ce qui distingue les appellations entre elles ;

@@ -22,8 +22,8 @@ Bouton "Mémoriser un vin" → `/memory/new`. Aucune fiche n'est créée en base
 
 | Champ | Détail |
 |---|---|
-| Photos | Une ou plusieurs. Sur iPhone : appareil photo ou photothèque. Compressées à 1600 px. Avec une clé d'API : la fiche se remplit toute seule à l'ajout d'une photo (champs vides uniquement), avec un bouton "Relire la photo". Sans clé, une ligne signale la fonction. |
-| Lecture de l'étiquette | Sans clé : chaque photo ajoutée est lue sur le téléphone ; l'app reconnaît l'appellation, le millésime, le producteur, le degré, le type — décision [`2026-12-01`](../../60_Decisions/2026-12-01-lecture-photo-sur-l-appareil.md). Une 2ᵉ photo de plus près complète les petites mentions. Une appellation connue complète région, pays et couleur unique, jamais les cépages. Champs vides uniquement. |
+| Photos | Une ou plusieurs, d'abord pour le **souvenir**. Sur iPhone : appareil photo ou photothèque. Compressées à 1600 px. Après la 1ʳᵉ, le bouton devient « Le dos de l'étiquette ». Avec une clé d'API valide : l'assistant lit les photos (champs vides uniquement). |
+| Lecture de l'étiquette | Bonus sans promesse — décision [`2026-12-03`](../../60_Decisions/2026-12-03-photo-souvenir-lecture-bonus.md). Sans clé : les photos sont lues ensemble sur le téléphone (devant et dos) ; l'app cherche l'appellation, le millésime, le producteur, le degré, le type. « Lu sur la photo : … Vérifie » si elle trouve, une ligne discrète sinon. Une appellation connue complète région, pays et couleur unique, jamais les cépages. Champs vides uniquement. |
 | Type | Rouge · Blanc · Rosé · Pétillant · Orange · Clairet · Autre |
 | Cuvée / Nom du vin | |
 | Producteur / Domaine | |
@@ -40,7 +40,7 @@ Note (1–5 étoiles) · coup de cœur · accords mets · commentaire · occasio
 
 **Validation minimale** : au moins un nom, un producteur, une appellation **ou une photo**. Une simple photo d'étiquette suffit pour enregistrer un souvenir.
 
-"Ajouter au journal" → fiche créée (`mode: 'memory'`, `status: 'done'`) → fiche complète.
+"Ajouter au journal" → fiche créée (`mode: 'memory'`, `status: 'done'`) → fiche complète, avec en pied d'écran **« Mon journal »** et **« Accueil »** (fin de parcours ; même sortie après une dégustation et après « Ton souvenir »).
 
 ## 3. Journal `/journal`
 

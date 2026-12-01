@@ -42,6 +42,14 @@ Le workflow [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml)
 - Le site publié ne contient que le code de l'app. Les fiches et photos restent sur l'appareil de chaque visiteur.
 - **Changer d'adresse = repartir d'un stockage vide.** Le stockage du navigateur est lié à l'adresse du site : avant de changer d'hébergement, exporter le journal, puis l'importer sur la nouvelle adresse.
 
+## Une adresse stable pour les testeurs
+
+Des testeurs utilisent https://rouspauviet.github.io/MyWine (dans Safari, parfois installée sur l'écran d'accueil) et ne changeront pas de lien. Conséquences :
+
+- **Chaque push sur `main` arrive chez eux** à leur prochaine ouverture avec du réseau (le service worker va d'abord au réseau pour la page ; GitHub Pages peut garder l'ancienne page jusqu'à 10 minutes). Rien à réinstaller.
+- **Ne jamais casser ce qu'ils ont sur leur téléphone** : même chemin `/MyWine/`, même `sw.js`, mêmes routes, mêmes clés de stockage local (dont la clé d'API), fiches et sauvegardes toujours lisibles, liens d'invitation déjà partagés toujours ouverts.
+- **Tester avant de pousser sur `main`** (navigateur en format mobile, puis l'iPhone du responsable si besoin), et toujours demander avant.
+
 ## Versions de côté
 
 - branche `archive/v3-derniers-tests` : la v3 telle qu'aux derniers tests sur iPhone, avant la fusion.
@@ -73,6 +81,7 @@ Version dans `web/package.json`, affichée en bas des paramètres.
 
 | Version | Date | Contenu |
 |---|---|---|
+| 4.1.0 | 2026-12-03 | Base de connaissances pour toute la France (14 régions, 304 appellations, 63 cépages, 109 cas de test) : des pistes plus justes partout, plus seulement à Bordeaux ; propositions chiffrées pour les œnologues ; fin de parcours : boutons « Mon journal » et « Accueil » |
 | 4.0.0 | 2026-12-03 | **Fusion de la v3 dans `main`.** Expérience visuelle, dégustation en 3 étapes avec « Tu as aimé ? » et « Ton souvenir », région d'abord, écran Hypothèses qui raisonne selon le niveau, plusieurs cépages à tous les niveaux, base de connaissances éditable par des œnologues (moteur de pistes, Bordeaux en référence), photo souvenir avec lecture d'étiquette en bonus (dos facultatif) |
 | 2.0.0 | 2026-11-13 | Réécriture en webapp : parcours Aveugle et Mémoire, photos, prix, fiche modifiable, sauvegarde complète |
 | 3.0.0 | 2026-11-14 | **Branche `v3-visuel`, publiée en 4.0.0.** Révélation mise en scène, profil comparé, carte de France, écran "Mon palais", saisie sensorielle (nuancier, roue des arômes, jauges), résultat partagé en image ; carte des saveurs, fiche cépage, base de cépages sur cinq crans, arômes précis, repère du Débutant, entraînement |

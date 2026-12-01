@@ -67,3 +67,412 @@
 - nom: Blanc vif, léger, non boisé → Bordeaux (Entre-deux-Mers)
   notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, aromes: [Agrumes, Végétal] }
   attendu: { region: Bordeaux }
+
+# ── Loire ──
+
+- nom: "Sans rien choisir : blanc vif, buis, pamplemousse → Loire"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, aromes: [Agrumes, Végétal], aromes_precis: [Pamplemousse, Buis] }
+  attendu: { region: Loire }
+
+- nom: "Sans rien choisir : rouge léger, framboise, poivron → Loire"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Végétal], aromes_precis: [Framboise, Poivron] }
+  attendu: { region: Loire, cepage: Cabernet Franc }
+
+- nom: "Muscadet sur lie"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Iode], mineralite_type: [Iode] }
+  choisi: { region: Loire }
+  attendu: { appellation: Muscadet Sèvre et Maine, dans_les: 4 }
+
+- nom: "Gros Plant"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Tranchante, texture: Légère et sèche, boise: Absent, aromes: [Agrumes], aromes_precis: [Citron] }
+  choisi: { region: Loire }
+  attendu: { appellation: Gros Plant du Pays Nantais, dans_les: 5 }
+
+- nom: "Pouilly-Fumé, pierre à fusil"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, aromes: [Agrumes, Minéral], aromes_precis: [Silex, Pamplemousse], mineralite: Marquée, mineralite_type: [Silex, Fumé] }
+  choisi: { region: Loire }
+  attendu: { appellation: Pouilly-Fumé }
+
+- nom: "Sancerre blanc"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, aromes: [Agrumes, Végétal, Minéral], aromes_precis: [Pamplemousse, Buis] }
+  choisi: { region: Loire }
+  attendu: { appellation: Sancerre, dans_les: 4 }
+
+- nom: "Sancerre rouge"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges], aromes_precis: [Cerise, Groseille] }
+  choisi: { region: Loire }
+  attendu: { cepage: Pinot Noir }
+
+- nom: "Chinon"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Végétal, Terreux], aromes_precis: [Framboise, Poivron] }
+  choisi: { region: Loire }
+  attendu: { appellation: Chinon, dans_les: 4 }
+
+- nom: "Bourgueil charpenté"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Fruits noirs, Végétal], aromes_precis: [Framboise, Poivron] }
+  choisi: { region: Loire }
+  attendu: { appellation: Bourgueil, dans_les: 4 }
+
+- nom: "Saint-Nicolas-de-Bourgueil léger"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Végétal], aromes_precis: [Framboise, Poivron] }
+  choisi: { region: Loire }
+  attendu: { appellation: Saint-Nicolas-de-Bourgueil, dans_les: 5 }
+
+- nom: "Saumur-Champigny"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, tanins_texture: [Soyeux], acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Végétal], aromes_precis: [Framboise, Cerise] }
+  choisi: { region: Loire }
+  attendu: { appellation: Saumur Champigny, dans_les: 5 }
+
+- nom: "Anjou Villages"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, acidite: Fraîche, corps: Ample, aromes: [Fruits noirs], aromes_precis: [Cassis, Mûre] }
+  choisi: { region: Loire }
+  attendu: { appellation: Anjou Villages Brissac, dans_les: 4 }
+
+- nom: "Touraine Amboise, Côt"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, acidite: Fraîche, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Poivre] }
+  choisi: { region: Loire }
+  attendu: { cepage: Malbec, dans_les: 4 }
+
+- nom: "Savennières"
+  notes: { type: blanc, robe: Jaune doré, acidite: Vive, texture: Onctueuse, mineralite: Marquée, longueur: Longue, aromes: [Minéral, Miel/Cire, Fruits à chair blanche], aromes_precis: [Cire d'abeille, Coing] }
+  choisi: { region: Loire }
+  attendu: { appellation: Savennières }
+
+- nom: "Coteaux du Layon"
+  notes: { type: blanc, robe: Or, acidite: Fraîche, texture: Grasse et ronde, longueur: Longue, aromes: [Miel/Cire, Fruits à chair blanche], aromes_precis: [Miel, Coing] }
+  choisi: { region: Loire }
+  attendu: { appellation: Coteaux du Layon, dans_les: 4 }
+
+- nom: "Vouvray tendre"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Onctueuse, aromes: [Fruits à chair blanche, Miel/Cire], aromes_precis: [Coing, Acacia] }
+  choisi: { region: Loire }
+  attendu: { appellation: Vouvray, dans_les: 4 }
+
+- nom: "Montlouis sec et tendu"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Tranchante, texture: Souple, aromes: [Fruits à chair blanche, Agrumes, Minéral], aromes_precis: [Coing, Pomme], mineralite_type: [Silex] }
+  choisi: { region: Loire }
+  attendu: { appellation: Montlouis-sur-Loire, dans_les: 4 }
+
+- nom: "Cour-Cheverny, Romorantin"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Tranchante, aromes: [Agrumes, Miel/Cire], aromes_precis: [Citron, Cire d'abeille] }
+  choisi: { region: Loire }
+  attendu: { appellation: Cour-Cheverny, dans_les: 4 }
+
+- nom: "Crémant de Loire"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, aromes: [Pomme/Poire, Agrumes] }
+  choisi: { region: Loire }
+  attendu: { appellation: Crémant de Loire, dans_les: 4 }
+
+- nom: "Rosé tendre d'Anjou"
+  notes: { type: rose, robe: Rose framboise, sucrosite: Légèrement sucré, vivacite: Souple, corps: Léger, aromes: [Fruits rouges légers, Bonbon/Confiture] }
+  attendu: { region: Loire, dans_les: 4 }
+
+- nom: "Côte Roannaise, Gamay poivré"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Épices], aromes_precis: [Framboise, Poivre] }
+  choisi: { region: Loire }
+  attendu: { cepage: Gamay }
+
+# ── Beaujolais, Champagne, Alsace ──
+
+- nom: "Sans rien choisir : rouge très léger, fraise, violacé → Beaujolais"
+  notes: { type: rouge, robe: Rubis clair, tanins: Quasi absents, acidite: Fraîche, corps: Léger, maturite: Fruit frais, aromes: [Fruits rouges], aromes_precis: [Fraise, Framboise] }
+  attendu: { cepage: Gamay }
+
+- nom: "Fleurie"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, tanins_texture: [Soyeux], acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette] }
+  choisi: { region: Beaujolais }
+  attendu: { appellation: Fleurie, dans_les: 4 }
+
+- nom: "Morgon"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Moyen, maturite: Fruit mûr, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune] }
+  choisi: { region: Beaujolais }
+  attendu: { appellation: Morgon, dans_les: 4 }
+
+- nom: "Beaujolais simple"
+  notes: { type: rouge, robe: Rubis clair, tanins: Quasi absents, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges], aromes_precis: [Fraise] }
+  choisi: { region: Beaujolais }
+  attendu: { appellation: Beaujolais, dans_les: 4 }
+
+- nom: "Champagne brut"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Très fines et persistantes, dosage: Brut, registre: Levure/Brioche, vivacite: Fraîche, aromes: [Brioche, Pomme/Poire, Toast] }
+  attendu: { region: Champagne }
+
+- nom: "Crémant d'Alsace"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, aromes: [Pomme/Poire] }
+  choisi: { region: Alsace }
+  attendu: { appellation: Crémant d'Alsace }
+
+- nom: "Gewurztraminer d'Alsace"
+  notes: { type: blanc, robe: Jaune doré, acidite: Souple, texture: Onctueuse, aromes: [Floral, Fruits tropicaux], aromes_precis: [Rose, Litchi] }
+  attendu: { cepage: Gewurztraminer }
+
+- nom: "Riesling d'Alsace"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Légère et sèche, boise: Absent, mineralite: Présente, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Pierre mouillée] }
+  choisi: { region: Alsace }
+  attendu: { cepage: Riesling }
+
+# ── Rhône ──
+
+- nom: "Sans rien choisir : rouge sombre, poivre, mûre → Rhône"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, acidite: Fraîche, aromes: [Fruits noirs, Épices], aromes_precis: [Poivre, Mûre] }
+  attendu: { region: Rhône, cepage: Syrah }
+
+- nom: "Sans rien choisir : rouge chaleureux, cerise mûre, garrigue → Rhône"
+  notes: { type: rouge, robe: Grenat, tanins: Présents, corps: Ample, acidite: Moyenne, maturite: Fruit mûr, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Réglisse] }
+  attendu: { cepage: Grenache }
+
+- nom: "Côte-Rôtie"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, tanins_texture: [Soyeux], acidite: Fraîche, longueur: Longue, aromes: [Fruits noirs, Floral, Épices], aromes_precis: [Violette, Poivre] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Côte Rôtie }
+
+- nom: "Cornas"
+  notes: { type: rouge, robe: Pourpre, tanins: Très marqués, tanins_texture: [Granuleux], corps: Ample, aromes: [Fruits noirs, Épices, Animal], aromes_precis: [Mûre, Poivre] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Cornas, dans_les: 4 }
+
+- nom: "Crozes-Hermitage"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, corps: Moyen, acidite: Fraîche, maturite: Fruit frais, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Poivre] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Crozes-Hermitage, dans_les: 4 }
+
+- nom: "Hermitage rouge"
+  notes: { type: rouge, robe: Grenat, tanins: Très marqués, corps: Ample, longueur: Longue, acidite: Fraîche, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Poivre] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Hermitage, dans_les: 4 }
+
+- nom: "Condrieu"
+  notes: { type: blanc, robe: Jaune doré, acidite: Souple, texture: Grasse et ronde, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Pêche, Acacia] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Condrieu, cepage: Viognier, dans_les: 4 }
+
+- nom: "Hermitage blanc"
+  notes: { type: blanc, robe: Jaune doré, acidite: Souple, texture: Grasse et ronde, longueur: Longue, aromes: [Fruits à chair blanche, Miel/Cire, Floral], aromes_precis: [Amande, Miel] }
+  choisi: { region: Rhône }
+  attendu: { cepage: Marsanne, dans_les: 4 }
+
+- nom: "Châteauneuf-du-Pape"
+  notes: { type: rouge, robe: Grenat, tanins: Présents, tanins_texture: [Veloutés], corps: Ample, longueur: Longue, maturite: Fruit cuit/confit, aromes: [Fruits rouges, Épices, Terreux], aromes_precis: [Cerise, Réglisse] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Châteauneuf-du-Pape, dans_les: 4 }
+
+- nom: "Gigondas"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, corps: Ample, acidite: Fraîche, aromes: [Fruits noirs, Épices], aromes_precis: [Cerise, Poivre] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Gigondas, dans_les: 5 }
+
+- nom: "Côtes du Rhône simple"
+  notes: { type: rouge, robe: Rubis, tanins: Discrets, corps: Moyen, acidite: Moyenne, maturite: Fruit mûr, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Côtes du Rhône, dans_les: 4 }
+
+- nom: "Tavel"
+  notes: { type: rose, robe: Rose foncé, corps: Ample, structure: Présente, sucrosite: Sec, aromes: [Fruits rouges légers] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Tavel }
+
+- nom: "Muscat de Beaumes-de-Venise"
+  notes: { type: blanc, robe: Jaune doré, texture: Grasse et ronde, acidite: Fraîche, aromes: [Floral, Agrumes, Miel/Cire], aromes_precis: [Rose, Orange] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Muscat de Beaumes-de-Venise, cepage: Muscat }
+
+- nom: "Clairette de Die"
+  notes: { type: petillant, robe: Jaune pâle, dosage: Doux, registre: Fruit frais dominant, corps: Léger }
+  choisi: { region: Rhône }
+  attendu: { appellation: Clairette de Die }
+
+- nom: "Rasteau, Grenache puissant"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, corps: Ample, maturite: Fruit cuit/confit, aromes: [Fruits noirs, Épices], aromes_precis: [Réglisse, Prune] }
+  choisi: { region: Rhône }
+  attendu: { appellation: Rasteau, dans_les: 5 }
+
+# ── Languedoc, Roussillon, Provence ──
+
+- nom: "Sans rien choisir : rosé très pâle, sec, agrumes → Provence"
+  notes: { type: rose, robe: Rose pâle, sucrosite: Sec, vivacite: Fraîche, corps: Léger, aromes: [Fruits rouges légers, Agrumes] }
+  attendu: { region: Provence }
+
+- nom: "Côtes de Provence rosé"
+  notes: { type: rose, robe: Rose pâle, sucrosite: Sec, vivacite: Fraîche, corps: Léger, structure: Aucune, aromes: [Agrumes, Fruits rouges légers] }
+  choisi: { region: Provence }
+  attendu: { appellation: Côtes de Provence, dans_les: 4 }
+
+- nom: "Bandol rouge"
+  notes: { type: rouge, robe: Grenat, tanins: Très marqués, tanins_texture: [Granuleux], corps: Ample, longueur: Longue, aromes: [Fruits noirs, Animal, Épices], aromes_precis: [Mûre, Cuir] }
+  choisi: { region: Provence }
+  attendu: { appellation: Bandol, cepage: Mourvèdre }
+
+- nom: "Sans rien choisir : rouge du Midi, garrigue, réglisse → Languedoc"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, corps: Ample, acidite: Moyenne, maturite: Fruit mûr, aromes: [Fruits noirs, Épices, Balsamique], aromes_precis: [Mûre, Réglisse] }
+  attendu: { region: Languedoc, dans_les: 4 }
+
+- nom: "Faugères, schistes"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, corps: Ample, aromes: [Fruits noirs, Épices, Terreux], aromes_precis: [Mûre, Réglisse, Fumé] }
+  choisi: { region: Languedoc }
+  attendu: { appellation: Faugères, dans_les: 5 }
+
+- nom: "Pic Saint-Loup"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, acidite: Fraîche, aromes: [Fruits noirs, Épices, Floral], aromes_precis: [Mûre, Poivre, Violette] }
+  choisi: { region: Languedoc }
+  attendu: { appellation: Languedoc Pic Saint-Loup, dans_les: 4 }
+
+- nom: "Corbières, Carignan"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, tanins_texture: [Granuleux], corps: Ample, aromes: [Fruits noirs, Épices, Animal] }
+  choisi: { region: Languedoc }
+  attendu: { cepage: Carignan, dans_les: 4 }
+
+- nom: "Picpoul de Pinet"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Iode] }
+  choisi: { region: Languedoc }
+  attendu: { appellation: Picpoul de Pinet }
+
+- nom: "Blanquette de Limoux"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, aromes: [Pomme/Poire] }
+  choisi: { region: Languedoc }
+  attendu: { appellation: Blanquette de Limoux, dans_les: 3 }
+
+- nom: "Muscat de Frontignan"
+  notes: { type: blanc, robe: Jaune doré, texture: Grasse et ronde, acidite: Souple, aromes: [Floral, Agrumes, Miel/Cire], aromes_precis: [Rose, Orange] }
+  choisi: { region: Languedoc }
+  attendu: { cepage: Muscat }
+
+- nom: "Banyuls"
+  notes: { type: rouge, robe: Tuilé, corps: Ample, longueur: Longue, maturite: Fruit cuit/confit, aromes: [Fruits noirs, Épices], aromes_precis: [Prune, Café] }
+  choisi: { region: Roussillon }
+  attendu: { appellation: Banyuls, dans_les: 3 }
+
+- nom: "Côtes du Roussillon rouge"
+  notes: { type: rouge, robe: Grenat, tanins: Présents, corps: Ample, acidite: Moyenne, maturite: Fruit cuit/confit, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Réglisse] }
+  choisi: { region: Roussillon }
+  attendu: { appellation: Côtes du Roussillon, dans_les: 4 }
+
+# ── Sud-Ouest, Jura, Savoie, Corse ──
+
+- nom: "Cahors"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, corps: Ample, aromes: [Fruits noirs], aromes_precis: [Mûre, Prune] }
+  choisi: { region: Sud-Ouest }
+  attendu: { appellation: Cahors, cepage: Malbec }
+
+- nom: "Madiran"
+  notes: { type: rouge, robe: Pourpre, tanins: Très marqués, tanins_texture: [Granuleux], corps: Ample, acidite: Fraîche, aromes: [Fruits noirs], aromes_precis: [Mûre] }
+  choisi: { region: Sud-Ouest }
+  attendu: { appellation: Madiran, cepage: Tannat }
+
+- nom: "Jurançon moelleux"
+  notes: { type: blanc, robe: Jaune doré, acidite: Vive, texture: Grasse et ronde, aromes: [Fruits tropicaux, Miel/Cire], aromes_precis: [Ananas, Mangue] }
+  choisi: { region: Sud-Ouest }
+  attendu: { appellation: Jurançon, dans_les: 3 }
+
+- nom: "Monbazillac"
+  notes: { type: blanc, robe: Or, acidite: Souple, texture: Grasse et ronde, aromes: [Miel/Cire, Fruits à chair blanche], aromes_precis: [Miel] }
+  choisi: { region: Sud-Ouest }
+  attendu: { appellation: Monbazillac, dans_les: 4 }
+
+- nom: "Fronton"
+  notes: { type: rouge, robe: Pourpre, tanins: Discrets, corps: Moyen, aromes: [Fruits rouges, Floral], aromes_precis: [Violette] }
+  choisi: { region: Sud-Ouest }
+  attendu: { appellation: Fronton, dans_les: 4 }
+
+- nom: "Vin jaune (Château-Chalon)"
+  notes: { type: blanc, robe: Or, acidite: Vive, longueur: Longue, aromes: [Oxydatif], aromes_precis: [Noix, Curry] }
+  attendu: { region: Jura }
+
+- nom: "Vin jaune, Jura choisi → Savagnin"
+  notes: { type: blanc, robe: Or, acidite: Vive, longueur: Longue, aromes: [Oxydatif], aromes_precis: [Noix, Curry] }
+  choisi: { region: Jura }
+  attendu: { cepage: Savagnin, appellation: Château-Chalon }
+
+- nom: "Poulsard du Jura"
+  notes: { type: rouge, robe: Rubis clair, tanins: Quasi absents, corps: Léger, acidite: Fraîche, aromes: [Fruits rouges, Épices], aromes_precis: [Groseille] }
+  choisi: { region: Jura }
+  attendu: { cepage: Poulsard, dans_les: 4 }
+
+- nom: "Jacquère de Savoie"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, aromes: [Agrumes, Fruits à chair blanche], aromes_precis: [Citron, Pomme] }
+  choisi: { region: Savoie }
+  attendu: { appellation: Vin de Savoie, cepage: Jacquère, dans_les: 4 }
+
+- nom: "Mondeuse"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Épices], aromes_precis: [Poivre, Framboise] }
+  choisi: { region: Savoie }
+  attendu: { cepage: Mondeuse, dans_les: 4 }
+
+- nom: "Patrimonio rouge"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, corps: Moyen, aromes: [Fruits rouges, Épices, Balsamique], aromes_precis: [Cerise, Réglisse] }
+  choisi: { region: Corse }
+  attendu: { appellation: Patrimonio, cepage: Niellucciu, dans_les: 4 }
+
+- nom: "Ajaccio, Sciaccarellu"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, corps: Léger, aromes: [Fruits rouges, Épices], aromes_precis: [Framboise, Poivre] }
+  choisi: { region: Corse }
+  attendu: { cepage: Sciaccarellu, dans_les: 4 }
+
+- nom: "Vermentino corse"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Fraîche, texture: Souple, aromes: [Agrumes, Floral], aromes_precis: [Citron, Amande] }
+  choisi: { region: Corse }
+  attendu: { cepage: Vermentino }
+
+# ── Bourgogne ──
+
+- nom: "Sans rien choisir : rouge clair, cerise, soyeux → Bourgogne"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, tanins_texture: [Soyeux], acidite: Fraîche, corps: Léger, aromes: [Fruits rouges], aromes_precis: [Cerise, Framboise] }
+  attendu: { region: Bourgogne, cepage: Pinot Noir }
+
+- nom: "Sans rien choisir : blanc beurré et grillé → Bourgogne"
+  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Grasse et ronde, boise: Présent, aromes: [Fruits à chair blanche, Boisé], aromes_precis: [Grillé, Noix] }
+  attendu: { cepage: Chardonnay }
+
+- nom: "Chablis"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, mineralite: Marquée, mineralite_type: [Craie], aromes: [Agrumes, Minéral], aromes_precis: [Citron, Craie] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Chablis, dans_les: 4 }
+
+- nom: "Meursault"
+  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Grasse et ronde, boise: Présent, longueur: Longue, aromes: [Fruits à chair blanche, Boisé, Miel/Cire], aromes_precis: [Noix, Grillé] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Meursault, dans_les: 4 }
+
+- nom: "Puligny-Montrachet"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Onctueuse, mineralite: Présente, aromes: [Agrumes, Fruits à chair blanche, Minéral], aromes_precis: [Citron, Fleurs blanches] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Puligny-Montrachet, dans_les: 5 }
+
+- nom: "Pouilly-Fuissé"
+  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Onctueuse, boise: Présent, aromes: [Fruits à chair blanche, Fruits tropicaux, Boisé], aromes_precis: [Pêche, Ananas] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Pouilly-Fuissé, dans_les: 4 }
+
+- nom: "Mâcon-Villages"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Fraîche, texture: Souple, boise: Absent, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Pomme, Fleurs blanches] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Mâcon Villages, dans_les: 5 }
+
+- nom: "Bourgogne Aligoté"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Tranchante, texture: Légère et sèche, boise: Absent, aromes: [Agrumes], aromes_precis: [Citron, Pomme] }
+  choisi: { region: Bourgogne }
+  attendu: { cepage: Aligoté }
+
+- nom: "Gevrey-Chambertin"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, acidite: Fraîche, corps: Ample, longueur: Longue, aromes: [Fruits noirs, Terreux], aromes_precis: [Cerise, Sous-bois] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Gevrey-Chambertin, dans_les: 5 }
+
+- nom: "Chambolle-Musigny"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, tanins_texture: [Soyeux], acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Chambolle-Musigny, dans_les: 5 }
+
+- nom: "Pommard"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, tanins_texture: [Granuleux], corps: Ample, aromes: [Fruits noirs, Terreux] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Pommard, dans_les: 5 }
+
+- nom: "Volnay"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, tanins_texture: [Soyeux], acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Volnay, dans_les: 5 }
+
+- nom: "Crémant de Bourgogne"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, vivacite: Fraîche, aromes: [Pomme/Poire, Agrumes, Brioche] }
+  choisi: { region: Bourgogne }
+  attendu: { appellation: Crémant de Bourgogne }

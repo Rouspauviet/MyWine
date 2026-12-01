@@ -28,7 +28,7 @@ export default function Souvenir() {
     setError(null)
     try {
       await db.saveRecord(rec)
-      navigate(`/entry/${id}`, { replace: true })
+      navigate(`/entry/${id}`, { replace: true, state: { endOfFlow: true } })
     } catch (err) {
       setError(`Impossible de sauvegarder : ${err.message}`)
       setSaving(false)

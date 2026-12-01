@@ -35,10 +35,12 @@ Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté �
 11. **L'app fonctionne entièrement sans clé d'API** — l'assistant IA n'ajoute que du confort.
 12. **Tendances, pas vérités** — ce que disent la base de connaissances et l'assistant est présenté comme typique ; un écart n'est jamais une faute. Le contenu vin vit dans `web/knowledge/*.yaml`, jamais en dur dans le code (`npm run check:knowledge`).
 8. **Toute évolution du modèle de données reste compatible** avec les fiches et les sauvegardes existantes (valeurs par défaut à la lecture).
+13. **Une seule adresse, stable : https://rouspauviet.github.io/MyWine** — des testeurs l'ont dans Safari (et sur l'écran d'accueil) et ne peuvent pas en changer. Toute mise à jour leur arrive par un push sur `main`, à cette adresse : ne jamais changer le chemin de publication (`/MyWine/`, `base` de Vite), le nom ou la portée du service worker, les routes existantes (`#/journal`, `#/entry/:id`…), ni les clés du stockage local (`mywine.apiKey`, `mywine.aiModel`…) : leurs fiches, leur clé d'API et leur réglages doivent survivre à chaque mise à jour. Les liens déjà partagés (invitations, prêt de l'assistant) restent lisibles par les versions suivantes. Un push sur `main` est donc une mise en ligne chez eux : tester avant, et toujours demander.
 
 ## Rôle attendu (IA)
 
 - Raisonner en termes d'**intention utilisateur** avant d'écrans.
+- **Prendre du recul avant d'avancer sur la lancée** : quand une ressource, une contrainte ou un résultat nouveau apparaît (un jeu de données, un plafond mesuré, un retour de test), présenter les pistes possibles et leurs enjeux, avec une recommandation, plutôt que de seulement prolonger ce qui existe. Exemple : un jeu de 900 000 étiquettes sert d'abord à envisager de *reconnaître* les bouteilles et de nourrir la base, pas seulement à re-mesurer notre lecture.
 - Poser des questions si une décision UX a un **impact structurel**.
 - Respecter le Design System v2.
 - Tester dans le navigateur (viewport mobile) avant de dire que c'est fini.
@@ -53,7 +55,7 @@ npm run build            # vérifie la base de connaissances puis génère web/d
 npm run check:knowledge  # vérifie la base, rejoue les cas de test (-- --avertissements, -- --couverture)
 ```
 
-## État actuel (2026-12-02)
+## État actuel (2026-12-03)
 
 | Étape | État |
 |---|---|
@@ -64,9 +66,13 @@ npm run check:knowledge  # vérifie la base, rejoue les cas de test (-- --averti
 | Fiche "Pour comprendre", leurres plausibles, indices, mot de l'hôte | ✅ |
 | Partage de l'assistant avec un ami (lien chiffré + code de 8 lettres) | ✅ À valider entre deux iPhone |
 | Assistant IA optionnel (lecture d'étiquette, profil attendu) | ✅ Testé contre la vraie API sur une étiquette simple ; étiquettes difficiles à valider |
-| Test sur iPhone à plusieurs (QR code, code de révélation, partage) | ⏳ **Prochain chantier** |
+| v4 en ligne sur `main` ; testeurs extérieurs (dont un avec sa propre clé d'API) sur l'adresse stable — règle 13 | ⏳ **En cours** : retours des testeurs traités sur la branche de travail, puis mis en ligne sur demande |
+| Parcours « clé d'API » de la v4 | ✅ Testé avec une fausse API (lecture d'étiquette, 2 photos, invitation préparée, clé refusée) ; reste un essai réel sur iPhone |
+| Fin de parcours : boutons « Mon journal » / « Accueil » | ✅ Sur la branche de travail, pas encore sur `main` |
+| Données publiques — décision [`2026-12-03`](docs/60_Decisions/2026-12-03-donnees-publiques-reconnaissance-et-base.md) | ✅ Reconnaissance par l'image écartée (WineSensed, Open Food Facts) ; propositions chiffrées pour la base tirées de ~20 000 notes Wine Enthusiast (`web/knowledge/propositions/`), lues par le skill `oenologue` |
+| Test sur iPhone à plusieurs (QR code, code de révélation, partage) | ⏳ Avec les testeurs |
 | Expérience visuelle v3 — décision [`2026-11-14`](docs/60_Decisions/2026-11-14-experience-visuelle.md) | ✅ En ligne (v4) : révélation mise en scène, profil comparé, cartes (France, saveurs), "Mon palais", fiche cépage, saisie sensorielle, entraînement, résultat en image. À valider sur iPhone avec d'autres utilisateurs |
-| Moteur de connaissances — décisions [`2026-12-01`](docs/60_Decisions/2026-12-01-moteur-de-connaissances.md), [`2026-12-02`](docs/60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md) | ✅ En ligne (v4) : base YAML éditable par des œnologues, signatures et fréquences, moteur de pistes, photo souvenir avec lecture d'étiquette en bonus ; Bordeaux en lot de référence, autres régions à décrire |
+| Moteur de connaissances — décisions [`2026-12-01`](docs/60_Decisions/2026-12-01-moteur-de-connaissances.md), [`2026-12-02`](docs/60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md) | ✅ En ligne (v4) : base YAML éditable par des œnologues, signatures et fréquences, moteur de pistes, photo souvenir avec lecture d'étiquette en bonus. **Toute la France décrite** (14 régions, 304 appellations, 63 cépages, 109 cas) par le skill `oenologue` — tout « à relire » par des œnologues (`web/knowledge/A_RELIRE.md`) |
 | Mode sombre, suite des statistiques | Backlog — voir [Roadmap](docs/70_Backlog/Roadmap.md) |
 
 L'ancien code (`mobile/`, pipeline OCR) et tout l'historique d'avant le pivot sont conservés dans le dépôt privé `MyWine-archive`. Ce dépôt-ci repart d'un historique vierge.

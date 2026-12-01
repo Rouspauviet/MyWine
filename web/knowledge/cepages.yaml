@@ -474,10 +474,12 @@
   style: blanc-aromatique
   corps: 2
   acidite: 3
-  familles: [Floral, Fruits tropicaux]
-  aromes: [Raisin frais, Fleur d'oranger, Rose, Litchi]
+  familles: [Floral, Fruits tropicaux, Agrumes, Miel/Cire]
+  aromes: [Raisin frais, Fleur d'oranger, Rose, Litchi, Orange, Miel]
   confusions: [Gewurztraminer, Viognier, Riesling]
-  regions: [Alsace, Roussillon, Languedoc]
+  regions: [Alsace, Roussillon, Languedoc, Rhône]
+  signature:                       # sec en Alsace, doux (vin doux naturel) dans le Midi
+    texture: { Légère et sèche: parfois, Grasse et ronde: parfois, Onctueuse: parfois }
   etranger: [Italie, Grèce, Espagne, Portugal]
   a_propos: >-
     Le seul vin qui sent vraiment le raisin frais : fleur d'oranger, rose, raisin croquant.
@@ -513,3 +515,594 @@
   regions: []
   etranger: [Espagne, Portugal]
   a_propos: "Pêche, citron et une salinité marine. Vif et parfumé."
+
+- nom: Folle Blanche
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 1
+  acidite: 5
+  familles: [Agrumes, Végétal]
+  aromes: [Citron, Herbe coupée]
+  confusions: [Melon de Bourgogne]
+  regions: [Loire, Sud-Ouest]
+  etranger: []
+  a_propos: >-
+    Le cépage du Gros Plant nantais (et autrefois du Cognac et de l'Armagnac) : très acide, léger,
+    citronné.
+
+- nom: Grolleau
+  statut: à relire
+  synonymes: [Groslot]
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-leger
+  robe: clair
+  tanins: 1
+  corps: 2
+  acidite: 3
+  familles: [Fruits rouges, Épices]
+  aromes: [Fraise, Groseille, Poivre]
+  confusions: [Gamay, Cabernet Franc]
+  regions: [Loire]
+  etranger: []
+  a_propos: >-
+    Un cépage de l'Anjou et de la Touraine, peu coloré et peu tannique : surtout dans les rosés,
+    tendres et fruités.
+
+- nom: Tressallier
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Agrumes, Floral]
+  aromes: [Citron, Fleurs blanches]
+  confusions: [Sauvignon Blanc, Chardonnay]
+  regions: [Loire]
+  etranger: []
+  a_propos: >-
+    Le cépage blanc de Saint-Pourçain (cousin du Sacy) : vif, floral, citronné.
+
+- nom: Cinsault
+  statut: à relire
+  synonymes: [Cinsaut]
+  couleur: rouge
+  frequence: courante
+  style: rouge-leger
+  robe: clair
+  tanins: 2
+  corps: 2
+  acidite: 3
+  familles: [Fruits rouges, Floral]
+  aromes: [Fraise, Framboise, Rose]
+  confusions: [Grenache, Gamay, Pinot Noir]
+  regions: [Provence, Rhône, Languedoc]
+  etranger: [Afrique du Sud]
+  a_propos: >-
+    Un rouge du sud léger et peu coloré, fruité et floral : la base de beaucoup de rosés de
+    Provence, et un adoucissant dans les assemblages.
+
+- nom: Grenache Blanc
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: courante
+  style: blanc-ample
+  corps: 4
+  acidite: 2
+  familles: [Fruits à chair blanche, Floral, Agrumes]
+  aromes: [Pêche, Poire, Fleurs blanches]
+  confusions: [Roussanne, Marsanne, Viognier]
+  regions: [Rhône, Languedoc, Roussillon]
+  etranger: [Espagne]
+  a_propos: >-
+    La version blanche du Grenache : ample, riche en alcool, peu acide, aux fruits blancs ; la base
+    des blancs du Rhône sud et du Roussillon.
+
+- nom: Roussanne
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-ample
+  corps: 4
+  acidite: 3
+  familles: [Fruits à chair blanche, Floral, Miel/Cire]
+  aromes: [Poire, Acacia, Miel]
+  confusions: [Marsanne, Viognier, Grenache Blanc]
+  regions: [Rhône, Languedoc, Savoie]
+  etranger: []
+  a_propos: >-
+    Un blanc du Rhône plus fin et plus frais que la Marsanne, souvent assemblé avec elle : poire,
+    tilleul, miel, une bouche ample.
+
+- nom: Marsanne
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-ample
+  corps: 4
+  acidite: 2
+  familles: [Fruits à chair blanche, Miel/Cire, Floral]
+  aromes: [Amande, Poire, Miel]
+  confusions: [Roussanne, Viognier, Chardonnay]
+  regions: [Rhône]
+  etranger: [Australie, Suisse]
+  a_propos: >-
+    Le blanc de l'Hermitage et de Saint-Joseph : gras, amande, miel, peu d'acidité, qui gagne en
+    complexité avec l'âge.
+
+- nom: Clairette
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 2
+  acidite: 2
+  familles: [Floral, Fruits à chair blanche, Agrumes]
+  aromes: [Fleurs blanches, Pomme, Citron]
+  confusions: [Grenache Blanc]
+  regions: [Rhône, Languedoc, Provence]
+  etranger: []
+  a_propos: >-
+    Un blanc ancien du Midi, floral et léger, qui s'oxyde vite : dans les assemblages du sud et à
+    Die.
+
+- nom: Bourboulenc
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Agrumes, Floral]
+  aromes: [Citron, Fleurs blanches]
+  confusions: [Clairette, Grenache Blanc]
+  regions: [Rhône, Languedoc]
+  etranger: []
+  a_propos: >-
+    Un blanc du sud qui garde de la fraîcheur : il apporte agrumes et vivacité aux assemblages
+    (Châteauneuf, La Clape).
+
+- nom: César
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-structure
+  robe: profond
+  tanins: 4
+  corps: 3
+  acidite: 3
+  familles: [Fruits noirs, Épices]
+  aromes: [Mûre, Poivre]
+  confusions: [Pinot Noir, Syrah]
+  regions: [Bourgogne]
+  etranger: []
+  a_propos: >-
+    Un vieux cépage de l'Yonne, très coloré et tannique : un peu de César donne de la couleur et de
+    la fermeté à l'Irancy.
+
+- nom: Pinot Meunier
+  statut: à relire
+  synonymes: [Meunier]
+  couleur: rouge
+  frequence: courante
+  style: rouge-leger
+  robe: clair
+  tanins: 2
+  corps: 2
+  acidite: 4
+  familles: [Fruits rouges, Floral]
+  aromes: [Fraise, Cerise]
+  confusions: [Pinot Noir, Gamay]
+  regions: [Champagne, Loire]
+  etranger: [Allemagne]
+  a_propos: >-
+    Le cépage le plus planté en Champagne : il donne aux bulles du fruit, de la rondeur et de la
+    souplesse ; rare en vin tranquille.
+
+- nom: Pinot Blanc
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: courante
+  style: blanc-vif
+  corps: 3
+  acidite: 3
+  familles: [Fruits à chair blanche, Floral]
+  aromes: [Pomme, Fleurs blanches, Amande]
+  confusions: [Chardonnay, Sylvaner, Auxerrois]
+  regions: [Alsace]
+  etranger: [Allemagne, Italie, Autriche]
+  a_propos: >-
+    Un blanc d'Alsace doux et rond, pomme et fleurs, peu d'acidité ; la base du Crémant d'Alsace.
+
+- nom: Sylvaner
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Végétal, Agrumes, Fruits à chair blanche]
+  aromes: [Herbe coupée, Citron, Pomme]
+  confusions: [Pinot Blanc, Riesling]
+  regions: [Alsace]
+  etranger: [Allemagne]
+  a_propos: >-
+    Un blanc d'Alsace léger, désaltérant, un peu herbacé : le vin de comptoir alsacien.
+
+- nom: Auxerrois
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-ample
+  corps: 3
+  acidite: 2
+  familles: [Fruits à chair blanche, Miel/Cire]
+  aromes: [Poire, Miel]
+  confusions: [Pinot Blanc, Chardonnay]
+  regions: [Alsace]
+  etranger: []
+  a_propos: >-
+    Un cousin du Pinot Blanc, plus rond et moins acide ; souvent assemblé avec lui sous le nom «
+    Pinot Blanc ».
+
+- nom: Picpoul
+  statut: à relire
+  synonymes: [Piquepoul]
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 2
+  acidite: 5
+  familles: [Agrumes, Minéral]
+  aromes: [Citron, Iode, Pomme]
+  confusions: [Melon de Bourgogne, Folle Blanche, Sauvignon Blanc]
+  regions: [Languedoc]
+  etranger: []
+  a_propos: >-
+    Le cépage du Picpoul de Pinet : vif, citronné et salin, le blanc des huîtres de l'étang de Thau.
+
+- nom: Mauzac
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Fruits à chair blanche]
+  aromes: [Pomme, Poire]
+  confusions: [Chenin Blanc, Chardonnay]
+  regions: [Languedoc, Sud-Ouest]
+  etranger: []
+  a_propos: >-
+    Un vieux cépage de Limoux et de Gaillac, au goût de pomme verte, à la base de la Blanquette.
+
+- nom: Macabeo
+  statut: à relire
+  synonymes: [Macabeu, Viura]
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 3
+  acidite: 3
+  familles: [Fruits à chair blanche, Floral]
+  aromes: [Pomme, Fleurs blanches, Amande]
+  confusions: [Grenache Blanc, Clairette]
+  regions: [Roussillon, Languedoc]
+  etranger: [Espagne]
+  a_propos: >-
+    Le grand blanc catalan (la Viura de Rioja, une base du Cava) : discret, pomme et fleurs, s'oxyde
+    volontiers.
+
+- nom: Ugni Blanc
+  statut: à relire
+  synonymes: [Trebbiano]
+  couleur: blanc
+  frequence: courante
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Agrumes, Fruits à chair blanche]
+  aromes: [Citron, Pomme]
+  confusions: [Clairette, Folle Blanche]
+  regions: [Provence, Sud-Ouest]
+  etranger: [Italie]
+  a_propos: >-
+    Un blanc neutre et acide, très planté pour le Cognac et l'Armagnac (et le Trebbiano en Italie) ;
+    en vin, léger et simple.
+
+- nom: Petit Manseng
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-aromatique
+  corps: 4
+  acidite: 5
+  familles: [Fruits tropicaux, Agrumes, Miel/Cire]
+  aromes: [Ananas, Mangue, Miel]
+  confusions: [Gros Manseng, Chenin Blanc]
+  regions: [Sud-Ouest]
+  etranger: []
+  a_propos: >-
+    Le cépage du Jurançon moelleux : de petits grains qui se concentrent sur pied, fruits exotiques
+    et miel, avec une acidité éclatante.
+
+- nom: Gros Manseng
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 3
+  acidite: 5
+  familles: [Fruits tropicaux, Agrumes]
+  aromes: [Ananas, Pamplemousse, Fruit de la passion]
+  confusions: [Petit Manseng, Sauvignon Blanc, Colombard]
+  regions: [Sud-Ouest]
+  etranger: []
+  a_propos: >-
+    Le Manseng des blancs secs du Sud-Ouest (Jurançon sec, Gascogne) : vif, pamplemousse et fruits
+    exotiques.
+
+- nom: Colombard
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: courante
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Agrumes, Fruits tropicaux, Végétal]
+  aromes: [Pamplemousse, Fruit de la passion, Buis]
+  confusions: [Sauvignon Blanc, Gros Manseng, Ugni Blanc]
+  regions: [Sud-Ouest]
+  etranger: [Afrique du Sud]
+  a_propos: >-
+    Le blanc des Côtes de Gascogne : vif, fruité, pamplemousse et fruits exotiques, à boire jeune.
+
+- nom: Fer Servadou
+  statut: à relire
+  synonymes: [Mansois, Braucol]
+  couleur: rouge
+  frequence: rare
+  style: rouge-leger
+  robe: moyen
+  tanins: 3
+  corps: 2
+  acidite: 4
+  familles: [Fruits rouges, Végétal, Épices]
+  aromes: [Cassis, Groseille, Poivron]
+  confusions: [Cabernet Franc, Gamay]
+  regions: [Sud-Ouest]
+  etranger: []
+  a_propos: >-
+    Un rouge du Sud-Ouest (Marcillac, Gaillac) : cassis, poivron, très frais, proche du Cabernet
+    Franc.
+
+- nom: Négrette
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-rond
+  robe: moyen
+  tanins: 2
+  corps: 3
+  acidite: 3
+  familles: [Fruits rouges, Floral, Épices]
+  aromes: [Violette, Framboise, Réglisse]
+  confusions: [Gamay, Merlot]
+  regions: [Sud-Ouest]
+  etranger: []
+  a_propos: >-
+    Le cépage de Fronton, près de Toulouse : violette et fruits rouges, souple, à boire jeune.
+
+- nom: Savagnin
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 3
+  acidite: 5
+  familles: [Oxydatif, Fruits à chair blanche, Minéral]
+  aromes: [Noix, Curry, Pomme]
+  confusions: [Chardonnay, Chenin Blanc]
+  regions: [Jura]
+  signature:                       # souvent élevé « sous voile » (vin jaune) : la noix et le curry le signent
+    aromes: { Oxydatif: souvent }
+    aromes_precis: { Noix: souvent, Curry: souvent }
+  etranger: []
+  a_propos: >-
+    Le cépage du vin jaune : très acide, il supporte des années sous voile et prend des notes de
+    noix et de curry.
+
+- nom: Poulsard
+  statut: à relire
+  synonymes: [Ploussard]
+  couleur: rouge
+  frequence: rare
+  style: rouge-leger
+  robe: clair
+  tanins: 1
+  corps: 1
+  acidite: 4
+  familles: [Fruits rouges, Épices, Terreux]
+  aromes: [Groseille, Fraise, Sous-bois]
+  confusions: [Pinot Noir, Trousseau, Gamay]
+  regions: [Jura]
+  etranger: []
+  a_propos: >-
+    Le rouge le plus pâle de France, presque un rosé : groseille, épices, très peu de tanins.
+
+- nom: Trousseau
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-leger
+  robe: clair
+  tanins: 2
+  corps: 2
+  acidite: 4
+  familles: [Fruits rouges, Épices]
+  aromes: [Cerise, Poivre]
+  confusions: [Poulsard, Pinot Noir]
+  regions: [Jura]
+  etranger: [Portugal]
+  a_propos: Un rouge du Jura un peu plus coloré et poivré que le Poulsard.
+
+- nom: Jacquère
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 1
+  acidite: 4
+  familles: [Agrumes, Fruits à chair blanche]
+  aromes: [Citron, Pomme, Pierre mouillée]
+  confusions: [Chasselas, Melon de Bourgogne]
+  regions: [Savoie]
+  etranger: []
+  a_propos: >-
+    Le blanc le plus planté de Savoie (Apremont, Abymes) : très léger, citronné, alpin.
+
+- nom: Altesse
+  statut: à relire
+  synonymes: [Roussette]
+  couleur: blanc
+  frequence: rare
+  style: blanc-ample
+  corps: 3
+  acidite: 4
+  familles: [Floral, Fruits à chair blanche, Miel/Cire]
+  aromes: [Fleurs blanches, Pêche, Miel]
+  confusions: [Jacquère, Roussanne]
+  regions: [Savoie]
+  etranger: []
+  a_propos: >-
+    Le blanc noble de Savoie (Roussette) : fleurs, fruits blancs, miel avec l'âge, plus ample que la
+    Jacquère.
+
+- nom: Chasselas
+  statut: à relire
+  synonymes: [Fendant]
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 2
+  acidite: 2
+  familles: [Fruits à chair blanche, Floral]
+  aromes: [Pomme, Fleurs blanches]
+  confusions: [Jacquère, Pinot Blanc]
+  regions: [Savoie, Loire]
+  etranger: [Suisse]
+  a_propos: >-
+    Le blanc du Léman et de la Suisse : neutre, léger, parfois perlant, qui exprime son sol.
+
+- nom: Mondeuse
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-epice
+  robe: moyen
+  tanins: 3
+  corps: 3
+  acidite: 4
+  familles: [Fruits rouges, Épices, Floral]
+  aromes: [Poivre, Framboise, Violette]
+  confusions: [Syrah, Gamay]
+  regions: [Savoie]
+  etranger: []
+  a_propos: >-
+    Le rouge de Savoie, cousin de la Syrah : violet, poivré, fruits rouges, frais.
+
+- nom: Sciaccarellu
+  statut: à relire
+  synonymes: [Sciaccarello]
+  couleur: rouge
+  frequence: rare
+  style: rouge-leger
+  robe: clair
+  tanins: 2
+  corps: 2
+  acidite: 3
+  familles: [Fruits rouges, Épices, Floral]
+  aromes: [Framboise, Poivre]
+  confusions: [Pinot Noir, Grenache]
+  regions: [Corse]
+  etranger: []
+  a_propos: >-
+    Le rouge du sud de la Corse (Ajaccio, Sartène) : clair, framboise, poivre, maquis.
+
+- nom: Niellucciu
+  statut: à relire
+  synonymes: [Nielluccio]
+  couleur: rouge
+  frequence: rare
+  style: rouge-structure
+  robe: moyen
+  tanins: 4
+  corps: 3
+  acidite: 4
+  familles: [Fruits rouges, Épices, Balsamique]
+  aromes: [Cerise, Réglisse]
+  confusions: [Sangiovese, Grenache]
+  regions: [Corse]
+  etranger: []
+  a_propos: >-
+    Le rouge du nord de la Corse (Patrimonio), parent du Sangiovese : cerise, réglisse, tanins
+    fermes.
+
+- nom: Petit Verdot
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-structure
+  robe: profond
+  tanins: 5
+  corps: 4
+  acidite: 4
+  familles: [Fruits noirs, Floral, Épices]
+  aromes: [Mûre, Violette]
+  confusions: [Cabernet Sauvignon, Syrah]
+  regions: [Bordeaux]
+  etranger: [Espagne, Australie]
+  a_propos: >-
+    Un cépage tardif de Bordeaux, utilisé par petites touches : très coloré, tannique, violette ; il
+    donne de l'épaule au Médoc.
+
+- nom: Muscadelle
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-aromatique
+  corps: 3
+  acidite: 2
+  familles: [Floral, Fruits à chair blanche]
+  aromes: [Fleurs blanches, Pêche]
+  confusions: [Sémillon, Muscat]
+  regions: [Bordeaux, Sud-Ouest]
+  etranger: []
+  a_propos: >-
+    Le troisième blanc de Bordeaux, très parfumé (fleurs), en petite part dans les liquoreux et les
+    blancs secs.

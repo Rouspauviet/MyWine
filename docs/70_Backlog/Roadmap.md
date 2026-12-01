@@ -53,17 +53,55 @@
 | Priorité | Tâche |
 |---|---|
 | P0 | Tester la v4 sur iPhone avec d'autres utilisateurs : haut d'écran, durée de lecture d'une photo, Hypothèses à chaque niveau |
-| P0 | Rédiger la base région par région (skill `oenologue`), en commençant par la Loire ; relecture par les œnologues |
+| ✅ | Base rédigée pour toute la France (skill `oenologue`) |
+| P0 | Relecture de la base par les œnologues, en partant de `web/knowledge/A_RELIRE.md` |
+| P2 | Pays étrangers (Italie, Espagne…) : appellations et signatures |
 | P1 | Ajuster les seuils du moteur (valeurs des fréquences, « piste forte ») sur des dégustations réelles |
 | P2 | Aperçu de l'app par proposition de modification de la base, pour les œnologues |
 | P2 | Écran caché « Base de connaissances » pour relire le contenu tel qu'il est affiché |
+
+## Piste — WineSensed et données publiques ✅ (décision [2026-12-03](../60_Decisions/2026-12-03-donnees-publiques-reconnaissance-et-base.md))
+
+[WineSensed](https://data.dtu.dk/articles/dataset/WineSensed_Learning_to_Taste_A_Multimodal_Wine_Dataset/23376560) (NeurIPS 2023) : ~897 000 photos d'étiquettes prises par des utilisateurs de Vivino, ~824 000 avis, et pour chaque vin millésime, région, cépages, degré, prix.
+
+| Piste | Ce que ça change | Limites |
+|---|---|---|
+| **Reconnaître la bouteille par l'image** (comme Vivino) : comparer la photo à un index d'étiquettes, sur le téléphone | Lève le plafond de la lecture (1 étiquette sur 5 n'a pas d'appellation sur le devant) : Pitray, Inama… reconnus avec toute leur fiche | Seulement les vins du jeu ; index et petit modèle à embarquer (~5 à 15 Mo, à limiter à la France) ; **licence** |
+| **Statistiques pour la base** : cépages et arômes par appellation, tirés des avis | Des signatures chiffrées proposées aux œnologues au lieu d'une page blanche | Fréquences agrégées, réécrites et relues : le plus défendable côté licence |
+| Lecteur spécialisé entraîné sur [Roboflow wine-labels](https://universe.roboflow.com/roboflow-100/wine-labels/dataset/2) (zones appellation, année) | Meilleure lecture | Ne lève pas le plafond ; écarté |
+
+- **Licence** : CC BY-NC 4.0 sur le site de DTU, CC BY-NC-ND 4.0 dans l'article et sur la page du projet. Usage non commercial (c'est le cas de MyWine). Prototyper et mesurer sans rien publier : permis. Embarquer un index dérivé des photos dans l'app : interdit si « ND » s'applique → à clarifier, ou trouver un autre jeu.
+- **Accès** : hôtes `huggingface.co` (et ses serveurs de fichiers) et `data.dtu.dk` à autoriser dans l'environnement des sessions cloud. Aucun compte : téléchargement anonyme de fichiers publics depuis la machine cloud ; rien de l'utilisateur ni du projet n'est transmis, et les utilisateurs de l'app ne contactent jamais ces sites.
+- **Essai proposé** (une session) : licence, sous-ensemble France, reconnaissance testée sur les 53 photos de test, premières fréquences pour Bordeaux comparées à la base écrite à la main. Puis décision écrite.
+
+**Résultat de l'essai (2026-12-03, branche `test/winesensed`)** : la piste ne tient pas avec ce jeu.
+- Les deux copies publiques (Hugging Face `christopher/winesensed` et `Dakhoo/L2T-NeurIPS-2023`, fichier `images_reviews_attributes.csv`) contiennent bien 1 014 630 lignes, 421 672 millésimes, des photos et 950 000 avis — mais **le vin, la région, le cépage et le pays ne sont renseignés que pour 108 millésimes** (ceux de l'expérience de dégustation du papier ; 19 français). Pour tous les autres : un numéro Vivino, une photo, un avis, rien d'autre.
+- Donc : reconnaître une photo ne dirait pas *quel* vin c'est ; et les avis ne sont rattachés à aucune appellation, impossible d'en tirer des fréquences par appellation. Retrouver les noms supposerait d'interroger Vivino pour chaque numéro : exclu (conditions d'utilisation de Vivino, et ce serait un service extérieur).
+- Le fichier d'origine de DTU est servi sur le port 9000, que l'accès réseau des sessions cloud ne laisse pas passer ; les copies Hugging Face disent porter le même contenu.
+- Accès réseau ouvert pour l'essai : environnement « MyWine » (Hugging Face et DTU uniquement).
+
+Pistes de remplacement, à décider :
+| Jeu | Ce qu'il apporte | Licence |
+|---|---|---|
+| Open Food Facts, catégorie vins | Vraies photos de bouteilles (souvent françaises, de supermarché) **avec** le nom, parfois l'appellation : de quoi tester la reconnaissance par l'image | ODbL / CC BY-SA (libre, partage à l'identique) |
+| Avis Wine Enthusiast (~130 000 notes de dégustation professionnelles, avec cépage, région et appellation) | Fréquences d'arômes et de structure par appellation, à proposer aux œnologues | CC BY-NC-SA (non commercial) |
+| X-Wines (~100 000 vins, cépages, régions, accords) | Parts des cépages par région, fréquences | Libre pour la recherche (à vérifier) |
+
+**Essai Open Food Facts (2026-12-03)** : reconnaissance par l'image écartée pour l'instant.
+- Catalogue : 16 868 vins (8 767 vendus en France), presque tous avec photo, extraits de l'export officiel (`openfoodfacts/product-database` sur Hugging Face ; l'API de recherche était indisponible).
+- **Couverture** : 5 producteurs sur les 42 du jeu de test y figurent, et presque jamais la cuvée photographiée. C'est un catalogue de supermarché ; les bouteilles des testeurs viennent de cavistes.
+- **Précision** (empreinte d'image CLIP ViT-B/32 quantifiée, le modèle qui tournerait dans le navigateur) : une autre photo du même vin retrouve sa fiche parmi 15 443 vins en 1ʳᵉ position dans 14 % des cas, dans les 5 premières dans 22 %. Une partie des photos de requête sont des dos ou des tableaux nutritionnels, mais même face contre face le résultat reste faible. Les photos des testeurs (Lafont Menaut, Guicharde, Inama) arrivent entre la 102ᵉ et la 6 474ᵉ place.
+- Conclusion : il faudrait à la fois un catalogue couvrant les vins de cavistes (seul Vivino l'a, il n'est pas ouvert) et un modèle entraîné pour les étiquettes. Hors de portée d'une app locale et gratuite aujourd'hui. Pour lire une étiquette, l'assistant Claude (avec clé) reste la meilleure voie.
+- Piste **statistiques pour la base** : faite avec les notes Wine Enthusiast → `web/knowledge/propositions/avis-wine-enthusiast.md` (106 appellations-couleurs, ~20 000 notes). X-Wines reste à regarder pour les parts de cépages.
 
 ## Prochain chantier — validation en conditions réelles ⏳
 
 | Priorité | Tâche |
 |---|---|
 | ✅ | Mise en ligne sur GitHub Pages : https://rouspauviet.github.io/MyWine/ |
-| P0 | Tester l'assistant IA sur des étiquettes difficiles (courbes, reflets, recto/verso) depuis l'iPhone ; confirmer le modèle par défaut |
+| P0 | Testeurs extérieurs sur l'adresse stable (règle 13) : recueillir et traiter leurs retours |
+| ✅ | Fin de parcours : « Mon journal » / « Accueil » (1er retour testeur) — à mettre en ligne |
+| P0 | Tester l'assistant IA avec une vraie clé depuis l'iPhone : étiquette, recto/verso, invitation préparée vue chez un invité ; confirmer le modèle par défaut |
 | P0 | Une vraie dégustation à plusieurs : scan du QR code, lisibilité, compréhension par des débutants |
 | P0 | Dérouler la [checklist QA](../40_QA/README.md) sur un vrai iPhone : appareil photo, installation, zones sûres, clavier, export, hors ligne |
 | P1 | Corriger ce que le test iPhone révèle |

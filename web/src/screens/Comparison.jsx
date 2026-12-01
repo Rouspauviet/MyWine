@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useState } from 'react'
 import { FileText, Lightbulb, Share2, Check, GraduationCap, Heart } from 'lucide-react'
 import { buildLesson } from '../utils/pedagogy'
-import { Screen, Header, Body, Footer, Card, Loading, useAsync } from '../components/Layout'
+import { Screen, Header, Body, Footer, Card, Loading, useAsync, ExitButtons } from '../components/Layout'
 import * as db from '../db/db'
 import { matchBadge } from '../utils/comparison'
 import { WINE_TYPES, CLIMATE_OPTIONS, SOIL_OPTIONS } from '../data/wineData'
@@ -305,14 +305,14 @@ export default function Comparison() {
             <button className="btn btn-primary block" onClick={() => navigate(`/souvenir/${id}`)}>
               <Heart size={18} /> Garder un souvenir
             </button>
-            <button className="link-btn" onClick={() => navigate(`/entry/${id}`, { replace: true })}>Voir la fiche complète</button>
+            <button className="link-btn" onClick={() => navigate(`/entry/${id}`, { replace: true, state: { endOfFlow: true } })}>Voir la fiche complète</button>
           </>
         ) : (
-          <button className="btn btn-primary block" onClick={() => navigate(`/entry/${id}`, { replace: true })}>
+          <button className="btn btn-primary block" onClick={() => navigate(`/entry/${id}`, { replace: true, state: { endOfFlow: true } })}>
             <FileText size={18} /> Voir la fiche complète
           </button>
         )}
-        <button className="link-btn" onClick={() => navigate('/', { replace: true })}>Retour à l'accueil</button>
+        <ExitButtons />
       </Footer>
     </Screen>
   )
