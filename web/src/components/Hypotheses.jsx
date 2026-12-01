@@ -11,8 +11,7 @@ import { ChevronDown, ChevronUp, GraduationCap, Check, MapPin, Compass, Link2 } 
 import { Field, TextField, ChipGroup, TagInput, SuggestInput, Slider } from './Inputs'
 import { AppellationInput } from './Forms'
 import { GuidedGrape, GrapeChoice, Insight } from './Reasoning'
-import { CLIMATE_OPTIONS, COUNTRIES } from '../data/wineData'
-import { KB } from '../data/knowledgeBase'
+import { CLIMATE_OPTIONS, COUNTRIES, SOIL_OPTIONS } from '../data/wineData'
 import { rankRegions, rankAppellations, rankGrapes, blendsWith, evidenceOf } from '../utils/engine'
 import { GRAPE_VARIETIES_SORTED } from '../data/grapeVarieties'
 import { commonGrapesFor } from '../data/levels'
@@ -27,8 +26,6 @@ const ABROAD = COUNTRIES.filter(c => c !== 'France' && c !== 'Autre')
 
 const PLACE_HINT = 'Pense au climat : un vin léger et vif vient souvent du nord (Loire, Bourgogne, Alsace), un vin chaleureux et ample du sud (Rhône, Languedoc, Provence).'
 
-// Les sols proposés viennent de la base (sols.yaml), plus « Je ne sais pas »
-const SOIL_OPTIONS = [...KB.sols.map(x => ({ value: x.cle, label: x.nom })), { value: 'nsp', label: 'Je ne sais pas' }]
 
 export default function StepHypotheses({ wineType, level, mcq, removedGrapes = [], reasoning, record, value, onChange }) {
   // Le moteur lit la fiche en cours avec les hypothèses à jour (région, cépage déjà choisis)

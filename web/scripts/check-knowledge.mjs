@@ -216,6 +216,9 @@ for (const a of appellations) {
   if (a?.doux != null && typeof a.doux !== 'boolean') err(f, name, 'doux : true ou false')
 }
 
+// ── autres-cepages.yaml : de simples noms ──
+for (const n of base['autres-cepages'] ?? []) if (!isText(n)) err('autres-cepages.yaml', String(n), 'un nom de cépage par ligne, ex. « - Barbera »')
+
 // ── sols.yaml ──
 unique('sols.yaml', sols, 'cle', 'sol')
 for (const x of sols) {

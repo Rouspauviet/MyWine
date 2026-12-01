@@ -1,0 +1,100 @@
+# Base de connaissances MyWine — autres-cepages.yaml
+# Noms de cépages proposés à la saisie (autocomplétion), en plus de ceux de cepages.yaml et de ceux
+# cités par les régions et les appellations. Un simple nom suffit ; pour que l'app raisonne avec un
+# cépage, décrivez-le plutôt dans cepages.yaml.
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- Cabernet Sauvignon
+- Merlot
+- Cabernet Franc
+- Pinot Noir
+- Syrah
+- Grenache
+- Mourvèdre
+- Cinsault
+- Carignan
+- Malbec
+- Petit Verdot
+- Tannat
+- Cot
+- Gamay
+- Poulsard
+- Trousseau
+- Pinot Meunier
+- Mondeuse
+- Chardonnay
+- Sauvignon Blanc
+- Riesling
+- Gewurztraminer
+- Pinot Gris
+- Muscat Blanc
+- Chenin Blanc
+- Viognier
+- Roussanne
+- Marsanne
+- Grenache Blanc
+- Clairette
+- Bourboulenc
+- Rolle / Vermentino
+- Ugni Blanc
+- Muscadet / Melon de Bourgogne
+- Picpoul
+- Aligoté
+- Pinot Blanc
+- Auxerrois
+- Savagnin
+- Jacquère
+- Romorantin
+- Menu Pineau
+- Gros Manseng
+- Petit Manseng
+- Petit Courbu
+- Sangiovese
+- Nebbiolo
+- Barbera
+- Dolcetto
+- Montepulciano
+- Primitivo
+- Aglianico
+- Nero d'Avola
+- Corvina
+- Garganega
+- Pinot Grigio
+- Fiano
+- Greco di Tufo
+- Falanghina
+- Trebbiano
+- Glera
+- Tempranillo
+- Garnacha
+- Monastrell
+- Bobal
+- Graciano
+- Albariño
+- Godello
+- Verdejo
+- Macabeo
+- Touriga Nacional
+- Baga
+- Trincadeira
+- Alvarinho
+- Riesling
+- Müller-Thurgau
+- Silvaner
+- Grüner Veltliner
+- Blaufränkisch
+- Zweigelt
+- Sankt Laurent
+- Zinfandel
+- Petite Sirah
+- Carménère
+- Torrontés
+- Pinotage
+- Xinomavro
+- Chasselas
+- Savatiano
+- Assyrtiko
+- Agiorgitiko
+- Furmint
+- Rkatsiteli
+- Mtsvane

@@ -9,7 +9,6 @@ import { APPELLATION_PROFILES } from '../data/appellationProfiles'
 import { REGION_GRAPES } from '../data/regionGrapes'
 import { GRAPES, REGIONS as KNOWN_REGIONS, COUNTRIES as KNOWN_COUNTRIES } from '../data/wineKnowledge'
 import { COUNTRIES as COUNTRY_LIST } from '../data/wineData'
-import { GRAPE_ABROAD } from '../data/grapeOrigins'
 import { KB } from '../data/knowledgeBase'
 import { normalize } from './text'
 
@@ -327,19 +326,6 @@ export function parseLabelText(text) {
   return found
 }
 
-// Lit l'étiquette puis complète avec ce qu'implique l'appellation. Ne remplit que les champs vides.
-// Renvoie { next, filled } — filled : la liste des champs ajoutés, pour le dire à l'utilisateur.
-export function fillFromLabelText(reality, text) {
-  const found = parseLabelText(text)
-  const next = { ...reality }
-  const filled = []
-  for (const [key, val] of Object.entries(found)) {
-    const empty = Array.isArray(next[key]) ? next[key].length === 0 : !next[key]
-    if (empty) { next[key] = val; filled.push(key) }
-  }
-  const completed = completeFromAppellation(next)
-  return { next: completed.next, filled: [...filled, ...completed.filled] }
-}
 
 // ─── Origine d'une hypothèse : région OU pays, et ce qu'on en déduit ──────────────────────
 // (décision 2026-12-01-hypotheses-qui-raisonnent)
@@ -402,15 +388,16 @@ export function withOrigin(hypotheses, text) {
 // Le nom à afficher dans le champ « D'où vient-il ? » : la région, sinon le pays
 export const originOf = (h) => h.region || h.country || ''
 
-// Où pousse surtout ce cépage : régions françaises (regionGrapes.js) puis pays (grapeOrigins.js)
+// Où pousse surtout ce cépage : régions françaises (regions.yaml) puis pays (cepages.yaml, champ etranger)
 export function whereGrows(grape) {
   const key = flat(grape)
   if (!key) return null
   const regions = Object.entries(REGION_GRAPES)
     .filter(([, colors]) => Object.values(colors).some(e => e.grapes.slice(0, 2).some(g => flat(g) === key)))
     .map(([region]) => region)
-  const abroadKey = Object.keys(GRAPE_ABROAD).find(g => flat(g) === key)
-  const countries = abroadKey ? GRAPE_ABROAD[abroadKey] : []
+  const entry = KB.cepages.find(g => flat(g.nom) === key)
+  const abroadKey = entry?.nom
+  const countries = entry?.etranger ?? []
   if (!regions.length && !countries.length) return null
   return { grape: abroadKey ?? grape, regions, countries }
 }

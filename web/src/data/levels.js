@@ -1,4 +1,5 @@
 // Niveaux de dégustateur — le niveau adapte le formulaire, il ne juge pas.
+import { KB, colorEntry } from './knowledgeBase'
 
 export const LEVELS = [
   { value: 'debutant', label: 'Débutant', description: 'Des mots simples. Tu cherches la région, et un petit cours t\'aide à deviner le cépage, en bonus.' },
@@ -30,12 +31,20 @@ export function setPreferredLevel(level) { write(LEVEL_KEY, level) }
 export function getPreferredName() { return read(NAME_KEY) ?? '' }
 export function setPreferredName(name) { write(NAME_KEY, name) }
 
-// Cépages courants par couleur — chips du niveau Débutant et leurres des choix multiples
-export const COMMON_GRAPES = {
-  rouge: ['Pinot Noir', 'Gamay', 'Merlot', 'Cabernet Sauvignon', 'Cabernet Franc', 'Syrah', 'Grenache', 'Malbec', 'Sangiovese', 'Tempranillo'],
-  blanc: ['Chardonnay', 'Sauvignon Blanc', 'Chenin Blanc', 'Riesling', 'Viognier', 'Gewurztraminer', 'Pinot Gris', 'Melon de Bourgogne', 'Sémillon', 'Vermentino'],
-  petillant: ['Chardonnay', 'Pinot Noir', 'Pinot Meunier', 'Chenin Blanc', 'Glera', 'Macabeo', 'Mauzac', 'Riesling'],
+// Cépages courants par couleur — choix du niveau Débutant sans région, et leurres des choix multiples.
+// Tirés de la base (cepages.yaml : couleur et fréquence ; regions.yaml : cépages des effervescents).
+const COMMON_ORDER = { 'très courante': 0, courante: 1, 'peu courante': 2, rare: 3 }
+const commonOf = (color) => KB.cepages
+  .filter(c => c.couleur === color && (c.frequence ?? 'courante') !== 'rare')
+  .sort((a, b) => (COMMON_ORDER[a.frequence] ?? 1) - (COMMON_ORDER[b.frequence] ?? 1))
+  .slice(0, 10)
+  .map(c => c.nom)
+const sparkling = () => {
+  const count = new Map()
+  KB.regions.forEach(r => colorEntry(r.par_couleur?.petillant)?.grapes.forEach(g => count.set(g.name, (count.get(g.name) ?? 0) + 1)))
+  return [...count.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([name]) => name)
 }
+export const COMMON_GRAPES = { rouge: commonOf('rouge'), blanc: commonOf('blanc'), petillant: sparkling() }
 
 // Rosé et clairet viennent de cépages rouges ; les vins orange de cépages blancs
 export function commonGrapesFor(wineType) {

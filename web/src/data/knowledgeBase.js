@@ -13,12 +13,14 @@ import assemblages from '../../knowledge/assemblages.yaml'
 import sols from '../../knowledge/sols.yaml'
 import millesimes from '../../knowledge/millesimes.yaml'
 import producteurs from '../../knowledge/producteurs.yaml'
+import autresCepages from '../../knowledge/autres-cepages.yaml'
 
 const list = (v) => (Array.isArray(v) ? v : [])
 
 export const KB = {
   cepages, regions, pays, appellations, styles, aromes, climats,
   assemblages: list(assemblages), sols: list(sols), millesimes: list(millesimes), producteurs: list(producteurs),
+  autresCepages: list(autresCepages),
 }
 
 // Échelles de 1 à 5 → les trois niveaux utilisés par le raisonnement et les indices
