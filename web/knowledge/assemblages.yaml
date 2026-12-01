@@ -1,0 +1,38 @@
+# Base de connaissances MyWine — assemblages.yaml
+# Les cépages qu'on trouve ensemble dans une même bouteille. L'app s'en sert pour dire, quand un
+# cépage est choisi : « souvent assemblé avec… ».
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- nom: Assemblage bordelais
+  couleur: rouge
+  cepages: [Merlot, Cabernet Sauvignon, Cabernet Franc]
+  ou: [Bordeaux, Sud-Ouest]
+  frequence: très courante
+  a_propos: >-
+    Le Merlot donne la rondeur et le fruit, le Cabernet Sauvignon la structure et le cassis,
+    le Cabernet Franc la fraîcheur. Petit Verdot et Malbec n'apportent qu'une touche.
+
+- nom: Grenache – Syrah – Mourvèdre
+  couleur: rouge
+  cepages: [Grenache, Syrah, Mourvèdre]
+  ou: [Rhône, Languedoc, Provence, Roussillon]
+  frequence: très courante
+  a_propos: >-
+    Le Grenache donne le fruit et la chaleur, la Syrah la couleur et le poivre, le Mourvèdre
+    la structure et les notes animales.
+
+- nom: Blanc de Bordeaux
+  couleur: blanc
+  cepages: [Sauvignon Blanc, Sémillon]
+  ou: [Bordeaux, Sud-Ouest]
+  frequence: courante
+  a_propos: Le Sauvignon apporte la vivacité et les agrumes, le Sémillon le gras et la cire.
+
+- nom: Assemblage champenois
+  couleur: petillant
+  cepages: [Chardonnay, Pinot Noir, Pinot Meunier]
+  ou: [Champagne]
+  frequence: très courante
+  a_propos: >-
+    Le Chardonnay pour la finesse et la tension, le Pinot Noir pour la structure, le Meunier
+    pour le fruit.

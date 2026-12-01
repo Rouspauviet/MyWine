@@ -1,0 +1,6 @@
+# Base de connaissances MyWine — cas.yaml
+# Des dégustations typiques et ce que l'app doit en déduire. La vérification les rejoue à chaque
+# modification de la base : un cas qui échoue signale qu'un ajout a dégradé les pistes.
+# notes : avec les mots du formulaire (voir README). choisi : ce que le dégustateur a déjà répondu.
+# attendu : ce qui doit figurer parmi les pistes (dans_les : 3 par défaut).
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge

@@ -1,12 +1,16 @@
 // Cépages typiques de chaque région française, par couleur, avec le « petit cours » du Débutant —
 // vue de web/knowledge/regions.yaml (champ par_couleur). Ce sont des tendances (règle 12).
 import { normalize } from '../utils/text'
-import { KB } from './knowledgeBase'
+import { KB, colorEntry } from './knowledgeBase'
 
 // { [région]: { [couleur]: { grapes, note } } }
 export const REGION_GRAPES = Object.fromEntries(KB.regions.filter(r => r.par_couleur).map(r => [
   r.nom,
-  Object.fromEntries(Object.entries(r.par_couleur).map(([color, e]) => [color, { grapes: e.cepages ?? [], note: e.petit_cours ?? '' }])),
+  // Le petit cours ne propose pas les cépages rares (le Malbec à Bordeaux) : ils restent connus du moteur
+  Object.fromEntries(Object.entries(r.par_couleur).map(([color, e]) => {
+    const entry = colorEntry(e)
+    return [color, { grapes: entry.grapes.filter(g => g.share !== 'rare').map(g => g.name), note: entry.note }]
+  })),
 ]))
 
 // Couleur de raisin à chercher selon le type de vin : rosé et clairet viennent de raisins rouges,

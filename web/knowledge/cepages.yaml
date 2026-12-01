@@ -4,6 +4,7 @@
 - nom: Pinot Noir
   synonymes: []
   couleur: rouge
+  frequence: très courante
   style: rouge-leger
   robe: clair
   tanins: 2
@@ -21,6 +22,7 @@
 - nom: Gamay
   synonymes: []
   couleur: rouge
+  frequence: courante
   style: rouge-leger
   robe: clair
   tanins: 1
@@ -38,6 +40,7 @@
 - nom: Cabernet Franc
   synonymes: []
   couleur: rouge
+  frequence: courante
   style: rouge-leger
   robe: moyen
   tanins: 3
@@ -55,6 +58,7 @@
 - nom: Merlot
   synonymes: []
   couleur: rouge
+  frequence: très courante
   style: rouge-rond
   robe: moyen
   tanins: 3
@@ -72,6 +76,7 @@
 - nom: Cabernet Sauvignon
   synonymes: []
   couleur: rouge
+  frequence: très courante
   style: rouge-structure
   robe: profond
   tanins: 5
@@ -90,6 +95,7 @@
 - nom: Syrah
   synonymes: [Shiraz]
   couleur: rouge
+  frequence: très courante
   style: rouge-epice
   robe: profond
   tanins: 4
@@ -107,6 +113,7 @@
 - nom: Grenache
   synonymes: [Garnacha, Grenache Noir]
   couleur: rouge
+  frequence: très courante
   style: rouge-rond
   robe: clair
   tanins: 3
@@ -124,6 +131,7 @@
 - nom: Mourvèdre
   synonymes: [Monastrell]
   couleur: rouge
+  frequence: courante
   style: rouge-epice
   robe: profond
   tanins: 5
@@ -140,6 +148,7 @@
 - nom: Carignan
   synonymes: []
   couleur: rouge
+  frequence: courante
   style: rouge-structure
   robe: profond
   tanins: 4
@@ -156,6 +165,7 @@
 - nom: Malbec
   synonymes: [Cot, Côt]
   couleur: rouge
+  frequence: courante
   style: rouge-structure
   robe: profond
   tanins: 4
@@ -173,6 +183,7 @@
 - nom: Tannat
   synonymes: []
   couleur: rouge
+  frequence: peu courante
   style: rouge-structure
   robe: profond
   tanins: 5
@@ -190,6 +201,7 @@
 - nom: Sangiovese
   synonymes: []
   couleur: rouge
+  frequence: peu courante
   style: rouge-structure
   robe: moyen
   tanins: 4
@@ -207,6 +219,7 @@
 - nom: Nebbiolo
   synonymes: []
   couleur: rouge
+  frequence: rare
   style: rouge-structure
   robe: clair
   tanins: 5
@@ -224,6 +237,7 @@
 - nom: Tempranillo
   synonymes: [Tinta Roriz, Tinto Fino]
   couleur: rouge
+  frequence: peu courante
   style: rouge-rond
   robe: moyen
   tanins: 3
@@ -241,6 +255,7 @@
 - nom: Zinfandel
   synonymes: [Primitivo]
   couleur: rouge
+  frequence: rare
   style: rouge-rond
   robe: profond
   tanins: 3
@@ -257,6 +272,7 @@
 - nom: Chardonnay
   synonymes: []
   couleur: blanc
+  frequence: très courante
   style: blanc-ample
   corps: 4
   acidite: 3
@@ -272,6 +288,7 @@
 - nom: Sauvignon Blanc
   synonymes: [Sauvignon]
   couleur: blanc
+  frequence: très courante
   style: blanc-vif
   corps: 2
   acidite: 5
@@ -287,6 +304,7 @@
 - nom: Chenin Blanc
   synonymes: [Chenin]
   couleur: blanc
+  frequence: courante
   style: blanc-vif
   corps: 3
   acidite: 5
@@ -302,6 +320,7 @@
 - nom: Riesling
   synonymes: []
   couleur: blanc
+  frequence: courante
   style: blanc-vif
   corps: 2
   acidite: 5
@@ -317,6 +336,7 @@
 - nom: Gewurztraminer
   synonymes: [Gewürztraminer]
   couleur: blanc
+  frequence: courante
   style: blanc-aromatique
   corps: 5
   acidite: 2
@@ -332,6 +352,7 @@
 - nom: Viognier
   synonymes: []
   couleur: blanc
+  frequence: courante
   style: blanc-aromatique
   corps: 5
   acidite: 2
@@ -345,6 +366,7 @@
 - nom: Pinot Gris
   synonymes: [Pinot Grigio]
   couleur: blanc
+  frequence: courante
   style: blanc-ample
   corps: 4
   acidite: 3
@@ -360,6 +382,7 @@
 - nom: Melon de Bourgogne
   synonymes: [Muscadet, Melon]
   couleur: blanc
+  frequence: courante
   style: blanc-vif
   corps: 1
   acidite: 4
@@ -374,6 +397,7 @@
 - nom: Aligoté
   synonymes: []
   couleur: blanc
+  frequence: peu courante
   style: blanc-vif
   corps: 2
   acidite: 4
@@ -387,6 +411,7 @@
 - nom: Sémillon
   synonymes: []
   couleur: blanc
+  frequence: courante
   style: blanc-ample
   corps: 4
   acidite: 2
@@ -402,6 +427,7 @@
 - nom: Vermentino
   synonymes: [Rolle]
   couleur: blanc
+  frequence: courante
   style: blanc-vif
   corps: 3
   acidite: 3
@@ -417,6 +443,7 @@
 - nom: Muscat
   synonymes: [Muscat Blanc, Muscat à Petits Grains]
   couleur: blanc
+  frequence: courante
   style: blanc-aromatique
   corps: 2
   acidite: 3
@@ -431,6 +458,7 @@
 - nom: Romorantin
   synonymes: []
   couleur: blanc
+  frequence: rare
   style: blanc-vif
   corps: 3
   acidite: 4
@@ -446,6 +474,7 @@
 - nom: Albariño
   synonymes: [Alvarinho]
   couleur: blanc
+  frequence: rare
   style: blanc-vif
   corps: 2
   acidite: 4

@@ -1,0 +1,15 @@
+# Base de connaissances MyWine — millesimes.yaml
+# Le caractère d'une année dans une région. caractere : solaire | frais | equilibre | difficile
+# L'app s'en sert après la révélation (« Pour comprendre ») : « 2018 à Bordeaux : année solaire ».
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- region: Bordeaux
+  annee: 2018
+  caractere: solaire
+  a_propos: >-
+    Été chaud et sec après un printemps humide : des rouges mûrs, riches et concentrés.
+- region: Bordeaux
+  annee: 2021
+  caractere: frais
+  a_propos: >-
+    Année fraîche et difficile (gel, humidité) : des rouges plus légers et plus vifs.

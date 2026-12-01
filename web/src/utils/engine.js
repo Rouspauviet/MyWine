@@ -1,0 +1,287 @@
+// Moteur de pistes — raisonne comme un enquêteur (décision 2026-12-02-modele-de-connaissances-probabiliste).
+// Pour chaque piste possible (cépage, région, appellation), il part de sa fréquence (une piste courante
+// est plus probable qu'une rareté), puis la fait monter ou baisser selon chaque note du dégustateur,
+// comparée à la signature de la piste dans la base (« tanins soyeux : souvent »). Il garde les
+// meilleures, avec leurs raisons. Les choix du dégustateur (une région, un cépage) servent aussi
+// d'indices : on enchaîne cépage ↔ région ↔ appellation.
+// Anti-révélation : il ne lit que les notes et les choix du joueur, jamais la vraie bouteille.
+// Tout ce qu'il dit est une tendance (règle 12).
+import { KB, colorEntry, sharesOf } from '../data/knowledgeBase'
+import { OBSERVABLES, FREQUENCIES, SHARES, COMMONNESS, optionOf, observableOf } from '../data/vocabulary'
+import { normalize } from './text'
+
+const BASE = 0.3                 // probabilité « neutre » d'une observation : au-dessus elle renforce, en dessous elle affaiblit
+const ABSENT_SHARE = 0.04        // cépage absent de la liste d'une région : pas impossible, mais peu probable
+const key = (s) => normalize(s).replace(/[-'’\s]+/g, ' ')
+
+// ─── Observations ──────────────────────────────────────────────────────────────
+
+// Ce que le dégustateur a noté, dans le vocabulaire commun : [{ field, values: [valeur interne] }]
+export function observe(record) {
+  const color = record?.wineType
+  const fields = OBSERVABLES[color]
+  if (!fields) return { color: null, obs: [] }
+  const structure = record.structure?.v === 2 ? (record.structure.data ?? {}) : {}
+  const obs = []
+  for (const field of fields) {
+    const [where, k] = field.where
+    const raw = where === 'perception' ? record.perception?.[k] : structure[k]
+    const values = (Array.isArray(raw) ? raw : raw ? [raw] : [])
+      .map(v => optionOf(field, v)?.value)
+      .filter(Boolean)
+    if (values.length) obs.push({ field, values })
+  }
+  return { color, obs }
+}
+
+// ─── Signatures ────────────────────────────────────────────────────────────────
+
+// Signature écrite (YAML) → { [cle]: Map(valeur interne → probabilité) } pour une couleur donnée.
+// « boise: souvent » sans valeur précise = toutes les valeurs sauf la première (« absent »).
+export function compileSignature(color, written) {
+  const compiled = {}
+  for (const [cle, spec] of Object.entries(written ?? {})) {
+    const field = observableOf(color, cle)
+    if (!field) continue
+    const map = new Map()
+    if (typeof spec === 'string') {
+      const p = FREQUENCIES[spec]
+      if (p == null) continue
+      field.options.forEach((o, i) => map.set(o.value, field.ordered && i === 0 ? Math.max(0.03, 1 - p) * 0.5 : p))
+    } else if (spec && typeof spec === 'object') {
+      for (const [written, word] of Object.entries(spec)) {
+        const option = optionOf(field, written)
+        if (option && FREQUENCIES[word] != null) map.set(option.value, FREQUENCIES[word])
+      }
+    }
+    if (map.size) compiled[cle] = map
+  }
+  return compiled
+}
+
+// Signature d'un cépage dans sa couleur : déduite de son profil (notes de 1 à 5, robe, arômes),
+// puis complétée ou corrigée par ce que les œnologues ont écrit dans `signature`.
+const levelOf = (n, size) => Math.max(0, Math.min(size - 1, Math.round(((n - 1) / 4) * (size - 1))))
+function around(field, index) {
+  const spec = {}
+  field.options.forEach((o, i) => { if (i === index) spec[o.value] = 'souvent'; else if (Math.abs(i - index) === 1) spec[o.value] = 'parfois' })
+  return spec
+}
+const ROBE_BY_DEPTH = {
+  clair: { 'Rubis clair': 'souvent', 'Rubis': 'parfois' },
+  moyen: { 'Rubis': 'souvent', 'Grenat': 'souvent' },
+  profond: { 'Pourpre': 'souvent', 'Grenat': 'parfois' },
+}
+const grapeCache = new Map()
+export function grapeSignature(grape, color) {
+  const cacheKey = `${grape.nom}|${color}`
+  if (grapeCache.has(cacheKey)) return grapeCache.get(cacheKey)
+  let written = {}
+  if (grape.couleur === color) {
+    const derived = {}
+    const fieldOf = (cle) => observableOf(color, cle)
+    if (color === 'rouge') {
+      if (grape.tanins) derived.tanins = around(fieldOf('tanins'), levelOf(grape.tanins, 5))
+      if (grape.corps) derived.corps = around(fieldOf('corps'), levelOf(grape.corps, 3))
+      if (grape.acidite) derived.acidite = around(fieldOf('acidite'), levelOf(grape.acidite, 3))
+      if (grape.robe) derived.robe = ROBE_BY_DEPTH[grape.robe]
+    } else if (color === 'blanc') {
+      if (grape.acidite) derived.acidite = around(fieldOf('acidite'), levelOf(grape.acidite, 5))
+      if (grape.corps) derived.texture = around(fieldOf('texture'), levelOf(grape.corps, 4))
+    }
+    if (grape.familles?.length) derived.aromes = Object.fromEntries(grape.familles.map(f => [f, 'souvent']))
+    if (grape.aromes?.length) derived.aromes_precis = Object.fromEntries(grape.aromes.map(a => [a, 'souvent']))
+    written = { ...derived, ...(grape.signature ?? {}) }
+  } else {
+    written = grape.signatures?.[color] ?? null
+  }
+  const compiled = written ? compileSignature(color, written) : null
+  grapeCache.set(cacheKey, compiled)
+  return compiled
+}
+
+// Probabilité d'une valeur observée selon une signature ; null = la signature ne dit rien de ce champ
+function probability(field, map, value) {
+  if (!map) return null
+  if (map.has(value)) return map.get(value)
+  if (field.ordered) {
+    const index = field.options.findIndex(o => o.value === value)
+    let best = 0
+    for (const [v, p] of map) {
+      const d = Math.abs(field.options.findIndex(o => o.value === v) - index)
+      best = Math.max(best, p * Math.pow(0.45, d))
+    }
+    return Math.max(field.unlisted * 0.6, best)
+  }
+  return field.unlisted
+}
+
+// Un « avis » sur une observation : la moyenne pondérée de plusieurs signatures (mélange de cépages)
+function mixedProbability(field, sources, value) {
+  let total = 0
+  let weight = 0
+  for (const { signature, weight: w } of sources) {
+    const p = probability(field, signature?.[field.cle], value)
+    if (p == null) continue
+    total += w * p
+    weight += w
+  }
+  return weight ? total / weight : null
+}
+
+// Phrase courte d'une observation : « tanins soyeux », « robe pourpre », « fruits noirs »
+const FIELD_WORDS = {
+  robe: 'robe', tanins: 'tanins', tanins_texture: 'tanins', maturite: '', corps: 'corps', acidite: 'acidité',
+  longueur: 'longueur', texture: 'texture', mineralite: 'minéralité', mineralite_type: 'minéralité',
+  boise: 'boisé', vivacite: 'vivacité', sucrosite: '', structure: 'structure', bulles: 'bulles',
+  dosage: '', registre: '', texture_phenolique: 'texture', type_phenolique: '', amers: 'amers',
+  type_amers: 'amers', oxydatif: 'oxydatif', acidite_residuelle: 'acidité', aromes: '', aromes_precis: '',
+}
+const phraseOf = (field, value) => {
+  const label = field.options.find(o => o.value === value)?.label ?? value
+  return `${FIELD_WORDS[field.cle] ?? ''} ${label.toLowerCase()}`.trim()
+}
+const WORD_OF = (p) => (p >= 0.85 ? 'toujours' : p >= 0.55 ? 'souvent' : p >= 0.3 ? 'parfois' : p >= 0.08 ? 'rarement' : 'jamais')
+
+// Score des observations selon des sources (signatures pondérées) : { log, fits, gaps, evidence }
+function judge(obs, sources) {
+  let log = 0
+  let evidence = 0
+  const fits = []
+  const gaps = []
+  for (const { field, values } of obs) {
+    for (const value of values) {
+      const p = mixedProbability(field, sources, value)
+      if (p == null) continue
+      evidence++
+      log += Math.log(Math.max(p, 0.01) / BASE)
+      if (p >= 0.5) fits.push({ text: phraseOf(field, value), word: WORD_OF(p), p })
+      else if (p <= 0.15 && field.unlisted < 0.3) gaps.push({ text: phraseOf(field, value), word: WORD_OF(p), p })
+    }
+  }
+  fits.sort((a, b) => b.p - a.p)
+  gaps.sort((a, b) => a.p - b.p)
+  return { log, fits, gaps, evidence }
+}
+
+// ─── Index de la base ──────────────────────────────────────────────────────────
+
+const commonness = (word, fallback = 'courante') => COMMONNESS[word] ?? COMMONNESS[fallback]
+const grapesByKey = () => new Map(KB.cepages.flatMap(g => [g.nom, ...(g.synonymes ?? [])].map(n => [key(n), g])))
+let GRAPE_INDEX = null
+const grapeNamed = (name) => (GRAPE_INDEX ??= grapesByKey()).get(key(name)) ?? null
+
+const regionNamed = (name) => KB.regions.find(r => key(r.nom) === key(name)) ?? null
+const appellationNamed = (name) => KB.appellations.find(a => key(a.nom) === key(name) || (a.alias ?? []).some(x => key(x) === key(name))) ?? null
+
+// Les cépages d'une région ou d'une appellation pour une couleur : [{ name, share }]
+// Rosé et clairet se font avec des raisins rouges ; si la couleur n'est pas décrite, on prend le rouge.
+function colorEntryOf(holder, color, field) {
+  const byColor = holder?.[field]
+  if (!byColor) return null
+  return colorEntry(byColor[color]) ?? ((color === 'rose' || color === 'clairet') ? colorEntry(byColor.rouge) : null)
+}
+const shareWeight = (share) => SHARES[share] ?? SHARES['minoritaire']
+
+// Sources d'avis pour une région ou une appellation : sa signature propre (si écrite) passe en premier ;
+// pour les champs qu'elle ne décrit pas, le mélange de ses cépages, pondéré par leur part.
+function sourcesFor(entry, color) {
+  if (!entry) return []
+  const own = entry.signature ? compileSignature(color, entry.signature) : null
+  const fromGrapes = entry.grapes
+    .map(g => ({ grape: grapeNamed(g.name), w: shareWeight(g.share) }))
+    .filter(x => x.grape)
+    .map(x => ({ signature: grapeSignature(x.grape, color), weight: x.w }))
+    .filter(x => x.signature)
+  if (!own) return fromGrapes
+  // la signature propre l'emporte sur les champs qu'elle décrit
+  return [{ signature: own, weight: 100 }, ...fromGrapes.map(x => ({ weight: x.weight, signature: Object.fromEntries(Object.entries(x.signature).filter(([cle]) => !own[cle])) }))]
+}
+
+// Part d'un cépage dans une entrée (null si l'entrée ne cite pas ce cépage)
+function shareIn(entry, grapeName) {
+  const g = entry?.grapes.find(x => key(x.name) === key(grapeName) || key(grapeNamed(x.name)?.nom ?? '') === key(grapeName))
+  return g ? shareWeight(g.share) : null
+}
+
+// Probabilités relatives (pour dire « piste forte » / « possible ») à partir des scores
+function finish(items, max) {
+  const top = items.sort((a, b) => b.score - a.score).slice(0, Math.max(max, 1) * 3)
+  const best = top[0]?.score ?? 0
+  const sum = top.reduce((s, it) => s + Math.exp(it.score - best), 0) || 1
+  return top.slice(0, max).map(it => ({ ...it, share: Math.exp(it.score - best) / sum }))
+}
+
+// ─── Pistes ────────────────────────────────────────────────────────────────────
+// Chaque fonction renvoie [{ name, score, share (0..1, relatif aux autres pistes), fits, gaps, evidence }]
+// fits / gaps : [{ text: « tanins soyeux », word: « souvent » }]
+
+// Cépages, d'après les notes ; `region` / `appellation` choisies resserrent sur leurs cépages.
+export function rankGrapes(record, { region = '', appellation = '', max = 5, among = null } = {}) {
+  const { color, obs } = observe(record)
+  if (!color) return []
+  const regionEntry = colorEntryOf(regionNamed(region), color, 'par_couleur')
+  const appEntry = colorEntryOf(appellationNamed(appellation), color, 'couleurs')
+  const context = appEntry ?? regionEntry
+  const pool = among
+    ? among.map(n => grapeNamed(n) ?? { nom: n })
+    : KB.cepages.filter(g => g.couleur === color || g.signatures?.[color] || (context && shareIn(context, g.nom) != null))
+  const items = pool.map(g => {
+    const signature = g.couleur ? grapeSignature(g, color) : null
+    const verdict = signature ? judge(obs, [{ signature, weight: 1 }]) : { log: 0, fits: [], gaps: [], evidence: 0 }
+    const share = context ? (shareIn(context, g.nom) ?? ABSENT_SHARE) : 1
+    return { name: g.nom, score: Math.log(commonness(g.frequence)) + Math.log(share) + verdict.log, ...verdict, inContext: context ? shareIn(context, g.nom) != null : null }
+  })
+  return finish(items, max)
+}
+
+// Régions françaises, d'après les notes ; un cépage choisi favorise les régions où il compte.
+export function rankRegions(record, { grape = '', max = 3, among = null } = {}) {
+  const { color, obs } = observe(record)
+  if (!color) return []
+  const pool = among ? among.map(regionNamed).filter(Boolean) : KB.regions
+  const items = pool.map(r => {
+    const entry = colorEntryOf(r, color, 'par_couleur')
+    const verdict = judge(obs, sourcesFor(entry, color))
+    const grapeShare = grape ? (shareIn(entry, grape) ?? ABSENT_SHARE) : 1
+    const colorKnown = entry ? 1 : 0.15
+    return { name: r.nom, score: Math.log(commonness(entry?.frequence ?? r.frequence)) + Math.log(grapeShare) + Math.log(colorKnown) + verdict.log, ...verdict }
+  })
+  return finish(items, max)
+}
+
+// Appellations, d'après les notes ; une région et un cépage choisis resserrent les pistes.
+export function rankAppellations(record, { region = '', grape = '', max = 3 } = {}) {
+  const { color, obs } = observe(record)
+  if (!color) return []
+  const regionData = regionNamed(region)
+  const pool = KB.appellations.filter(a => (!region || key(a.region) === key(region)) && colorEntryOf(a, color, 'couleurs'))
+  const items = pool.map(a => {
+    const entry = colorEntryOf(a, color, 'couleurs')
+    let sources = sourcesFor(entry, color)
+    if (!sources.length) sources = sourcesFor(colorEntryOf(regionData, color, 'par_couleur'), color)
+    const verdict = judge(obs, sources)
+    const grapeShare = grape ? (shareIn(entry, grape) ?? ABSENT_SHARE) : 1
+    const fallback = a.type === 'IGP' ? 'peu courante' : 'courante'
+    return { name: a.nom, score: Math.log(commonness(entry.frequence ?? a.frequence, fallback)) + Math.log(grapeShare) + verdict.log, ...verdict }
+  })
+  return finish(items, max)
+}
+
+// Assemblages qui contiennent ce cépage, pour cette couleur : [{ nom, others, a_propos }]
+export function blendsWith(grapeName, color) {
+  return KB.assemblages
+    .filter(b => (!color || b.couleur === color || ((color === 'rose' || color === 'clairet') && b.couleur === 'rouge')) && b.cepages.some(c => key(c) === key(grapeName)))
+    .map(b => ({ nom: b.nom, others: b.cepages.filter(c => key(c) !== key(grapeName)), a_propos: b.a_propos ?? '' }))
+}
+
+// Combien de notes le moteur peut exploiter (pour ne rien proposer sur une fiche presque vide)
+export function evidenceOf(record) {
+  return observe(record).obs.reduce((n, o) => n + o.values.length, 0)
+}
+
+// Sols, millésimes et fiches d'appellation, pour « Pour comprendre » et la comparaison du sol
+export const soilNamed = (cle) => KB.sols.find(s => s.cle === cle) ?? null
+export const appellationInfo = (name) => appellationNamed(name)
+export const vintageInfo = (region, year) => KB.millesimes.find(m => key(m.region) === key(region) && String(m.annee) === String(year)) ?? null
+export { sharesOf }

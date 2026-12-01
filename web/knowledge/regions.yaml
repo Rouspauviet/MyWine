@@ -2,6 +2,7 @@
 # Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
 
 - nom: Alsace
+  frequence: courante
   climat: frais
   voisines: [Jura, Savoie, Loire]
   a_propos: "Vins de cépage, surtout blancs et aromatiques, à l'abri des Vosges."
@@ -12,14 +13,17 @@
         Des vins de cépage : son nom est souvent écrit sur l'étiquette. Riesling sec et tendu,
         Gewurztraminer très parfumé (litchi, rose), Pinot Gris plus rond.
     rouge:
+      frequence: rare
       cepages: [Pinot Noir]
       petit_cours: >-
         Un seul cépage rouge : le Pinot Noir, pour des rouges légers et fruités.
     petillant:
+      frequence: courante
       cepages: [Pinot Blanc, Riesling, Chardonnay, Pinot Noir]
       petit_cours: "Le Crémant d'Alsace, surtout à base de Pinot Blanc."
 
 - nom: Beaujolais
+  frequence: courante
   climat: tempere
   voisines: [Bourgogne, Loire, Rhône]
   a_propos: >-
@@ -30,10 +34,12 @@
       petit_cours: >-
         Presque tout est Gamay : un rouge fruité (fraise, framboise), léger, avec peu de tanins.
     blanc:
+      frequence: rare
       cepages: [Chardonnay]
       petit_cours: "Le blanc, rare, est du Chardonnay, comme en Bourgogne voisine."
 
 - nom: Bordeaux
+  frequence: très courante
   climat: tempere
   voisines: [Sud-Ouest, Loire, Languedoc]
   a_propos: >-
@@ -49,6 +55,7 @@
         du Merlot, comme sur la rive droite (Saint-Émilion, Pomerol). Le Cabernet Franc ajoute
         de la fraîcheur et une note de framboise.
     rose:
+      frequence: courante
       cepages: [Merlot, Cabernet Franc, Cabernet Sauvignon]
       petit_cours: >-
         Les rosés et les clairets de Bordeaux viennent des mêmes cépages que les rouges,
@@ -60,12 +67,14 @@
         buis ; le Sémillon le gras et la cire. En doux et liquoreux (Sauternes, Barsac,
         Loupiac) : surtout du Sémillon, aux arômes de miel et d'abricot confit.
     petillant:
+      frequence: rare
       cepages: [Sémillon, Sauvignon Blanc, Cabernet Franc, Merlot]
       petit_cours: >-
         Le Crémant de Bordeaux, en blanc comme en rosé, assemble les cépages de la région :
         Sémillon et Sauvignon pour le blanc, Cabernet Franc et Merlot pour le rosé.
 
 - nom: Bourgogne
+  frequence: très courante
   climat: frais
   voisines: [Beaujolais, Jura, Loire]
   a_propos: >-
@@ -81,10 +90,12 @@
         Le blanc, c'est le Chardonnay (Chablis, Meursault, Mâcon…). L'Aligoté donne des blancs
         plus vifs et plus simples.
     petillant:
+      frequence: peu courante
       cepages: [Chardonnay, Pinot Noir]
       petit_cours: "Le Crémant de Bourgogne reprend les deux cépages de la région."
 
 - nom: Champagne
+  frequence: très courante
   climat: frais
   voisines: [Bourgogne, Loire, Alsace]
   a_propos: >-
@@ -97,13 +108,16 @@
         Trois cépages, souvent assemblés. « Blanc de blancs » : 100 % Chardonnay. « Blanc de
         noirs » : Pinot Noir et Meunier.
     blanc:
+      frequence: rare
       cepages: [Chardonnay, Pinot Noir, Pinot Meunier]
       petit_cours: "Le vin tranquille y est rare : mêmes cépages que le Champagne."
     rouge:
+      frequence: rare
       cepages: [Pinot Noir, Pinot Meunier]
       petit_cours: "Les rares rouges (Coteaux champenois) sont surtout du Pinot Noir."
 
 - nom: Corse
+  frequence: peu courante
   climat: chaud
   voisines: [Provence, Languedoc, Roussillon]
   a_propos: >-
@@ -115,11 +129,13 @@
         Des cépages qu'on ne trouve presque qu'ici : le Niellucciu (cousin du Sangiovese) au
         nord, le Sciaccarellu, plus léger et poivré, au sud.
     blanc:
+      frequence: peu courante
       cepages: [Vermentino]
       petit_cours: >-
         Le blanc corse, c'est le Vermentinu (Vermentino) : frais, agrumes, une pointe amère.
 
 - nom: Jura
+  frequence: peu courante
   climat: frais
   voisines: [Bourgogne, Savoie, Alsace]
   a_propos: >-
@@ -136,10 +152,12 @@
       petit_cours: >-
         Des rouges très clairs et légers : Poulsard surtout, Trousseau un peu plus coloré.
     petillant:
+      frequence: peu courante
       cepages: [Chardonnay, Pinot Noir]
       petit_cours: "Le Crémant du Jura, surtout à base de Chardonnay."
 
 - nom: Languedoc
+  frequence: très courante
   climat: chaud
   voisines: [Roussillon, Rhône, Provence]
   a_propos: >-
@@ -155,6 +173,7 @@
       petit_cours: "Des blancs du Sud, ronds, sauf le Picpoul de Pinet, vif et salin."
 
 - nom: Loire
+  frequence: très courante
   climat: frais
   voisines: [Bourgogne, Bordeaux, Beaujolais]
   a_propos: >-
@@ -171,14 +190,22 @@
         Le rouge, c'est surtout le Cabernet Franc (Chinon, Bourgueil, Saumur) : poivron, fruits
         rouges, fraîcheur. Le Pinot Noir à Sancerre.
     petillant:
+      frequence: peu courante
       cepages: [Chenin Blanc, Chardonnay, Cabernet Franc]
       petit_cours: "Crémant de Loire et Vouvray pétillant : surtout du Chenin."
 
 - nom: Provence
+  frequence: courante
   climat: chaud
   voisines: [Rhône, Languedoc, Corse]
   a_propos: "Rosés pâles en tête, mais aussi des rouges structurés comme à Bandol."
   par_couleur:
+    rose:
+      frequence: très courante
+      cepages: { Grenache: majoritaire, Cinsault: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire }
+      petit_cours: >-
+        Le pays du rosé pâle et sec : Grenache et Cinsault pour la délicatesse et les fruits
+        rouges légers, une pointe de Syrah ou de Mourvèdre pour la tenue.
     rouge:
       cepages: [Mourvèdre, Grenache, Syrah, Cinsault]
       petit_cours: >-
@@ -190,6 +217,7 @@
         Le Vermentino (appelé Rolle ici) en tête : des blancs frais et parfumés.
 
 - nom: Rhône
+  frequence: très courante
   climat: chaud
   voisines: [Languedoc, Provence, Beaujolais]
   a_propos: >-
@@ -209,6 +237,7 @@
         amples, ailleurs.
 
 - nom: Roussillon
+  frequence: peu courante
   climat: chaud
   voisines: [Languedoc, Rhône, Sud-Ouest]
   a_propos: >-
@@ -224,6 +253,7 @@
       petit_cours: "Des blancs du Sud, et le Muscat pour les vins doux de Rivesaltes."
 
 - nom: Savoie
+  frequence: peu courante
   climat: frais
   voisines: [Jura, Alsace, Bourgogne]
   a_propos: "Vins de montagne, légers et vifs : Jacquère, Altesse, Mondeuse."
@@ -232,10 +262,12 @@
       cepages: [Jacquère, Altesse, Chasselas]
       petit_cours: "Des blancs de montagne, légers et vifs : la Jacquère surtout."
     rouge:
+      frequence: peu courante
       cepages: [Mondeuse, Gamay, Pinot Noir]
       petit_cours: "La Mondeuse, cépage local poivré, et du Gamay."
 
 - nom: Sud-Ouest
+  frequence: courante
   climat: tempere
   voisines: [Bordeaux, Languedoc, Roussillon]
   a_propos: >-

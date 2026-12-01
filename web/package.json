@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-knowledge.mjs && vite build",
+    "build": "npm run check:knowledge && vite build",
     "preview": "vite preview",
-    "check:knowledge": "node scripts/check-knowledge.mjs"
+    "check:knowledge": "node --import ./scripts/register-loader.mjs scripts/check-knowledge.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
