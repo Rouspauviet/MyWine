@@ -1,14 +1,15 @@
 // Formulaires partagés — photos, identité de la bouteille, impression personnelle
 import { useEffect, useRef, useState } from 'react'
-import { Camera, X, Sparkles, Check } from 'lucide-react'
-import { hasApiKey, canUseAssistant, readLabel, blobToImage, AiError } from '../utils/ai'
+import { Camera, X, Check, ScanLine } from 'lucide-react'
+import { canUseAssistant, readLabel, blobToImage, AiError } from '../utils/ai'
+import { readPhotoText } from '../utils/ocr'
 import { Field, TextField, ChipGroup, TagInput, SuggestInput, RatingStars, Switch } from './Inputs'
 import { Card } from './Layout'
 import { WINE_TYPES, COUNTRIES, PAIRING_SUGGESTIONS, FEEL_OPTIONS } from '../data/wineData'
 import { GRAPE_VARIETIES_SORTED } from '../data/grapeVarieties'
 import { searchAppellations, REGIONS } from '../data/appellations'
 import { normalize } from '../utils/text'
-import { completeFromAppellation } from '../utils/knowledge'
+import { completeFromAppellation, parseLabelText } from '../utils/knowledge'
 
 // Appellation avec autocomplétion : choisir une suggestion renvoie aussi région et pays
 export function AppellationInput({ value, onChange, onPickAppellation, placeholder }) {
@@ -61,70 +62,99 @@ export function PhotoPicker({ draft }) {
   )
 }
 
-// Lecture de l'étiquette par l'assistant IA.
-// Avec une clé : la lecture part toute seule dès qu'une photo est ajoutée, et un bouton permet de relire.
-// Sans clé : une ligne rappelle que la fonction existe.
-// Clé refusée (expirée, sans crédit) : une ligne le dit une fois, et plus aucune lecture automatique.
-// Ne remplit que les champs encore vides : ce que l'utilisateur a saisi n'est jamais écrasé.
+// Lecture de l'étiquette dès qu'une photo est ajoutée — ne remplit que les champs encore vides.
+//   · Sans clé (ou clé refusée) : lecture SUR LE TÉLÉPHONE (utils/ocr.js), photo par photo ; le moteur
+//     de connaissances comprend le texte lu. Plusieurs photos se complètent (entière, puis de près).
+//   · Avec une clé valide : l'assistant IA lit les photos (bonus de confort) ; s'il échoue, on retombe
+//     sur la lecture sur le téléphone.
+// Pas de lecture pour les photos déjà enregistrées d'une fiche qu'on modifie.
 function LabelReader({ value, onChange, photoDraft }) {
   const [state, setState] = useState({ busy: false, message: null, kind: null })
-  const [available, setAvailable] = useState(canUseAssistant())
-  const seen = useRef(new Set())      // photos déjà envoyées à l'assistant
+  const seen = useRef(new Set())      // photos déjà lues
   const latest = useRef(value)        // la lecture prend quelques secondes : on fusionne dans la fiche à jour
   latest.current = value
 
-  const run = async () => {
-    setState({ busy: true, message: null, kind: null })
+  // Ajoute à la fiche ce qui a été trouvé, sans rien écraser ; renvoie les champs remplis
+  const merge = (found) => {
+    const next = { ...latest.current }
+    const filled = []
+    for (const [key, val] of Object.entries(found)) {
+      const empty = Array.isArray(next[key]) ? next[key].length === 0 : !next[key]
+      const useful = Array.isArray(val) ? val.length > 0 : !!val
+      if (empty && useful) { next[key] = val; filled.push(key) }
+    }
+    latest.current = next
+    onChange(next)
+    return filled
+  }
+
+  const readOnPhone = async (photos) => {
+    const filled = []
+    for (const [index, photo] of photos.entries()) {
+      const label = photos.length > 1 ? ` (photo ${index + 1}/${photos.length})` : ''
+      const text = await readPhotoText(photo.blob, ({ stage, progress }) => setState({
+        busy: true, kind: null,
+        message: stage === 'loading'
+          ? `Préparation de la lecture, une seule fois (environ 4 Mo)… ${Math.round(progress * 100)} %`
+          : `Lecture de l'étiquette sur ton téléphone${label}…`,
+      }))
+      filled.push(...merge(parseLabelText(text)))
+    }
+    return filled
+  }
+
+  const run = async (photos) => {
+    setState({ busy: true, message: 'Lecture de l\'étiquette…', kind: null })
+    let filled = []
+    let aiError = null
     try {
-      const images = await Promise.all(photoDraft.photos.slice(0, 2).map(p => blobToImage(p.blob)))
-      const { reality: found } = await readLabel(images)
-      const next = { ...latest.current }
-      let filled = 0
-      for (const [key, val] of Object.entries(found)) {
-        const empty = Array.isArray(next[key]) ? next[key].length === 0 : !next[key]
-        const useful = Array.isArray(val) ? val.length > 0 : !!val
-        if (empty && useful) { next[key] = val; filled++ }
+      if (canUseAssistant()) {
+        try {
+          const images = await Promise.all(photoDraft.photos.slice(0, 2).map(p => blobToImage(p.blob)))
+          const { reality: found } = await readLabel(images)
+          filled = merge(found)
+        } catch (err) {
+          aiError = err instanceof AiError ? err.message : `Lecture par l'assistant impossible : ${err.message}`
+          filled = await readOnPhone(photos)
+        }
+      } else {
+        filled = await readOnPhone(photos)
       }
-      onChange(next)
       setState({
         busy: false,
-        kind: filled ? 'success' : null,
-        message: filled
-          ? `${filled} champ${filled > 1 ? 's' : ''} rempli${filled > 1 ? 's' : ''} depuis la photo. Vérifie-les : l'assistant peut se tromper.`
-          : 'L\'assistant n\'a rien trouvé de plus sur cette photo.',
+        kind: filled.length ? 'success' : null,
+        message: [
+          aiError,
+          filled.length
+            ? `Rempli depuis la photo : ${listFields([...new Set(filled)])}. Vérifie, la lecture peut se tromper.`
+            : 'Je n\'ai pas pu lire l\'étiquette. Ajoute une photo de plus près, sur l\'appellation et le millésime.',
+        ].filter(Boolean).join(' '),
       })
     } catch (err) {
-      setState({ busy: false, kind: 'error', message: err instanceof AiError ? err.message : `Lecture impossible : ${err.message}` })
-      if (!canUseAssistant()) setAvailable(false)
+      setState({ busy: false, kind: 'error', message: `Lecture impossible : ${err.message}. Remplis la fiche à la main, rien n'est perdu.` })
     }
   }
 
-  // Lecture automatique à l'ajout d'une photo (pas pour les photos déjà enregistrées d'une fiche qu'on modifie)
+  // Lecture automatique à l'ajout d'une photo
   const freshIds = photoDraft.photos.filter(p => p.isNew).map(p => p.id).join(',')
   useEffect(() => {
-    if (!available || photoDraft.busy) return
+    if (photoDraft.busy || state.busy) return
     const fresh = photoDraft.photos.filter(p => p.isNew && !seen.current.has(p.id))
     if (!fresh.length) return
     fresh.forEach(p => seen.current.add(p.id))
-    run()
+    run(fresh)
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [freshIds, photoDraft.busy, available])
+  }, [freshIds, photoDraft.busy, state.busy])
 
-  if (photoDraft.photos.length === 0) return null
-  if (!available) {
-    if (state.message) return <p className={`banner ${state.kind ?? ''}`}>{state.message} Remplis la fiche à la main : rien n'est perdu.</p>
-    if (hasApiKey()) return <p className="muted left">Ta clé d'API n'est plus valide : remplis la fiche à la main, ou change-la dans les Paramètres.</p>
-    return <p className="muted left">Astuce : avec une clé d'API Claude, ajoutée dans les paramètres, l'app remplit cette fiche toute seule depuis la photo.</p>
+  if (!photoDraft.photos.some(p => p.isNew) && !state.message) {
+    return <p className="muted left">Prends l'étiquette en photo : l'app lit l'appellation, le millésime et le domaine. Pour les petites mentions, ajoute une 2ᵉ photo de plus près.</p>
   }
-
+  if (state.busy) return <p className="banner"><ScanLine size={14} /> {state.message}</p>
+  if (!state.message) return null
   return (
     <>
-      {state.busy
-        ? <p className="banner"><Sparkles size={14} /> Lecture de l'étiquette en cours…</p>
-        : state.message && <p className={`banner ${state.kind ?? ''}`}>{state.message}</p>}
-      <button type="button" className="btn btn-ghost block" disabled={state.busy || photoDraft.busy} onClick={run}>
-        <Sparkles size={18} /> Relire la photo
-      </button>
+      <p className={`banner ${state.kind ?? ''}`}>{state.message}</p>
+      {state.kind !== 'success' && <p className="muted left">Astuce : une photo bien droite, sans reflet, l'étiquette remplissant l'écran.</p>}
     </>
   )
 }

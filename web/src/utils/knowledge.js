@@ -89,7 +89,11 @@ const WEAK_ALONE = new Set(['bordeaux', 'bourgogne', 'alsace', 'champagne', 'bea
 
 const contains = (haystack, needle) => (' ' + haystack + ' ').includes(' ' + needle + ' ')
 
-// Distance d'édition (pour les petites fautes de lecture dans la mention « Appellation … Contrôlée »)
+// Lettres que la lecture d'une photo confond souvent : les substituer coûte moins qu'une vraie faute
+const LOOKALIKE = new Set(['uv', 'vu', 'cg', 'gc', 'ce', 'ec', 'il', 'li', 'lt', 'tl', 'ao', 'oa', 'nh', 'hn', 'rn', 'nr', 'mn', 'nm', 'oc', 'co', 'ij', 'ji', 'sp', 'ps', 'bh', 'hb', 'ft', 'tf', 'eo', 'oe', 'oq', 'qo', 'kx', 'xk', 'vy', 'yv'])
+const subCost = (x, y) => (x === y ? 0 : LOOKALIKE.has(x + y) ? 0.4 : 1)
+
+// Distance d'édition pondérée (fautes de lecture dans la mention « Appellation … Contrôlée » ou sur une ligne)
 function distance(a, b) {
   if (Math.abs(a.length - b.length) > 3) return 99
   const row = Array.from({ length: b.length + 1 }, (_, i) => i)
@@ -98,7 +102,7 @@ function distance(a, b) {
     row[0] = i
     for (let j = 1; j <= b.length; j++) {
       const tmp = row[j]
-      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1))
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + subCost(a[i - 1], b[j - 1]))
       prev = tmp
     }
   }
@@ -134,28 +138,55 @@ function detectAppellation(lines) {
     const hit = APPELLATION_KEYS.find(({ key }) => before.endsWith(' ' + key) || before === key)
     if (hit) return hit.a
   }
-  // 3. Une ligne qui est, à quelques lettres près, un nom d'appellation : la lecture d'une photo
+  // 3. Une ligne qui est le nom d'une appellation, éventuellement suivi de peu (« Mercurey 2019 »,
+  //    « Bordeaux rouge ») : sur une étiquette, l'appellation a souvent sa propre ligne.
+  for (const line of lines) {
+    const l = flat(line)
+    const hit = APPELLATION_KEYS.find(({ key }) => l === key || (l.startsWith(key + ' ') && l.length - key.length <= 9))
+    if (hit) return hit.a
+  }
+  // 4. Une ligne qui est, à quelques lettres près, un nom d'appellation : la lecture d'une photo
   //    écorche souvent les lettres (« SauiLLAG » pour PAUILLAC). Le vocabulaire est fermé (299 noms),
   //    donc on garde le nom le plus proche s'il l'est nettement plus que les autres.
   for (const line of lines) {
-    const l = flat(line).replace(/[^a-z ]/g, '').trim()
+    // chiffres pris pour des lettres (« P0MER0L ») ; le reste qui n'est pas une lettre disparaît
+    const l = flat(line).replace(/0/g, 'o').replace(/1/g, 'l').replace(/5/g, 's').replace(/8/g, 'b')
+      .replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim()
     if (l.length < 5) continue
     let best = null
-    let second = 99
+    let second = 99 // distance du plus proche nom d'une AUTRE appellation (alias et doublons ignorés)
     for (const { key, a } of APPELLATION_KEYS) {
       if (Math.abs(key.length - l.length) > 2) continue
       const d = distance(l, key)
-      if (!best || d < best.d) { if (best) second = Math.min(second, best.d); best = { d, a } }
-      else second = Math.min(second, d)
+      if (!best || d < best.d) {
+        if (best && best.a !== a) second = Math.min(second, best.d)
+        best = { d, a, key }
+      } else if (a !== best.a) second = Math.min(second, d)
     }
-    if (best && best.d > 0 && best.d <= Math.floor(l.length / 4) && second > best.d) return best.a
+    // Les mots de tête partagés (« Saint », « Côtes du ») ne prouvent rien : le taux de fautes se mesure
+    // sur ce qui reste (« Saint Martin » n'est pas « Saint-Aubin »)
+    let rest = l.length
+    if (best) {
+      const lw = l.split(' ')
+      const kw = best.key.split(' ')
+      let i = 0
+      while (i < lw.length - 1 && lw[i] === kw[i]) i++
+      rest = lw.slice(i).join(' ').length
+    }
+    // jusqu'à 25 % de fautes (les confusions typiques comptent moins), à condition que la 2ᵉ appellation
+    // la plus proche soit nettement plus loin : dans le doute, on ne devine pas
+    if (best && best.d <= rest * 0.25 && second - best.d >= 0.8) return best.a
   }
-  // 4. Ailleurs dans le texte : l'appellation la plus longue citée
+  // 5. Ailleurs dans le texte : l'appellation la plus longue citée
   for (const { key, a } of APPELLATION_KEYS) {
     if (!contains(all, key)) continue
     if (!WEAK_ALONE.has(key)) return a
     // nom très courant : seulement s'il occupe presque toute une ligne
     if (lines.some(line => { const l = flat(line); return contains(l, key) && l.length <= key.length + 12 })) return a
+  }
+  // 6. En dernier recours, un nom très courant cité dans une phrase (« Grand vin de Bordeaux »)
+  for (const { key, a } of APPELLATION_KEYS) {
+    if (WEAK_ALONE.has(key) && contains(all, key)) return a
   }
   return null
 }
