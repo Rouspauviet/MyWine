@@ -36,7 +36,7 @@ Architecture détaillée de `web/src/` → [30_Engineering/README.md](30_Enginee
 |---|---|---|
 | `main` | Version publiée (v2.5) | https://rouspauviet.github.io/MyWine/ |
 | `v3-visuel` | Fusionnée dans `main` le 2026-12-03 (v4) ; n'est plus utilisée | — |
-| Étiquettes | `v3-derniers-tests` : la v3 telle qu'aux derniers tests sur iPhone · `v2.5` : la version en ligne avant la v4 | `git checkout v3-derniers-tests` |
+| `archive/…` | `archive/v3-derniers-tests` : la v3 telle qu'aux derniers tests sur iPhone · `archive/v2.5` : la version en ligne avant la v4 | Ne pas modifier |
 
 La v3 sera fusionnée dans `main` une fois validée sur iPhone.
 

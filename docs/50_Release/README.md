@@ -44,8 +44,8 @@ Le workflow [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml)
 
 ## Versions de côté
 
-- `v3-derniers-tests` (étiquette git) : la v3 telle qu'aux derniers tests sur iPhone, avant la fusion.
-- `v2.5` (étiquette git) : la version en ligne avant la v4.
+- branche `archive/v3-derniers-tests` : la v3 telle qu'aux derniers tests sur iPhone, avant la fusion.
+- branche `archive/v2.5` : la version en ligne avant la v4.
 
 L'aperçu `/v3/` a été retiré à la fusion (2026-12-03).
 

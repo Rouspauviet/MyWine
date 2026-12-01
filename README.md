@@ -28,4 +28,4 @@ npm install
 npm run dev
 ```
 
-Documentation : [docs/README.md](docs/README.md) (carte du dépôt, état, sources de vérité). Chaque push sur `main` republie l'app ; on repart de `main` (la v3 des derniers tests est gardée sous l'étiquette `v3-derniers-tests`).
+Documentation : [docs/README.md](docs/README.md) (carte du dépôt, état, sources de vérité). Chaque push sur `main` republie l'app ; on repart de `main` (la v3 des derniers tests est gardée sur la branche `archive/v3-derniers-tests`).

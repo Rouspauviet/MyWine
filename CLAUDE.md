@@ -6,7 +6,7 @@ Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté �
 
 → **Lire en premier** : [docs/README.md](docs/README.md) — carte du dépôt, branches, où en est-on, sources de vérité, ordre de lecture
 
-**Branches** : `main` = version en ligne (v4, ex-v3 fusionnée le 2026-12-03) ; on repart de `main`. Travailler sur la branche indiquée par la session ; une étape testée est proposée à la fusion dans `main`. L'ancienne v3 des derniers tests est gardée sous l'étiquette `v3-derniers-tests`, la v2.5 sous `v2.5`.
+**Branches** : `main` = version en ligne (v4, ex-v3 fusionnée le 2026-12-03) ; on repart de `main`. Travailler sur la branche indiquée par la session ; une étape testée est proposée à la fusion dans `main`. L'ancienne v3 des derniers tests est gardée sur la branche `archive/v3-derniers-tests`, la v2.5 sur `archive/v2.5`.
 
 | Doc essentiel | Lien |
 |---|---|
