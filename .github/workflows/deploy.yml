@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v4
         continue-on-error: true
         with:
-          ref: fd8d75a35fd5aca6c74e29f0435b571a1066bd13
+          ref: d1ede84a5e5f766df21868d2830fac56b73a5eb5
           path: preview
       - name: Construire l'aperçu v3
         continue-on-error: true
