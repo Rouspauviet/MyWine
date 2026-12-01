@@ -41,3 +41,11 @@ en `statut: relu` et rayez la ligne ici.
 - Champagne : les trois cépages tous « majoritaire » (les volumes réels : Meunier et Pinot Noir devant le Chardonnay). Les styles (blanc de blancs, blanc de noirs, rosé) ne sont pas distingués dans la base.
 - Alsace : une seule appellation pour tous les cépages ; la signature est donc générale, le cépage se devine par sa fiche. Faut-il distinguer « Alsace Riesling », « Alsace Gewurztraminer »… ?
 - Alsace : vendanges tardives et sélections de grains nobles non distinguées.
+
+## Languedoc, Roussillon, Provence — 2026-12-03
+
+- Languedoc : villages et crus (Pézenas, Terrasses du Larzac, Minervois La Livinière…) peu distincts entre eux à l'aveugle ; signatures dérivées d'un socle commun.
+- Nouvelle appellation ajoutée : Picpoul de Pinet (réelle, absente de la base, très courante).
+- Vins doux naturels rouges (Banyuls, Maury, Rivesaltes) : le formulaire des rouges n'a pas de champ « sucre » ; décrits par le fruit confit, le corps et la robe tuilée. Faut-il un type « vin doux » ?
+- IGP : seulement fréquences et cépages (pas de signature), comme prévu.
+- Provence rosé : Grenache et Cinsault « majoritaire » à égalité ; Tibouren cité sans fiche.

@@ -350,3 +350,63 @@
   notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Légère et sèche, boise: Absent, mineralite: Présente, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Pierre mouillée] }
   choisi: { region: Alsace }
   attendu: { cepage: Riesling }
+
+# ── Languedoc, Roussillon, Provence ──
+
+- nom: "Sans rien choisir : rosé très pâle, sec, agrumes → Provence"
+  notes: { type: rose, robe: Rose pâle, sucrosite: Sec, vivacite: Fraîche, corps: Léger, aromes: [Fruits rouges légers, Agrumes] }
+  attendu: { region: Provence }
+
+- nom: "Côtes de Provence rosé"
+  notes: { type: rose, robe: Rose pâle, sucrosite: Sec, vivacite: Fraîche, corps: Léger, structure: Aucune, aromes: [Agrumes, Fruits rouges légers] }
+  choisi: { region: Provence }
+  attendu: { appellation: Côtes de Provence, dans_les: 4 }
+
+- nom: "Bandol rouge"
+  notes: { type: rouge, robe: Grenat, tanins: Très marqués, tanins_texture: [Granuleux], corps: Ample, longueur: Longue, aromes: [Fruits noirs, Animal, Épices], aromes_precis: [Mûre, Cuir] }
+  choisi: { region: Provence }
+  attendu: { appellation: Bandol, cepage: Mourvèdre }
+
+- nom: "Sans rien choisir : rouge du Midi, garrigue, réglisse → Languedoc"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, corps: Ample, acidite: Moyenne, maturite: Fruit mûr, aromes: [Fruits noirs, Épices, Balsamique], aromes_precis: [Mûre, Réglisse] }
+  attendu: { region: Languedoc, dans_les: 4 }
+
+- nom: "Faugères, schistes"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, corps: Ample, aromes: [Fruits noirs, Épices, Terreux], aromes_precis: [Mûre, Réglisse, Fumé] }
+  choisi: { region: Languedoc }
+  attendu: { appellation: Faugères, dans_les: 5 }
+
+- nom: "Pic Saint-Loup"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, acidite: Fraîche, aromes: [Fruits noirs, Épices, Floral], aromes_precis: [Mûre, Poivre, Violette] }
+  choisi: { region: Languedoc }
+  attendu: { appellation: Languedoc Pic Saint-Loup, dans_les: 4 }
+
+- nom: "Corbières, Carignan"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, tanins_texture: [Granuleux], corps: Ample, aromes: [Fruits noirs, Épices, Animal] }
+  choisi: { region: Languedoc }
+  attendu: { cepage: Carignan, dans_les: 4 }
+
+- nom: "Picpoul de Pinet"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Iode] }
+  choisi: { region: Languedoc }
+  attendu: { appellation: Picpoul de Pinet }
+
+- nom: "Blanquette de Limoux"
+  notes: { type: petillant, robe: Jaune pâle, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, aromes: [Pomme/Poire] }
+  choisi: { region: Languedoc }
+  attendu: { appellation: Blanquette de Limoux, dans_les: 3 }
+
+- nom: "Muscat de Frontignan"
+  notes: { type: blanc, robe: Jaune doré, texture: Grasse et ronde, acidite: Souple, aromes: [Floral, Agrumes, Miel/Cire], aromes_precis: [Rose, Orange] }
+  choisi: { region: Languedoc }
+  attendu: { cepage: Muscat }
+
+- nom: "Banyuls"
+  notes: { type: rouge, robe: Tuilé, corps: Ample, longueur: Longue, maturite: Fruit cuit/confit, aromes: [Fruits noirs, Épices], aromes_precis: [Prune, Café] }
+  choisi: { region: Roussillon }
+  attendu: { appellation: Banyuls, dans_les: 3 }
+
+- nom: "Côtes du Roussillon rouge"
+  notes: { type: rouge, robe: Grenat, tanins: Présents, corps: Ample, acidite: Moyenne, maturite: Fruit cuit/confit, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Réglisse] }
+  choisi: { region: Roussillon }
+  attendu: { appellation: Côtes du Roussillon, dans_les: 4 }

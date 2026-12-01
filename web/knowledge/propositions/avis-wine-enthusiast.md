@@ -8,7 +8,7 @@ Lecture : pour chaque appellation et couleur, la part des notes qui citent un de
 (mêmes région et couleur ; ×1,8 = cité 1,8 fois plus souvent que chez les voisines). Seul ce qui **distingue**
 une appellation est proposé, en « souvent » ou « parfois ». Jamais « rarement » : une note ne dit pas tout, ce qui
 n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la signature, ✗ la signature dit autre chose, + nouveau.
-106 appellations-couleurs avec au moins 30 notes, 20329 notes françaises reliées à la base.
+106 appellations-couleurs avec au moins 30 notes, 20335 notes françaises reliées à la base.
 
 
 ## Alsace
@@ -19,80 +19,80 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `tanins` | Discrets | **parfois** | 13% | ×2.4 | |
-| `aromes` | Épices | **parfois** | 15% | ×1.5 | |
+| `tanins` | Discrets | **parfois** | 13% | ×2.4 | ✓ |
+| `aromes` | Épices | **parfois** | 15% | ×1.5 | + nouveau |
 
 ### Morgon — rouge (167 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `corps` | Ample | **souvent** | 32% | ×2.3 | |
-| `aromes_precis` | Prune | **souvent** | 24% | ×1.9 | |
-| `tanins` | Marqués | **souvent** | 34% | ×1.8 | |
-| `aromes` | Fruits noirs | **souvent** | 29% | ×1.8 | |
+| `corps` | Ample | **souvent** | 32% | ×2.3 | ✓ |
+| `aromes_precis` | Prune | **souvent** | 24% | ×1.9 | ✓ |
+| `tanins` | Marqués | **souvent** | 34% | ×1.8 | ✓ |
+| `aromes` | Fruits noirs | **souvent** | 29% | ×1.8 | ✓ |
 
 ### Beaujolais — rouge (134 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Fraise | **parfois** | 9% | ×3.2 | |
-| `acidite` | Fraîche | **souvent** | 31% | ×1.8 | |
-| `tanins` | Discrets | **parfois** | 10% | ×1.7 | |
-| `aromes` | Fruits rouges | **parfois** | 48% | ×1.4 | |
+| `aromes_precis` | Fraise | **parfois** | 9% | ×3.2 | ✓ |
+| `acidite` | Fraîche | **souvent** | 31% | ×1.8 | ✓ |
+| `tanins` | Discrets | **parfois** | 10% | ×1.7 | ✓ |
+| `aromes` | Fruits rouges | **parfois** | 48% | ×1.4 | ✓ |
 
 ### Moulin-à-Vent — rouge (112 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes` | Boisé | **souvent** | 28% | ×4.6 | |
-| `aromes_precis` | Fumé | **parfois** | 9% | ×2.0 | |
-| `corps` | Ample | **souvent** | 28% | ×1.8 | |
-| `aromes` | Épices | **parfois** | 18% | ×1.7 | |
-| `aromes` | Fruits noirs | **souvent** | 29% | ×1.7 | |
-| `aromes_precis` | Prune | **parfois** | 21% | ×1.5 | |
+| `aromes` | Boisé | **souvent** | 28% | ×4.6 | ✓ |
+| `aromes_precis` | Fumé | **parfois** | 9% | ×2.0 | + nouveau |
+| `corps` | Ample | **souvent** | 28% | ×1.8 | ✓ |
+| `aromes` | Épices | **parfois** | 18% | ×1.7 | + nouveau |
+| `aromes` | Fruits noirs | **souvent** | 29% | ×1.7 | ✓ |
+| `aromes_precis` | Prune | **parfois** | 21% | ×1.5 | ✓ |
 
 ### Fleurie — rouge (100 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes` | Floral | **parfois** | 10% | ×18.5 | |
-| `aromes` | Boisé | **parfois** | 12% | ×1.5 | |
-| `aromes` | Fruits noirs | **parfois** | 25% | ×1.4 | |
-| `aromes_precis` | Prune | **parfois** | 20% | ×1.4 | |
+| `aromes` | Floral | **parfois** | 10% | ×18.5 | ✓ |
+| `aromes` | Boisé | **parfois** | 12% | ×1.5 | + nouveau |
+| `aromes` | Fruits noirs | **parfois** | 25% | ×1.4 | + nouveau |
+| `aromes_precis` | Prune | **parfois** | 20% | ×1.4 | + nouveau |
 
 ### Brouilly — rouge (83 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `tanins` | Discrets | **parfois** | 13% | ×2.1 | |
-| `acidite` | Fraîche | **parfois** | 29% | ×1.6 | |
+| `tanins` | Discrets | **parfois** | 13% | ×2.1 | ✓ |
+| `acidite` | Fraîche | **parfois** | 29% | ×1.6 | ✓ |
 
 ### Juliénas — rouge (60 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes` | Boisé | **parfois** | 15% | ×1.9 | |
-| `aromes` | Épices | **parfois** | 18% | ×1.7 | |
+| `aromes` | Boisé | **parfois** | 15% | ×1.9 | + nouveau |
+| `aromes` | Épices | **parfois** | 18% | ×1.7 | ✓ |
 
 ### Chiroubles — rouge (45 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `acidite` | Fraîche | **parfois** | 27% | ×1.4 | |
+| `acidite` | Fraîche | **parfois** | 27% | ×1.4 | ✓ |
 
 ### Saint-Amour — rouge (41 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `maturite` | Fruit cuit/confit | **parfois** | 12% | ×4.3 | |
+| `maturite` | Fruit cuit/confit | **parfois** | 12% | ×4.3 | + nouveau |
 
 ### Côte de Brouilly — rouge (34 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Fraise | **parfois** | 9% | ×2.6 | |
-| `tanins` | Marqués | **souvent** | 35% | ×1.7 | |
-| `aromes` | Boisé | **parfois** | 12% | ×1.4 | |
+| `aromes_precis` | Fraise | **parfois** | 9% | ×2.6 | + nouveau |
+| `tanins` | Marqués | **souvent** | 35% | ×1.7 | ✓ |
+| `aromes` | Boisé | **parfois** | 12% | ×1.4 | + nouveau |
 
 ## Bordeaux
 
@@ -324,7 +324,7 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
 | `aromes_precis` | Fumé | **parfois** | 18% | ×1.7 | + nouveau |
-| `aromes_precis` | Fraise | **parfois** | 18% | ×1.6 | + nouveau |
+| `aromes_precis` | Fraise | **parfois** | 18% | ×1.6 | ✓ |
 
 ### Puligny-Montrachet — blanc (165 notes)
 
@@ -358,9 +358,9 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 | `aromes` | Fruits noirs | **souvent** | 34% | ×2.3 | ✓ |
 | `corps` | Ample | **souvent** | 45% | ×2.0 | ✓ |
 | `tanins` | Marqués | **souvent** | 34% | ×1.7 | ✓ |
-| `aromes_precis` | Prune | **parfois** | 26% | ×1.6 | + nouveau |
+| `aromes_precis` | Prune | **parfois** | 26% | ×1.6 | ✓ |
 | `aromes_precis` | Fumé | **parfois** | 16% | ×1.5 | + nouveau |
-| `aromes` | Épices | **parfois** | 19% | ×1.5 | + nouveau |
+| `aromes` | Épices | **parfois** | 19% | ×1.5 | ✓ |
 
 ### Mâcon Villages — blanc (129 notes)
 
@@ -376,7 +376,7 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
 | `tanins` | Discrets | **parfois** | 20% | ×3.4 | ✓ |
-| `aromes_precis` | Fraise | **souvent** | 21% | ×1.9 | + nouveau |
+| `aromes_precis` | Fraise | **souvent** | 21% | ×1.9 | ✓ |
 | `aromes_precis` | Cerise | **parfois** | 23% | ×1.6 | ✓ |
 | `aromes_precis` | Framboise | **parfois** | 9% | ×1.5 | ✓ |
 | `aromes` | Fruits rouges | **parfois** | 71% | ×1.5 | ✓ |
@@ -561,30 +561,28 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Vanille | **parfois** | 10% | ×1.8 | |
-| `aromes` | Fruits tropicaux | **parfois** | 19% | ×1.7 | |
+| `aromes_precis` | Vanille | **parfois** | 10% | ×2.1 | |
 | `texture` | Légère et sèche | **souvent** | 27% | ×1.6 | |
-| `acidite` | Vive | **parfois** | 21% | ×1.5 | |
 
 ### Minervois — rouge (54 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `tanins` | Discrets | **parfois** | 15% | ×2.0 | |
-| `aromes` | Végétal | **parfois** | 11% | ×1.9 | |
-| `tanins` | Marqués | **parfois** | 9% | ×1.7 | |
-| `aromes_precis` | Mûre | **parfois** | 19% | ×1.4 | |
+| `tanins` | Discrets | **parfois** | 15% | ×2.0 | + nouveau |
+| `aromes` | Végétal | **parfois** | 11% | ×1.9 | + nouveau |
+| `tanins` | Marqués | **parfois** | 9% | ×1.7 | ✓ |
+| `aromes_precis` | Mûre | **parfois** | 19% | ×1.4 | ✓ |
 
 ### Corbières — rouge (45 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `tanins_texture` | Soyeux | **parfois** | 13% | ×5.9 | |
-| `longueur` | Longue | **souvent** | 27% | ×3.1 | |
-| `aromes` | Balsamique | **souvent** | 20% | ×2.8 | |
-| `tanins_texture` | Veloutés | **parfois** | 18% | ×2.7 | |
-| `aromes_precis` | Myrtille | **parfois** | 11% | ×1.7 | |
-| `aromes_precis` | Réglisse | **parfois** | 18% | ×1.4 | |
+| `tanins_texture` | Soyeux | **parfois** | 13% | ×5.9 | + nouveau |
+| `longueur` | Longue | **souvent** | 27% | ×3.1 | + nouveau |
+| `aromes` | Balsamique | **souvent** | 20% | ×2.8 | ✓ |
+| `tanins_texture` | Veloutés | **parfois** | 18% | ×2.7 | + nouveau |
+| `aromes_precis` | Myrtille | **parfois** | 11% | ×1.7 | + nouveau |
+| `aromes_precis` | Réglisse | **parfois** | 18% | ×1.4 | ✓ |
 
 ## Loire
 
@@ -734,27 +732,27 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Cassis | **parfois** | 14% | ×4.4 | |
-| `aromes_precis` | Mûre | **parfois** | 12% | ×2.6 | |
-| `aromes` | Terreux | **parfois** | 11% | ×2.3 | |
-| `aromes_precis` | Cerise | **parfois** | 12% | ×2.0 | |
-| `aromes` | Végétal | **parfois** | 17% | ×1.7 | |
-| `aromes_precis` | Prune | **parfois** | 26% | ×1.6 | |
+| `aromes_precis` | Cassis | **parfois** | 14% | ×4.4 | + nouveau |
+| `aromes_precis` | Mûre | **parfois** | 12% | ×2.6 | ✓ |
+| `aromes` | Terreux | **parfois** | 11% | ×2.3 | + nouveau |
+| `aromes_precis` | Cerise | **parfois** | 12% | ×2.0 | + nouveau |
+| `aromes` | Végétal | **parfois** | 17% | ×1.7 | + nouveau |
+| `aromes_precis` | Prune | **parfois** | 26% | ×1.6 | + nouveau |
 
 ### Bandol — rouge (56 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes` | Animal | **parfois** | 11% | ×2.1 | |
-| `corps` | Ample | **souvent** | 41% | ×1.6 | |
+| `aromes` | Animal | **parfois** | 11% | ×2.1 | ✓ |
+| `corps` | Ample | **souvent** | 41% | ×1.6 | ✓ |
 
 ### Coteaux d'Aix-en-Provence — rouge (39 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `maturite` | Tertiaire dominant | **parfois** | 13% | ×2.8 | |
-| `aromes` | Terreux | **parfois** | 10% | ×1.8 | |
-| `aromes` | Fruits rouges | **parfois** | 21% | ×1.6 | |
+| `maturite` | Tertiaire dominant | **parfois** | 13% | ×2.8 | + nouveau |
+| `aromes` | Terreux | **parfois** | 10% | ×1.8 | + nouveau |
+| `aromes` | Fruits rouges | **parfois** | 21% | ×1.6 | ✓ |
 
 ## Rhône
 

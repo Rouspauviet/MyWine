@@ -754,7 +754,73 @@
   aromes: [Poire, Miel]
   confusions: [Pinot Blanc, Chardonnay]
   regions: [Alsace]
-  etranger: [Luxembourg]
+  etranger: []
   a_propos: >-
     Un cousin du Pinot Blanc, plus rond et moins acide ; souvent assemblé avec lui sous le nom «
     Pinot Blanc ».
+
+- nom: Picpoul
+  statut: à relire
+  synonymes: [Piquepoul]
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 2
+  acidite: 5
+  familles: [Agrumes, Minéral]
+  aromes: [Citron, Iode, Pomme]
+  confusions: [Melon de Bourgogne, Folle Blanche, Sauvignon Blanc]
+  regions: [Languedoc]
+  etranger: []
+  a_propos: >-
+    Le cépage du Picpoul de Pinet : vif, citronné et salin, le blanc des huîtres de l'étang de Thau.
+
+- nom: Mauzac
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Fruits à chair blanche]
+  aromes: [Pomme, Poire]
+  confusions: [Chenin Blanc, Chardonnay]
+  regions: [Languedoc, Sud-Ouest]
+  etranger: []
+  a_propos: >-
+    Un vieux cépage de Limoux et de Gaillac, au goût de pomme verte, à la base de la Blanquette.
+
+- nom: Macabeo
+  statut: à relire
+  synonymes: [Macabeu, Viura]
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 3
+  acidite: 3
+  familles: [Fruits à chair blanche, Floral]
+  aromes: [Pomme, Fleurs blanches, Amande]
+  confusions: [Grenache Blanc, Clairette]
+  regions: [Roussillon, Languedoc]
+  etranger: [Espagne]
+  a_propos: >-
+    Le grand blanc catalan (la Viura de Rioja, une base du Cava) : discret, pomme et fleurs, s'oxyde
+    volontiers.
+
+- nom: Ugni Blanc
+  statut: à relire
+  synonymes: [Trebbiano]
+  couleur: blanc
+  frequence: courante
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Agrumes, Fruits à chair blanche]
+  aromes: [Citron, Pomme]
+  confusions: [Clairette, Folle Blanche]
+  regions: [Provence, Sud-Ouest]
+  etranger: [Italie]
+  a_propos: >-
+    Un blanc neutre et acide, très planté pour le Cognac et l'Armagnac (et le Trebbiano en Italie) ;
+    en vin, léger et simple.

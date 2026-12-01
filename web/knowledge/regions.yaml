@@ -200,17 +200,33 @@
   frequence: très courante
   climat: chaud
   voisines: [Roussillon, Rhône, Provence]
-  a_propos: >-
-    Rouges solaires de Syrah, Grenache, Carignan et Mourvèdre, aux arômes de garrigue.
+  a_propos: Rouges solaires de Syrah, Grenache, Carignan et Mourvèdre, aux arômes de garrigue.
   par_couleur:
     rouge:
-      cepages: [Syrah, Grenache, Carignan, Mourvèdre]
+      cepages: { Syrah: majoritaire, Grenache: majoritaire, Carignan: fréquent, Mourvèdre: fréquent, Cinsault: minoritaire, Merlot: minoritaire, Cabernet Sauvignon: minoritaire }
       petit_cours: >-
-        Des assemblages du Sud, au soleil : Syrah et Grenache en tête, Carignan pour le
-        caractère. Arômes de fruits noirs et de garrigue.
+        Le rouge du Languedoc, c'est le soleil du Midi : fruits noirs mûrs, garrigue (thym,
+        laurier), réglisse, des tanins présents. Le Carignan donne de la rusticité et de la
+        fraîcheur, la Syrah le poivre et la couleur, le Grenache la chaleur. Sur les schistes
+        (Faugères, Saint-Chinian), une note fumée.
     blanc:
-      cepages: [Grenache Blanc, Roussanne, Picpoul, Vermentino]
-      petit_cours: "Des blancs du Sud, ronds, sauf le Picpoul de Pinet, vif et salin."
+      frequence: peu courante
+      cepages: { Grenache Blanc: fréquent, Picpoul: fréquent, Roussanne: fréquent, Vermentino: fréquent, Marsanne: minoritaire, Chardonnay: minoritaire, Muscat: minoritaire, Mauzac: minoritaire }
+      petit_cours: >-
+        Des blancs plutôt ronds et floraux (Grenache Blanc, Roussanne, Vermentino), sauf le Picpoul
+        de Pinet, vif et salin. Et les muscats doux (Frontignan, Lunel), qui sentent le raisin
+        frais.
+    rose:
+      frequence: courante
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent }
+      petit_cours: >-
+        Des rosés de Grenache et Cinsault, pâles et fruités, de plus en plus proches du style
+        provençal.
+    petillant:
+      frequence: rare
+      cepages: { Mauzac: fréquent, Chardonnay: fréquent, Chenin Blanc: fréquent }
+      petit_cours: >-
+        À Limoux : la Blanquette (Mauzac, pomme verte) et le Crémant de Limoux (Chardonnay, Chenin).
 
 - nom: Loire
   statut: à relire
@@ -253,23 +269,27 @@
   frequence: courante
   climat: chaud
   voisines: [Rhône, Languedoc, Corse]
-  a_propos: "Rosés pâles en tête, mais aussi des rouges structurés comme à Bandol."
+  a_propos: Rosés pâles en tête, mais aussi des rouges structurés comme à Bandol.
   par_couleur:
     rose:
       frequence: très courante
-      cepages: { Grenache: majoritaire, Cinsault: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire }
+      cepages: { Grenache: majoritaire, Cinsault: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire, Tibouren: rare }
       petit_cours: >-
-        Le pays du rosé pâle et sec : Grenache et Cinsault pour la délicatesse et les fruits
-        rouges légers, une pointe de Syrah ou de Mourvèdre pour la tenue.
+        La Provence, c'est le rosé : très pâle (rose « pétale » ou saumon), sec, léger, agrumes et
+        petits fruits rouges. Le Cinsault apporte la finesse et la fraîcheur, le Grenache le fruit
+        et la rondeur.
     rouge:
-      cepages: [Mourvèdre, Grenache, Syrah, Cinsault]
+      frequence: peu courante
+      cepages: { Grenache: fréquent, Syrah: fréquent, Mourvèdre: fréquent, Cinsault: minoritaire, Cabernet Sauvignon: minoritaire }
       petit_cours: >-
-        Le Mourvèdre fait les grands rouges de Bandol, puissants et tanniques. Ailleurs, des
-        assemblages Grenache-Syrah.
+        Des rouges épicés de garrigue ; à Bandol, le Mourvèdre donne un grand rouge sombre, tannique
+        et de garde, aux notes de cuir.
     blanc:
-      cepages: [Vermentino, Clairette, Ugni Blanc]
+      frequence: peu courante
+      cepages: { Vermentino: majoritaire, Ugni Blanc: fréquent, Clairette: fréquent, Grenache Blanc: minoritaire, Marsanne: minoritaire }
       petit_cours: >-
-        Le Vermentino (appelé Rolle ici) en tête : des blancs frais et parfumés.
+        Des blancs frais et floraux, souvent de Vermentino (appelé Rolle), agrumes et fleurs ; à
+        Cassis, une note saline.
 
 - nom: Rhône
   statut: à relire
@@ -313,13 +333,19 @@
     Le vignoble le plus ensoleillé de France : rouges puissants et vins doux naturels.
   par_couleur:
     rouge:
-      cepages: [Grenache, Carignan, Syrah, Mourvèdre]
+      cepages: { Grenache: majoritaire, Carignan: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
       petit_cours: >-
-        Le Grenache domine, au soleil le plus fort de France : des rouges puissants, et des vins
-        doux comme Banyuls ou Maury.
+        Le Roussillon, c'est le Grenache au soleil catalan : fruits noirs très mûrs, épices,
+        chaleur. Il donne aussi des vins doux naturels (Banyuls, Maury, Rivesaltes) : le sucre du
+        raisin est gardé, d'où des arômes de fruits confits, de cacao et de café.
     blanc:
-      cepages: [Grenache Blanc, Macabeo, Muscat]
-      petit_cours: "Des blancs du Sud, et le Muscat pour les vins doux de Rivesaltes."
+      frequence: peu courante
+      cepages: { Grenache Blanc: majoritaire, Macabeo: fréquent, Muscat: fréquent, Roussanne: minoritaire }
+      petit_cours: Des blancs ronds de Grenache Blanc et de Macabeo, et des muscats doux.
+    rose:
+      frequence: peu courante
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent }
+      petit_cours: Des rosés de Grenache, fruités et chaleureux.
 
 - nom: Savoie
   statut: à relire
