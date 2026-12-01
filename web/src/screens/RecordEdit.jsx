@@ -42,7 +42,7 @@ export default function RecordEdit() {
       const thumb = await photoDraft.commit(rec.id)
       const comparison = rec.mode === 'blind' ? computeComparison(rec, r) : {}
       await db.saveRecord({ ...rec, status: 'done', tastedAt: rec.tastedAt || today(), comparison, thumb })
-      if (isNew) navigate(`/entry/${rec.id}`, { replace: true })
+      if (isNew) navigate(`/entry/${rec.id}`, { replace: true, state: { endOfFlow: true } })
       else navigate(-1)
     } catch (err) {
       setError(`Impossible de sauvegarder : ${err.message}`)

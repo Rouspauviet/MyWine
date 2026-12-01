@@ -1,8 +1,8 @@
 // Fiche complète — souvenir de la bouteille + (en mode Aveugle) notes, hypothèses et comparaison
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useLocation } from 'react-router-dom'
 import { Pencil, Trash2, Heart, Users } from 'lucide-react'
-import { Screen, Header, Body, Card, InfoRow, ConfirmModal, Loading, useAsync } from '../components/Layout'
+import { Screen, Header, Body, Footer, Card, InfoRow, ConfirmModal, Loading, useAsync, ExitButtons } from '../components/Layout'
 import { RATING_LABELS } from '../components/Inputs'
 import { ComparisonTable, Insights, summarize, ShareResultButton, HostNote, Lesson, OriginMap, FlavorCard } from './Comparison'
 import { LEVELS } from '../data/levels'
@@ -68,6 +68,8 @@ function StructureCard({ structure }) {
 
 export default function Entry() {
   const navigate = useNavigate()
+  // Arrivée au bout d'un parcours (dégustation, souvenir, nouvelle fiche) : on propose la sortie
+  const endOfFlow = !!useLocation().state?.endOfFlow
   const { id } = useParams()
   const { data: record } = useAsync(() => db.getRecord(id), [id])
   const photos = usePhotoUrls(id)
@@ -197,6 +199,7 @@ export default function Entry() {
         {!isBlind && <FlavorCard record={record} />}
         {!isBlind && <Lesson record={record} />}
       </Body>
+      {endOfFlow && <Footer><ExitButtons /></Footer>}
 
       <ConfirmModal
         open={confirmDelete}

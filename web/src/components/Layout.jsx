@@ -1,6 +1,7 @@
 // Briques de mise en page communes à tous les écrans
 import { useEffect, useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { ArrowLeft, BookOpen, Home } from 'lucide-react'
 
 export function Screen({ children, className = '' }) {
   return <div className={`screen ${className}`}>{children}</div>
@@ -34,6 +35,21 @@ export function Body({ children, className = '', innerRef }) {
 
 export function Footer({ children, className = '' }) {
   return <footer className={`footer ${className}`}>{children}</footer>
+}
+
+// Fin d'un parcours (dégustation, souvenir, nouvelle fiche) : toujours une sortie vers le journal et l'accueil
+export function ExitButtons() {
+  const navigate = useNavigate()
+  return (
+    <div className="exit-buttons">
+      <button type="button" className="btn btn-secondary grow" onClick={() => navigate('/journal', { replace: true })}>
+        <BookOpen size={18} /> Mon journal
+      </button>
+      <button type="button" className="btn btn-secondary grow" onClick={() => navigate('/', { replace: true })}>
+        <Home size={18} /> Accueil
+      </button>
+    </div>
+  )
 }
 
 export function Card({ title, children, tight }) {
