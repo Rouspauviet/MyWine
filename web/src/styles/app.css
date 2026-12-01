@@ -417,6 +417,9 @@ input, textarea { font: inherit; color: inherit; }
 .piste-name { font-weight: var(--w-semibold); color: var(--text); }
 .piste-name small { font-weight: normal; color: var(--text-secondary); }
 .piste-why { font-size: var(--f-sm); color: var(--text-secondary); line-height: 1.4; }
+.raw-text { font-size: var(--f-sm); color: var(--text-secondary); }
+.raw-text summary { cursor: pointer; }
+.raw-text pre { white-space: pre-wrap; font-family: inherit; margin-top: var(--s-2); padding: var(--s-2) var(--s-3); background: var(--surface-sunken); border-radius: var(--r-md); max-height: calc(var(--s-16) * 3); overflow-y: auto; }
 .insight-line { display: flex; align-items: center; gap: var(--s-2); font-size: var(--f-sm); color: var(--text-secondary); margin-top: calc(-1 * var(--s-2)); }
 
 /* ── Fenêtre de confirmation ───────────────────────────────────────────────── */

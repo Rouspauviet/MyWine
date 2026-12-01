@@ -12,15 +12,22 @@ import FlavorMap from './FlavorMap'
 
 const SOLO_CHOICES = 4 // en solo, nombre de cépages proposés d'abord (les plus compatibles avec les notes)
 
+// Ajoute ou retire un cépage ; sans choix multiple, il remplace le précédent
+export function toggleGrape(list, name, multi) {
+  if (list.includes(name)) return list.filter(g => g !== name)
+  return multi ? [...list, name] : [name]
+}
+
 export function Insight({ children }) {
   return <p className="insight"><Lightbulb size={16} /><span>{children}</span></p>
 }
 
 // Une proposition de cépage : son style, et en quoi elle colle ou non avec les notes du joueur
-export function GrapeChoice({ name, fit, typicalOf, selected, onPick }) {
+// multi : plusieurs cépages possibles (assemblage) → case à cocher plutôt que bouton radio
+export function GrapeChoice({ name, fit, typicalOf, selected, onPick, multi = false }) {
   const grape = findGrape(name)
   return (
-    <button type="button" role="radio" aria-checked={selected} className={`level-card ${selected ? 'active' : ''}`} onClick={onPick}>
+    <button type="button" role={multi ? 'checkbox' : 'radio'} aria-checked={selected} className={`level-card ${selected ? 'active' : ''}`} onClick={onPick}>
       <span className="level-label">{name}</span>
       {typicalOf && <span className="level-desc fit">Fréquent en {typicalOf}</span>}
       {grape && <span className="level-desc">{STYLE_LABELS[grape.style]} · {grape.aromas.slice(0, 2).join(', ').toLowerCase()}</span>}
@@ -38,7 +45,8 @@ export function GuidedGrape({ reasoning, grapeOptions, fallbackGrapes, value, on
   const [showAll, setShowAll] = useState(false)
   const { noted, climate, styles, candidates, color } = reasoning
   const styleOptions = Object.entries(STYLE_LABELS).filter(([key]) => key.startsWith(color)).map(([key, label]) => ({ value: key, label }))
-  const picked = value.grapes?.[0] ?? null
+  const chosen = value.grapes ?? []
+  const picked = chosen[0] ?? null
 
   // À plusieurs : les propositions de l'hôte. En solo : les cépages les plus compatibles, puis tous.
   const solo = !grapeOptions
@@ -47,7 +55,7 @@ export function GuidedGrape({ reasoning, grapeOptions, fallbackGrapes, value, on
   const suggested = candidates.slice(0, SOLO_CHOICES + (typical ? 1 : 0)).map(c => c.grape.name)
   const names = !solo ? grapeOptions
     : showAll || !suggested.length ? [...new Set([...suggested, ...fallbackGrapes])]
-    : [...new Set([...suggested, ...(picked ? [picked] : [])])]
+    : [...new Set([...suggested, ...chosen])]
 
   return (
     <>
@@ -85,15 +93,18 @@ export function GuidedGrape({ reasoning, grapeOptions, fallbackGrapes, value, on
             <FlavorMap color={color} you={reasoning.point} near={names} />
           </>
         )}
-        <div className="level-list" role="radiogroup" aria-label="Cépage">
+        {solo && <p className="muted left">Plusieurs choix possibles : beaucoup de vins sont des assemblages.</p>}
+        <div className="level-list" role={solo ? 'group' : 'radiogroup'} aria-label="Cépage">
           {names.map(name => (
             <GrapeChoice
               key={name}
+              multi={solo}
               name={name}
               fit={reasoning.fitOf(name)}
               typicalOf={solo && isTypical(name) ? typical.place : null}
-              selected={picked === name}
-              onPick={() => set({ grapes: picked === name ? [] : [name] })}
+              selected={chosen.includes(name)}
+              // En solo, plusieurs cépages (assemblage) ; à plusieurs, une seule proposition est la bonne
+              onPick={() => set({ grapes: toggleGrape(chosen, name, solo) })}
             />
           ))}
         </div>

@@ -71,6 +71,7 @@ export function PhotoPicker({ draft }) {
 function LabelReader({ value, onChange, photoDraft }) {
   const [state, setState] = useState({ busy: false, message: null, kind: null })
   const seen = useRef(new Set())      // photos déjà lues
+  const lastText = useRef('')         // texte brut lu sur les photos : montré en cas d'échec, pour comprendre
   const latest = useRef(value)        // la lecture prend quelques secondes : on fusionne dans la fiche à jour
   latest.current = value
 
@@ -90,6 +91,7 @@ function LabelReader({ value, onChange, photoDraft }) {
 
   const readOnPhone = async (photos) => {
     const filled = []
+    lastText.current = ''
     for (const [index, photo] of photos.entries()) {
       const label = photos.length > 1 ? ` (photo ${index + 1}/${photos.length})` : ''
       const text = await readPhotoText(photo.blob, ({ stage, progress }) => setState({
@@ -98,6 +100,7 @@ function LabelReader({ value, onChange, photoDraft }) {
           ? `Préparation de la lecture, une seule fois (environ 4 Mo)… ${Math.round(progress * 100)} %`
           : `Lecture de l'étiquette sur ton téléphone${label}…`,
       }))
+      lastText.current += (lastText.current ? '\n— photo suivante —\n' : '') + text.trim()
       filled.push(...merge(parseLabelText(text)))
     }
     return filled
@@ -122,6 +125,7 @@ function LabelReader({ value, onChange, photoDraft }) {
       }
       setState({
         busy: false,
+        raw: lastText.current,
         kind: filled.length ? 'success' : null,
         message: [
           aiError,
@@ -155,6 +159,12 @@ function LabelReader({ value, onChange, photoDraft }) {
     <>
       <p className={`banner ${state.kind ?? ''}`}>{state.message}</p>
       {state.kind !== 'success' && <p className="muted left">Astuce : une photo bien droite, sans reflet, l'étiquette remplissant l'écran.</p>}
+      {state.raw != null && state.kind !== 'success' && (
+        <details className="raw-text">
+          <summary>Ce que le téléphone a lu</summary>
+          <pre>{state.raw || '(aucun texte reconnu)'}</pre>
+        </details>
+      )}
     </>
   )
 }

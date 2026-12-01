@@ -10,7 +10,7 @@ import { useState } from 'react'
 import { ChevronDown, ChevronUp, GraduationCap, Check, MapPin, Compass, Link2 } from 'lucide-react'
 import { Field, TextField, ChipGroup, TagInput, SuggestInput, Slider } from './Inputs'
 import { AppellationInput } from './Forms'
-import { GuidedGrape, GrapeChoice, Insight } from './Reasoning'
+import { GuidedGrape, GrapeChoice, Insight, toggleGrape } from './Reasoning'
 import { CLIMATE_OPTIONS, COUNTRIES, SOIL_OPTIONS } from '../data/wineData'
 import { rankRegions, rankAppellations, rankGrapes, blendsWith, evidenceOf } from '../utils/engine'
 import { GRAPE_VARIETIES_SORTED } from '../data/grapeVarieties'
@@ -220,7 +220,8 @@ function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange, re
   const ordered = withNotes
     ? [...grapeOptions].sort((x, y) => (reasoning.fitOf(y)?.score ?? -1) - (reasoning.fitOf(x)?.score ?? -1))
     : grapeOptions
-  const picked = value.grapes?.[0] ?? null
+  const chosen = value.grapes ?? []
+  const multi = !sessionGrapes   // en solo, plusieurs cépages (assemblage) ; à plusieurs, une seule proposition est la bonne
 
   return (
     <>
@@ -239,24 +240,25 @@ function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange, re
         </div>
       )}
 
-      <Field label="Bonus : et le cépage ?" optional hintOpen
+      <Field label={multi ? 'Bonus : et les cépages ?' : 'Bonus : et le cépage ?'} optional hintOpen
         hint={sessionGrapes
           ? 'Le cépage est la variété de raisin. Une seule proposition est la bonne. Si tu ne sais pas, laisse vide : ce n\'est pas grave.'
           : lesson
-            ? `Le cépage est la variété de raisin. Voici ceux qu'on trouve le plus en ${lesson.region}. Si tu ne sais pas, laisse vide.`
+            ? `Le cépage est la variété de raisin. Voici ceux qu'on trouve le plus en ${lesson.region} ; tu peux en choisir plusieurs, beaucoup de vins sont des assemblages. Si tu ne sais pas, laisse vide.`
             : 'Le cépage est la variété de raisin. Choisis d\'abord d\'où vient le vin : on te dira lesquels y poussent.'}>
         {withNotes ? (
-          <div className="level-list" role="radiogroup" aria-label="Cépage">
+          <div className="level-list" role={multi ? 'group' : 'radiogroup'} aria-label="Cépage">
             {ordered.map(name => (
-              <GrapeChoice key={name} name={name} fit={reasoning.fitOf(name)} selected={picked === name}
-                onPick={() => set({ grapes: picked === name ? [] : [name] })} />
+              <GrapeChoice key={name} name={name} multi={multi} fit={reasoning.fitOf(name)} selected={chosen.includes(name)}
+                onPick={() => set({ grapes: toggleGrape(chosen, name, multi) })} />
             ))}
           </div>
         ) : (
-          <ChipGroup options={asOptions(ordered)} value={picked} onChange={v => set({ grapes: v ? [v] : [] })} />
+          <ChipGroup options={asOptions(ordered)} multi={multi} value={multi ? chosen : (chosen[0] ?? null)}
+            onChange={v => set({ grapes: multi ? v : (v ? [v] : []) })} />
         )}
       </Field>
-      <Blends grape={picked} color={wineType} />
+      <Blends grape={chosen[0]} color={wineType} />
 
       <AgeRange value={value} onChange={onChange} age={reasoning.age ?? null} />
       <Confidence value={value} onChange={onChange} beginner />
@@ -308,7 +310,8 @@ function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange, rec
         <Field label="Quel cépage ?" optional hint="Le cépage est la variété de raisin. C'est lui qui donne l'essentiel du goût." hintOpen>
           {sessionGrapes && <p className="banner">Une seule proposition est la bonne. Fie-toi à ce que tu as senti.</p>}
           <ChipGroup options={asOptions(sessionGrapes ?? [...new Set([...(typical?.grapes ?? []), ...commonGrapesFor(wineType)])])}
-            value={value.grapes?.[0] ?? null} onChange={v => set({ grapes: v ? [v] : [] })} />
+            multi={!sessionGrapes} value={sessionGrapes ? (value.grapes?.[0] ?? null) : (value.grapes ?? [])}
+            onChange={v => set({ grapes: sessionGrapes ? (v ? [v] : []) : v })} />
         </Field>
       )}
 
