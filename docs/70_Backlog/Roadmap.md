@@ -85,6 +85,13 @@ Pistes de remplacement, à décider :
 | Avis Wine Enthusiast (~130 000 notes de dégustation professionnelles, avec cépage, région et appellation) | Fréquences d'arômes et de structure par appellation, à proposer aux œnologues | CC BY-NC-SA (non commercial) |
 | X-Wines (~100 000 vins, cépages, régions, accords) | Parts des cépages par région, fréquences | Libre pour la recherche (à vérifier) |
 
+**Essai Open Food Facts (2026-12-03)** : reconnaissance par l'image écartée pour l'instant.
+- Catalogue : 16 868 vins (8 767 vendus en France), presque tous avec photo, extraits de l'export officiel (`openfoodfacts/product-database` sur Hugging Face ; l'API de recherche était indisponible).
+- **Couverture** : 5 producteurs sur les 42 du jeu de test y figurent, et presque jamais la cuvée photographiée. C'est un catalogue de supermarché ; les bouteilles des testeurs viennent de cavistes.
+- **Précision** (empreinte d'image CLIP ViT-B/32 quantifiée, le modèle qui tournerait dans le navigateur) : une autre photo du même vin retrouve sa fiche parmi 15 443 vins en 1ʳᵉ position dans 14 % des cas, dans les 5 premières dans 22 %. Une partie des photos de requête sont des dos ou des tableaux nutritionnels, mais même face contre face le résultat reste faible. Les photos des testeurs (Lafont Menaut, Guicharde, Inama) arrivent entre la 102ᵉ et la 6 474ᵉ place.
+- Conclusion : il faudrait à la fois un catalogue couvrant les vins de cavistes (seul Vivino l'a, il n'est pas ouvert) et un modèle entraîné pour les étiquettes. Hors de portée d'une app locale et gratuite aujourd'hui. Pour lire une étiquette, l'assistant Claude (avec clé) reste la meilleure voie.
+- Reste ouverte : la piste **statistiques pour la base** (avis Wine Enthusiast, X-Wines), indépendante de l'image.
+
 ## Prochain chantier — validation en conditions réelles ⏳
 
 | Priorité | Tâche |
