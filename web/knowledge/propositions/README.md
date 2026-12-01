@@ -1,6 +1,6 @@
 # Propositions — à relire, jamais appliquées telles quelles
 
-Ce dossier contient des **suggestions chiffrées** pour écrire ou corriger les signatures de la base, tirées de
+Ce dossier contient des **suggestions chiffrées**, qui servent de **contrôle** (la connaissance des œnologues et du skill `oenologue` reste la source principale), pour écrire ou corriger les signatures de la base, tirées de
 sources publiques. Rien ici n'est lu par l'app : c'est un point de départ pour les œnologues (et pour le skill
 `oenologue`), qui décident, réécrivent et passent l'entrée en `statut: relu`.
 
