@@ -91,18 +91,30 @@
     Deux cépages, une mosaïque de terroirs : Pinot Noir en rouge, Chardonnay en blanc.
   par_couleur:
     rouge:
-      cepages: [Pinot Noir, Gamay]
+      cepages: { Pinot Noir: majoritaire, Gamay: minoritaire, César: rare }
       petit_cours: >-
-        Le rouge, c'est presque toujours du Pinot Noir : léger, fruits rouges, peu de tanins.
+        Le rouge de Bourgogne, c'est presque toujours du Pinot Noir seul : une robe claire (on voit
+        à travers), la cerise et la framboise, peu de tanins mais soyeux, beaucoup de fraîcheur.
+        Avec l'âge, le sous-bois et le champignon. La Côte de Nuits donne des rouges plus puissants,
+        la Côte de Beaune plus fins.
     blanc:
-      cepages: [Chardonnay, Aligoté]
+      cepages: { Chardonnay: majoritaire, Aligoté: minoritaire, Sauvignon Blanc: rare }
       petit_cours: >-
-        Le blanc, c'est le Chardonnay (Chablis, Meursault, Mâcon…). L'Aligoté donne des blancs
-        plus vifs et plus simples.
+        Le blanc, c'est le Chardonnay, mais il change tout selon l'endroit. À Chablis, vif,
+        citronné, minéral, sans bois. À Meursault, gras, noisette, beurre et grillé (élevage en
+        fût). Dans le Mâconnais, rond et fruité. L'Aligoté donne des blancs plus vifs et plus
+        simples.
+    rose:
+      frequence: rare
+      cepages: { Pinot Noir: majoritaire, Gamay: minoritaire }
+      petit_cours: >-
+        Le rosé est rare en Bourgogne : un Pinot Noir pâle et fruité, surtout à Marsannay.
     petillant:
       frequence: peu courante
-      cepages: [Chardonnay, Pinot Noir]
-      petit_cours: "Le Crémant de Bourgogne reprend les deux cépages de la région."
+      cepages: { Chardonnay: majoritaire, Pinot Noir: fréquent, Aligoté: minoritaire, Gamay: minoritaire }
+      petit_cours: >-
+        Le Crémant de Bourgogne reprend les deux grands cépages de la région : bulles fines, pomme,
+        agrumes et une note de brioche.
 
 - nom: Champagne
   statut: à relire

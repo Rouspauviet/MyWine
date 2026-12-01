@@ -26,3 +26,11 @@ en `statut: relu` et rayez la ligne ici.
 - Contrôle par les notes Wine Enthusiast : retenus le fumé de la Syrah du nord (Côte-Rôtie, Crozes, Saint-Joseph), le cuir du Châteauneuf, le boisé et le miel de certains Condrieu, la noix de l'Hermitage blanc âgé. Non retenus : Cornas et Hermitage « boisé, vanille, cèdre » (style d'élevage moderne, à discuter) ; blancs du sud « ananas, minéral ».
 - Counoise citée (Châteauneuf, région) sans fiche cépage : rare, laissé tel quel.
 - Costières de Nîmes rattachée au Rhône dans la base (administrativement Rhône, géographiquement Languedoc) : signature écrite en conséquence.
+
+## Bourgogne — 2026-12-03
+
+- Côte de Nuits et Côte de Beaune : beaucoup de villages ont des signatures proches (c'est la réalité de la dégustation à l'aveugle) ; les cas ne demandent l'appellation que dans les 4 ou 5 premières pistes.
+- Grands crus (Chambertin, Musigny, Romanée-Conti, Montrachet…) : fréquence « rare » ; signatures dérivées de leur village, avec « Longue : toujours ».
+- Mâcon avec nom de village (Mâcon-Azé, Mâcon-Lugny…) : lu comme « Mâcon » ; faut-il des alias par village ?
+- Contrôle par les notes Wine Enthusiast : très cohérent ; retenus la fraise du Pinot (parfois), les épices et la prune de Gevrey. Non retenus : « fruits tropicaux » de Corton-Charlemagne et Rully (mot du dégustateur, à discuter).
+- Chablis : « Boisé : rarement » vrai pour la majorité, pas pour certains premiers et grands crus élevés en fût.

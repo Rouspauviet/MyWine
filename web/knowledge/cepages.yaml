@@ -671,3 +671,22 @@
   a_propos: >-
     Un blanc du sud qui garde de la fraîcheur : il apporte agrumes et vivacité aux assemblages
     (Châteauneuf, La Clape).
+
+- nom: César
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-structure
+  robe: profond
+  tanins: 4
+  corps: 3
+  acidite: 3
+  familles: [Fruits noirs, Épices]
+  aromes: [Mûre, Poivre]
+  confusions: [Pinot Noir, Syrah]
+  regions: [Bourgogne]
+  etranger: []
+  a_propos: >-
+    Un vieux cépage de l'Yonne, très coloré et tannique : un peu de César donne de la couleur et de
+    la fermeté à l'Irancy.

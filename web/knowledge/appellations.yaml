@@ -899,10 +899,40 @@
   pays: France
   alias: []
   alias_faibles: [Burgundy]
+  frequence: très courante
+  sols: [calcaire, argile, marnes]
+  a_propos: >-
+    L'appellation régionale : un Pinot Noir léger aux fruits rouges, un Chardonnay souple et fruité.
+    La porte d'entrée de la Bourgogne.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
-    rose: [Pinot Noir]
+    rouge:
+      cepages: { Pinot Noir: majoritaire, Gamay: rare }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Boisé: parfois }
+        aromes_precis: { Pomme: souvent, Pêche: parfois, Fleurs blanches: souvent }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent, Discret: parfois }
+    rose:
+      frequence: rare
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
 
 - id: fr-aoc-bourgogne-aligote
   statut: à relire
@@ -912,8 +942,20 @@
   pays: France
   alias: [Bourgogne Aligote]
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le blanc vif de la Bourgogne, d'Aligoté : citron, pomme verte, très frais ; la base du kir.
   couleurs:
-    blanc: [Aligoté]
+    blanc:
+      cepages: { Aligoté: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: parfois, Boisé: rarement }
+        aromes_precis: { Citron: souvent, Pomme: souvent }
+        acidite: { Vive: souvent, Tranchante: souvent }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: souvent }
 
 - id: fr-aoc-bourgogne-passe-tout-grains
   statut: à relire
@@ -923,9 +965,30 @@
   pays: France
   alias: [Bourgogne Passetoutgrains]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Un rouge léger qui assemble Gamay et Pinot Noir : fruité, simple, à boire jeune.
   couleurs:
-    rouge: [Gamay, Pinot Noir]
-    rose: [Gamay, Pinot Noir]
+    rouge:
+      cepages: { Gamay: majoritaire, Pinot Noir: fréquent }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent }
+        tanins_texture: { Soyeux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    rose:
+      frequence: rare
+      cepages: { Gamay: majoritaire, Pinot Noir: fréquent }
+      signature:
+        robe: { Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
 
 - id: fr-aoc-cremant-de-bourgogne
   statut: à relire
@@ -935,8 +998,21 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Les bulles de Bourgogne, de Chardonnay et de Pinot Noir : fines, fraîches, une note de brioche ;
+    proches d'un Champagne, en plus fruité.
   couleurs:
-    petillant: [Chardonnay, Pinot Noir, Aligoté, Gamay]
+    petillant:
+      cepages: { Chardonnay: majoritaire, Pinot Noir: fréquent, Aligoté: minoritaire, Gamay: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Blanc cristallin: parfois }
+        aromes: { Pomme/Poire: souvent, Agrumes: souvent, Brioche: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }
+        vivacite: { Fraîche: souvent }
 
 - id: fr-aoc-petit-chablis
   statut: à relire
@@ -946,8 +1022,23 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire]
+  a_propos: >-
+    Le plus simple des Chablis, sur les plateaux : léger, citronné, très vif, à boire jeune.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Minéral: souvent, Fruits à chair blanche: souvent, Boisé: rarement }
+        aromes_precis: { Citron: souvent, Craie: souvent, Pomme: parfois, Iode: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        mineralite: { Présente: souvent }
+        mineralite_type: { Craie: souvent, Iode: parfois }
+        boise: { Absent: souvent, Discret: parfois }
+        longueur: { Courte: parfois, Moyenne: souvent }
 
 - id: fr-aoc-chablis
   statut: à relire
@@ -957,8 +1048,23 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: très courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le Chardonnay du nord de la Bourgogne, sur des marnes à fossiles d'huîtres : vif, citronné,
+    minéral, rarement boisé.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Minéral: souvent, Fruits à chair blanche: souvent, Boisé: rarement }
+        aromes_precis: { Citron: souvent, Craie: souvent, Pomme: parfois, Iode: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        mineralite: { Marquée: souvent, Présente: souvent }
+        mineralite_type: { Craie: souvent, Iode: parfois }
+        boise: { Absent: souvent, Discret: parfois }
 
 - id: fr-aoc-chablis-premier-cru
   statut: à relire
@@ -968,8 +1074,23 @@
   pays: France
   alias: [Chablis 1er Cru]
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Les meilleurs coteaux de Chablis : plus de profondeur et de longueur, la même tension minérale.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Minéral: souvent, Fruits à chair blanche: souvent, Boisé: rarement }
+        aromes_precis: { Citron: souvent, Craie: souvent, Pomme: parfois, Iode: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        mineralite: { Marquée: souvent, Présente: souvent }
+        mineralite_type: { Craie: souvent, Iode: parfois }
+        boise: { Absent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-chablis-grand-cru
   statut: à relire
@@ -979,8 +1100,24 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Sept climats sur un seul coteau face à Chablis : des blancs denses, parfois boisés, minéraux et
+    de grande garde.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Minéral: souvent, Fruits à chair blanche: souvent, Boisé: parfois }
+        aromes_precis: { Citron: souvent, Craie: souvent, Pomme: parfois, Iode: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Onctueuse: souvent }
+        mineralite: { Marquée: souvent, Présente: souvent }
+        mineralite_type: { Craie: souvent, Iode: parfois }
+        boise: { Discret: souvent, Présent: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-irancy
   statut: à relire
@@ -990,8 +1127,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Un rouge de l'Yonne, près de Chablis : Pinot Noir plus coloré et plus ferme, parfois avec un peu
+    de César.
   couleurs:
-    rouge: [Pinot Noir, César]
+    rouge:
+      cepages: { Pinot Noir: majoritaire, César: rare }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: parfois, Moyen: souvent }
 
 - id: fr-aoc-saint-bris
   statut: à relire
@@ -1001,8 +1152,19 @@
   pays: France
   alias: [Saint Bris]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    La seule appellation de Sauvignon en Bourgogne, près de Chablis : vif, agrumes et buis.
   couleurs:
-    blanc: [Sauvignon Blanc]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Végétal: souvent }
+        aromes_precis: { Pamplemousse: souvent, Buis: souvent }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent }
 
 - id: fr-aoc-marsannay
   statut: à relire
@@ -1012,10 +1174,42 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le premier village de la Côte de Nuits en venant de Dijon : des rouges fruités, et le seul rosé
+    de village de Bourgogne.
   couleurs:
-    rouge: [Pinot Noir]
-    rose: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Terreux: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+        longueur: { Longue: souvent }
+    rose:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Discret: souvent, Présent: parfois }
+        longueur: { Moyenne: souvent }
 
 - id: fr-aoc-fixin
   statut: à relire
@@ -1025,9 +1219,33 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Un village de la Côte de Nuits aux rouges solides et un peu rustiques jeunes, proches de Gevrey.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Terreux: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent, Marqués: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        longueur: { Longue: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Discret: souvent, Présent: parfois }
+        longueur: { Moyenne: souvent }
 
 - id: fr-aoc-gevrey-chambertin
   statut: à relire
@@ -1037,8 +1255,23 @@
   pays: France
   alias: [Gevrey Chambertin]
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le plus grand village rouge de la Côte de Nuits : un Pinot Noir puissant, sombre, aux fruits
+    noirs et au sous-bois, de garde.
   couleurs:
-    rouge: [Pinot Noir]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: souvent }
+        aromes: { Fruits noirs: souvent, Fruits rouges: souvent, Terreux: souvent, Épices: parfois, Animal: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois, Mûre: parfois, Sous-bois: souvent }
+        tanins: { Marqués: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Ample: souvent, Moyen: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-morey-saint-denis
   statut: à relire
@@ -1048,9 +1281,33 @@
   pays: France
   alias: [Morey Saint Denis]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Entre Gevrey et Chambolle, et un peu des deux : des rouges à la fois charpentés et fins.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Terreux: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        longueur: { Longue: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-chambolle-musigny
   statut: à relire
@@ -1060,8 +1317,23 @@
   pays: France
   alias: [Chambolle Musigny]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire]
+  a_propos: >-
+    Le village le plus délicat de la Côte de Nuits : un Pinot Noir fin, floral (violette, rose), aux
+    tanins soyeux.
   couleurs:
-    rouge: [Pinot Noir]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Floral: souvent, Terreux: parfois }
+        aromes_precis: { Framboise: souvent, Violette: souvent, Rose: parfois }
+        tanins: { Présents: souvent, Discrets: parfois }
+        tanins_texture: { Soyeux: toujours }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-vougeot
   statut: à relire
@@ -1071,9 +1343,33 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le petit village autour du Clos de Vougeot : quelques rouges et un blanc rare.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Terreux: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        longueur: { Longue: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-vosne-romanee
   statut: à relire
@@ -1083,8 +1379,23 @@
   pays: France
   alias: [Vosne Romanee, Vosne-Romanee]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le village des plus grands crus de Bourgogne : un Pinot Noir dense et soyeux, épices et fruits
+    noirs, d'une grande longueur.
   couleurs:
-    rouge: [Pinot Noir]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Épices: souvent, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Soyeux: souvent, Veloutés: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-nuits-saint-georges
   statut: à relire
@@ -1094,9 +1405,34 @@
   pays: France
   alias: [Nuits Saint Georges]
   alias_faibles: [NSG]
+  frequence: courante
+  sols: [calcaire, marnes, argile]
+  a_propos: >-
+    La ville qui donne son nom à la Côte : des rouges charnus et terriens, aux tanins fermes, fruits
+    noirs et épices.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Terreux: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Mûre: parfois, Sous-bois: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Granuleux: parfois, Soyeux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        longueur: { Longue: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-cote-de-nuits-villages
   statut: à relire
@@ -1106,9 +1442,32 @@
   pays: France
   alias: [Cote de Nuits Villages]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Les villages des deux extrémités de la Côte de Nuits : un Pinot Noir fruité et plus simple.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Discret: souvent, Présent: parfois }
+        longueur: { Moyenne: souvent }
 
 - id: fr-aoc-ladoix
   statut: à relire
@@ -1118,9 +1477,32 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Au pied de la colline de Corton : des rouges fruités, un peu fermes, et quelques blancs.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      frequence: peu courante
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-pernand-vergelesses
   statut: à relire
@@ -1130,9 +1512,33 @@
   pays: France
   alias: [Pernand Vergelesses]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Un village niché derrière Corton : rouges frais et blancs vifs, minéraux.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      frequence: peu courante
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Grillé: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Onctueuse: souvent }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
+        mineralite: { Présente: souvent }
 
 - id: fr-aoc-aloxe-corton
   statut: à relire
@@ -1142,9 +1548,32 @@
   pays: France
   alias: [Aloxe Corton]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le village de la colline de Corton : des rouges parmi les plus charpentés de la Côte de Beaune.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Terreux: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent, Marqués: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-savigny-les-beaune
   statut: à relire
@@ -1154,9 +1583,32 @@
   pays: France
   alias: [Savigny les Beaune, Savigny-les-Beaune]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, sable, argile]
+  a_propos: >-
+    Un vallon près de Beaune : des rouges légers, gourmands et fruités.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-chorey-les-beaune
   statut: à relire
@@ -1166,9 +1618,32 @@
   pays: France
   alias: [Chorey les Beaune]
   alias_faibles: []
+  frequence: rare
+  sols: [sable, argile]
+  a_propos: >-
+    Dans la plaine, au nord de Beaune : un Pinot Noir souple et fruité, à boire assez jeune.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-beaune
   statut: à relire
@@ -1178,9 +1653,32 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    La capitale du vin de Bourgogne : des rouges ronds et fruités, entre finesse et chair.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent, Veloutés: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      frequence: peu courante
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-pommard
   statut: à relire
@@ -1190,8 +1688,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile, marnes]
+  a_propos: >-
+    Le rouge le plus charpenté de la Côte de Beaune : sombre, ferme, fruits noirs, qui demande du
+    temps.
   couleurs:
-    rouge: [Pinot Noir]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Terreux: souvent, Fruits rouges: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Granuleux: parfois, Soyeux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Ample: souvent, Moyen: parfois }
 
 - id: fr-aoc-volnay
   statut: à relire
@@ -1201,8 +1713,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire]
+  a_propos: >-
+    La voisine de Pommard, tout en finesse : un Pinot Noir floral et soyeux, la dentelle de la Côte
+    de Beaune.
   couleurs:
-    rouge: [Pinot Noir]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: souvent, Floral: souvent }
+        aromes_precis: { Framboise: souvent, Violette: souvent, Cerise: parfois }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: toujours }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: parfois, Moyen: souvent }
 
 - id: fr-aoc-monthelie
   statut: à relire
@@ -1212,9 +1738,32 @@
   pays: France
   alias: [Monthelie]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Un petit village entre Volnay et Meursault : des rouges fins et frais.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-saint-aubin
   statut: à relire
@@ -1224,9 +1773,34 @@
   pays: France
   alias: [Saint Aubin]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire]
+  a_propos: >-
+    Un village perché derrière Puligny : des blancs vifs et minéraux, proches de ses illustres
+    voisins pour moins cher.
   couleurs:
-    blanc: [Chardonnay]
-    rouge: [Pinot Noir]
+    rouge:
+      frequence: rare
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Grillé: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Onctueuse: souvent }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
+        mineralite: { Présente: souvent }
 
 - id: fr-aoc-auxey-duresses
   statut: à relire
@@ -1236,9 +1810,32 @@
   pays: France
   alias: [Auxey Duresses]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Un vallon derrière Meursault : rouges frais et blancs tendus.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      frequence: peu courante
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Vive: souvent }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-meursault
   statut: à relire
@@ -1248,9 +1845,32 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le blanc gras et généreux de la Côte de Beaune : noisette, beurre, grillé, une bouche ample.
   couleurs:
-    blanc: [Chardonnay]
-    rouge: [Pinot Noir]
+    rouge:
+      frequence: rare
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Miel/Cire: parfois }
+        aromes_precis: { Noix: souvent, Grillé: souvent, Amande: parfois, Miel: parfois }
+        acidite: { Fraîche: souvent, Souple: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-puligny-montrachet
   statut: à relire
@@ -1260,9 +1880,34 @@
   pays: France
   alias: [Puligny Montrachet]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire]
+  a_propos: >-
+    Le blanc le plus fin et le plus tendu de la Côte de Beaune : agrumes, fleurs blanches,
+    minéralité.
   couleurs:
-    blanc: [Chardonnay]
-    rouge: [Pinot Noir]
+    rouge:
+      frequence: rare
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Grillé: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Onctueuse: souvent }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
+        mineralite: { Présente: souvent }
 
 - id: fr-aoc-chassagne-montrachet
   statut: à relire
@@ -1272,9 +1917,32 @@
   pays: France
   alias: [Chassagne Montrachet]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    La voisine de Puligny : des blancs plus amples, noisette et fruits blancs, et aussi des rouges.
   couleurs:
-    blanc: [Chardonnay]
-    rouge: [Pinot Noir]
+    rouge:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Floral: parfois }
+        aromes_precis: { Noix: parfois, Pêche: parfois, Grillé: souvent }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-santenay
   statut: à relire
@@ -1284,9 +1952,32 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Au sud de la Côte de Beaune : des rouges charpentés et un peu rustiques jeunes.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-maranges
   statut: à relire
@@ -1296,9 +1987,32 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    La pointe sud de la Côte de Beaune : des rouges solides, fruités, à bon prix.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-cote-de-beaune-villages
   statut: à relire
@@ -1308,8 +2022,21 @@
   pays: France
   alias: [Cote de Beaune Villages]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Un assemblage de villages de la Côte de Beaune : un Pinot Noir fruité et simple.
   couleurs:
-    rouge: [Pinot Noir]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
 
 - id: fr-aoc-corton
   statut: à relire
@@ -1319,9 +2046,34 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le seul grand cru rouge de la Côte de Beaune, sur la colline de Corton : puissant, ferme, de
+    garde.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Terreux: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Ample: souvent }
+        longueur: { Longue: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-corton-charlemagne
   statut: à relire
@@ -1331,8 +2083,22 @@
   pays: France
   alias: [Corton Charlemagne]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le grand cru blanc de la colline de Corton : un Chardonnay dense, minéral et de longue garde.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Minéral: souvent, Boisé: souvent }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: toujours }
+        mineralite: { Marquée: souvent }
 
 - id: fr-aoc-montrachet
   statut: à relire
@@ -1342,8 +2108,23 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: >-
+    Le plus célèbre grand cru blanc du monde, entre Puligny et Chassagne : dense, profond, d'une
+    longueur immense.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Grillé: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        boise: { Présent: souvent }
+        longueur: { Longue: toujours }
+        mineralite: { Présente: souvent }
 
 - id: fr-aoc-chambertin
   statut: à relire
@@ -1353,8 +2134,23 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le grand cru le plus célèbre de Gevrey : un Pinot Noir puissant, profond et de très longue
+    garde.
   couleurs:
-    rouge: [Pinot Noir]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Terreux: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Ample: souvent }
+        longueur: { Longue: toujours }
 
 - id: fr-aoc-clos-de-vougeot
   statut: à relire
@@ -1364,8 +2160,23 @@
   pays: France
   alias: [Clos Vougeot]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le grand clos des moines cisterciens : un grand cru rouge charnu, aux styles variés selon les
+    nombreux propriétaires.
   couleurs:
-    rouge: [Pinot Noir]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Terreux: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Ample: souvent, Moyen: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-musigny
   statut: à relire
@@ -1375,9 +2186,33 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: >-
+    Le grand cru de Chambolle : la quintessence de la finesse, floral et soyeux.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Floral: souvent }
+        aromes_precis: { Violette: souvent, Framboise: souvent }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Soyeux: toujours }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        longueur: { Longue: toujours }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-richebourg
   statut: à relire
@@ -1387,8 +2222,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Un grand cru de Vosne-Romanée : riche, velouté, épicé.
   couleurs:
-    rouge: [Pinot Noir]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Ample: souvent }
+        longueur: { Longue: toujours }
 
 - id: fr-aoc-romanee-conti
   statut: à relire
@@ -1398,8 +2247,23 @@
   pays: France
   alias: [Romanee-Conti, Romanée Conti]
   alias_faibles: [DRC]
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le grand cru le plus mythique de Bourgogne, d'un seul domaine : soyeux, épicé, d'une profondeur
+    rare.
   couleurs:
-    rouge: [Pinot Noir]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Floral: souvent }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Soyeux: toujours }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        longueur: { Longue: toujours }
 
 - id: fr-aoc-bouzeron
   statut: à relire
@@ -1409,8 +2273,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le seul village dédié à l'Aligoté, en Côte chalonnaise : un Aligoté plus profond et plus rond
+    que d'ordinaire.
   couleurs:
-    blanc: [Aligoté]
+    blanc:
+      cepages: { Aligoté: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: parfois, Boisé: rarement }
+        aromes_precis: { Citron: souvent, Pomme: souvent }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Légère et sèche: parfois }
+        boise: { Absent: souvent }
+        longueur: { Moyenne: souvent }
 
 - id: fr-aoc-rully
   statut: à relire
@@ -1420,9 +2298,33 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Au nord de la Côte chalonnaise : des blancs vifs et fruités, souvent aussi en crémant, et des
+    rouges légers.
   couleurs:
-    blanc: [Chardonnay]
-    rouge: [Pinot Noir]
+    rouge:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Soyeux: parfois, Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Discret: souvent, Présent: parfois }
+        longueur: { Moyenne: souvent }
 
 - id: fr-aoc-mercurey
   statut: à relire
@@ -1432,9 +2334,33 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, marnes, argile]
+  a_propos: >-
+    La plus grande appellation de la Côte chalonnaise : des rouges fruités et assez fermes, à bon
+    prix.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Soyeux: parfois, Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Discret: souvent, Présent: parfois }
+        longueur: { Moyenne: souvent }
 
 - id: fr-aoc-givry
   statut: à relire
@@ -1444,9 +2370,31 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: Un village chalonnais réputé pour ses rouges fruités et frais.
   couleurs:
-    rouge: [Pinot Noir]
-    blanc: [Chardonnay]
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: toujours, Terreux: parfois, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Soyeux: parfois, Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Discret: souvent, Présent: parfois }
+        longueur: { Moyenne: souvent }
 
 - id: fr-aoc-montagny
   statut: à relire
@@ -1456,8 +2404,21 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le blanc du sud de la Côte chalonnaise : un Chardonnay vif et fruité, souvent en premier cru.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent, Agrumes: parfois }
+        aromes_precis: { Grillé: souvent, Noix: parfois, Poire: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Discret: souvent, Présent: parfois }
+        longueur: { Moyenne: souvent }
 
 - id: fr-aoc-macon
   statut: à relire
@@ -1467,10 +2428,41 @@
   pays: France
   alias: [Macon]
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le Mâconnais : des blancs de Chardonnay souples et fruités, souvent avec le nom du village
+    (Mâcon-Azé, Mâcon-Lugny…), et quelques rouges de Gamay.
   couleurs:
-    blanc: [Chardonnay]
-    rouge: [Gamay, Pinot Noir]
-    rose: [Gamay, Pinot Noir]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Fruits tropicaux: parfois, Boisé: rarement }
+        aromes_precis: { Pomme: souvent, Pêche: parfois, Fleurs blanches: souvent }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent, Discret: parfois }
+    rouge:
+      frequence: peu courante
+      cepages: { Gamay: majoritaire, Pinot Noir: fréquent }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: souvent }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
+        tanins: { Discrets: souvent, Présents: souvent }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    rose:
+      frequence: rare
+      cepages: { Gamay: majoritaire, Pinot Noir: fréquent }
+      signature:
+        robe: { Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
 
 - id: fr-aoc-macon-villages
   statut: à relire
@@ -1478,10 +2470,22 @@
   type: AOC
   region: Bourgogne
   pays: France
-  alias: [Macon Villages]
+  alias: [Macon Villages, Mâcon-Villages]
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le Mâcon blanc des meilleurs villages : un Chardonnay fruité, floral, sans boisé marqué.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Fruits tropicaux: parfois, Boisé: rarement }
+        aromes_precis: { Pomme: souvent, Pêche: parfois, Fleurs blanches: souvent }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent, Discret: parfois }
 
 - id: fr-aoc-pouilly-fuisse
   statut: à relire
@@ -1491,8 +2495,21 @@
   pays: France
   alias: [Pouilly Fuisse]
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le grand blanc du Mâconnais, sous les roches de Solutré : un Chardonnay riche et mûr, fruits
+    jaunes, souvent boisé.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Fruits tropicaux: parfois, Boisé: souvent, Minéral: parfois }
+        aromes_precis: { Pêche: souvent, Grillé: parfois, Ananas: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Présent: souvent, Discret: parfois }
 
 - id: fr-aoc-pouilly-loche
   statut: à relire
@@ -1502,8 +2519,19 @@
   pays: France
   alias: [Pouilly Loche]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: Une petite voisine de Pouilly-Fuissé, au style proche mais plus léger.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Fruits tropicaux: parfois, Boisé: rarement }
+        aromes_precis: { Pomme: souvent, Pêche: parfois, Fleurs blanches: souvent }
+        acidite: { Fraîche: souvent }
+        texture: { Onctueuse: souvent }
+        boise: { Absent: souvent, Discret: parfois }
 
 - id: fr-aoc-pouilly-vinzelles
   statut: à relire
@@ -1513,8 +2541,20 @@
   pays: France
   alias: [Pouilly Vinzelles]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Une autre petite voisine de Pouilly-Fuissé : un Chardonnay mûr et rond.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Fruits tropicaux: parfois, Boisé: rarement }
+        aromes_precis: { Pomme: souvent, Pêche: parfois, Fleurs blanches: souvent }
+        acidite: { Fraîche: souvent }
+        texture: { Onctueuse: souvent }
+        boise: { Absent: souvent, Discret: parfois }
 
 - id: fr-aoc-saint-veran
   statut: à relire
@@ -1522,10 +2562,22 @@
   type: AOC
   region: Bourgogne
   pays: France
-  alias: [Saint Veran, Saint-Veran]
+  alias: [Saint Veran, Saint-Veran, St-Véran]
   alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Autour de Pouilly-Fuissé : un Chardonnay frais et floral, plus léger que son voisin.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pomme: souvent, Pêche: parfois, Fleurs blanches: souvent }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent, Discret: parfois }
 
 - id: fr-aoc-vire-clesse
   statut: à relire
@@ -1535,8 +2587,20 @@
   pays: France
   alias: [Vire Clesse]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Au nord du Mâconnais : un Chardonnay mûr, parfois tendre, aux fruits jaunes.
   couleurs:
-    blanc: [Chardonnay]
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Fruits tropicaux: parfois, Miel/Cire: parfois }
+        aromes_precis: { Pomme: souvent, Pêche: parfois, Fleurs blanches: souvent }
+        acidite: { Fraîche: souvent }
+        texture: { Onctueuse: souvent }
+        boise: { Absent: souvent, Discret: parfois }
 
 - id: fr-aoc-beaujolais
   statut: à relire
