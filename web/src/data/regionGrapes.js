@@ -12,7 +12,9 @@ export const REGION_GRAPES = Object.fromEntries(KB.regions.filter(r => r.par_cou
 // Couleur de raisin à chercher selon le type de vin : rosé et clairet viennent de raisins rouges,
 // l'orange de raisins blancs. Pour un pétillant, on retombe sur le blanc si la région n'a pas d'entrée.
 function colorsFor(wineType) {
-  if (wineType === 'rouge' || wineType === 'rose' || wineType === 'clairet') return ['rouge']
+  if (wineType === 'rouge') return ['rouge']
+  // rosé et clairet : leur propre petit cours s'il existe, sinon celui des rouges (mêmes raisins)
+  if (wineType === 'rose' || wineType === 'clairet') return ['rose', 'rouge']
   if (wineType === 'petillant') return ['petillant', 'blanc']
   return ['blanc']
 }

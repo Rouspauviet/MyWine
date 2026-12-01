@@ -73,5 +73,5 @@ L'ancien code (`mobile/`, pipeline OCR) et tout l'historique d'avant le pivot so
 
 **Décision structurante** : créer `docs/60_Decisions/YYYY-MM-DD-titre-court.md` avec `## Contexte / ## Décision / ## Conséquences`.
 
-**Commit** : jamais en auto — demander confirmation.
+**Commit** : l'IA peut commiter et pousser sur la branche de travail sans demander, par lots cohérents (une étape terminée et testée), pas à chaque petite modification. Toujours demander avant de pousser sur `main`, de mettre à jour l'aperçu `/v3/` ou de fusionner.
 **Langue** : Français pour les échanges et les commentaires de code.

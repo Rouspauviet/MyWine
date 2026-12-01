@@ -75,16 +75,17 @@
   style: rouge-structure
   robe: profond
   tanins: 5
-  corps: 5
-  acidite: 3
-  familles: [Fruits noirs, Végétal, Boisé]
-  aromes: [Cassis, Cèdre, Poivron, Tabac]
-  confusions: [Merlot, Cabernet Franc, Syrah]
+  corps: 4
+  acidite: 4
+  familles: [Fruits noirs, Végétal, Boisé, Balsamique]
+  aromes: [Cassis, Mûre, Cèdre, Poivron, Mine de crayon, Menthe]
+  confusions: [Cabernet Franc, Merlot, Malbec]
   regions: [Bordeaux, Sud-Ouest, Languedoc, Provence]
   etranger: [États-Unis, Chili, Australie, Afrique du Sud, Argentine]
   a_propos: >-
-    Cassis, cèdre, parfois le poivron. Tanins fermes et structure droite : un cépage taillé
-    pour la garde.
+    Robe sombre, cassis et cèdre, parfois une note de poivron vert quand le raisin a manqué
+    de soleil, ou de menthe sous les climats chauds. Tanins fermes et acidité fraîche : jeune,
+    il serre un peu ; il gagne avec le temps, et s'assemble souvent au Merlot pour s'arrondir.
 
 - nom: Syrah
   synonymes: [Shiraz]

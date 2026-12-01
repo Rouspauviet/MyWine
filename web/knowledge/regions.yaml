@@ -41,16 +41,29 @@
     rive droite plus ronde.
   par_couleur:
     rouge:
-      cepages: [Merlot, Cabernet Sauvignon, Cabernet Franc, Malbec]
+      cepages: [Merlot, Cabernet Sauvignon, Cabernet Franc]
       petit_cours: >-
-        Toujours des assemblages. Rive droite (Saint-Émilion, Pomerol) : surtout du Merlot, avec
-        du Cabernet Franc. Rive gauche (Médoc, Graves) : surtout du Cabernet Sauvignon. Le
-        Malbec n'y est qu'une petite touche.
+        Presque toujours un assemblage, et c'est le cépage dominant qui donne le ton. Robe
+        sombre, cassis, tanins fermes qui serrent un peu : plutôt du Cabernet Sauvignon, comme
+        sur la rive gauche (Médoc, Graves). Prune, cerise noire, bouche ronde et souple : plutôt
+        du Merlot, comme sur la rive droite (Saint-Émilion, Pomerol). Le Cabernet Franc ajoute
+        de la fraîcheur et une note de framboise.
+    rose:
+      cepages: [Merlot, Cabernet Franc, Cabernet Sauvignon]
+      petit_cours: >-
+        Les rosés et les clairets de Bordeaux viennent des mêmes cépages que les rouges,
+        surtout le Merlot. Le clairet, plus foncé et plus vineux, est une spécialité de la région.
     blanc:
-      cepages: [Sauvignon Blanc, Sémillon]
+      cepages: [Sauvignon Blanc, Sémillon, Muscadelle]
       petit_cours: >-
-        Le Sauvignon apporte la fraîcheur, le Sémillon le gras. Dans les liquoreux comme
-        Sauternes, c'est surtout du Sémillon.
+        En sec (Entre-deux-Mers, Graves) : le Sauvignon apporte la vivacité, les agrumes et le
+        buis ; le Sémillon le gras et la cire. En doux et liquoreux (Sauternes, Barsac,
+        Loupiac) : surtout du Sémillon, aux arômes de miel et d'abricot confit.
+    petillant:
+      cepages: [Sémillon, Sauvignon Blanc, Cabernet Franc, Merlot]
+      petit_cours: >-
+        Le Crémant de Bordeaux, en blanc comme en rosé, assemble les cépages de la région :
+        Sémillon et Sauvignon pour le blanc, Cabernet Franc et Merlot pour le rosé.
 
 - nom: Bourgogne
   climat: frais
