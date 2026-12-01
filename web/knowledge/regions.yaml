@@ -47,7 +47,13 @@
     rive droite plus ronde.
   par_couleur:
     rouge:
-      cepages: [Merlot, Cabernet Sauvignon, Cabernet Franc]
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: majoritaire, Cabernet Franc: fréquent, Petit Verdot: minoritaire, Malbec: rare }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois, Terreux: parfois }
+        tanins: { Présents: souvent, Marqués: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
       petit_cours: >-
         Presque toujours un assemblage, et c'est le cépage dominant qui donne le ton. Robe
         sombre, cassis, tanins fermes qui serrent un peu : plutôt du Cabernet Sauvignon, comme
@@ -56,19 +62,19 @@
         de la fraîcheur et une note de framboise.
     rose:
       frequence: courante
-      cepages: [Merlot, Cabernet Franc, Cabernet Sauvignon]
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
       petit_cours: >-
-        Les rosés et les clairets de Bordeaux viennent des mêmes cépages que les rouges,
-        surtout le Merlot. Le clairet, plus foncé et plus vineux, est une spécialité de la région.
+        Les rosés et les clairets de Bordeaux viennent des mêmes cépages que les rouges, surtout
+        le Merlot. Le clairet, plus foncé et plus vineux, est une spécialité de la région.
     blanc:
-      cepages: [Sauvignon Blanc, Sémillon, Muscadelle]
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
       petit_cours: >-
         En sec (Entre-deux-Mers, Graves) : le Sauvignon apporte la vivacité, les agrumes et le
-        buis ; le Sémillon le gras et la cire. En doux et liquoreux (Sauternes, Barsac,
-        Loupiac) : surtout du Sémillon, aux arômes de miel et d'abricot confit.
+        buis ; le Sémillon le gras et la cire. En doux et liquoreux (Sauternes, Barsac, Loupiac)
+        : surtout du Sémillon, aux arômes de miel et d'abricot confit.
     petillant:
       frequence: rare
-      cepages: [Sémillon, Sauvignon Blanc, Cabernet Franc, Merlot]
+      cepages: { Sémillon: fréquent, Sauvignon Blanc: fréquent, Cabernet Franc: fréquent, Merlot: fréquent }
       petit_cours: >-
         Le Crémant de Bordeaux, en blanc comme en rosé, assemble les cépages de la région :
         Sémillon et Sauvignon pour le blanc, Cabernet Franc et Merlot pour le rosé.

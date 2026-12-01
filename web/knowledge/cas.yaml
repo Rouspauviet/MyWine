@@ -4,3 +4,66 @@
 # notes : avec les mots du formulaire (voir README). choisi : ce que le dégustateur a déjà répondu.
 # attendu : ce qui doit figurer parmi les pistes (dans_les : 3 par défaut).
 # Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+# ── Bordeaux (lot de référence) ──
+
+- nom: Rouge sombre et tannique → Bordeaux
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, acidite: Fraîche, aromes: [Fruits noirs, Boisé] }
+  attendu: { region: Bordeaux }
+
+- nom: Margaux typique
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, tanins_texture: [Soyeux], acidite: Fraîche,
+           aromes: [Fruits noirs, Floral], aromes_precis: [Violette, Cassis] }
+  choisi: { region: Bordeaux }
+  attendu: { appellation: Margaux }
+
+- nom: Pauillac typique
+  notes: { type: rouge, robe: Pourpre, tanins: Très marqués, corps: Ample, longueur: Longue,
+           aromes: [Fruits noirs, Boisé], aromes_precis: [Cassis, Cèdre] }
+  choisi: { region: Bordeaux }
+  attendu: { appellation: Pauillac, cepage: Cabernet Sauvignon }
+
+- nom: Pomerol typique
+  notes: { type: rouge, robe: Grenat, tanins: Présents, tanins_texture: [Veloutés], corps: Ample,
+           aromes: [Fruits noirs, Terreux], aromes_precis: [Prune, Truffe] }
+  choisi: { region: Bordeaux }
+  attendu: { appellation: Pomerol, cepage: Merlot }
+
+- nom: Saint-Émilion Grand Cru typique
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, tanins_texture: [Veloutés], corps: Ample, longueur: Longue,
+           aromes: [Fruits noirs, Boisé], aromes_precis: [Prune] }
+  choisi: { region: Bordeaux }
+  attendu: { appellation: Saint-Émilion Grand Cru, dans_les: 4 }
+
+- nom: Pessac-Léognan blanc
+  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Onctueuse, boise: Présent,
+           aromes: [Agrumes, Boisé] }
+  choisi: { region: Bordeaux }
+  attendu: { appellation: Pessac-Léognan, dans_les: 2 }
+
+- nom: Entre-deux-Mers
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent,
+           aromes: [Agrumes, Végétal] }
+  choisi: { region: Bordeaux }
+  attendu: { appellation: Entre-deux-Mers, cepage: Sauvignon Blanc }
+
+- nom: Sauternes
+  notes: { type: blanc, robe: Or, acidite: Souple, texture: Grasse et ronde, aromes: [Miel/Cire, Fruits tropicaux] }
+  choisi: { region: Bordeaux }
+  attendu: { appellation: Sauternes }
+
+- nom: Clairet de Bordeaux
+  notes: { type: clairet, robe: Rose foncé, aromes: [Cerise, Framboise] }
+  attendu: { region: Bordeaux }
+
+- nom: Rouge clair et léger → Pinot Noir, Bourgogne
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, corps: Léger, acidite: Fraîche, aromes: [Fruits rouges, Floral] }
+  attendu: { cepage: Pinot Noir, region: Bourgogne }
+
+- nom: Blanc boisé et onctueux → Bordeaux parmi les pistes
+  notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Onctueuse, boise: Présent, aromes: [Agrumes, Boisé] }
+  attendu: { region: Bordeaux }
+
+- nom: Blanc vif, léger, non boisé → Bordeaux (Entre-deux-Mers)
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, aromes: [Agrumes, Végétal] }
+  attendu: { region: Bordeaux }

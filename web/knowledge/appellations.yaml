@@ -8,10 +8,39 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: très courante
+  sols: [argile, calcaire, graves]
+  a_propos: >-
+    L'appellation de toute la région : des vins de tous les jours, souples et fruités, en
+    rouge surtout, mais aussi en blanc sec, en rosé et en clairet.
   couleurs:
-    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc]
-    blanc: [Sauvignon Blanc, Sémillon, Muscadelle]
-    rose: [Merlot, Cabernet Franc, Cabernet Sauvignon]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: fréquent, Malbec: rare, Petit Verdot: rare }
+      signature:
+        robe: { Rubis: souvent, Grenat: souvent }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent }
+        tanins: { Discrets: parfois, Présents: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+        longueur: { Courte: parfois, Moyenne: souvent }
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+    rose:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        vivacite: { Fraîche: souvent }
+    clairet:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Rose foncé: souvent, Rouge rosé: souvent }
+        aromes: { Cerise: souvent, Framboise: souvent, Cassis léger: parfois }
 
 - id: fr-aoc-bordeaux-superieur
   nom: Bordeaux Supérieur
@@ -20,9 +49,27 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Des rouges plus concentrés que le Bordeaux, souvent élevés en barriques ; aussi quelques
+    blancs moelleux.
   couleurs:
-    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc]
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent }
+        tanins: { Présents: souvent, Marqués: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: souvent, Fruits à chair blanche: souvent }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
 
 - id: fr-aoc-medoc
   nom: Médoc
@@ -31,8 +78,21 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [graves, argile, calcaire]
+  a_propos: >-
+    Le nord de la presqu'île, sur des sols plus argileux que le Haut-Médoc : des rouges
+    structurés mais accessibles, où le Merlot compte autant que le Cabernet.
   couleurs:
-    rouge: [Cabernet Sauvignon, Merlot, Cabernet Franc, Petit Verdot]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Présents: souvent, Marqués: souvent }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        longueur: { Moyenne: souvent }
 
 - id: fr-aoc-haut-medoc
   nom: Haut-Médoc
@@ -41,8 +101,20 @@
   pays: France
   alias: [Haut Medoc]
   alias_faibles: []
+  frequence: courante
+  sols: [graves, argile]
+  a_propos: >-
+    La rive gauche des grands crus classés : Cabernet Sauvignon et Merlot sur des croupes de
+    graves, des rouges droits, cassis et cèdre, faits pour la garde.
   couleurs:
-    rouge: [Cabernet Sauvignon, Merlot, Cabernet Franc, Petit Verdot]
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
 
 - id: fr-aoc-pauillac
   nom: Pauillac
@@ -51,8 +123,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [graves]
+  a_propos: >-
+    Le plus puissant des Médoc : des Cabernet Sauvignon sombres, cassis, cèdre et mine de
+    crayon, aux tanins serrés qui demandent du temps.
   couleurs:
-    rouge: [Cabernet Sauvignon, Merlot, Cabernet Franc, Petit Verdot]
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: fréquent, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: souvent, Goudron: parfois }
+        tanins: { Très marqués: souvent, Marqués: souvent }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        corps: { Ample: souvent }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-saint-estephe
   nom: Saint-Estèphe
@@ -61,8 +147,21 @@
   pays: France
   alias: [Saint Estephe, St-Estèphe]
   alias_faibles: []
+  frequence: courante
+  sols: [argile, graves, calcaire]
+  a_propos: >-
+    Le plus au nord des grands Médoc : des sols plus argileux et frais, plus de Merlot, des
+    rouges robustes, aux tanins fermes, parfois un peu rustiques jeunes.
   couleurs:
-    rouge: [Cabernet Sauvignon, Merlot, Cabernet Franc, Petit Verdot]
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Terreux: parfois, Boisé: souvent }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Très marqués: souvent, Marqués: souvent }
+        acidite: { Fraîche: souvent }
+        tanins_texture: { Anguleux: parfois, Granuleux: parfois }
 
 - id: fr-aoc-saint-julien
   nom: Saint-Julien
@@ -71,8 +170,23 @@
   pays: France
   alias: [Saint Julien, St-Julien]
   alias_faibles: []
+  frequence: courante
+  sols: [graves]
+  a_propos: >-
+    Entre Pauillac et Margaux, l'équilibre du Médoc : de la puissance sans dureté, des
+    tanins fins et une grande longueur.
   couleurs:
-    rouge: [Cabernet Sauvignon, Merlot, Cabernet Franc, Petit Verdot]
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        tanins_texture: { Soyeux: souvent }
+        longueur: { Longue: souvent }
+        corps: { Moyen: souvent, Ample: souvent }
 
 - id: fr-aoc-margaux
   nom: Margaux
@@ -81,8 +195,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [graves]
+  a_propos: >-
+    La plus « féminine » des appellations du Médoc : des graves maigres et profondes donnent
+    des tanins fins et soyeux, et un nez floral (violette) sur le cassis.
   couleurs:
-    rouge: [Cabernet Sauvignon, Merlot, Cabernet Franc, Petit Verdot]
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Floral: souvent, Boisé: souvent }
+        aromes_precis: { Violette: souvent, Cassis: souvent }
+        tanins: { Présents: souvent, Marqués: souvent }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        tanins_texture: { Soyeux: souvent, Veloutés: parfois }
+        corps: { Moyen: souvent }
 
 - id: fr-aoc-moulis-en-medoc
   nom: Moulis-en-Médoc
@@ -91,8 +219,21 @@
   pays: France
   alias: []
   alias_faibles: [Moulis]
+  frequence: peu courante
+  sols: [graves, argile, calcaire]
+  a_propos: >-
+    Une petite appellation du centre du Médoc, aux sols variés : des rouges charnus, où le
+    Merlot arrondit le Cabernet.
   couleurs:
-    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc, Petit Verdot]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Présents: souvent, Marqués: souvent }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        tanins_texture: { Veloutés: parfois }
 
 - id: fr-aoc-listrac-medoc
   nom: Listrac-Médoc
@@ -101,8 +242,21 @@
   pays: France
   alias: []
   alias_faibles: [Listrac]
+  frequence: peu courante
+  sols: [argile, calcaire, graves]
+  a_propos: >-
+    Le point le plus haut du Médoc, sur argile et calcaire : des rouges plus frais et plus
+    fermes, où le Merlot domine souvent.
   couleurs:
-    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc, Petit Verdot]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: majoritaire, Cabernet Franc: minoritaire, Petit Verdot: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: parfois }
+        aromes_precis: { Cassis: souvent, Cèdre: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        acidite: { Fraîche: souvent }
+        tanins_texture: { Anguleux: parfois }
 
 - id: fr-aoc-saint-emilion
   nom: Saint-Émilion
@@ -111,8 +265,22 @@
   pays: France
   alias: [Saint Emilion, St-Emilion, St Emilion]
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile, sable]
+  a_propos: >-
+    La rive droite et son village perché : des rouges de Merlot, ronds et fruités, plus
+    simples que les Grands Crus.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
 
 - id: fr-aoc-saint-emilion-grand-cru
   nom: Saint-Émilion Grand Cru
@@ -121,8 +289,23 @@
   pays: France
   alias: [Saint Emilion Grand Cru]
   alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile, sable]
+  a_propos: >-
+    Le plateau calcaire et ses côtes : Merlot et Cabernet Franc, des rouges amples et
+    veloutés, souvent boisés, avec la fraîcheur du calcaire.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: souvent }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        longueur: { Longue: souvent, Moyenne: parfois }
 
 - id: fr-aoc-pomerol
   nom: Pomerol
@@ -131,8 +314,23 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [argile, graves]
+  a_propos: >-
+    Une toute petite appellation sur argile et graves : des Merlot opulents, veloutés, aux
+    arômes de prune et de truffe.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: rare }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Terreux: souvent, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Truffe: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: toujours }
+        corps: { Ample: toujours }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-lalande-de-pomerol
   nom: Lalande-de-Pomerol
@@ -141,8 +339,21 @@
   pays: France
   alias: [Lalande de Pomerol]
   alias_faibles: []
+  frequence: peu courante
+  sols: [graves, sable, argile]
+  a_propos: >-
+    La voisine de Pomerol : le même style rond et fruité, en plus simple.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
 
 - id: fr-aoc-fronsac
   nom: Fronsac
@@ -151,8 +362,22 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Des coteaux au-dessus de la Dordogne : des Merlot plus tanniques et plus rustiques que
+    leurs voisins, qui gagnent à attendre.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Marqués: souvent, Présents: souvent }
+        tanins_texture: { Granuleux: parfois, Veloutés: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
 
 - id: fr-aoc-canon-fronsac
   nom: Canon-Fronsac
@@ -161,8 +386,22 @@
   pays: France
   alias: [Canon Fronsac]
   alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le cœur de Fronsac, sur le calcaire : le même caractère, avec plus de fraîcheur et de
+    finesse.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: souvent }
 
 - id: fr-aoc-graves
   nom: Graves
@@ -171,9 +410,29 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [graves, sable]
+  a_propos: >-
+    Le sud de Bordeaux, qui a donné son nom à ses sols de galets : des rouges fins aux notes
+    fumées, et des blancs secs où le Sémillon apporte du gras.
   couleurs:
-    rouge: [Cabernet Sauvignon, Merlot, Cabernet Franc]
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Animal: parfois, Boisé: souvent }
+        aromes_precis: { Fumé: souvent, Cassis: souvent }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        tanins_texture: { Soyeux: parfois }
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Discret: parfois, Présent: parfois, Absent: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-pessac-leognan
   nom: Pessac-Léognan
@@ -182,9 +441,31 @@
   pays: France
   alias: [Pessac Leognan]
   alias_faibles: []
+  frequence: courante
+  sols: [graves, sable]
+  a_propos: >-
+    Le berceau des Graves, aux portes de Bordeaux : des rouges fins et fumés, et de grands
+    blancs élevés en barriques, gras et vifs à la fois.
   couleurs:
-    rouge: [Cabernet Sauvignon, Merlot, Cabernet Franc]
-    blanc: [Sauvignon Blanc, Sémillon]
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: majoritaire, Cabernet Franc: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Animal: souvent, Boisé: souvent }
+        aromes_precis: { Fumé: souvent, Cassis: souvent }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        tanins_texture: { Soyeux: souvent }
+        longueur: { Longue: souvent }
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: souvent }
+        aromes: { Agrumes: souvent, Boisé: souvent, Fruits à chair blanche: parfois }
+        boise: { Présent: souvent, Dominant: parfois, Discret: parfois, Absent: rarement }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois, Légère et sèche: rarement }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        longueur: { Longue: souvent }
 
 - id: fr-aoc-sauternes
   nom: Sauternes
@@ -193,9 +474,21 @@
   pays: France
   alias: []
   alias_faibles: []
-  couleurs:
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+  frequence: courante
   doux: true
+  sols: [graves, argile, calcaire]
+  a_propos: >-
+    Le grand liquoreux de Bordeaux : le brouillard d'automne du Ciron fait naître la
+    pourriture noble sur le Sémillon. Miel, abricot confit, safran.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        longueur: { Longue: toujours }
 
 - id: fr-aoc-barsac
   nom: Barsac
@@ -204,9 +497,20 @@
   pays: France
   alias: []
   alias_faibles: []
-  couleurs:
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+  frequence: peu courante
   doux: true
+  sols: [calcaire, argile]
+  a_propos: >-
+    La voisine de Sauternes, sur un plateau calcaire : des liquoreux un peu plus vifs et
+    plus légers.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Fraîche: souvent, Souple: parfois }
 
 - id: fr-aoc-entre-deux-mers
   nom: Entre-Deux-Mers
@@ -215,8 +519,20 @@
   pays: France
   alias: [Entre Deux Mers]
   alias_faibles: []
+  frequence: courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Entre Garonne et Dordogne : des blancs secs vifs et désaltérants, Sauvignon en tête,
+    rarement boisés.
   couleurs:
-    blanc: [Sauvignon Blanc, Sémillon, Muscadelle]
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Onctueuse: rarement }
+        boise: { Absent: souvent, Présent: rarement, Dominant: jamais }
+        acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-blaye-cotes-de-bordeaux
   nom: Blaye Côtes de Bordeaux
@@ -225,9 +541,31 @@
   pays: France
   alias: []
   alias_faibles: [Blaye]
+  frequence: courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    La rive droite de l'estuaire : des rouges de Merlot souples et fruités, à boire assez
+    jeunes.
   couleurs:
-    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc, Malbec]
-    blanc: [Sauvignon Blanc, Sémillon, Muscadelle]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: minoritaire, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-cotes-de-bourg
   nom: Côtes de Bourg
@@ -236,9 +574,31 @@
   pays: France
   alias: []
   alias_faibles: [Bourg]
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Des coteaux face au Médoc : des rouges colorés et charnus, où le Malbec garde une petite
+    place.
   couleurs:
-    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc, Malbec]
-    blanc: [Sauvignon Blanc, Sémillon, Muscadelle]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: minoritaire, Malbec: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Marqués: souvent, Présents: souvent }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-castillon-cotes-de-bordeaux
   nom: Castillon Côtes de Bordeaux
@@ -247,8 +607,22 @@
   pays: France
   alias: [Côtes de Castillon, Cotes de Castillon]
   alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le prolongement de Saint-Émilion vers l'est : le même calcaire, des Merlot fruités et
+    frais, souvent de belles affaires.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: souvent, Moyenne: parfois }
 
 - id: fr-aoc-francs-cotes-de-bordeaux
   nom: Francs Côtes de Bordeaux
@@ -257,9 +631,30 @@
   pays: France
   alias: [Côtes de Francs, Cotes de Francs]
   alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: >-
+    Les coteaux les plus à l'est de la rive droite : des rouges frais et fruités.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon]
-    blanc: [Sauvignon Blanc, Sémillon, Muscadelle]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-cotes-de-bordeaux
   nom: Côtes de Bordeaux
@@ -268,9 +663,31 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    L'appellation des coteaux de la rive droite et de la Garonne : des rouges de Merlot
+    ronds et fruités.
   couleurs:
-    rouge: [Merlot, Cabernet Franc, Cabernet Sauvignon]
-    blanc: [Sauvignon Blanc, Sémillon, Muscadelle]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-loupiac
   nom: Loupiac
@@ -279,9 +696,19 @@
   pays: France
   alias: []
   alias_faibles: []
-  couleurs:
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+  frequence: rare
   doux: true
+  sols: [argile, calcaire]
+  a_propos: >-
+    Face à Sauternes, sur l'autre rive : des liquoreux plus légers et fruités.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
 
 - id: fr-aoc-sainte-croix-du-mont
   nom: Sainte-Croix-du-Mont
@@ -290,9 +717,19 @@
   pays: France
   alias: [Sainte Croix du Mont]
   alias_faibles: []
-  couleurs:
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+  frequence: rare
   doux: true
+  sols: [calcaire, argile]
+  a_propos: >-
+    Des coteaux calcaires face à Sauternes : des liquoreux fins, au fruit frais.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
 
 - id: fr-aoc-cadillac
   nom: Cadillac
@@ -301,9 +738,19 @@
   pays: France
   alias: []
   alias_faibles: []
-  couleurs:
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+  frequence: rare
   doux: true
+  sols: [argile, calcaire, graves]
+  a_propos: >-
+    Des liquoreux et moelleux des Côtes de Bordeaux, légers et faciles.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
 
 - id: fr-aoc-cerons
   nom: Cérons
@@ -312,9 +759,19 @@
   pays: France
   alias: [Cerons]
   alias_faibles: []
-  couleurs:
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+  frequence: rare
   doux: true
+  sols: [graves, calcaire]
+  a_propos: >-
+    Une enclave des Graves : des liquoreux délicats, entre Sauternes et blancs secs.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent, Muscadelle: minoritaire }
+      signature:
+        robe: { Or: souvent, Jaune doré: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits tropicaux: souvent, Boisé: parfois }
+        texture: { Grasse et ronde: toujours }
+        acidite: { Souple: souvent, Fraîche: parfois }
 
 - id: fr-aoc-graves-de-vayres
   nom: Graves de Vayres
@@ -323,9 +780,30 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [graves, sable]
+  a_propos: >-
+    Une petite enclave de graves dans l'Entre-deux-Mers : des rouges souples et des blancs
+    secs.
   couleurs:
-    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc]
-    blanc: [Sauvignon Blanc, Sémillon, Muscadelle]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-sainte-foy-bordeaux
   nom: Sainte-Foy-Bordeaux
@@ -334,9 +812,30 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: >-
+    L'extrême est du Bordelais, aux portes de Bergerac : des rouges de Merlot et quelques
+    blancs moelleux.
   couleurs:
-    rouge: [Merlot, Cabernet Sauvignon, Cabernet Franc]
-    blanc: [Sémillon, Sauvignon Blanc, Muscadelle]
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Boisé: souvent }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        tanins_texture: { Veloutés: souvent, Soyeux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        texture: { Légère et sèche: souvent, Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
 
 - id: fr-aoc-cremant-de-bordeaux
   nom: Crémant de Bordeaux
@@ -345,8 +844,19 @@
   pays: France
   alias: []
   alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Les bulles de Bordeaux, en méthode traditionnelle : Sémillon et Sauvignon pour le blanc,
+    Cabernet Franc et Merlot pour le rosé.
   couleurs:
-    petillant: [Sémillon, Sauvignon Blanc, Cabernet Franc, Merlot]
+    petillant:
+      cepages: { Sémillon: fréquent, Sauvignon Blanc: fréquent, Cabernet Franc: fréquent, Merlot: fréquent }
+      signature:
+        bulles: { Fines: souvent, Moyennes: parfois }
+        aromes: { Agrumes: souvent, Pomme/Poire: souvent, Brioche: parfois }
+        registre: { Fruit frais dominant: souvent }
+        dosage: { Brut: souvent }
 
 - id: fr-aoc-bourgogne
   nom: Bourgogne

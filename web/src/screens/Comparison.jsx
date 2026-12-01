@@ -150,7 +150,7 @@ export function Lesson({ record }) {
           </span>
         </p>
       )}
-      {vintage && <p className="lesson-text"><strong>{record.reality.vintage} en {vintage.region}.</strong> {vintage.a_propos}</p>}
+      {vintage && <p className="lesson-text"><strong>{vintage.region}, {record.reality.vintage}.</strong> {vintage.a_propos}</p>}
       {lines.map((line, i) => (
         <p key={i} className="insight">
           {line.kind === 'match' ? <Check size={16} /> : <GraduationCap size={16} />}

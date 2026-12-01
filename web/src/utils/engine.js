@@ -235,6 +235,16 @@ export function rankGrapes(record, { region = '', appellation = '', max = 5, amo
   return finish(items, max)
 }
 
+// Ce que les appellations d'une région disent de cette couleur : leurs signatures, pondérées par leur
+// fréquence. La connaissance écrite au niveau des appellations profite ainsi à toute la région.
+function appellationSources(regionName, color) {
+  return KB.appellations
+    .filter(a => key(a.region) === key(regionName))
+    .map(a => ({ a, entry: colorEntryOf(a, color, 'couleurs') }))
+    .filter(x => x.entry?.signature)
+    .map(x => ({ signature: compileSignature(color, x.entry.signature), weight: 2 * commonness(x.entry.frequence ?? x.a.frequence, 'peu courante') }))
+}
+
 // Régions françaises, d'après les notes ; un cépage choisi favorise les régions où il compte.
 export function rankRegions(record, { grape = '', max = 3, among = null } = {}) {
   const { color, obs } = observe(record)
@@ -242,7 +252,9 @@ export function rankRegions(record, { grape = '', max = 3, among = null } = {}) 
   const pool = among ? among.map(regionNamed).filter(Boolean) : KB.regions
   const items = pool.map(r => {
     const entry = colorEntryOf(r, color, 'par_couleur')
-    const verdict = judge(obs, sourcesFor(entry, color))
+    // Signature propre de la région d'abord ; sinon ce que disent ses appellations, puis ses cépages
+    const sources = entry?.signature ? sourcesFor(entry, color) : [...appellationSources(r.nom, color), ...sourcesFor(entry, color)]
+    const verdict = judge(obs, sources)
     const grapeShare = grape ? (shareIn(entry, grape) ?? ABSENT_SHARE) : 1
     const colorKnown = entry ? 1 : 0.15
     return { name: r.nom, score: Math.log(commonness(entry?.frequence ?? r.frequence)) + Math.log(grapeShare) + Math.log(colorKnown) + verdict.log, ...verdict }
