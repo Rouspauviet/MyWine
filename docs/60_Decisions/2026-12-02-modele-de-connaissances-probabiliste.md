@@ -1,6 +1,6 @@
 # 2026-12-02 — Un modèle de connaissances qui raisonne : signatures, fréquences, déductions en chaîne
 
-**Statut : proposition, à valider avant de coder.** Prolonge [la base éditable](2026-12-01-base-de-connaissances-editable.md) et [le moteur de connaissances](2026-12-01-moteur-de-connaissances.md).
+**Statut : adoptée et mise en œuvre (étapes 1 à 4).** Prolonge [la base éditable](2026-12-01-base-de-connaissances-editable.md) et [le moteur de connaissances](2026-12-01-moteur-de-connaissances.md).
 
 ## Contexte
 
@@ -107,3 +107,15 @@ Pour savoir si la base « marche », les œnologues écrivent aussi des **cas** 
   2. le moteur et ses explications, branché sur l'écran Hypothèses par niveau ;
   3. un premier lot de contenu de référence (Bordeaux complet, par exemple) pour montrer le résultat aux œnologues ;
   4. un rapport de **couverture** : quelles appellations n'ont pas encore de signature, quels cas échouent.
+
+## Mise en œuvre (2026-12-02)
+
+- Vocabulaire commun : `web/src/data/vocabulary.js` (tous les types : rouge, blanc, rosé, pétillant, orange, clairet).
+- Moteur : `web/src/utils/engine.js` — fréquence × signatures ; une région sans signature propre combine celles de ses appellations puis de ses cépages ; une appellation sans signature, celle de ses cépages puis de sa région.
+- Nouveaux fichiers : `assemblages.yaml`, `sols.yaml`, `millesimes.yaml`, `producteurs.yaml`, `cas.yaml`.
+- Écran Hypothèses : pistes d'origine et « As-tu pensé à… » (Débutant, Amateur), piste sur demande comptée dans l'aide (Confirmé), rien pour l'Expert ; assemblages.
+- Révélation : texte de l'appellation, sols comparés au sol supposé, caractère du millésime.
+- Étiquette : producteurs connus reconnus, et leur appellation déduite.
+- Lot de référence : Bordeaux (région et 33 appellations) ; 16 cas de test, tous réussis.
+- Limites connues : les autres régions n'ont encore que des fréquences et des listes de cépages ; les pistes y sont plus floues tant que leurs signatures ne sont pas écrites.
+

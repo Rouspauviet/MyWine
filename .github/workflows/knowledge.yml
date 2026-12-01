@@ -29,4 +29,4 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - name: Vérifier la base (erreurs et avertissements)
-        run: npm run check:knowledge -- --avertissements
+        run: npm run check:knowledge -- --avertissements --couverture
