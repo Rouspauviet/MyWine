@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [craie, marnes]
+  inao: https://www.inao.gouv.fr/produit/champagne-21054
   volume_hl: 2374474
   a_propos: >-
     Les bulles les plus célèbres : un vin de craie, élevé longtemps sur lies, d'où la brioche et le
@@ -27,6 +28,8 @@
         dosage: { Brut: souvent, Brut nature: parfois }
         registre: { Levure/Brioche: souvent, Fruit frais dominant: parfois }
         vivacite: { Fraîche: souvent, Très vive: parfois }
+  doute:
+    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-coteaux-champenois
   statut: à relire
@@ -38,6 +41,7 @@
   alias_faibles: []
   frequence: rare
   sols: [craie]
+  inao: https://www.inao.gouv.fr/produit/coteaux-champenois-blanc-21051
   a_propos: >-
     Les vins tranquilles de Champagne, sans bulles : un blanc de Chardonnay très vif, des rouges
     légers (Bouzy).
@@ -58,6 +62,8 @@
         tanins: { Discrets: souvent }
         acidite: { Fraîche: toujours }
         corps: { Léger: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-rose-des-riceys
   statut: à relire
@@ -69,6 +75,7 @@
   alias_faibles: []
   frequence: rare
   sols: [marnes, calcaire]
+  inao: https://www.inao.gouv.fr/produit/rose-des-riceys-21050
   a_propos: >-
     Un rosé tranquille et rare de l'Aube, de Pinot Noir : soutenu, vineux, de garde.
   couleurs:

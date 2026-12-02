@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [argile, calcaire, graves]
+  inao: https://www.inao.gouv.fr/produit/bordeaux-blanc-24579
   volume_hl: 1803929
   a_propos: >-
     L'appellation de toute la région : des vins de tous les jours, souples et fruités, en
@@ -25,6 +26,7 @@
         corps: { Moyen: souvent, Léger: parfois }
         longueur: { Courte: parfois, Moyenne: souvent }
     blanc:
+      sucre: sec_et_doux   # Bordeaux blanc « avec sucres » (INAO)
       cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent, Muscadelle: minoritaire }
       signature:
         robe: { Jaune pâle: souvent, Jaune citrin: souvent }
@@ -54,6 +56,7 @@
   alias_faibles: []
   frequence: courante
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/bordeaux-superieur-blanc-25264
   a_propos: >-
     Des rouges plus concentrés que le Bordeaux, souvent élevés en barriques ; aussi quelques
     blancs moelleux.
@@ -66,6 +69,7 @@
         tanins: { Présents: souvent, Marqués: parfois }
         corps: { Moyen: souvent, Ample: parfois }
     blanc:
+      sucre: doux   # « blancs sucrés » (INAO)
       frequence: rare
       cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent }
       signature:
@@ -84,6 +88,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves, argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/medoc-22282
   volume_hl: 183207
   a_propos: >-
     Le nord de la presqu'île, sur des sols plus argileux que le Haut-Médoc : des rouges
@@ -98,6 +103,8 @@
         tanins: { Présents: souvent, Marqués: souvent }
         acidite: { Fraîche: souvent, Moyenne: souvent }
         longueur: { Moyenne: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-haut-medoc
   statut: à relire
@@ -109,6 +116,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves, argile]
+  inao: https://www.inao.gouv.fr/produit/haut-medoc-22284
   volume_hl: 155107
   a_propos: >-
     La rive gauche des grands crus classés : Cabernet Sauvignon et Merlot sur des croupes de
@@ -133,6 +141,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves]
+  inao: https://www.inao.gouv.fr/produit/pauillac-24316
   volume_hl: 48101
   a_propos: >-
     Le plus puissant des Médoc : des Cabernet Sauvignon sombres, cassis, cèdre et mine de
@@ -159,6 +168,7 @@
   alias_faibles: []
   frequence: courante
   sols: [argile, graves, calcaire]
+  inao: https://www.inao.gouv.fr/produit/saint-estephe-24335
   volume_hl: 51293
   a_propos: >-
     Le plus au nord des grands Médoc : des sols plus argileux et frais, plus de Merlot, des
@@ -184,6 +194,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves]
+  inao: https://www.inao.gouv.fr/produit/saint-julien-7676
   volume_hl: 37943
   a_propos: >-
     Entre Pauillac et Margaux, l'équilibre du Médoc : de la puissance sans dureté, des
@@ -211,6 +222,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves]
+  inao: https://www.inao.gouv.fr/produit/margaux-17485
   volume_hl: 54964
   a_propos: >-
     La plus « féminine » des appellations du Médoc : des graves maigres et profondes donnent
@@ -262,6 +274,7 @@
   alias_faibles: [Listrac]
   frequence: peu courante
   sols: [argile, calcaire, graves]
+  inao: https://www.inao.gouv.fr/produit/listrac-medoc-22283
   volume_hl: 7102
   a_propos: >-
     Le point le plus haut du Médoc, sur argile et calcaire : des rouges plus frais et plus
@@ -287,6 +300,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, sable]
+  inao: https://www.inao.gouv.fr/produit/saint-emilion-17447
   volume_hl: 49220
   a_propos: >-
     La rive droite et son village perché : des rouges de Merlot, ronds et fruités, plus
@@ -313,6 +327,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, sable]
+  inao: https://www.inao.gouv.fr/produit/saint-emilion-grand-cru-17448
   volume_hl: 163720
   a_propos: >-
     Le plateau calcaire et ses côtes : Merlot et Cabernet Franc, des rouges amples et
@@ -340,6 +355,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, graves]
+  inao: https://www.inao.gouv.fr/produit/pomerol-16531
   volume_hl: 29102
   a_propos: >-
     Une toute petite appellation sur argile et graves : des Merlot opulents, veloutés, aux
@@ -367,6 +383,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [graves, sable, argile]
+  inao: https://www.inao.gouv.fr/produit/lalande-de-pomerol-8207
   volume_hl: 38819
   a_propos: >-
     La voisine de Pomerol : le même style rond et fruité, en plus simple.
@@ -392,6 +409,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/fronsac-20016
   volume_hl: 23035
   a_propos: >-
     Des coteaux au-dessus de la Dordogne : des Merlot plus tanniques et plus rustiques que
@@ -444,6 +462,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves, sable]
+  inao: https://www.inao.gouv.fr/produit/graves-blanc-23463
   volume_hl: 114402
   a_propos: >-
     Le sud de Bordeaux, qui a donné son nom à ses sols de galets : des rouges fins aux notes
@@ -477,6 +496,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves, sable]
+  inao: https://www.inao.gouv.fr/produit/pessac-leognan-blanc-24587
   volume_hl: 75081
   a_propos: >-
     Le berceau des Graves, aux portes de Bordeaux : des rouges fins et fumés, et de grands
@@ -513,6 +533,7 @@
   frequence: courante
   doux: true
   sols: [graves, argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/sauternes-24314
   volume_hl: 18657
   a_propos: >-
     Le grand liquoreux de Bordeaux : le brouillard d'automne du Ciron fait naître la
@@ -538,6 +559,7 @@
   frequence: peu courante
   doux: true
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/barsac-24315
   volume_hl: 4086
   a_propos: >-
     La voisine de Sauternes, sur un plateau calcaire : des liquoreux un peu plus vifs et
@@ -561,6 +583,7 @@
   alias_faibles: []
   frequence: courante
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/entre-deux-mers-25525
   volume_hl: 80861
   a_propos: >-
     Entre Garonne et Dordogne : des blancs secs vifs et désaltérants, Sauvignon en tête,
@@ -574,6 +597,8 @@
         texture: { Légère et sèche: souvent, Onctueuse: rarement }
         boise: { Absent: souvent, Présent: rarement, Dominant: jamais }
         acidite: { Fraîche: souvent, Vive: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : rouge — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-blaye-cotes-de-bordeaux
   statut: à relire
@@ -620,6 +645,7 @@
   alias_faibles: [Bourg]
   frequence: peu courante
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/cotes-de-bourg-bourg-et-bourgeais-blanc-25325
   volume_hl: 98674
   a_propos: >-
     Des coteaux face au Médoc : des rouges colorés et charnus, où le Malbec garde une petite
@@ -715,6 +741,7 @@
   alias_faibles: []
   frequence: courante
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/cotes-de-bordeaux-25266
   volume_hl: 64371
   a_propos: >-
     L'appellation des coteaux de la rive droite et de la Garonne : des rouges de Merlot
@@ -731,6 +758,7 @@
         corps: { Moyen: souvent }
         acidite: { Moyenne: souvent, Fraîche: parfois }
     blanc:
+      sucre: sec_et_doux   # INAO
       frequence: rare
       cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
       signature:
@@ -751,6 +779,7 @@
   frequence: rare
   doux: true
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/loupiac-24507
   volume_hl: 4592
   a_propos: >-
     Face à Sauternes, sur l'autre rive : des liquoreux plus légers et fruités.
@@ -774,6 +803,7 @@
   frequence: rare
   doux: true
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/sainte-croix-du-mont-24524
   volume_hl: 5274
   a_propos: >-
     Des coteaux calcaires face à Sauternes : des liquoreux fins, au fruit frais.
@@ -797,6 +827,7 @@
   frequence: rare
   doux: true
   sols: [argile, calcaire, graves]
+  inao: https://www.inao.gouv.fr/produit/cadillac-24505
   volume_hl: 1075
   a_propos: >-
     Des liquoreux et moelleux des Côtes de Bordeaux, légers et faciles.
@@ -820,6 +851,7 @@
   frequence: rare
   doux: true
   sols: [graves, calcaire]
+  inao: https://www.inao.gouv.fr/produit/cerons-17954
   volume_hl: 81
   a_propos: >-
     Une enclave des Graves : des liquoreux délicats, entre Sauternes et blancs secs.
@@ -842,6 +874,7 @@
   alias_faibles: []
   frequence: rare
   sols: [graves, sable]
+  inao: https://www.inao.gouv.fr/produit/graves-de-vayres-blanc-21957
   volume_hl: 13839
   a_propos: >-
     Une petite enclave de graves dans l'Entre-deux-Mers : des rouges souples et des blancs
@@ -910,6 +943,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/cremant-de-bordeaux-blanc-25279
   volume_hl: 133740
   a_propos: >-
     Les bulles de Bordeaux, en méthode traditionnelle : Sémillon et Sauvignon pour le blanc,
@@ -924,3 +958,5 @@
         aromes: { Agrumes: souvent, Pomme/Poire: souvent, Brioche: parfois }
         registre: { Fruit frais dominant: souvent }
         dosage: { Brut: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."

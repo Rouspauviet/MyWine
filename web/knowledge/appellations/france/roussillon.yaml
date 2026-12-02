@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste, argile, galets]
+  inao: https://www.inao.gouv.fr/produit/cotes-du-roussillon-blanc-16937
   volume_hl: 73894
   a_propos: >-
     L'appellation régionale du Roussillon catalan : des rouges chaleureux de Grenache et Carignan,
@@ -55,6 +56,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste, granit, argile]
+  inao: https://www.inao.gouv.fr/produit/cotes-du-roussillon-villages-24344
   volume_hl: 51865
   a_propos: >-
     Le nord du Roussillon, vers l'Agly : des rouges plus denses et plus profonds, souvent sur
@@ -82,12 +84,14 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
+  inao: https://www.inao.gouv.fr/produit/maury-ambre-9033
   volume_hl: 5069
   a_propos: >-
     Un vin doux naturel de Grenache noir sur schistes noirs : fruits confits, cacao, café ; aussi en
     rouge sec puissant.
   couleurs:
     rouge:
+      sucre: sec_et_doux   # Maury sec reconnu depuis 2011, à côté du vin doux naturel
       cepages: { Grenache: majoritaire, Carignan: minoritaire, Syrah: minoritaire }
       signature:
         robe: { Grenat: souvent, Tuilé: parfois, Brun: parfois }
@@ -98,6 +102,8 @@
         longueur: { Longue: souvent }
         tanins: { Présents: souvent }
   doux: true
+  doute:
+    - "L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-banyuls
   statut: à relire
@@ -109,6 +115,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste]
+  inao: https://www.inao.gouv.fr/produit/banyuls-ambre-20055
   volume_hl: 6902
   a_propos: >-
     Le vin doux naturel des terrasses face à la mer : Grenache confit, fruits secs, café, parfois
@@ -125,6 +132,8 @@
         longueur: { Longue: souvent }
         tanins: { Présents: souvent }
   doux: true
+  doute:
+    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-collioure
   statut: à relire
@@ -136,6 +145,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
+  inao: https://www.inao.gouv.fr/produit/collioure-blanc-7797
   volume_hl: 14812
   a_propos: >-
     Les mêmes terrasses que Banyuls, mais en vin sec : des rouges denses, minéraux et épicés.
@@ -179,6 +189,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, galets, schiste]
+  inao: https://www.inao.gouv.fr/produit/muscat-de-rivesaltes-25675
   volume_hl: 41844
   a_propos: >-
     Le muscat doux du Roussillon : raisin frais, agrumes, fleur d'oranger, servi frais.
@@ -203,6 +214,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, galets, schiste]
+  inao: https://www.inao.gouv.fr/produit/rivesaltes-17223
   volume_hl: 15826
   a_propos: >-
     Le grand vin doux naturel du Roussillon, en rouge ou en « ambré » (oxydatif) : fruits secs,
@@ -253,6 +265,7 @@
   alias: [Cotes Catalanes, IGP Côtes Catalanes, IGP Cotes Catalanes]
   alias_faibles: []
   frequence: peu courante
+  inao: https://www.inao.gouv.fr/produit/cotes-catalanes-blanc-15976
   volume_hl: 121253
   a_propos: >-
     Les vins de pays du Roussillon, souvent de vieilles vignes de Grenache et de Carignan

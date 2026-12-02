@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, schiste, argile, galets]
+  inao: https://www.inao.gouv.fr/produit/languedoc-blanc-23326
   volume_hl: 217655
   a_propos: >-
     L'appellation régionale du Languedoc : des rouges du soleil, fruits noirs et garrigue, assemblés
@@ -55,6 +56,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  inao: https://www.inao.gouv.fr/produit/la-clape-blanc-21887
   volume_hl: 26905
   a_propos: >-
     Un massif calcaire au bord de la mer, près de Narbonne (appellation à part entière, « La Clape
@@ -91,6 +93,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/pic-saint-loup-rose-14185
   volume_hl: 55129
   a_propos: >-
     Au nord de Montpellier, au pied d'un piton calcaire, au climat plus frais (appellation à part
@@ -107,6 +110,8 @@
         corps: { Ample: souvent, Moyen: parfois }
         acidite: { Fraîche: souvent }
         longueur: { Longue: parfois, Moyenne: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-languedoc-pezenas
   statut: à relire
@@ -118,6 +123,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/languedoc-pezenas-23330
   volume_hl: 4596
   a_propos: >-
     Autour de Pézenas, sur des sols variés : des rouges charnus et épicés.
@@ -171,6 +177,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste]
+  inao: https://www.inao.gouv.fr/produit/faugeres-blanc-7763
   volume_hl: 46508
   a_propos: >-
     Un vignoble entièrement sur schistes : des rouges profonds, fumés, réglissés, aux tanins fins.
@@ -216,6 +223,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste, calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/saint-chinian-berlou-20147
   volume_hl: 75154
   a_propos: >-
     Schistes au nord (rouges fumés et fins), argilo-calcaires au sud (plus charnus) : un bel
@@ -261,6 +269,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste, calcaire]
+  inao: https://www.inao.gouv.fr/produit/fitou-24566
   volume_hl: 43750
   a_propos: >-
     La plus ancienne appellation rouge du Languedoc, entre Corbières et Roussillon : un Carignan
@@ -288,6 +297,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, schiste, argile]
+  inao: https://www.inao.gouv.fr/produit/minervois-blanc-16078
   volume_hl: 83808
   a_propos: >-
     Un grand amphithéâtre au pied de la Montagne Noire : des rouges ronds et fruités, garrigue et
@@ -359,6 +369,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste, calcaire, argile, marnes]
+  inao: https://www.inao.gouv.fr/produit/corbieres-blanc-15929
   volume_hl: 175451
   a_propos: >-
     La plus grande appellation du Languedoc, dans un relief sauvage : des rouges robustes où le
@@ -431,6 +442,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/malepere-rose-17204
   volume_hl: 5297
   a_propos: >-
     À l'ouest de Carcassonne, sous influence atlantique : des rouges de Merlot et de Cabernet, plus
@@ -445,6 +457,8 @@
         tanins: { Présents: souvent }
         acidite: { Moyenne: souvent, Fraîche: parfois }
         corps: { Moyen: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-cabardes
   statut: à relire
@@ -456,6 +470,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, calcaire]
+  inao: https://www.inao.gouv.fr/produit/cabardes-rose-9548
   volume_hl: 12702
   a_propos: >-
     Au nord de Carcassonne, entre Atlantique et Méditerranée : le seul assemblage officiel des
@@ -469,6 +484,8 @@
         aromes_precis: { Cassis: parfois, Mûre: parfois }
         tanins: { Présents: souvent }
         corps: { Moyen: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-limoux
   statut: à relire
@@ -480,6 +497,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/limoux-blanc-9585
   volume_hl: 12913
   a_propos: >-
     Le Languedoc frais, près des Pyrénées : surtout des bulles, et des blancs tranquilles de
@@ -507,6 +525,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/cremant-de-limoux-blanc-14543
   volume_hl: 51283
   a_propos: >-
     Les bulles de Limoux, de Chardonnay et de Chenin : fines et fraîches, proches d'un crémant du
@@ -521,6 +540,8 @@
         bulles: { Fines: souvent }
         dosage: { Brut: souvent }
         vivacite: { Fraîche: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-blanquette-de-limoux
   statut: à relire
@@ -558,6 +579,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, calcaire]
+  inao: https://www.inao.gouv.fr/produit/clairette-du-languedoc-8266
   volume_hl: 4780
   a_propos: >-
     Un blanc ancien de Clairette, de sec à doux, parfois oxydatif (rancio) : fleurs, fruits secs.
@@ -581,6 +603,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/muscat-de-frontignan-ou-frontignan-ou-vin-de-frontignan-vin-de-liqueur-24378
   volume_hl: 12205
   a_propos: >-
     Le plus célèbre des muscats doux du Languedoc, près de Sète : raisin, rose, agrumes confits.
@@ -605,6 +628,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  inao: https://www.inao.gouv.fr/produit/muscat-de-mireval-7979
   volume_hl: 1051
   a_propos: Un petit muscat doux voisin de Frontignan.
   couleurs:
@@ -628,6 +652,7 @@
   alias_faibles: []
   frequence: rare
   sols: [galets]
+  inao: https://www.inao.gouv.fr/produit/muscat-de-lunel-23346
   volume_hl: 2393
   a_propos: >-
     Un muscat doux sur des galets, entre Montpellier et Nîmes : riche et parfumé.
@@ -652,6 +677,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  inao: https://www.inao.gouv.fr/produit/muscat-de-saint-jean-de-minervois-7768
   volume_hl: 2015
   a_propos: >-
     Un muscat doux d'altitude, sur un plateau calcaire : plus frais et plus tendu que ses voisins.
@@ -696,6 +722,7 @@
   alias: [IGP Gard]
   alias_faibles: []
   frequence: peu courante
+  inao: https://www.inao.gouv.fr/produit/gard-blanc-13461
   volume_hl: 188668
   a_propos: >-
     Les vins de pays du Gard : rouges et rosés du Midi.
@@ -731,6 +758,7 @@
   alias: [IGP Aude]
   alias_faibles: []
   frequence: peu courante
+  inao: https://www.inao.gouv.fr/produit/aude-blanc-17124
   volume_hl: 97151
   a_propos: Les vins de pays de l'Aude.
   couleurs:
@@ -798,6 +826,7 @@
   alias: [Cevennes, IGP Cévennes]
   alias_faibles: []
   frequence: rare
+  inao: https://www.inao.gouv.fr/produit/cevennes-blanc-19110
   volume_hl: 63262
   a_propos: Le piémont des Cévennes.
   couleurs:
@@ -829,6 +858,7 @@
   alias: [Cotes de Thau]
   alias_faibles: []
   frequence: peu courante
+  inao: https://www.inao.gouv.fr/produit/cotes-de-thau-blanc-17775
   volume_hl: 107106
   a_propos: >-
     Autour de l'étang de Thau : blancs frais (Picpoul, Sauvignon).
@@ -918,6 +948,7 @@
   alias: [Saint Guilhem le Desert]
   alias_faibles: []
   frequence: rare
+  inao: https://www.inao.gouv.fr/produit/saint-guilhem-le-desert-blanc-16714
   volume_hl: 40116
   a_propos: >-
     Les vallées de l'Hérault près de Saint-Guilhem : des rouges et blancs d'altitude, parfois de
@@ -952,6 +983,7 @@
   alias: [Vallee du Paradis]
   alias_faibles: []
   frequence: rare
+  inao: https://www.inao.gouv.fr/produit/vallee-du-paradis-blanc-17185
   volume_hl: 5149
   a_propos: Vins de pays des Corbières.
   couleurs:
@@ -982,6 +1014,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/picpoul-de-pinet-20966
   volume_hl: 85109
   a_propos: >-
     Le blanc du bord de l'étang de Thau, de Picpoul : vif, citronné, salin, le compagnon des huîtres

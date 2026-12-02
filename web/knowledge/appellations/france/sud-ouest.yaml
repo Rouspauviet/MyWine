@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: courante
   sols: [argile, calcaire, graves]
+  inao: https://www.inao.gouv.fr/produit/bergerac-blanc-16503
   volume_hl: 179470
   a_propos: >-
     Le voisin de Bordeaux, en Dordogne : mêmes cépages, des rouges souples et fruités et des blancs
@@ -54,6 +55,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/cotes-de-bergerac-blanc-14452
   volume_hl: 58922
   a_propos: Des Bergerac plus concentrés en rouge, et des blancs moelleux.
   couleurs:
@@ -86,6 +88,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, graves, argile]
+  inao: https://www.inao.gouv.fr/produit/pecharmant-14907
   volume_hl: 14053
   a_propos: >-
     Le cru rouge de Bergerac, sur une colline au sable ferrugineux : plus tannique et de garde.
@@ -110,6 +113,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/monbazillac-8208
   volume_hl: 56290
   a_propos: >-
     Le grand liquoreux de Bergerac, cousin du Sauternes : miel, abricot, fruits confits.
@@ -134,6 +138,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, sable]
+  inao: https://www.inao.gouv.fr/produit/rosette-8309
   volume_hl: 1321
   a_propos: Un petit moelleux léger de Bergerac, délicat.
   couleurs:
@@ -157,6 +162,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/saussignac-12206
   volume_hl: 187
   a_propos: Un liquoreux rare de Bergerac, riche et confit.
   couleurs:
@@ -180,6 +186,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/montravel-blanc-10233
   volume_hl: 3696
   a_propos: >-
     L'ouest de Bergerac, à la frontière de Saint-Émilion : blancs secs vifs et rouges de Merlot.
@@ -213,6 +220,7 @@
   alias_faibles: [Marmandais]
   frequence: rare
   sols: [graves, sable, argile]
+  inao: https://www.inao.gouv.fr/produit/cotes-du-marmandais-blanc-23450
   volume_hl: 29390
   a_propos: >-
     Entre Bordeaux et Gascogne : des rouges fruités où l'Abouriou local rejoint Merlot et Cabernet.
@@ -226,6 +234,8 @@
         tanins: { Présents: souvent }
         acidite: { Moyenne: souvent, Fraîche: parfois }
         corps: { Moyen: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-duras
   statut: à relire
@@ -269,6 +279,7 @@
   alias_faibles: []
   frequence: rare
   sols: [graves, argile]
+  inao: https://www.inao.gouv.fr/produit/buzet-blanc-21937
   volume_hl: 55404
   a_propos: >-
     Sur la Garonne, en Lot-et-Garonne : des rouges de type bordelais, ronds et fruités.
@@ -282,6 +293,8 @@
         tanins: { Présents: souvent }
         acidite: { Moyenne: souvent, Fraîche: parfois }
         corps: { Moyen: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-cahors
   statut: à relire
@@ -293,6 +306,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, graves]
+  inao: https://www.inao.gouv.fr/produit/cahors-8230
   volume_hl: 55748
   a_propos: >-
     Le « vin noir » du Lot : le Malbec (Côt), très sombre, fruits noirs, tanins fermes, de garde.
@@ -318,6 +332,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile, graves]
+  inao: https://www.inao.gouv.fr/produit/gaillac-blanc-23372
   volume_hl: 95898
   a_propos: >-
     Un des plus vieux vignobles de France, plein de cépages locaux : rouges poivrés (Duras, Fer),
@@ -333,6 +348,7 @@
         acidite: { Fraîche: souvent }
         corps: { Léger: souvent, Moyen: parfois }
     blanc:
+      sucre: sec_et_doux   # Gaillac doux (INAO)
       cepages: { Mauzac: fréquent, Len de l'El: fréquent, Sauvignon Blanc: minoritaire }
       signature:
         robe: { Jaune citrin: souvent }
@@ -341,6 +357,7 @@
         acidite: { Fraîche: souvent }
         texture: { Souple: souvent }
     petillant:
+      sucre: sec_et_doux   # méthode ancestrale doux (INAO)
       frequence: rare
       cepages: { Mauzac: majoritaire }
       signature:
@@ -351,6 +368,8 @@
         dosage: { Demi-sec: souvent, Brut: parfois }
         registre: { Fruit frais dominant: souvent }
         bulles: { Fines: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-fronton
   statut: à relire
@@ -362,6 +381,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [graves, sable]
+  inao: https://www.inao.gouv.fr/produit/fronton-rose-21943
   volume_hl: 28185
   a_propos: >-
     Le vin de Toulouse, de Négrette : un rouge souple, violette et fruits rouges, à boire jeune.
@@ -394,6 +414,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, schiste]
+  inao: https://www.inao.gouv.fr/produit/marcillac-rose-24386
   volume_hl: 4889
   a_propos: >-
     Un rouge de l'Aveyron, de Fer Servadou (Mansois) : léger, cassis et poivron, très frais.
@@ -407,6 +428,8 @@
         tanins: { Présents: souvent }
         acidite: { Fraîche: souvent }
         corps: { Léger: souvent, Moyen: parfois }
+  doute:
+    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-entraygues-le-fel
   statut: à relire
@@ -445,6 +468,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, argile]
+  inao: https://www.inao.gouv.fr/produit/estaing-blanc-7975
   volume_hl: 189
   a_propos: >-
     Un autre minuscule vignoble de l'Aveyron : rouges légers, blancs de Chenin.
@@ -461,6 +485,8 @@
     blanc:
       frequence: rare
       cepages: { Chenin Blanc: majoritaire }
+  doute:
+    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-saint-sardos
   statut: à relire
@@ -496,6 +522,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/jurancon-23319
   volume_hl: 25641
   a_propos: >-
     Le moelleux du Béarn, de Petit Manseng passerillé : fruits exotiques, miel, et une acidité
@@ -521,6 +548,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/jurancon-sec-23320
   volume_hl: 17072
   a_propos: >-
     Le Jurançon en sec, de Gros Manseng : vif, agrumes et fruits exotiques, très tendu.
@@ -544,6 +572,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire, graves]
+  inao: https://www.inao.gouv.fr/produit/madiran-23121
   volume_hl: 30624
   a_propos: >-
     Le Tannat dans toute sa puissance : un rouge très sombre et très tannique, de longue garde, le
@@ -571,6 +600,7 @@
   alias_faibles: [Pacherenc]
   frequence: rare
   sols: [argile, graves]
+  inao: https://www.inao.gouv.fr/produit/pacherenc-du-vic-bilh-23119
   volume_hl: 9237
   a_propos: >-
     Le blanc de Madiran, sec ou moelleux, de Manseng : fruits exotiques et vivacité.
@@ -594,6 +624,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, argile]
+  inao: https://www.inao.gouv.fr/produit/irouleguy-blanc-17967
   volume_hl: 5670
   a_propos: >-
     Le vignoble basque, en terrasses : rouges de Tannat et Cabernet Franc, plus frais et moins
@@ -637,6 +668,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, sable]
+  inao: https://www.inao.gouv.fr/produit/tursan-blanc-17259
   volume_hl: 8915
   a_propos: >-
     Dans les Landes : rouges de Tannat, et un blanc original de Baroque.
@@ -673,6 +705,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, graves]
+  inao: https://www.inao.gouv.fr/produit/bearn-blanc-20046
   volume_hl: 7406
   a_propos: Les rouges et rosés du Béarn, de Tannat et de Cabernet.
   couleurs:
@@ -694,6 +727,8 @@
         sucrosite: { Sec: souvent }
         vivacite: { Fraîche: souvent }
         corps: { Moyen: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-igp-gers
   statut: à relire
@@ -704,6 +739,7 @@
   alias: [IGP Gers]
   alias_faibles: []
   frequence: rare
+  inao: https://www.inao.gouv.fr/produit/gers-blanc-22711
   volume_hl: 176
   a_propos: >-
     Les vins de pays du Gers (Côtes de Gascogne) : surtout des blancs vifs et fruités de Colombard
@@ -723,6 +759,7 @@
   alias: [IGP Landes]
   alias_faibles: []
   frequence: rare
+  inao: https://www.inao.gouv.fr/produit/landes-blanc-7858
   volume_hl: 18093
   a_propos: Les vins de pays des Landes.
   couleurs:
@@ -803,6 +840,7 @@
   alias: [Comte Tolosan]
   alias_faibles: []
   frequence: courante
+  inao: https://www.inao.gouv.fr/produit/comte-tolosan-bigorre-blanc-24226
   volume_hl: 127469
   a_propos: >-
     Le grand vin de pays de tout le Sud-Ouest : rouges, rosés et blancs de cépages variés.
@@ -823,6 +861,7 @@
   alias: []
   alias_faibles: []
   frequence: rare
+  inao: https://www.inao.gouv.fr/produit/coteaux-du-quercy-rose-23107
   volume_hl: 5455
   a_propos: >-
     Au sud de Cahors : rouges de Cabernet Franc et de Malbec.
@@ -839,6 +878,7 @@
   alias: []
   alias_faibles: []
   frequence: rare
+  inao: https://www.inao.gouv.fr/produit/coteaux-de-glanes-blanc-7849
   volume_hl: 2380
   a_propos: Un minuscule vin de pays du Lot.
   couleurs:
@@ -854,6 +894,7 @@
   alias: [IGP Côtes de Gascogne, Cotes de Gascogne]
   alias_faibles: []
   frequence: très courante
+  inao: https://www.inao.gouv.fr/produit/cotes-de-gascogne-blanc-22648
   volume_hl: 1076932
   a_propos: >-
     Les blancs de Gascogne, vifs, fruités et bon marché : Colombard, Ugni Blanc, Gros Manseng,

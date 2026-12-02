@@ -11,6 +11,7 @@
   alias_faibles: [Savoie]
   frequence: courante
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/vin-de-savoie-abymes-ou-les-abymes-17460
   volume_hl: 91969
   a_propos: >-
     Les vins des Alpes, souvent avec le nom d'un cru (Apremont, Chignin, Abymes…) : blancs de
@@ -63,6 +64,7 @@
           corps: { Léger: souvent }
   doute:
     - "Crus (Apremont, Chignin, Abymes…) non distingués ; Crépy y est intégré depuis 2018."
+    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 
 - id: fr-aoc-roussette-de-savoie
@@ -75,6 +77,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/roussette-de-savoie-16752
   volume_hl: 2504
   a_propos: >-
     Le blanc d'Altesse de Savoie : plus ample et plus parfumé que la Jacquère, fleurs et fruits
@@ -100,6 +103,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/seyssel-24393
   volume_hl: 2299
   a_propos: >-
     Sur le Rhône, au nord de la Savoie : blancs d'Altesse et bulles légères.
@@ -134,6 +138,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  inao: https://www.inao.gouv.fr/produit/bugey-blanc-21074
   volume_hl: 16004
   a_propos: >-
     Dans l'Ain : rouges légers et bulles, dont le Cerdon, un rosé pétillant doux de Gamay.
@@ -168,6 +173,7 @@
         corps: { Léger: souvent }
   doute:
     - "Vivacité « fraîche » malgré le sucre (Cerdon) à confirmer."
+    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-roussette-du-bugey
   statut: à relire
@@ -179,6 +185,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  inao: https://www.inao.gouv.fr/produit/roussette-du-bugey-21039
   volume_hl: 706
   a_propos: L'Altesse du Bugey, florale et fraîche.
   couleurs:

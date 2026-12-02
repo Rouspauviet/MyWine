@@ -11,12 +11,14 @@
   alias_faibles: []
   frequence: très courante
   sols: [marnes, calcaire, granit, schiste]
+  inao: https://www.inao.gouv.fr/produit/alsace-bergheim-blanc-24996
   volume_hl: 628430
   a_propos: >-
     Des vins de cépage, rarement boisés, dans des flûtes : Riesling vif, Gewurztraminer exubérant
     (rose, litchi), Pinot Gris ample, Sylvaner et Pinot Blanc légers.
   couleurs:
     blanc:
+      sucre: sec_et_doux   # vendanges tardives, sélections de grains nobles (INAO)
       cepages: { Riesling: majoritaire, Gewurztraminer: fréquent, Pinot Gris: fréquent, Pinot Blanc: fréquent, Sylvaner: minoritaire, Muscat: minoritaire, Auxerrois: minoritaire }
       signature:
         robe: { Jaune citrin: souvent, Jaune doré: souvent }
@@ -87,12 +89,14 @@
   alias_faibles: []
   frequence: peu courante
   sols: [marnes, calcaire, granit, schiste]
+  inao: https://www.inao.gouv.fr/produit/alsace-grand-cru-altenberg-de-bergbieten-gewurztraminer-21621
   volume_hl: 28908
   a_propos: >-
     51 coteaux classés, pour quatre cépages nobles : Riesling, Gewurztraminer, Pinot Gris, Muscat.
     Plus de concentration, parfois une pointe de sucre.
   couleurs:
     blanc:
+      sucre: sec_et_doux   # vendanges tardives, sélections de grains nobles (INAO)
       cepages: { Riesling: majoritaire, Gewurztraminer: fréquent, Pinot Gris: fréquent, Muscat: minoritaire }
       signature:
         robe: { Jaune citrin: souvent, Jaune doré: souvent }

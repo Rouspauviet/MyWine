@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste, granit]
+  inao: https://www.inao.gouv.fr/produit/cote-rotie-20021
   volume_hl: 12333
   a_propos: >-
     Des coteaux en terrasses vertigineux au nord du Rhône : une Syrah fine et parfumée, parfois avec
@@ -38,6 +39,8 @@
   alias_faibles: []
   frequence: peu courante
   sols: [granit]
+  climat: tempere   # Rhône nord : continental, plus frais que le sud méditerranéen
+  inao: https://www.inao.gouv.fr/produit/condrieu-20101
   volume_hl: 7821
   a_propos: >-
     Le grand Viognier : abricot, pêche, fleurs, une bouche ample et presque grasse, sans acidité
@@ -64,6 +67,8 @@
   alias_faibles: []
   frequence: rare
   sols: [granit]
+  climat: tempere   # Rhône nord : continental, plus frais que le sud méditerranéen
+  inao: https://www.inao.gouv.fr/produit/chateau-grillet-20028
   a_propos: >-
     Une minuscule appellation d'un seul domaine, enclavée dans Condrieu : un Viognier rare, plus
     tendu.
@@ -89,6 +94,8 @@
   alias_faibles: []
   frequence: courante
   sols: [granit]
+  climat: tempere   # Rhône nord : continental, plus frais que le sud méditerranéen
+  inao: https://www.inao.gouv.fr/produit/saint-joseph-blanc-20102
   volume_hl: 51711
   a_propos: >-
     Une longue bande de coteaux granitiques sur la rive droite : une Syrah fruitée et poivrée, plus
@@ -124,6 +131,8 @@
   alias_faibles: []
   frequence: courante
   sols: [granit, galets, argile]
+  climat: tempere   # Rhône nord : continental, plus frais que le sud méditerranéen
+  inao: https://www.inao.gouv.fr/produit/crozes-hermitage-ou-crozes-ermitage-blanc-20967
   volume_hl: 84343
   a_propos: >-
     La plus grande appellation du Rhône nord, autour de l'Hermitage : une Syrah fruitée et poivrée,
@@ -159,6 +168,8 @@
   alias_faibles: []
   frequence: peu courante
   sols: [granit, galets]
+  climat: tempere   # Rhône nord : continental, plus frais que le sud méditerranéen
+  inao: https://www.inao.gouv.fr/produit/hermitage-ou-ermitage-ou-lhermitage-ou-lermitage-blanc-21960
   volume_hl: 4458
   a_propos: >-
     La colline de l'Hermitage : une Syrah puissante et de grande garde, et un blanc de Marsanne
@@ -197,6 +208,8 @@
   alias_faibles: []
   frequence: peu courante
   sols: [granit]
+  climat: tempere   # Rhône nord : continental, plus frais que le sud méditerranéen
+  inao: https://www.inao.gouv.fr/produit/cornas-20167
   volume_hl: 5215
   a_propos: >-
     Une Syrah seule, sur des granits très exposés : la plus sombre et la plus sauvage du Rhône nord.
@@ -225,6 +238,8 @@
   alias_faibles: []
   frequence: rare
   sols: [granit, calcaire]
+  climat: tempere   # Rhône nord : continental, plus frais que le sud méditerranéen
+  inao: https://www.inao.gouv.fr/produit/saint-peray-22314
   volume_hl: 3647
   a_propos: Face à Valence, des blancs de Marsanne et Roussanne, tranquilles ou en bulles.
   couleurs:
@@ -257,6 +272,7 @@
   alias_faibles: [CDP]
   frequence: courante
   sols: [galets, argile, sable]
+  inao: https://www.inao.gouv.fr/produit/chateauneuf-du-pape-blanc-8936
   volume_hl: 92127
   a_propos: >-
     Le grand nom du Rhône sud, sur ses fameux galets roulés : un rouge chaleureux mené par le
@@ -294,6 +310,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile, sable]
+  inao: https://www.inao.gouv.fr/produit/gigondas-blanc-20969
   volume_hl: 35921
   a_propos: >-
     Au pied des Dentelles de Montmirail : un rouge à base de Grenache, plus ferme et plus frais que
@@ -319,6 +336,8 @@
         sucrosite: { Sec: souvent }
         vivacite: { Fraîche: souvent, Souple: parfois }
         corps: { Moyen: souvent }
+  doute:
+    - "L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-vacqueyras
   statut: à relire
@@ -330,6 +349,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [galets, argile, sable]
+  inao: https://www.inao.gouv.fr/produit/vacqueyras-blanc-16174
   volume_hl: 43712
   a_propos: >-
     La voisine de Gigondas : un Grenache plus rond et plus chaleureux, fruits noirs et épices.
@@ -402,6 +422,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, sable]
+  inao: https://www.inao.gouv.fr/produit/muscat-de-beaumes-de-venise-blanc-16366
   volume_hl: 4738
   a_propos: >-
     Un vin doux naturel de Muscat : raisin frais, fleurs, agrumes confits, sucré mais vif.
@@ -426,6 +447,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, galets]
+  inao: https://www.inao.gouv.fr/produit/rasteau-ambre-17643
   volume_hl: 31572
   a_propos: >-
     Un village chaud du sud : un Grenache puissant, très mûr, aux fruits noirs et à la réglisse.
@@ -441,6 +463,8 @@
         acidite: { Moyenne: souvent, Faible: parfois }
         tanins: { Présents: souvent, Marqués: parfois }
         longueur: { Moyenne: souvent, Longue: parfois }
+  doute:
+    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-lirac
   statut: à relire
@@ -452,6 +476,7 @@
   alias_faibles: []
   frequence: rare
   sols: [galets, sable, calcaire]
+  inao: https://www.inao.gouv.fr/produit/lirac-blanc-20017
   volume_hl: 23917
   a_propos: >-
     Face à Châteauneuf, de l'autre côté du Rhône : rouges dans le même esprit, un peu plus souples,
@@ -497,6 +522,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [galets, sable, calcaire]
+  inao: https://www.inao.gouv.fr/produit/tavel-18167
   volume_hl: 25889
   a_propos: >-
     La seule appellation du Rhône consacrée au rosé : un rosé foncé et vineux, qui se boit à table,
@@ -522,6 +548,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, galets, calcaire]
+  inao: https://www.inao.gouv.fr/produit/cairanne-blanc-25332
   volume_hl: 29021
   a_propos: >-
     Un ancien village des Côtes du Rhône, devenu cru : Grenache mûr et épicé, tanins enrobés.
@@ -557,6 +584,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, calcaire]
+  inao: https://www.inao.gouv.fr/produit/vinsobres-24577
   volume_hl: 18892
   a_propos: >-
     Le cru le plus au nord du Rhône sud, en altitude : un Grenache plus frais, où la Syrah a sa
@@ -573,6 +601,8 @@
         acidite: { Fraîche: parfois, Moyenne: souvent }
         tanins: { Présents: souvent, Marqués: parfois }
         longueur: { Moyenne: souvent, Longue: parfois }
+  doute:
+    - "L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-cotes-du-rhone
   statut: à relire
@@ -584,6 +614,7 @@
   alias_faibles: [CDR]
   frequence: très courante
   sols: [galets, argile, calcaire, sable]
+  inao: https://www.inao.gouv.fr/produit/cotes-du-rhone-blanc-20954
   volume_hl: 1058711
   a_propos: >-
     La grande appellation régionale, surtout dans le sud : un rouge souple et fruité, à base de
@@ -629,6 +660,7 @@
   alias_faibles: [CDRV]
   frequence: courante
   sols: [argile, galets, calcaire]
+  inao: https://www.inao.gouv.fr/produit/cotes-du-rhone-villages-blanc-19239
   volume_hl: 180703
   a_propos: >-
     Un cran au-dessus des Côtes du Rhône, souvent avec le nom du village : plus concentré, plus
@@ -674,6 +706,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, sable]
+  inao: https://www.inao.gouv.fr/produit/ventoux-blanc-25530
   volume_hl: 230190
   a_propos: >-
     Au pied du mont Ventoux, plus en altitude : des rouges et rosés fruités, frais pour le sud, à
@@ -717,6 +750,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/luberon-blanc-25536
   volume_hl: 130054
   a_propos: >-
     Entre Rhône et Provence, au frais du Luberon : rosés pâles et blancs vifs, rouges souples.
@@ -758,6 +792,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/grignan-les-adhemar-blanc-17640
   volume_hl: 42400
   a_propos: >-
     Au nord du Rhône sud, près de Montélimar : rouges et rosés légers, blancs de Viognier.
@@ -800,6 +835,7 @@
   alias_faibles: []
   frequence: courante
   sols: [galets]
+  inao: https://www.inao.gouv.fr/produit/costieres-de-nimes-blanc-25539
   volume_hl: 128919
   a_propos: >-
     Au sud de Nîmes, sur des galets : rouges généreux où la Syrah compte autant que le Grenache, et
@@ -845,6 +881,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/clairette-de-die-20964
   volume_hl: 61975
   a_propos: >-
     Une bulle douce et légère de la Drôme, à base de Muscat : raisin frais, rose, peu d'alcool.
@@ -869,6 +906,7 @@
   alias: [IGP Vaucluse]
   alias_faibles: []
   frequence: courante
+  inao: https://www.inao.gouv.fr/produit/vaucluse-aigues-blanc-17697
   volume_hl: 102328
   a_propos: >-
     Les vins de pays du Vaucluse : rouges et rosés de Grenache et Syrah, souples et fruités.
@@ -887,6 +925,7 @@
   alias: [IGP Ardèche, IGP Ardeche]
   alias_faibles: []
   frequence: courante
+  inao: https://www.inao.gouv.fr/produit/ardeche-blanc-16828
   volume_hl: 376777
   a_propos: >-
     Les vins de pays d'Ardèche : souvent de cépage (Syrah, Gamay, Viognier, Chardonnay).
@@ -905,6 +944,7 @@
   alias: [IGP Drôme, IGP Drome]
   alias_faibles: []
   frequence: peu courante
+  inao: https://www.inao.gouv.fr/produit/drome-blanc-23196
   volume_hl: 24339
   a_propos: >-
     Les vins de pays de la Drôme : rouges de Syrah et Grenache, blancs de Viognier.
@@ -923,6 +963,7 @@
   alias: [IGP Collines Rhodaniennes]
   alias_faibles: []
   frequence: peu courante
+  inao: https://www.inao.gouv.fr/produit/collines-rhodaniennes-blanc-23214
   volume_hl: 35979
   a_propos: >-
     Les vins de pays du Rhône nord, souvent de cépage : Syrah poivrée, Viognier, Roussanne, parfois

@@ -23,12 +23,24 @@
 - **Fleurie** — Proche de Chiroubles (crus floraux) : signatures peu distinctes.
 - **Moulin-à-Vent** — Proche de Morgon (crus structurés) : signatures peu distinctes.
 
+## Appellations · france/bordeaux.yaml
+
+- **Médoc** — L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Entre-Deux-Mers** — L'INAO reconnaît aussi : rouge — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Crémant de Bordeaux** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+
 ## Appellations · france/bourgogne.yaml
 
+- **Crémant de Bourgogne** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 - **Chablis Premier Cru** — « Boisé : rarement » vrai pour la plupart des Chablis, moins pour certains premiers crus élevés en fût.
 - **Chablis Grand Cru** — « Boisé : rarement » vrai pour la plupart des Chablis, moins pour certains grands crus élevés en fût.
 - **Corton-Charlemagne** — Notes publiques : « fruits tropicaux » — mot du dégustateur, non retenu, à discuter.
 - **Rully** — Notes publiques : « fruits tropicaux » — non retenu, à discuter.
+
+## Appellations · france/champagne.yaml
+
+- **Champagne** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Coteaux Champenois** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 
 ## Appellations · france/corse.yaml
 
@@ -38,8 +50,18 @@
 ## Appellations · france/jura.yaml
 
 - **Arbois** — Blancs : signature mêlant ouillé et sous voile — styles non distingués.
+- **Arbois** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 - **Côtes du Jura** — Blancs : signature mêlant ouillé et sous voile (Oxydatif parfois) — styles non distingués.
+- **Côtes du Jura** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Crémant du Jura** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 - **Macvin du Jura** — Vin de liqueur : compte comme doux pour le sucre des cépages (Chardonnay, Savagnin) — à confirmer.
+
+## Appellations · france/languedoc.yaml
+
+- **Pic Saint-Loup** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Malepère** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Cabardès** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Crémant de Limoux** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 
 ## Appellations · france/loire.yaml
 
@@ -47,25 +69,58 @@
 - **Coteaux d'Ancenis** — Blanc de Malvoisie (Pinot Gris) souvent moelleux ; pas de signature écrite.
 - **Anjou** — Notes de dégustation publiques : blancs souvent boisés, amande et noix (Chenins secs élevés en fût) — non retenu, à regarder.
 - **Saumur** — Notes de dégustation publiques : blancs souvent boisés (élevage en fût de certains Chenins) — non retenu, à regarder.
+- **Saumur** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Crémant de Loire** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Touraine Amboise** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Touraine Mesland** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Bourgueil** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Saint-Nicolas-de-Bourgueil** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Cheverny** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Valençay** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Orléans** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 - **Menetou-Salon** — Signature très proche de Sancerre, peu distinctive : à affiner.
+- **Menetou-Salon** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 - **Quincy** — Signature très proche de Sancerre, peu distinctive : à affiner.
 - **Reuilly** — Signature très proche de Sancerre, peu distinctive : à affiner.
 - **Coteaux du Giennois** — Signature très proche de Sancerre, peu distinctive : à affiner.
+- **Coteaux du Giennois** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Côte Roannaise** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Saint-Pourçain** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 
 ## Appellations · france/provence.yaml
 
 - **Côtes de Provence** — Rosé : Grenache et Cinsault « majoritaire » à égalité ; Tibouren cité sans fiche.
+- **Cassis** — L'INAO reconnaît aussi : rouge — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 
 ## Appellations · france/rhone.yaml
 
 - **Hermitage** — Notes publiques : « boisé, vanille, cèdre » (élevage moderne) — non retenu, à discuter.
 - **Cornas** — Notes publiques : « boisé, vanille, cèdre » (élevage moderne) — non retenu, à discuter.
+- **Gigondas** — L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Rasteau** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Vinsobres** — L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 - **Costières de Nîmes** — Rattachée au Rhône (administrativement), géographiquement en Languedoc : signature écrite en conséquence.
+
+## Appellations · france/roussillon.yaml
+
+- **Maury** — L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Banyuls** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 
 ## Appellations · france/savoie.yaml
 
 - **Vin de Savoie** — Crus (Apremont, Chignin, Abymes…) non distingués ; Crépy y est intégré depuis 2018.
+- **Vin de Savoie** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 - **Bugey** — Vivacité « fraîche » malgré le sucre (Cerdon) à confirmer.
+- **Bugey** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+
+## Appellations · france/sud-ouest.yaml
+
+- **Côtes du Marmandais** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Buzet** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Gaillac** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Marcillac** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Estaing** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Béarn** — L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 
 ## Cépages
 
@@ -77,7 +132,7 @@
 
 - Pinot Noir : fiche et appellations divergent (tanins 2 sur la fiche, 2.8 là où il domine (Alsace, Bourgogne, Irancy) ; corps 2 sur la fiche, 2.8 là où il domine (Alsace, Bourgogne, Irancy)) — à trancher
 - Syrah : fiche et appellations divergent (acidité 3 sur la fiche, 3.8 là où il domine (Minervois La Livinière, Côte Rôtie, Saint-Joseph)) — à trancher
-- Sémillon : fiche et appellations divergent (corps 4 sur la fiche, 3.0 là où il domine (Bordeaux Supérieur, Graves, Sainte-Foy-Bordeaux)) — à trancher
+- Sémillon : fiche et appellations divergent (corps 4 sur la fiche, 2.8 là où il domine (Graves, Sainte-Foy-Bordeaux, Bergerac)) — à trancher
 - Touriga Nacional : fiche et appellations divergent (corps 4 sur la fiche, 3.0 là où il domine (Dão) ; acidité 3 sur la fiche, 4.0 là où il domine (Dão)) — à trancher
 
 ## Écarts assumés (deux visages d'un cépage)

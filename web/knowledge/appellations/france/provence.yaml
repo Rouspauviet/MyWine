@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [calcaire, schiste, granit]
+  inao: https://www.inao.gouv.fr/produit/cotes-de-provence-blanc-25197
   volume_hl: 853714
   a_propos: >-
     La capitale du rosé : très pâle, sec, léger, agrumes et petits fruits rouges ; aussi des rouges
@@ -103,6 +104,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  inao: https://www.inao.gouv.fr/produit/palette-blanc-20022
   volume_hl: 1170
   a_propos: >-
     Une minuscule appellation près d'Aix, sur des éboulis calcaires : blancs, rosés et rouges de
@@ -147,6 +149,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  inao: https://www.inao.gouv.fr/produit/cassis-blanc-23342
   volume_hl: 7670
   a_propos: >-
     Le blanc des calanques, près de Marseille : frais, floral, une note saline ; idéal avec la
@@ -171,6 +174,8 @@
         vivacite: { Fraîche: souvent }
         corps: { Léger: souvent, Moyen: parfois }
         structure: { Aucune: souvent, Légère présence: parfois }
+  doute:
+    - "L'INAO reconnaît aussi : rouge — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
 
 - id: fr-aoc-bandol
   statut: à relire
@@ -182,6 +187,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
+  inao: https://www.inao.gouv.fr/produit/bandol-blanc-24770
   volume_hl: 51065
   a_propos: >-
     Le grand rouge de Provence, de Mourvèdre, sur des restanques face à la mer : sombre, tannique,
@@ -270,6 +276,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
+  inao: https://www.inao.gouv.fr/produit/coteaux-varois-en-provence-blanc-24574
   volume_hl: 125041
   a_propos: >-
     Le cœur frais et vallonné du Var : des rosés pâles et vifs.
@@ -355,6 +362,7 @@
   alias: [IGP Méditerranée, IGP Mediterranee]
   alias_faibles: []
   frequence: courante
+  inao: https://www.inao.gouv.fr/produit/mediterranee-blanc-23163
   volume_hl: 689481
   a_propos: >-
     Les vins de pays de tout le sud-est : surtout des rosés pâles.
@@ -373,6 +381,7 @@
   alias: [IGP Var]
   alias_faibles: []
   frequence: peu courante
+  inao: https://www.inao.gouv.fr/produit/var-argens-blanc-23253
   volume_hl: 231597
   a_propos: >-
     Les vins de pays du Var : rosés et rouges.
@@ -408,6 +417,7 @@
   alias: [IGP Alpilles]
   alias_faibles: []
   frequence: rare
+  inao: https://www.inao.gouv.fr/produit/alpilles-blanc-23238
   volume_hl: 26093
   a_propos: >-
     Autour des Alpilles : rouges et rosés, parfois de grands domaines.
