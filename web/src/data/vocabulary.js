@@ -3,18 +3,11 @@
 // Chaque « observable » est une réponse possible du formulaire de dégustation. Les signatures de la base
 // (cépages, régions, appellations…) ne peuvent parler qu'avec ces mots : c'est ce qui permet à l'app
 // de relier « robe pourpre, tanins soyeux » à des cépages, des régions, des appellations.
-// Ce fichier est du code, pas du contenu : il suit le formulaire (screens/Tasting.jsx) et il est lu
+// Ce fichier est du code, pas du contenu : il est tiré du formulaire (data/formulaire.js) et il est lu
 // par la vérification de la base pour refuser les mots inconnus.
-import {
-  ROBE_OPTIONS_BY_TYPE, AROMA_FAMILIES_BY_TYPE,
-  TANNIN_INTENSITY, TANNIN_TEXTURE, FRUIT_MATURITY, ACIDITY_RED, BODY_3, FINISH_3,
-  ACIDITY_5, TEXTURE_WHITE, MINERALITY, MINERALITY_TYPE, OAK,
-  VIVACITY, PERCEIVED_SWEETNESS, LIGHT_STRUCTURE,
-  BUBBLE_QUALITY, PERCEIVED_DOSAGE, SPARKLING_REGISTER,
-  PHENOLIC_INTENSITY, PHENOLIC_TYPE, BITTERNESS, BITTERNESS_TYPE, OXIDATIVE_REGISTER, RESIDUAL_ACIDITY,
-  SWEETNESS_WHITE, SWEETNESS_RED, HEAT, EFFERVESCENCE, PERLANT,
-} from './wineData'
+import { ROBE_OPTIONS_BY_TYPE, AROMA_FAMILIES_BY_TYPE } from './wineData'
 import { AROMA_DETAILS } from './grapeProfiles'
+import { STRUCTURE } from './formulaire'
 
 // Les types de vin qu'une signature peut décrire (les « couleurs » de la base)
 export const WINE_COLORS = ['rouge', 'blanc', 'rose', 'petillant', 'orange', 'clairet']
@@ -34,60 +27,12 @@ const preciseFor = (type) => asOptions([...new Set((AROMA_FAMILIES_BY_TYPE[type]
 const aromesPrecis = (type) => field('aromes_precis', ['perception', 'aromaNotes'], preciseFor(type), { multi: true, unlisted: 0.35 })
 const s = (key) => ['structure', key]
 
-export const OBSERVABLES = {
-  rouge: [
-    robe('rouge'), aromes('rouge'), aromesPrecis('rouge'),
-    field('tanins', s('taninIntensity'), TANNIN_INTENSITY, { ordered: true }),
-    field('tanins_texture', s('taninTexture'), TANNIN_TEXTURE, { multi: true }),
-    field('maturite', s('fruitMaturity'), FRUIT_MATURITY, { ordered: true }),
-    field('corps', s('body'), BODY_3, { ordered: true }),
-    field('acidite', s('acidity'), ACIDITY_RED, { ordered: true }),
-    field('alcool', s('heat'), HEAT, { ordered: true }),
-    field('longueur', s('finish'), FINISH_3, { ordered: true }),
-    field('sucrosite', s('perceivedSweetness'), SWEETNESS_RED, { ordered: true }),
-  ],
-  blanc: [
-    robe('blanc'), aromes('blanc'), aromesPrecis('blanc'),
-    field('sucrosite', s('perceivedSweetness'), SWEETNESS_WHITE, { ordered: true }),
-    field('acidite', s('acidity'), ACIDITY_5, { ordered: true }),
-    field('texture', s('texture'), TEXTURE_WHITE, { ordered: true }),
-    field('mineralite', s('minerality'), MINERALITY, { ordered: true }),
-    field('mineralite_type', s('mineralityType'), MINERALITY_TYPE, { multi: true }),
-    field('boise', s('boise'), OAK, { ordered: true }),
-    field('alcool', s('heat'), HEAT, { ordered: true }),
-    field('longueur', s('finish'), FINISH_3, { ordered: true }),
-    field('perlant', s('perlant'), PERLANT),
-  ],
-  rose: [
-    robe('rose'), aromes('rose'),
-    field('vivacite', s('vivacity'), VIVACITY, { ordered: true }),
-    field('corps', s('body'), BODY_3, { ordered: true }),
-    field('sucrosite', s('perceivedSweetness'), PERCEIVED_SWEETNESS, { ordered: true }),
-    field('structure', s('lightStructure'), LIGHT_STRUCTURE, { ordered: true }),
-    field('alcool', s('heat'), HEAT, { ordered: true }),
-    field('longueur', s('finish'), FINISH_3, { ordered: true }),
-  ],
-  petillant: [
-    robe('petillant'), aromes('petillant'),
-    field('effervescence', s('effervescence'), EFFERVESCENCE, { ordered: true }),
-    field('bulles', s('bubbleQuality'), BUBBLE_QUALITY, { ordered: true }),
-    field('dosage', s('perceivedDosage'), PERCEIVED_DOSAGE, { ordered: true }),
-    field('registre', s('sparklingRegister'), SPARKLING_REGISTER),
-    field('vivacite', s('vivacity'), VIVACITY, { ordered: true }),
-    field('corps', s('body'), BODY_3, { ordered: true }),
-  ],
-  orange: [
-    robe('orange'), aromes('orange'),
-    field('texture_phenolique', s('phenolicIntensity'), PHENOLIC_INTENSITY, { ordered: true }),
-    field('type_phenolique', s('phenolicType'), PHENOLIC_TYPE, { multi: true }),
-    field('amers', s('bitterness'), BITTERNESS, { ordered: true }),
-    field('type_amers', s('bitternessType'), BITTERNESS_TYPE, { multi: true }),
-    field('oxydatif', s('oxidativeRegister'), OXIDATIVE_REGISTER, { ordered: true }),
-    field('acidite_residuelle', s('residualAcidity'), RESIDUAL_ACIDITY, { ordered: true }),
-    field('longueur', s('finish'), FINISH_3, { ordered: true }),
-  ],
-  clairet: [robe('clairet'), aromes('clairet')],
-}
+// Tirés du formulaire (data/formulaire.js) : la robe, les arômes, puis chaque champ de la bouche
+export const OBSERVABLES = Object.fromEntries(['rouge', 'blanc', 'rose', 'petillant', 'orange', 'clairet'].map(type => [type, [
+  robe(type), aromes(type),
+  ...(type === 'rouge' || type === 'blanc' ? [aromesPrecis(type)] : []),
+  ...(STRUCTURE[type] ?? []).map(f => field(f.cle, s(f.key), f.options, { ordered: !!f.ordered, multi: !!f.multi })),
+]]))
 
 // Les mots de fréquence que les œnologues écrivent, et ce qu'ils valent pour le moteur
 export const FREQUENCIES = { toujours: 0.95, souvent: 0.7, parfois: 0.4, rarement: 0.12, jamais: 0.02 }

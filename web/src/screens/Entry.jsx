@@ -9,47 +9,12 @@ import { LEVELS } from '../data/levels'
 import * as db from '../db/db'
 import { usePhotoUrls } from '../utils/photos'
 import { formatDate, formatPrice, labelOf, labelsOf, recordTitle, hasReality } from '../utils/text'
-import {
-  WINE_TYPES, STYLE_OPTIONS, FEEL_OPTIONS,
-  TANNIN_INTENSITY, TANNIN_TEXTURE, FRUIT_MATURITY, ACIDITY_RED,
-  ACIDITY_5, TEXTURE_WHITE, MINERALITY, MINERALITY_TYPE, OAK,
-  VIVACITY, PERCEIVED_SWEETNESS, LIGHT_STRUCTURE,
-  BUBBLE_QUALITY, PERCEIVED_DOSAGE, SPARKLING_REGISTER,
-  PHENOLIC_INTENSITY, PHENOLIC_TYPE, BITTERNESS, BITTERNESS_TYPE, OXIDATIVE_REGISTER, RESIDUAL_ACIDITY,
-  BODY_3, FINISH_3,
-  SWEETNESS_WHITE, SWEETNESS_RED, HEAT, EFFERVESCENCE, PERLANT,
-} from '../data/wineData'
+import { WINE_TYPES, STYLE_OPTIONS, FEEL_OPTIONS, BODY_3, FINISH_3 } from '../data/wineData'
+import { STRUCTURE } from '../data/formulaire'
 
-// Lignes de la section Structure, par type : [libellé, clé, options, multi]
+// Lignes de la section Structure, par type : [libellé, clé, options, multi] — tirées du formulaire (data/formulaire.js)
 const STRUCTURE_ROWS = {
-  rouge: [
-    ['Tanins', 'taninIntensity', TANNIN_INTENSITY], ['Texture', 'taninTexture', TANNIN_TEXTURE, true],
-    ['Fruit', 'fruitMaturity', FRUIT_MATURITY], ['Corps', 'body', BODY_3],
-    ['Acidité', 'acidity', ACIDITY_RED], ['Chaleur', 'heat', HEAT], ['Longueur', 'finish', FINISH_3],
-    ['Sucrosité', 'perceivedSweetness', SWEETNESS_RED],
-  ],
-  blanc: [
-    ['Sucrosité', 'perceivedSweetness', SWEETNESS_WHITE], ['Acidité', 'acidity', ACIDITY_5], ['Texture', 'texture', TEXTURE_WHITE],
-    ['Minéralité', 'minerality', MINERALITY], ['Type de minéralité', 'mineralityType', MINERALITY_TYPE, true],
-    ['Boisé', 'boise', OAK], ['Chaleur', 'heat', HEAT], ['Longueur', 'finish', FINISH_3],
-    ['Gaz', 'perlant', PERLANT],
-  ],
-  rose: [
-    ['Vivacité', 'vivacity', VIVACITY], ['Corps', 'body', BODY_3],
-    ['Sucrosité', 'perceivedSweetness', PERCEIVED_SWEETNESS], ['Structure', 'lightStructure', LIGHT_STRUCTURE],
-    ['Chaleur', 'heat', HEAT], ['Longueur', 'finish', FINISH_3],
-  ],
-  petillant: [
-    ['Effervescence', 'effervescence', EFFERVESCENCE], ['Bulles', 'bubbleQuality', BUBBLE_QUALITY], ['Dosage perçu', 'perceivedDosage', PERCEIVED_DOSAGE],
-    ['Registre', 'sparklingRegister', SPARKLING_REGISTER], ['Vivacité', 'vivacity', VIVACITY],
-    ['Corps', 'body', BODY_3],
-  ],
-  orange: [
-    ['Texture phénolique', 'phenolicIntensity', PHENOLIC_INTENSITY], ['Type de texture', 'phenolicType', PHENOLIC_TYPE, true],
-    ['Amers', 'bitterness', BITTERNESS], ['Type d\'amers', 'bitternessType', BITTERNESS_TYPE, true],
-    ['Registre oxydatif', 'oxidativeRegister', OXIDATIVE_REGISTER], ['Acidité résiduelle', 'residualAcidity', RESIDUAL_ACIDITY],
-    ['Longueur', 'finish', FINISH_3],
-  ],
+  ...Object.fromEntries(Object.entries(STRUCTURE).map(([type, fields]) => [type, fields.map(f => [f.short ?? f.label, f.key, f.options, !!f.multi])])),
   default: [['Corps', 'body', BODY_3], ['Longueur', 'finish', FINISH_3], ['Notes', 'paletteFree']],
 }
 

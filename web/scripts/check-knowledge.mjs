@@ -359,15 +359,8 @@ for (const file of (() => { try { return readdirSync(REF_DIR).filter(f => f.ends
     for (const v of Array.isArray(doc) ? doc : []) references.push({ ...v, file: 'references/' + file })
   } catch (e) { err('references/' + file, '(syntaxe)', e.message.split('\n')[0]) }
 }
-// Ce que le Débutant remplit (champs gardés à son niveau dans screens/Tasting.jsx) : à tenir à jour avec le formulaire
-const BEGINNER = {
-  rouge: ['robe', 'aromes', 'tanins', 'corps', 'alcool', 'longueur'],
-  blanc: ['robe', 'aromes', 'sucrosite', 'acidite', 'texture', 'alcool', 'longueur'],
-  rose: ['robe', 'aromes', 'vivacite', 'sucrosite'],
-  petillant: ['robe', 'aromes', 'effervescence', 'bulles', 'dosage'],
-  orange: ['robe', 'aromes', 'texture_phenolique', 'amers'],
-  clairet: ['robe', 'aromes'],
-}
+// Ce que le Débutant remplit : tiré du formulaire (data/formulaire.js)
+const { BEGINNER_FIELDS: BEGINNER } = await import('../src/data/formulaire.js')
 // Les notes d'un vin → une fiche de dégustation, comme si le joueur avait rempli le formulaire (null si un mot est inconnu)
 function recordOf(file, name, notes, keep = null) {
   const color = notes?.type
