@@ -27,7 +27,7 @@
   frequence: courante
   style: rouge-leger
   robe: clair
-  tanins: 1
+  tanins: 2
   corps: 2
   acidite: 4
   familles: [Fruits rouges, Floral]
@@ -105,7 +105,7 @@
   style: rouge-epice
   robe: profond
   tanins: 4
-  corps: 5
+  corps: 4
   acidite: 3
   familles: [Fruits noirs, Épices, Floral, Animal]
   aromes: [Mûre, Poivre, Violette, Olive noire]
@@ -179,7 +179,7 @@
   style: rouge-structure
   robe: profond
   tanins: 4
-  corps: 5
+  corps: 4
   acidite: 3
   familles: [Fruits noirs, Floral, Épices]
   aromes: [Prune, Mûre, Violette, Chocolat]
@@ -198,7 +198,7 @@
   style: rouge-structure
   robe: profond
   tanins: 5
-  corps: 5
+  corps: 4
   acidite: 4
   familles: [Fruits noirs, Épices, Boisé]
   aromes: [Mûre, Cassis, Réglisse, Fumé]
@@ -275,7 +275,7 @@
   robe: profond
   tanins: 3
   corps: 5
-  acidite: 2
+  acidite: 3
   familles: [Fruits noirs, Épices]
   aromes: [Mûre, Pruneau, Poivre, Cannelle]
   confusions: [Grenache, Syrah, Merlot]
@@ -308,7 +308,7 @@
   frequence: très courante
   style: blanc-vif
   corps: 2
-  acidite: 5
+  acidite: 4
   familles: [Agrumes, Végétal, Fruits tropicaux, Minéral]
   aromes: [Pamplemousse, Buis, Bourgeon de cassis, Fruit de la passion]
   confusions: [Chenin Blanc, Riesling, Melon de Bourgogne]
@@ -325,7 +325,7 @@
   frequence: courante
   style: blanc-vif
   corps: 3
-  acidite: 5
+  acidite: 4
   familles: [Fruits à chair blanche, "Miel/Cire", Floral, Minéral]
   aromes: [Coing, Pomme, Miel, Cire d'abeille]
   confusions: [Chardonnay, Sauvignon Blanc, Riesling]
@@ -644,7 +644,7 @@
   couleur: blanc
   frequence: peu courante
   style: blanc-vif
-  corps: 2
+  corps: 3
   acidite: 2
   familles: [Floral, Fruits à chair blanche, Agrumes]
   aromes: [Fleurs blanches, Pomme, Citron]
@@ -661,7 +661,7 @@
   couleur: blanc
   frequence: rare
   style: blanc-vif
-  corps: 2
+  corps: 3
   acidite: 4
   familles: [Agrumes, Floral]
   aromes: [Citron, Fleurs blanches]
@@ -766,7 +766,7 @@
   frequence: peu courante
   style: blanc-vif
   corps: 2
-  acidite: 5
+  acidite: 4
   familles: [Agrumes, Minéral]
   aromes: [Citron, Iode, Pomme]
   confusions: [Melon de Bourgogne, Folle Blanche, Sauvignon Blanc]
@@ -1299,7 +1299,7 @@
   frequence: rare
   style: rouge-rond
   robe: profond
-  tanins: 3
+  tanins: 4
   corps: 4
   acidite: 3
   familles: [Fruits noirs, Terreux, Animal]

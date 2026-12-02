@@ -106,17 +106,29 @@ Reste pour les œnologues humains : les noms officiels de La Clape et Pic Saint-
 
 ## Fiches cépage face à leurs appellations — 2026-12-04
 
-La vérification compare désormais chaque fiche cépage (notes de 1 à 5) à ce que disent les signatures des
-appellations où il domine (décision 2026-12-04-profil-continu). 39 cépages s'écartent de plus de 0,75 point sur
-un axe : liste complète avec `npm run check:knowledge -- --avertissements`. Aucune fiche n'a été modifiée.
-- **Écart systématique** : les fiches emploient volontiers les extrêmes (tanins 5 du Cabernet Sauvignon, du Nebbiolo,
-  du Tannat ; acidité 5 du Sauvignon, du Chenin, du Riesling), alors que les signatures disent « souvent marqués,
-  parfois très marqués » — dont la moyenne tombe vers 4. Question pour l'œnologue : la fiche décrit-elle le cépage
-  à son extrême (ce qui le distingue) ou le vin courant ? L'affichage suit désormais les appellations.
-- **Probables erreurs de fiche** : Gewurztraminer acidité 2 (3,5 d'après l'Alsace) ; Chasselas acidité 2 (3,2) ;
-  Mondeuse corps 3 (2,2) ; Cinsault corps 2 (3,9 — peut-être tiré par des assemblages où il n'est pas seul).
-- **Mélange de styles** : Muscat (corps 4,7 tiré par les vins doux naturels), Furmint (Tokaji), Muscadelle,
-  Clairette et Bourboulenc (appellations du Sud amples) — le cépage sec et ses vins doux ou d'assemblage ne se
-  ressemblent pas ; à la révélation, l'app compare de toute façon à l'appellation quand elle la connaît.
-- **Signatures peut-être trop basses** : Pinot Gris corps 2,4 d'après ses appellations (Pinot Grigio italiens
-  légers) alors que l'Alsace le fait ample ; Falanghina corps 1,5.
+La vérification compare chaque fiche cépage (notes de 1 à 5) à ce que disent les signatures des appellations où il
+domine (décision 2026-12-04-profil-continu). Liste à jour : `npm run check:knowledge -- --avertissements`.
+
+**Principe retenu** : la fiche décrit le vin sec et monocépage typique ; elle peut garder un extrême quand c'est
+ce qui distingue le cépage (tanins 5 du Nebbiolo, acidité 2 du Gewurztraminer). La moyenne des appellations, elle,
+est mécaniquement tirée vers le centre (« souvent vive, parfois tranchante » ≈ 4,2) et mélange secs, doux et
+assemblages : un écart n'est donc pas une erreur en soi.
+
+**Corrigé (11 fiches, à relire)** — l'extrême ne correspondait pas au vin courant :
+- Chenin Blanc et Sauvignon Blanc : acidité 5 → 4 (vive, rarement tranchante ; le Riesling garde 5) ; Picpoul 5 → 4.
+- Syrah, Malbec, Tannat : corps 5 → 4 (Côte-Rôtie, Cahors, Madiran : denses mais pas les plus amples ; le
+  Shiraz australien et le Malbec argentin restent au-dessus).
+- Gamay : tanins 1 → 2 (légers mais présents, nets dans les crus du Beaujolais). Pinotage : tanins 3 → 4.
+- Zinfandel / Primitivo : acidité 2 → 3. Clairette et Bourboulenc : corps 2 → 3 (blancs du Sud assez amples).
+
+**Gardé tel quel, à confirmer** :
+- Extrêmes distinctifs : tanins 5 du Cabernet Sauvignon, du Nebbiolo, du Mourvèdre, du Tannat ; acidité 5 du
+  Riesling, du Savagnin, du Furmint, du Sangiovese, de la Barbera, du Nebbiolo, du Xinomavro.
+- Acidité basse qui caractérise le cépage, contre des signatures régionales plus fraîches : Gewurztraminer,
+  Chasselas, Palomino, Arneis, Sémillon (2). Ici, ce sont plutôt les signatures d'Alsace ou de Savoie qui
+  pourraient être trop génériques.
+- Mélange de styles : Muscat (corps tiré par les vins doux naturels), Furmint (Tokaji), Muscadelle.
+- Pinot Gris : corps 4 (Alsace) contre 2,4 d'après ses appellations (Pinot Grigio italiens légers) — deux vins
+  différents sous un même cépage ; Falanghina, corps 3 contre 1,5 : signature campanienne peut-être trop maigre.
+- Cinsault, Mondeuse, Sciaccarellu, Carignan, Niellucciu, Mauzac, Ugni Blanc, Bobal, Carménère : écarts modérés,
+  cohérents avec le rôle d'assemblage de ces cépages.
