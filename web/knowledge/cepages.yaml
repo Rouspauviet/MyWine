@@ -22,6 +22,9 @@
   signatures:                      # ce cépage dans d'autres types de vin (carte des saveurs v3, à relire)
     petillant: { corps: { Moyen: souvent, Ample: parfois }, vivacite: { Fraîche: souvent } }
     rose: { corps: { Léger: souvent }, vivacite: { Fraîche: souvent, Très vive: parfois } }
+  ecart_assume: >-
+    La fiche décrit le Pinot Noir courant, léger (Bourgogne régional, Alsace, Loire) ; les villages de la Côte
+    (Gevrey, Nuits, Pommard, Corton) donnent des vins plus étoffés, décrits par leurs appellations.
 
 - nom: Gamay
   statut: à relire
@@ -113,7 +116,7 @@
   robe: profond
   tanins: 4
   corps: 4
-  acidite: 3
+  acidite: 4
   familles: [Fruits noirs, Épices, Floral, Animal]
   aromes: [Mûre, Poivre, Violette, Olive noire]
   confusions: [Grenache, Mourvèdre, Malbec]
@@ -1291,6 +1294,9 @@
   etranger: [Portugal]
   a_propos: >-
     Le grand rouge portugais (Porto, Douro, Dão) : très coloré, mûre, violette, tanins fermes.
+  ecart_assume: >-
+    La fiche décrit le style du Douro, puissant et le plus courant ; le Dão, plus frais et plus léger, vit dans
+    son appellation.
 
 - nom: Mencía
   statut: à relire

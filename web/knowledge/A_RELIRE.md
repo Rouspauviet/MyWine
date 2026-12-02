@@ -131,15 +131,14 @@
 
 ## Fiches cépage et appellations en désaccord (relevé par la vérification)
 
-- Pinot Noir : fiche et appellations divergent (tanins 2 sur la fiche, 2.8 là où il domine (Alsace, Bourgogne, Irancy) ; corps 2 sur la fiche, 2.8 là où il domine (Alsace, Bourgogne, Irancy)) — à trancher
-- Syrah : fiche et appellations divergent (acidité 3 sur la fiche, 3.8 là où il domine (Minervois La Livinière, Côte Rôtie, Saint-Joseph)) — à trancher
 - Sémillon : fiche et appellations divergent (corps 4 sur la fiche, 2.8 là où il domine (Graves, Sainte-Foy-Bordeaux, Bergerac)) — à trancher
-- Touriga Nacional : fiche et appellations divergent (corps 4 sur la fiche, 3.0 là où il domine (Dão) ; acidité 3 sur la fiche, 4.0 là où il domine (Dão)) — à trancher
 
 ## Écarts assumés (deux visages d'un cépage)
 
+- **Pinot Noir** — La fiche décrit le Pinot Noir courant, léger (Bourgogne régional, Alsace, Loire) ; les villages de la Côte (Gevrey, Nuits, Pommard, Corton) donnent des vins plus étoffés, décrits par leurs appellations.
 - **Malbec** — Deux visages : la fiche décrit le Malbec de Cahors, sombre et ferme ; celui de Mendoza, plus mûr et velouté (tanins présents plutôt que marqués), vit dans ses appellations argentines.
 - **Pinot Gris** — Deux visages : la fiche décrit le Pinot Gris d'Alsace, ample et riche ; le Pinot Grigio italien, léger et vif, vit dans ses appellations (Venezie, Veneto, Alto Adige).
+- **Touriga Nacional** — La fiche décrit le style du Douro, puissant et le plus courant ; le Dão, plus frais et plus léger, vit dans son appellation.
 
 ## Cépages cités sans fiche
 
