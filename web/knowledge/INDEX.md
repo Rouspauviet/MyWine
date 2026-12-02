@@ -11,6 +11,7 @@
 | `pays.yaml` | les 19 pays (climat, voisins) ; 18 décrits comme des régions |
 | `cepages.yaml` | 104 fiches cépage ; `autres-cepages.yaml` : cépages seulement nommés |
 | `cas.yaml` | les cas de dégustation rejoués à chaque vérification (sections ci-dessous) |
+| `cas-etiquettes.yaml` | 19 textes d'étiquette et ce que la lecture doit en tirer |
 | `aromes.yaml`, `styles.yaml`, `climats.yaml`, `sols.yaml`, `assemblages.yaml`, `millesimes.yaml`, `producteurs.yaml` | vocabulaire et repères partagés |
 | `propositions/` | propositions chiffrées tirées de notes de dégustation publiques (contrôle, pas vérité) |
 

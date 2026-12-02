@@ -2,8 +2,8 @@
 // (contenu écrit par des œnologues : voir web/knowledge/README.md ; ne rien écrire en dur ici).
 // Sert à la fiche « Pour comprendre », aux leurres plausibles, aux indices de la dégustation
 // à plusieurs, au raisonnement guidé. Ce sont des tendances, toujours présentées comme telles.
-import { normalize } from '../utils/text'
-import { KB, toLevel } from './knowledgeBase'
+import { nameKey } from '../utils/text'
+import { KB, toLevel, grapeNamed } from './knowledgeBase'
 
 // Cépages : { name, aliases, color, robe, tannin, body, acidity ('faible'… : tirés des notes de 1 à 5),
 //   style, aromas (familles de la roue), confusables, about }
@@ -30,29 +30,27 @@ export const REGIONS = Object.fromEntries(KB.regions.map(r => [r.nom, { climate:
 export const COUNTRIES = Object.fromEntries(KB.pays.map(c => [c.nom, { climate: c.climat, neighbors: c.voisins ?? [] }]))
 export const CLIMATE_CLUES = Object.fromEntries(KB.climats.map(c => [c.cle, c.indice]))
 
-function findIn(table, name) {
-  const key = normalize(name)
-  if (!key) return null
-  const entry = Object.entries(table).find(([k]) => normalize(k) === key)
-  return entry ? { name: entry[0], ...entry[1] } : null
+// Noms comparés avec nameKey (sans accents, tirets ni apostrophes : « Cabernet-Sauvignon »), via les index de la base
+const keyed = (table) => new Map(Object.keys(table).map(name => [nameKey(name), name]))
+const REGION_KEYS = keyed(REGIONS), COUNTRY_KEYS = keyed(COUNTRIES)
+function findIn(table, keys, name) {
+  const found = keys.get(nameKey(name))
+  return found ? { name: found, ...table[found] } : null
 }
 
-// Comparaison de noms de cépage : sans tenir compte des tirets ni des apostrophes ("Cabernet-Sauvignon")
-const looseKey = (name) => normalize(name).replace(/[-'’\s]+/g, ' ')
-
+const GRAPE_VIEWS = new Map(GRAPES.map(g => [g.name, g]))
 export function findGrape(name) {
-  const key = looseKey(name)
-  if (!key) return null
-  return GRAPES.find(g => [g.name, ...(g.aliases ?? [])].some(n => looseKey(n) === key)) ?? null
+  const entry = grapeNamed(name)
+  return entry ? GRAPE_VIEWS.get(entry.nom) ?? null : null
 }
 
 // Identité d'un cépage, quel que soit le nom sous lequel il est écrit : "Grenache noir" et "Garnacha"
 // désignent le même cépage que "Grenache". Sert à ne pas proposer en leurre un cépage de la bouteille.
 export function grapeKey(name) {
-  return looseKey(findGrape(name)?.name ?? name)
+  return nameKey(findGrape(name)?.name ?? name)
 }
-export const findRegion = (name) => findIn(REGIONS, name)
-export const findCountry = (name) => findIn(COUNTRIES, name)
+export const findRegion = (name) => findIn(REGIONS, REGION_KEYS, name)
+export const findCountry = (name) => findIn(COUNTRIES, COUNTRY_KEYS, name)
 
 // Climat d'origine d'une bouteille : la région prime, sinon le pays
 export function climateOf(reality) {

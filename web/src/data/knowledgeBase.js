@@ -16,6 +16,8 @@ import millesimes from '../../knowledge/millesimes.yaml'
 import producteurs from '../../knowledge/producteurs.yaml'
 import autresCepages from '../../knowledge/autres-cepages.yaml'
 
+import { nameKey } from '../utils/text'
+
 const list = (v) => (Array.isArray(v) ? v : [])
 
 export const KB = {
@@ -55,3 +57,21 @@ export function sharesOf(raw) {
   if (raw && typeof raw === 'object') return Object.entries(raw).map(([name, share]) => ({ name, share }))
   return []
 }
+
+// ─── Retrouver une entrée par son nom ─────────────────────────────────────────────
+// Un seul index par sorte d'entrée, construit une fois : le nom et ses autres écritures (alias,
+// synonymes), comparés avec nameKey. À nom égal, le nom officiel passe avant l'alias d'une autre entrée.
+function indexBy(entries, names, aliases) {
+  const index = new Map()
+  for (const e of entries) for (const n of names(e)) { const k = nameKey(n); if (k && !index.has(k)) index.set(k, e) }
+  for (const e of entries) for (const n of aliases(e) ?? []) { const k = nameKey(n); if (k && !index.has(k)) index.set(k, e) }
+  return index
+}
+const APPELLATIONS_BY_NAME = indexBy(KB.appellations, a => [a.nom], a => a.alias)
+const GRAPES_BY_NAME = indexBy(KB.cepages, g => [g.nom], g => g.synonymes)
+// une région française, ou un pays décrit comme une région (par_couleur) : le moteur les traite pareil
+const PLACES_BY_NAME = indexBy([...KB.regions, ...KB.pays.filter(p => p.par_couleur)], r => [r.nom], () => [])
+
+export const appellationNamed = (name) => APPELLATIONS_BY_NAME.get(nameKey(name)) ?? null
+export const grapeNamed = (name) => GRAPES_BY_NAME.get(nameKey(name)) ?? null
+export const placeNamed = (name) => PLACES_BY_NAME.get(nameKey(name)) ?? null

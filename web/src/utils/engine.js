@@ -6,14 +6,14 @@
 // d'indices : on enchaîne cépage ↔ région ↔ appellation.
 // Anti-révélation : il ne lit que les notes et les choix du joueur, jamais la vraie bouteille.
 // Tout ce qu'il dit est une tendance (règle 12).
-import { KB, colorEntry, sharesOf } from '../data/knowledgeBase'
+import { KB, colorEntry, sharesOf, appellationNamed, grapeNamed, placeNamed } from '../data/knowledgeBase'
 import { OBSERVABLES, FREQUENCIES, SHARES, COMMONNESS, optionOf, observableOf } from '../data/vocabulary'
-import { normalize } from './text'
+import { nameKey } from './text'
 
 const BASE = 0.3                 // probabilité « neutre » d'une observation : au-dessus elle renforce, en dessous elle affaiblit
 const ABSENT_SHARE = 0.04        // cépage absent de la liste d'une région : pas impossible, mais peu probable
 const KEYS = new Map()  // les mêmes noms reviennent sans cesse : on ne les normalise qu'une fois
-const key = (s) => { const raw = s ?? ''; let k = KEYS.get(raw); if (k === undefined) { k = normalize(raw).replace(/[-'’\s]+/g, ' '); KEYS.set(raw, k) } return k }
+const key = (s) => { const raw = s ?? ''; let k = KEYS.get(raw); if (k === undefined) { k = nameKey(raw); KEYS.set(raw, k) } return k }
 
 // La base ne change pas pendant que l'app tourne : ce qui se calcule à partir d'elle (signatures
 // compilées, sources d'avis…) est gardé la première fois, pour que les pistes suivent la frappe.
@@ -183,14 +183,9 @@ function judge(obs, sources) {
 // ─── Index de la base ──────────────────────────────────────────────────────────
 
 const commonness = (word, fallback = 'courante') => COMMONNESS[word] ?? COMMONNESS[fallback]
-const grapesByKey = () => new Map(KB.cepages.flatMap(g => [g.nom, ...(g.synonymes ?? [])].map(n => [key(n), g])))
-let GRAPE_INDEX = null
-const grapeNamed = (name) => (GRAPE_INDEX ??= grapesByKey()).get(key(name)) ?? null
-
 // Une région française, ou un pays décrit dans pays.yaml (par_couleur) : le moteur les traite de la même façon
-const regionNamed = (name) => KB.regions.find(r => key(r.nom) === key(name)) ?? KB.pays.find(p => p.par_couleur && key(p.nom) === key(name)) ?? null
+const regionNamed = placeNamed
 const inPlace = (a, name) => key(a.region) === key(name) || (key(a.pays) === key(name) && key(name) !== key('France'))
-const appellationNamed = (name) => KB.appellations.find(a => key(a.nom) === key(name) || (a.alias ?? []).some(x => key(x) === key(name))) ?? null
 
 // Les cépages d'une région ou d'une appellation pour une couleur : [{ name, share }]
 // Rosé et clairet se font avec des raisins rouges ; si la couleur n'est pas décrite, on prend le rouge.

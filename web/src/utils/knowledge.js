@@ -9,11 +9,11 @@ import { APPELLATION_PROFILES } from '../data/appellationProfiles'
 import { REGION_GRAPES } from '../data/regionGrapes'
 import { GRAPES, REGIONS as KNOWN_REGIONS, COUNTRIES as KNOWN_COUNTRIES } from '../data/wineKnowledge'
 import { COUNTRIES as COUNTRY_LIST } from '../data/wineData'
-import { KB } from '../data/knowledgeBase'
-import { normalize } from './text'
+import { KB, appellationNamed } from '../data/knowledgeBase'
+import { nameKey } from './text'
 
 // Forme de comparaison : sans accents ni casse, tirets et apostrophes changés en espaces
-export const flat = (str) => normalize(str).replace(/[-‐‑'’`´.,;:!?()/\\"«»*_]+/g, ' ').replace(/\s+/g, ' ').trim()
+export const flat = nameKey
 
 const APPELLATIONS = APPELLATION_LIST.map(a => {
   const key = a.id.replace(/^[a-z]{2}-[a-z]+-/, '')
@@ -28,11 +28,12 @@ const APPELLATIONS = APPELLATION_LIST.map(a => {
   }
 })
 
+const APPELLATION_OF = new Map(APPELLATION_LIST.map((a, i) => [a.id, APPELLATIONS[i]]))
+
 // L'appellation dont le nom (ou un alias) est exactement celui-ci, ou null
 export function findAppellation(name) {
-  const key = flat(name)
-  if (!key) return null
-  return APPELLATIONS.find(a => a.keys.includes(key)) ?? null
+  const entry = appellationNamed(name)
+  return entry ? APPELLATION_OF.get(entry.id) ?? null : null
 }
 
 // « Vin de France » : hors appellation, souvent par choix du vigneron (décision 2026-12-03-vin-de-france).

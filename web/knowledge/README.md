@@ -148,6 +148,7 @@ Forme courte encore acceptée : `rouge: [Merlot, Cabernet Franc]` (liste du plus
 | `pays.yaml` | climat et voisins de chaque pays ; pour les pays décrits, comme une région : `frequence`, `a_propos`, `par_couleur` (cépages, signature, petit cours) |
 | `styles.yaml`, `aromes.yaml`, `climats.yaml` | styles, arômes précis, phrases d'indice |
 | `cas.yaml` | les cas de test (ci-dessous) |
+| `cas-etiquettes.yaml` | des textes d'étiquette (bouteilles publiques) et ce que la lecture doit en tirer ; « appellation: aucune » quand rien n'est sûr |
 | `propositions/` | des suggestions chiffrées tirées de notes de dégustation publiques — à lire avant d'écrire une signature, jamais appliquées telles quelles |
 
 ## Les cas de test : vérifier que l'app « marche »

@@ -320,6 +320,28 @@ if (cas.length && !errors.length) {
   }
 }
 
+// ── cas-etiquettes.yaml : la lecture d'étiquette rejouée sur des textes connus ──
+const labelResults = []
+const labelCases = base['cas-etiquettes'] ?? []
+if (labelCases.length && !errors.length) {
+  const { parseLabelText } = await import('../src/utils/knowledge.js')
+  const FIELDS = { appellation: 'appellation', millesime: 'vintage', producteur: 'producer', cepages: 'grapes', type: 'type' }
+  for (const c of labelCases) {
+    const name = c?.nom ?? '?'
+    if (!isText(c?.texte)) { err('cas-etiquettes.yaml', name, 'texte manquant (après « texte: | », une ligne par ligne de l\'étiquette)'); continue }
+    const got = parseLabelText(c.texte)
+    for (const [field, wanted] of Object.entries(c.attendu ?? {})) {
+      const key = FIELDS[field]
+      if (!key) { err('cas-etiquettes.yaml', name, `attendu › « ${field} » : ${Object.keys(FIELDS).join(', ')}`); continue }
+      const value = got[key]
+      const pass = field === 'cepages'
+        ? [...(value ?? [])].map(norm).sort().join('|') === [...wanted].map(norm).sort().join('|')
+        : wanted === 'aucune' ? value == null : norm(value) === norm(String(wanted))
+      labelResults.push({ name, field, wanted, pass, got: Array.isArray(value) ? value.join(', ') : value })
+    }
+  }
+}
+
 // ── Couverture : ce que le moteur sait déjà, région par région ──
 const coverage = regions.map(r => {
   const apps = appellations.filter(a => norm(a?.region) === norm(r?.nom) && a?.type !== 'IGP')
@@ -352,6 +374,7 @@ if (todo.length) {
     `| \`pays.yaml\` | les ${pays.length} pays (climat, voisins) ; ${pays.filter(p => p?.par_couleur).length} décrits comme des régions |`,
     `| \`cepages.yaml\` | ${cepages.length} fiches cépage ; \`autres-cepages.yaml\` : cépages seulement nommés |`,
     '| `cas.yaml` | les cas de dégustation rejoués à chaque vérification (sections ci-dessous) |',
+    `| \`cas-etiquettes.yaml\` | ${labelCases.length} textes d'étiquette et ce que la lecture doit en tirer |`,
     '| `aromes.yaml`, `styles.yaml`, `climats.yaml`, `sols.yaml`, `assemblages.yaml`, `millesimes.yaml`, `producteurs.yaml` | vocabulaire et repères partagés |',
     '| `propositions/` | propositions chiffrées tirées de notes de dégustation publiques (contrôle, pas vérité) |', '')
   L.push('## Appellations, par fichier', '')
@@ -382,6 +405,12 @@ if (caseResults.length) {
   console.log(`Cas de dégustation : ${caseResults.length - failed.length}/${caseResults.length} réussis`)
   for (const r of failed) console.log(`  ✗ ${r.name} — ${r.kind} attendu « ${r.wanted} », pistes : ${r.got.join(', ') || 'aucune'}`)
   if (failed.length) warnings.push(`⚠ cas.yaml : ${failed.length} cas échoué(s), voir ci-dessus`)
+}
+if (labelResults.length) {
+  const failed = labelResults.filter(r => !r.pass)
+  console.log(`Lecture d'étiquette : ${labelResults.length - failed.length}/${labelResults.length} réussis`)
+  for (const r of failed) console.log(`  ✗ ${r.name} — ${r.field} attendu « ${Array.isArray(r.wanted) ? r.wanted.join(', ') : r.wanted} », lu : ${r.got ?? 'rien'}`)
+  if (failed.length) warnings.push(`⚠ cas-etiquettes.yaml : ${failed.length} lecture(s) ratée(s), voir ci-dessus`)
 }
 if (showCoverage) {
   console.log('\nCouverture des appellations (AOC/AOP) : signature · fréquence · sols · texte · relues par un œnologue')

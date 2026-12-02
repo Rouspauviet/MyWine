@@ -1,6 +1,6 @@
 // Cépages typiques de chaque région française, par couleur, avec le « petit cours » du Débutant —
 // vue de web/knowledge/regions.yaml (champ par_couleur). Ce sont des tendances (règle 12).
-import { normalize } from '../utils/text'
+import { nameKey } from '../utils/text'
 import { KB, colorEntry } from './knowledgeBase'
 
 // { [région]: { [couleur]: { grapes, note } } }
@@ -25,7 +25,7 @@ function colorsFor(wineType) {
 
 // { region, grapes, note } pour cette région et ce type de vin, ou null si la base ne sait pas
 export function typicalGrapes(region, wineType) {
-  const key = Object.keys(REGION_GRAPES).find(r => normalize(r) === normalize(region))
+  const key = Object.keys(REGION_GRAPES).find(r => nameKey(r) === nameKey(region))
   if (!key) return null
   for (const color of colorsFor(wineType)) {
     const entry = REGION_GRAPES[key][color]

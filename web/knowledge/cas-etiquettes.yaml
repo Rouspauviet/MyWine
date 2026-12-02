@@ -1,0 +1,137 @@
+# Base de connaissances MyWine — cas-etiquettes.yaml
+# Lecture d'étiquette : des textes tels qu'on les lit sur des étiquettes publiques (ou tels que la photo
+# les écorche), et ce que l'app doit en tirer. Rejoués par npm run check:knowledge.
+# Seuls les champs écrits dans « attendu » sont vérifiés ; « appellation: aucune » = ne rien deviner.
+# Champs : appellation, millesime, producteur, cepages (liste, dans n'importe quel ordre), type.
+
+- nom: Mention légale complète
+  texte: |
+    CHÂTEAU MARGAUX
+    PREMIER GRAND CRU CLASSÉ
+    MARGAUX
+    Appellation Margaux Contrôlée
+    2015
+  attendu: { appellation: Margaux, millesime: '2015', producteur: Château Margaux }
+
+- nom: Lettres écorchées par la photo
+  texte: |
+    GRAND VIN
+    SauiLLAG
+    2016
+  attendu: { appellation: Pauillac, millesime: '2016' }
+
+- nom: Millésime parmi le degré et le volume
+  texte: |
+    Pauillac
+    75 cl 13,5% vol
+    2016
+  attendu: { appellation: Pauillac, millesime: '2016' }
+
+- nom: Appellation coupée sur deux lignes
+  texte: |
+    Côtes du
+    Rhône
+    2020
+  attendu: { appellation: Côtes du Rhône, millesime: '2020' }
+
+- nom: Dénomination sur la ligne suivante
+  texte: |
+    Vin de Corse
+    Coteaux du Cap Corse
+    Blanc 2021
+  attendu: { appellation: Vin de Corse Coteaux du Cap Corse, type: blanc }
+
+- nom: Bourgogne dans l'adresse, l'appellation sur sa ligne
+  texte: |
+    Mercurey
+    2019
+    Mis en bouteille par un négociant à Beaune, Bourgogne
+  attendu: { appellation: Mercurey, millesime: '2019' }
+
+- nom: Vin de France — ne pas prendre un nom de lieu pour une appellation
+  texte: |
+    VIN DE FRANCE
+    Cornas
+    Syrah 2021
+  attendu: { appellation: Vin de France, cepages: [Syrah] }
+
+- nom: Vin de France avec une écriture corse du cépage
+  texte: |
+    Vin de France
+    Cuvée Faustine
+    Sciaccarellu
+  attendu: { appellation: Vin de France, cepages: [Sciaccarellu], type: rouge }
+
+- nom: Écriture corse du Vermentino
+  texte: |
+    Corse Calvi
+    Vermentinu
+    2022
+  attendu: { appellation: Vin de Corse Calvi, cepages: [Vermentino], type: blanc }
+
+- nom: Écriture longue italienne
+  texte: |
+    VALPOLICELLA CLASSICO SUPERIORE RIPASSO
+    Denominazione di Origine Controllata
+    2019
+  attendu: { appellation: Valpolicella Ripasso, millesime: '2019' }
+
+- nom: Mention DOCG après le nom
+  texte: |
+    Barolo
+    DOCG
+    2017
+  attendu: { appellation: Barolo, millesime: '2017' }
+
+- nom: Mention IGT plutôt que le cépage
+  texte: |
+    Primitivo
+    Puglia IGT
+  attendu: { appellation: Puglia, cepages: [Zinfandel], type: rouge }
+
+- nom: Producteur qui porte le nom d'une autre appellation
+  texte: |
+    MARCHESI DI BAROLO
+    GAVI
+    DOCG 2022
+  attendu: { appellation: Gavi, millesime: '2022' }
+
+- nom: Espagne, mention en toutes lettres
+  texte: |
+    Rioja
+    Denominación de Origen Calificada
+    Crianza 2019
+  attendu: { appellation: Rioja, millesime: '2019' }
+
+- nom: Pays basque
+  texte: |
+    Txakoli
+    Getariako Txakolina
+    Denominación de Origen
+  attendu: { appellation: Getariako Txakolina }
+
+- nom: Autre nom espagnol du Grenache
+  texte: |
+    Garnacha
+    Campo de Borja
+  attendu: { appellation: Campo de Borja, cepages: [Grenache], type: rouge }
+
+- nom: Castilla y León n'est pas Castilla
+  texte: |
+    Castilla y León
+    Vino de la Tierra
+    Tempranillo
+  attendu: { appellation: Vino de la Tierra de Castilla y León, cepages: [Tempranillo] }
+
+- nom: Haut-Adige en allemand
+  texte: |
+    ALTO ADIGE SÜDTIROL
+    Lagrein 2020
+  attendu: { appellation: Alto Adige, cepages: [Lagrein], type: rouge }
+
+- nom: Rien de sûr — ne rien deviner
+  texte: |
+    GRAND VIN
+    Mis en bouteille au château
+    Récolte 2018
+  attendu: { appellation: aucune, millesime: '2018' }

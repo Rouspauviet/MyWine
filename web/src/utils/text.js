@@ -10,6 +10,12 @@ export function normalize(str) {
     .trim()
 }
 
+// Forme de comparaison des NOMS (appellations, cépages, régions, pays) : sans accents ni casse, tirets,
+// apostrophes et ponctuation changés en espaces. La seule utilisée pour retrouver un nom dans la base.
+export function nameKey(str) {
+  return normalize(str).replace(/[-‐‑'’`´.,;:!?()/\\"«»*_]+/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
 export function generateId() {
   // crypto.randomUUID n'existe qu'en contexte sécurisé (HTTPS) — repli pour le test en HTTP local
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID()

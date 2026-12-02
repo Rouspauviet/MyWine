@@ -1,18 +1,18 @@
 // Autocomplétion des appellations françaises (AOC/AOP/IGP)
 // Choisir une appellation permet de déduire région et pays.
 import { APPELLATION_LIST } from './appellationList'
-import { normalize } from '../utils/text'
+import { nameKey } from '../utils/text'
 
 const LIST = APPELLATION_LIST.map(a => ({
   name: a.name,
   type: a.type,
   region: a.region,
   country: a.country,
-  keys: [a.name, ...(a.aliases ?? [])].map(normalize),
+  keys: [a.name, ...(a.aliases ?? [])].map(nameKey),
 }))
 
 export function searchAppellations(query, max = 6) {
-  const q = normalize(query)
+  const q = nameKey(query)
   if (q.length < 2) return []
   const exact = []
   const starts = []
