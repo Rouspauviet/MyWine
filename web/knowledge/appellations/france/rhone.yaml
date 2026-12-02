@@ -184,6 +184,8 @@
         acidite: { Souple: souvent, Fraîche: parfois }
         texture: { Grasse et ronde: souvent, Onctueuse: souvent }
         longueur: { Longue: souvent }
+  doute:
+    - "Notes publiques : « boisé, vanille, cèdre » (élevage moderne) — non retenu, à discuter."
 
 - id: fr-aoc-cornas
   statut: à relire
@@ -210,6 +212,8 @@
         maturite: { Fruit frais: souvent, Fruit mûr: parfois }
         tanins_texture: { Granuleux: souvent }
         corps: { Ample: souvent }
+  doute:
+    - "Notes publiques : « boisé, vanille, cèdre » (élevage moderne) — non retenu, à discuter."
 
 - id: fr-aoc-saint-peray
   statut: à relire
@@ -828,6 +832,8 @@
         aromes_precis: { Pêche: souvent, Fleurs blanches: souvent, Amande: parfois }
         acidite: { Souple: souvent, Fraîche: parfois, Vive: rarement }
         texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+  doute:
+    - "Rattachée au Rhône (administrativement), géographiquement en Languedoc : signature écrite en conséquence."
 
 - id: fr-aoc-clairette-de-die
   statut: à relire

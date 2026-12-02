@@ -32,7 +32,7 @@ jobs:
         run: npm run check:knowledge -- --avertissements --couverture
       - name: Le sommaire (knowledge/INDEX.md) est-il à jour ?
         run: |
-          if ! git diff --exit-code knowledge/INDEX.md; then
-            echo "::error::knowledge/INDEX.md n'est pas a jour. Lance npm run check:knowledge et ajoute le fichier."
+          if ! git diff --exit-code knowledge/INDEX.md knowledge/A_RELIRE.md; then
+            echo "::error::knowledge/INDEX.md ou A_RELIRE.md n'est pas a jour. Lance npm run check:knowledge et ajoute le fichier."
             exit 1
           fi

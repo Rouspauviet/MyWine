@@ -29,7 +29,7 @@ MyWine/
 └── web/                       ← l'application (seul code du dépôt)
     ├── knowledge/             ← BASE DE CONNAISSANCES : le contenu vin, en YAML, pour les œnologues
     │   ├── INDEX.md           ← sommaire généré (à lire avant d'ouvrir un fichier)
-    │   ├── README.md          ← guide de contribution · A_RELIRE.md : doutes à trancher
+    │   ├── README.md          ← guide de contribution · A_RELIRE.md : doutes à trancher (généré)
     │   ├── appellations/      ← un fichier par région (france/) et par pays (etranger/)
     │   ├── tests/             ← cas de dégustation, cas d'étiquettes, vins de référence (jamais dans l'app)
     │   └── outils/            ← propositions chiffrées générées (contrôle, pas vérité)

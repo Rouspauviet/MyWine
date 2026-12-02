@@ -159,6 +159,8 @@
         aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Amande: parfois }
         acidite: { Fraîche: souvent }
         texture: { Souple: souvent }
+  doute:
+    - "Le rosé passe en premier (plus de la moitié de la production corse) : à vérifier par dénomination."
 
 - id: fr-aoc-vin-de-corse-calvi
   statut: à relire
@@ -284,6 +286,8 @@
         aromes_precis: { Citron: souvent, Pamplemousse: parfois }
         acidite: { Fraîche: souvent, Vive: parfois }
         texture: { Légère et sèche: souvent }
+  doute:
+    - "Le rosé passe en premier : à vérifier."
 
 - id: fr-aoc-vin-de-corse-sartene
   statut: à relire

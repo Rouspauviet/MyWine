@@ -218,6 +218,8 @@
         corps: { Léger: souvent }
         maturite: { Fruit frais: souvent }
         tanins_texture: { Soyeux: souvent }
+  doute:
+    - "Proche de Chiroubles (crus floraux) : signatures peu distinctes."
 
 - id: fr-aoc-julienas
   statut: à relire
@@ -296,6 +298,8 @@
         corps: { Moyen: souvent, Ample: parfois }
         maturite: { Fruit mûr: souvent }
         longueur: { Longue: parfois }
+  doute:
+    - "Proche de Morgon (crus structurés) : signatures peu distinctes."
 
 - id: fr-aoc-regnie
   statut: à relire

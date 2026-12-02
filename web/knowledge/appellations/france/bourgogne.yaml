@@ -209,6 +209,8 @@
         mineralite_type: { Craie: souvent, Iode: parfois }
         boise: { Absent: souvent, Discret: parfois }
         longueur: { Longue: souvent }
+  doute:
+    - "« Boisé : rarement » vrai pour la plupart des Chablis, moins pour certains premiers crus élevés en fût."
 
 - id: fr-aoc-chablis-grand-cru
   statut: à relire
@@ -237,6 +239,8 @@
         mineralite_type: { Craie: souvent, Iode: parfois }
         boise: { Discret: souvent, Présent: parfois }
         longueur: { Longue: souvent }
+  doute:
+    - "« Boisé : rarement » vrai pour la plupart des Chablis, moins pour certains grands crus élevés en fût."
 
 - id: fr-aoc-irancy
   statut: à relire
@@ -1247,6 +1251,8 @@
         boise: { Présent: souvent, Discret: parfois }
         longueur: { Longue: toujours }
         mineralite: { Marquée: souvent }
+  doute:
+    - "Notes publiques : « fruits tropicaux » — mot du dégustateur, non retenu, à discuter."
 
 - id: fr-aoc-montrachet
   statut: à relire
@@ -1480,6 +1486,8 @@
         texture: { Souple: souvent, Onctueuse: parfois }
         boise: { Discret: souvent, Présent: parfois }
         longueur: { Moyenne: souvent }
+  doute:
+    - "Notes publiques : « fruits tropicaux » — non retenu, à discuter."
 
 - id: fr-aoc-mercurey
   statut: à relire

@@ -36,7 +36,7 @@ vite.config.js             ← plugins : base de connaissances (YAML → modules
 knowledge/                 ← BASE DE CONNAISSANCES (contenu vin, YAML) — sommaire généré : knowledge/INDEX.md, guide : knowledge/README.md
   appellations/{france,etranger}/*.yaml  ← un fichier par région / par pays, importés comme une seule liste (scripts/knowledge-dir.mjs)
   cepages · regions · pays · appellations · styles · aromes · climats · assemblages · sols
-  millesimes · producteurs · autres-cepages · cas (cas de test) .yaml ; A_RELIRE.md (doutes)
+  millesimes · producteurs · autres-cepages · cas (cas de test) .yaml ; A_RELIRE.md (doutes, généré depuis les champs `doute`)
 scripts/
   check-knowledge.mjs      ← vérification de la base, rejeu des cas, couverture (npm run check:knowledge)
   node-loader.mjs, register-loader.mjs ← permettent à Node d'importer le code de l'app (YAML, imports sans extension)

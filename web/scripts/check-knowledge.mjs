@@ -546,6 +546,35 @@ if (todo.length) {
   writeFileSync(DIR + 'INDEX.md', L.join('\n'))
 }
 
+// ── Journal des doutes (knowledge/A_RELIRE.md) ──
+// Régénéré à chaque vérification, à partir des champs `doute` posés sur les entrées et de ce que la vérification
+// relève elle-même : il ne peut plus dériver (décision 2026-12-05-coherence-de-la-base). Ne pas l'écrire à la main.
+{
+  const L = []
+  const doubts = (v) => (Array.isArray(v) ? v : v ? [v] : [])
+  L.push('# À relire — ce qui attend un regard d\'œnologue', '',
+    '> Généré par `npm run check:knowledge` — ne pas modifier à la main. Pour noter un doute : un champ `doute:` dans',
+    '> l\'entrée concernée (YAML). Pour lever un doute : corriger l\'entrée, retirer le doute, passer l\'entrée en `statut: relu`.', '')
+  const relus = (list) => `${list.filter(x => x?.statut === 'relu').length}/${list.length}`
+  L.push(`**Relu par un œnologue** : ${relus(appellations)} appellations · ${relus(cepages)} cépages · ${relus(regions)} régions · ${relus(pays)} pays.`, '')
+  const section = (title, rows) => { if (rows.length) L.push(`## ${title}`, '', ...rows, '') }
+  section('Régions', regions.flatMap(r => doubts(r?.doute).map(t => `- **${r.nom}** — ${t}`)))
+  section('Pays', pays.flatMap(p => doubts(p?.doute).map(t => `- **${p.nom}** — ${t}`)))
+  const byFile = new Map()
+  for (const a of appellations) for (const t of doubts(a?.doute)) {
+    const f = APP_FILE.get(a) ?? 'appellations/'
+    if (!byFile.has(f)) byFile.set(f, [])
+    byFile.get(f).push(`- **${a.nom}** — ${t}`)
+  }
+  for (const [f, rows] of [...byFile.entries()].sort()) section(`Appellations · ${f.replace('appellations/', '')}`, rows)
+  section('Cépages', cepages.flatMap(c => doubts(c?.doute).map(t => `- **${c.nom}** — ${t}`)))
+  section('Fiches cépage et appellations en désaccord (relevé par la vérification)',
+    warnings.filter(w => w.includes('divergent')).map(w => '- ' + w.replace(/^⚠\s*cepages\.yaml\s*›\s*/, '')))
+  section('Écarts assumés (deux visages d\'un cépage)', cepages.filter(c => c?.ecart_assume).map(c => `- **${c.nom}** — ${String(c.ecart_assume).trim()}`))
+  if (todo.length) section('Cépages cités sans fiche', [todo.map(([g, where]) => `${g} (${where.length})`).join(', ')])
+  writeFileSync(DIR + 'A_RELIRE.md', L.join('\n'))
+}
+
 // ── Bilan ──
 const counts = `${cepages.length} cépages · ${regions.length} régions · ${pays.length} pays · ${appellations.length} appellations · ${styles.length} styles · ${aromes.length} familles d'arômes`
 const showWarnings = process.argv.includes('--avertissements') || process.argv.includes('-a')

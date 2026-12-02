@@ -54,6 +54,8 @@
         mineralite_type: { Iode: souvent, Pierre mouillée: parfois }
         boise: { Absent: souvent }
         longueur: { Moyenne: souvent }
+  doute:
+    - "Notes de dégustation publiques : « onctueuse » (élevage sur lie) — non retenu, à regarder."
 
 - id: fr-aoc-muscadet-cotes-de-grandlieu
   statut: à relire
@@ -207,6 +209,8 @@
     blanc:
       frequence: rare
       cepages: { Pinot Gris: majoritaire }
+  doute:
+    - "Blanc de Malvoisie (Pinot Gris) souvent moelleux ; pas de signature écrite."
 
 - id: fr-aoc-anjou
   statut: à relire
@@ -241,6 +245,8 @@
         aromes_precis: { Coing: souvent, Pomme: souvent, Cire d'abeille: parfois, Acacia: parfois }
         acidite: { Vive: souvent }
         texture: { Souple: souvent, Onctueuse: parfois }
+  doute:
+    - "Notes de dégustation publiques : blancs souvent boisés, amande et noix (Chenins secs élevés en fût) — non retenu, à regarder."
 
 - id: fr-aoc-anjou-gamay
   statut: à relire
@@ -484,6 +490,8 @@
         bulles: { Fines: souvent }
         dosage: { Brut: souvent }
         vivacite: { Fraîche: souvent, Très vive: parfois }
+  doute:
+    - "Notes de dégustation publiques : blancs souvent boisés (élevage en fût de certains Chenins) — non retenu, à regarder."
 
 - id: fr-aoc-saumur-champigny
   statut: à relire
@@ -1099,6 +1107,8 @@
         acidite: { Fraîche: souvent }
         corps: { Léger: souvent }
         tanins_texture: { Soyeux: parfois }
+  doute:
+    - "Signature très proche de Sancerre, peu distinctive : à affiner."
 
 - id: fr-aoc-quincy
   statut: à relire
@@ -1123,6 +1133,8 @@
         acidite: { Vive: souvent }
         texture: { Légère et sèche: souvent, Souple: parfois }
         boise: { Absent: souvent }
+  doute:
+    - "Signature très proche de Sancerre, peu distinctive : à affiner."
 
 - id: fr-aoc-reuilly
   statut: à relire
@@ -1165,6 +1177,8 @@
         sucrosite: { Sec: souvent }
         vivacite: { Fraîche: souvent, Très vive: parfois }
         corps: { Léger: souvent }
+  doute:
+    - "Signature très proche de Sancerre, peu distinctive : à affiner."
 
 - id: fr-aoc-coteaux-du-giennois
   statut: à relire
@@ -1199,6 +1213,8 @@
         acidite: { Fraîche: souvent }
         corps: { Léger: souvent }
         tanins_texture: { Soyeux: parfois }
+  doute:
+    - "Signature très proche de Sancerre, peu distinctive : à affiner."
 
 - id: fr-aoc-cote-roannaise
   statut: à relire

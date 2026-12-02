@@ -743,6 +743,8 @@
     souplesse ; rare en vin tranquille.
   signatures:                      # ce cépage dans d'autres types de vin (carte des saveurs v3, à relire)
     petillant: { corps: { Moyen: souvent }, vivacite: { Fraîche: souvent, Souple: parfois } }
+  doute:
+    - "Acidité : les sources divergent (un peu plus ou un peu moins acide que le Pinot Noir)."
 
 - nom: Pinot Blanc
   statut: à relire
@@ -1104,6 +1106,8 @@
   a_propos: >-
     Le rouge du nord de la Corse (Patrimonio), parent du Sangiovese : cerise, réglisse, tanins
     fermes.
+  doute:
+    - "Présenté comme « proche du Sangiovese » : parenté discutée."
 
 - nom: Petit Verdot
   statut: à relire
@@ -1636,6 +1640,8 @@
   a_propos: >-
     Un cépage d'appoint de la Rioja, très coloré et acide, mûre et violette : il donne de la
     fraîcheur et de la garde au Tempranillo.
+  doute:
+    - "Minustellu (Corse) donné comme synonyme : identité génétique admise, à confirmer."
 
 - nom: Bobal
   statut: à relire

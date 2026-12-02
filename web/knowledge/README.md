@@ -198,8 +198,9 @@ chaque appellation que vous décrivez** : c'est la meilleure garantie que la des
 
 Chaque entrée porte `statut: à relire` (écrite par l'IA ou un contributeur) ou `statut: relu`
 (validée par un œnologue). Le tableau de bord (`--couverture`) compte les entrées relues ; le fichier
-`A_RELIRE.md` liste les doutes à trancher. Passez une entrée en `relu` une fois vérifiée : l'IA n'y
-touchera plus.
+`A_RELIRE.md` liste les doutes à trancher : il est **généré** par la vérification à partir des champs `doute:` posés
+sur les entrées (et de ce qu'elle relève elle-même) — ne l'écrivez pas à la main. Pour lever un doute : corrigez
+l'entrée, retirez le doute, passez-la en `relu`. L'IA ne touchera plus une entrée relue.
 
 ## Comment modifier (sans rien installer)
 
@@ -221,7 +222,7 @@ touchera plus.
 - `npm run check:knowledge -- --couverture` : pour chaque région, combien d'appellations ont une
   signature, une fréquence, des sols et un texte. C'est le tableau de bord de l'équipe.
 
-Bordeaux sert de lot de référence. Depuis le 2026-12-03, toutes les régions françaises sont rédigées (une première version, « à relire ») : la relecture par des œnologues commence par `A_RELIRE.md`, qui liste les doutes région par région.
+Bordeaux sert de lot de référence. Depuis le 2026-12-03, toutes les régions françaises sont rédigées (une première version, « à relire ») : la relecture par des œnologues commence par `A_RELIRE.md` (généré), qui liste les doutes région par région.
 Pour une nouvelle région, le plus efficace est de suivre le même ordre :
 1. fréquences et parts des cépages ;
 2. signatures, en commençant par ce qui distingue les appellations entre elles ;

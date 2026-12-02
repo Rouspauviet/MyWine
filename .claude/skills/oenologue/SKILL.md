@@ -20,7 +20,7 @@ sans IA (« D'après tes notes, pense à : Margaux — tanins soyeux : souvent �
    **Ta propre connaissance du vin est la source principale** : fais-lui confiance et écris en œnologue.
    Ensuite seulement, relis pour la région du lot `web/knowledge/outils/propositions/avis-wine-enthusiast.md` (ce que des
    notes de dégustation d'un magazine citent nettement plus que chez les voisines) comme un **contrôle** : un oubli
-   à rattraper, ou un désaccord à signaler dans `A_RELIRE.md`. Ne le recopie jamais par principe : ces notes
+   à rattraper, ou un désaccord à signaler par un champ `doute:` dans l'entrée concernée. Ne le recopie jamais par principe : ces notes
    viennent de quelques dégustateurs, d'un seul magazine, et traduisent mal certains mots.
 4. Choisis le lot :
    - argument donné (région, fichier) → ce lot ;
@@ -93,12 +93,14 @@ Ajoute aussi un cas « sans rien choisir » qui doit retrouver la région.
 1. `cd web && npm run check:knowledge -- --couverture --avertissements` : **0 erreur**, tous les cas
    réussis. Si un cas échoue, demande-toi d'abord si le cas est réaliste ; corrige la description
    seulement si c'est œnologiquement juste, sinon garde le cas et signale-le.
-2. Consigne les doutes dans `web/knowledge/A_RELIRE.md`, une section par lot :
-   ```markdown
-   ## Loire — 2026-12-03
-   - Savennières : part du Chenin « majoritaire » sûre ; signature minéralité à confirmer.
-   - Cas « Chinon » réussi seulement dans les 3 premiers (Bourgueil devant) : normal, très proches.
+2. Consigne chaque doute **dans l'entrée qu'il concerne**, par un champ `doute:` (une phrase, ou une liste) :
+   ```yaml
+   doute:
+     - "Signature minéralité à confirmer."
    ```
+   `A_RELIRE.md` est **généré** par la vérification à partir de ces champs : ne l'écris jamais à la main.
+   Appuie-toi sur des sources (INAO pour les appellations françaises : produits, couleurs, sec ou doux) et cite-les
+   (`inao:`, `sources:`) ; quand une source manque ou n'est pas accessible, dis-le à l'utilisateur.
 3. Commit **par lot** (une région), sur la branche de travail, comme le permet CLAUDE.md :
    `Base : <région> rédigée (N appellations, M cépages, K cas) — à relire`. Ne pousse jamais sur `main`.
 4. Résume à l'utilisateur en quelques lignes : le lot, la couverture avant → après, les cas, les

@@ -526,6 +526,8 @@
         bulles: { Vives et piquantes: souvent, Moyennes: parfois }
         dosage: { Brut: parfois, Demi-sec: parfois }
         registre: { Fruit frais dominant: toujours }
+  doute:
+    - "Corps « moyen » à confirmer (pétillant rouge)."
 
 - id: it-docg-vermentino-di-gallura
   statut: à relire
@@ -1113,6 +1115,7 @@
     aussi en doux.
   couleurs:
     blanc:
+      sucre: sec_et_doux   # secco, abboccato, amabile, dolce (disciplinare)
       cepages: { Grechetto: fréquent, Ugni Blanc: fréquent }
       signature:
         robe: { Jaune pâle: souvent }
@@ -1302,6 +1305,7 @@
     vin de cuisine, parfois un grand vin.
   couleurs:
     blanc:
+      sucre: sec_et_doux   # secco, semisecco, dolce (disciplinare)
       cepages: { Grillo: majoritaire, Catarratto: fréquent }
       signature:
         robe: { Ambré: souvent, Or: parfois }

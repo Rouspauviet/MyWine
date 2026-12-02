@@ -41,7 +41,7 @@ Trois usages : **déguster à l'aveugle** avec un formulaire adapté à son nive
 12. **Un push sur `main` est une mise en ligne chez les testeurs : on teste avant, et on demande toujours.** Testé = `npm run check:knowledge` et `npm run test:ecrans` réussis, et les écrans touchés vérifiés en vue mobile.
 
 ### Conventions
-JavaScript sans TypeScript (`.jsx`) · toute valeur visuelle (couleurs, tailles, durées) en token dans `web/src/styles/tokens.css` · une source de vérité par sujet · ce qui est généré (`knowledge/INDEX.md`) ne s'écrit jamais à la main.
+JavaScript sans TypeScript (`.jsx`) · toute valeur visuelle (couleurs, tailles, durées) en token dans `web/src/styles/tokens.css` · une source de vérité par sujet · ce qui est généré (`knowledge/INDEX.md`, `knowledge/A_RELIRE.md`) ne s'écrit jamais à la main.
 
 ## Rôle attendu (IA)
 

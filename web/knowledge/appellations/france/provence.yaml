@@ -45,6 +45,8 @@
         aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
         acidite: { Fraîche: souvent }
         texture: { Souple: souvent }
+  doute:
+    - "Rosé : Grenache et Cinsault « majoritaire » à égalité ; Tibouren cité sans fiche."
 
 - id: fr-aoc-coteaux-d-aix-en-provence
   statut: à relire

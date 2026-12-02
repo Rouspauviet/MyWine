@@ -90,6 +90,8 @@
       petit_cours: >-
         Le Crémant de Bordeaux, en blanc comme en rosé, assemble les cépages de la région :
         Sémillon et Sauvignon pour le blanc, Cabernet Franc et Merlot pour le rosé.
+  doute:
+    - "Style des Côtes de Bordeaux à confirmer ; fréquences à recouper avec les volumes (volume_hl) et la visibilité au restaurant."
 
 - nom: Bourgogne
   statut: à relire
@@ -124,6 +126,8 @@
       petit_cours: >-
         Le Crémant de Bourgogne reprend les deux grands cépages de la région : bulles fines, pomme,
         agrumes et une note de brioche.
+  doute:
+    - "Villages de la Côte proches entre eux, grands crus dérivés de leur village (« longue : toujours ») : à affiner par un dégustateur."
 
 - nom: Champagne
   statut: à relire
@@ -183,6 +187,8 @@
         Le Vermentinu (Vermentino) fait presque tous les blancs : agrumes, fleurs blanches, amande,
         et une finale saline de bord de mer. Plus ample à Patrimonio, plus tendu et iodé sur les
         schistes du cap Corse. Le Biancu Gentile, sauvé de l'oubli, est plus exotique et rond.
+  doute:
+    - "Signatures des dénominations (Sartène, Calvi, Figari, Porto-Vecchio) : tendances de terroir à confirmer par des dégustateurs corses."
 
 - nom: Jura
   statut: à relire
@@ -242,6 +248,8 @@
       cepages: { Mauzac: fréquent, Chardonnay: fréquent, Chenin Blanc: fréquent }
       petit_cours: >-
         À Limoux : la Blanquette (Mauzac, pomme verte) et le Crémant de Limoux (Chardonnay, Chenin).
+  doute:
+    - "Villages et crus (Pézenas, Terrasses du Larzac, Minervois La Livinière…) peu distincts entre eux ; signatures dérivées d'un socle commun."
 
 - nom: Loire
   statut: à relire
@@ -278,6 +286,8 @@
         La Loire est la grande région des bulles après la Champagne : Crémant de Loire, Saumur et
         Vouvray mousseux, surtout du Chenin. Pomme, agrumes, une note de brioche, et une fraîcheur
         vive.
+  doute:
+    - "Parts régionales : Melon « fréquent » et Sauvignon « majoritaire » à égalité avec le Chenin — à pondérer selon les volumes réels."
 
 - nom: Provence
   statut: à relire
@@ -338,6 +348,8 @@
       frequence: rare
       cepages: { Muscat: majoritaire, Clairette: fréquent }
       petit_cours: La Clairette de Die, une bulle douce et légère au goût de raisin frais.
+  doute:
+    - "Villages du sud (Cairanne, Vinsobres, Vacqueyras, Rasteau, Lirac, Beaumes-de-Venise) : signatures proches, peu distinctives — à affiner."
 
 - nom: Roussillon
   statut: à relire

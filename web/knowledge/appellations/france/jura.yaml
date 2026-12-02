@@ -33,6 +33,8 @@
         tanins: { Quasi absents: souvent, Discrets: souvent }
         corps: { Léger: toujours }
         acidite: { Fraîche: souvent }
+  doute:
+    - "Blancs : signature mêlant ouillé et sous voile — styles non distingués."
 
 - id: fr-aoc-chateau-chalon
   statut: à relire
@@ -109,6 +111,8 @@
         tanins: { Discrets: souvent }
         corps: { Léger: souvent }
         acidite: { Fraîche: souvent }
+  doute:
+    - "Blancs : signature mêlant ouillé et sous voile (Oxydatif parfois) — styles non distingués."
 
 - id: fr-aoc-cremant-du-jura
   statut: à relire
@@ -157,3 +161,5 @@
         aromes_precis: { Noix: souvent }
         texture: { Grasse et ronde: souvent }
   doux: true
+  doute:
+    - "Vin de liqueur : compte comme doux pour le sucre des cépages (Chardonnay, Savagnin) — à confirmer."

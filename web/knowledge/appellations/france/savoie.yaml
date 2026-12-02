@@ -61,6 +61,8 @@
           tanins: { Discrets: souvent }
           acidite: { Fraîche: souvent }
           corps: { Léger: souvent }
+  doute:
+    - "Crus (Apremont, Chignin, Abymes…) non distingués ; Crépy y est intégré depuis 2018."
 
 
 - id: fr-aoc-roussette-de-savoie
@@ -164,6 +166,8 @@
         dosage: { Demi-sec: souvent, Doux: parfois }
         registre: { Fruit frais dominant: souvent }
         corps: { Léger: souvent }
+  doute:
+    - "Vivacité « fraîche » malgré le sucre (Cerdon) à confirmer."
 
 - id: fr-aoc-roussette-du-bugey
   statut: à relire
