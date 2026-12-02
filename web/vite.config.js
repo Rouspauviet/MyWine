@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import path from 'node:path'
+import fs from 'node:fs'
 import { readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { defineConfig } from 'vite'
@@ -84,6 +87,17 @@ function precacheList() {
     generateBundle(_, bundle) {
       const files = Object.keys(bundle).filter(f => f.startsWith('assets/')).sort()
       this.emitFile({ type: 'asset', fileName: 'precache.json', source: JSON.stringify({ files }) })
+      this.__files = files
+    },
+    // Le navigateur ne réinstalle le service worker que si sw.js change : on y inscrit l'empreinte de la version
+    // (la liste des fichiers produits). Sans cela, « Une nouvelle version est prête » n'apparaît jamais.
+    // Même nom, même portée (règle 11) : seul le contenu change.
+    writeBundle(options) {
+      const out = options.dir ?? 'dist'
+      const sw = path.join(out, 'sw.js')
+      if (!fs.existsSync(sw)) return
+      const stamp = createHash('sha256').update(pkg.version + '\n' + (this.__files ?? []).join('\n')).digest('hex').slice(0, 12)
+      fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/\n\/\/ version : .*\n?$/, '\n') + `// version : ${pkg.version} · ${stamp}\n`)
     },
   }
 }

@@ -35,6 +35,8 @@ Des testeurs ont cette adresse dans Safari ou sur leur écran d'accueil et ne la
   alors « Une nouvelle version est prête ». GitHub Pages peut garder l'ancienne page jusqu'à 10 minutes.
 - **Ne jamais casser ce qu'ils ont** : même chemin `/MyWine/`, même `sw.js`, mêmes routes, mêmes clés de
   stockage local (dont la clé d'API), fiches, sauvegardes et liens partagés toujours lisibles.
+- `sw.js` reçoit à chaque construction une ligne `// version : x.y.z · empreinte` (vite.config.js) : sans ce changement, le
+  navigateur ne réinstalle pas le service worker et le bandeau « nouvelle version » n'apparaît jamais.
 - Le service worker garde tous les fichiers de la version en cours et efface ceux des précédentes : inutile de
   changer le nom du cache (`CACHE` dans `sw.js`).
 - **Changer d'adresse = repartir d'un stockage vide** : exporter le journal avant, l'importer après.
@@ -62,6 +64,7 @@ Version dans `web/package.json`, affichée en bas de l'accueil. Versions de côt
 
 | Version | Date | Contenu |
 |---|---|---|
+| 4.10.1 | 2026-12-02 | Correctif : « Une nouvelle version est prête » s'affiche enfin (sw.js porte désormais l'empreinte de chaque version ; il était identique d'une version à l'autre, donc jamais réinstallé) ; test d'écran ajouté |
 | 4.10.0 | 2026-12-02 | Profil comparé des rosés et des bulles ; pistes d'origine regroupées (« Plutôt Loire, Bourgogne ou Alsace ») ; vins d'Alsace décrits cépage par cépage ; sucre, couleurs et volumes fondés sur l'INAO et les Douanes ; 34 couleurs ajoutées ; noms officiels (La Clape, Pic Saint-Loup, Manzanilla) ; communes du Mâcon reconnues ; assemblage de la région et caractère du millésime affichés ; mises à jour plus légères (base dans un fichier à part) |
 | 4.9.0 | 2026-12-02 | Carte des saveurs : chaque cépage placé d'après sa fiche (ou sa signature en bulles et en rosé), taches plus serrées ; Sémillon recalé ; fiches vérifiées sur sources spécialisées |
 | 4.8.1 | 2026-12-02 | Correctif : « Mes penchants » (Mon palais) n'affiche plus de faux penchants depuis le profil en vagues ; ménage du code (variantes du moteur écartées, styles et données orphelins) |

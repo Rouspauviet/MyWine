@@ -42,7 +42,7 @@ MyWine/
 
 | Branche | Rôle | En ligne |
 |---|---|---|
-| `main` | Version publiée (v4.10.0) — chaque push est une mise en ligne chez les testeurs (règles 11 et 12) | https://rouspauviet.github.io/MyWine/ |
+| `main` | Version publiée (v4.10.1) — chaque push est une mise en ligne chez les testeurs (règles 11 et 12) | https://rouspauviet.github.io/MyWine/ |
 | `dev` | Branche de travail (ou celle qu'indique la session) ; fusionnée dans `main` sur demande | — |
 | `archive/…` | `archive/v3-derniers-tests` : la v3 telle qu'aux derniers tests sur iPhone · `archive/v2.5` : la version en ligne avant la v4 | Ne pas modifier |
 

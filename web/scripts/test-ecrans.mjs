@@ -4,7 +4,7 @@
 // Il faut Playwright et Chromium : npm i -D playwright && npx playwright install chromium
 import { createRequire } from 'node:module'
 import { spawn } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 let chromium
 try { ({ chromium } = createRequire(import.meta.url)('playwright')) } catch {
@@ -161,6 +161,23 @@ async function main() {
   }
 
   check('Aucune erreur dans la page', errors.length === 0, errors.join(' | '))
+
+  // Nouvelle version : sw.js porte l'empreinte de la version, donc une mise en ligne réinstalle le service worker
+  // et l'accueil affiche « Une nouvelle version est prête » (régression : sw.js identique → jamais de bandeau)
+  {
+    const SW = new URL('../dist/sw.js', import.meta.url)
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } })
+    const tab = await ctx.newPage()
+    await tab.goto(BASE + '#/'); await tab.waitForTimeout(2500); await tab.reload(); await tab.waitForTimeout(1500)
+    const before = readFileSync(SW, 'utf8')
+    const stamped = /\/\/ version : .+\n$/.test(before)
+    writeFileSync(SW, before.replace(/\/\/ version : .*\n$/, '// version : essai · 000000000000\n'))
+    await tab.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.update())
+    await tab.waitForTimeout(3000)
+    check('Nouvelle version : empreinte dans sw.js et bandeau sur l\'accueil', stamped && /nouvelle version/i.test(await tab.innerText('body')))
+    writeFileSync(SW, before)
+    await ctx.close()
+  }
 
   // Hors ligne : l'app installée s'ouvre, écrans chargés à la demande compris (service worker)
   const offline = await browser.newContext({ viewport: { width: 390, height: 844 } })
