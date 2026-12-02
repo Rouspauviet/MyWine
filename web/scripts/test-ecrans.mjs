@@ -33,7 +33,15 @@ const record = (id, type, appellation, extra = {}) => ({
   reality: { type, cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: [], appellation, region: '', country: 'France', abv: '', price: '', purchasePlace: '' },
   thumb: null, ...extra,
 })
+// Un Morgon à l'aveugle sans cépage noté : au Débutant et à l'Amateur, le Gamay sert de repère ; pas à l'Expert
+const morgon = (id, level) => record(id, 'rouge', 'Morgon', {
+  mode: 'blind', level, structure: { v: 2, data: { taninIntensity: 't3', body: 'moyen' } },
+  comparison: { matches: { type: 'exact' }, insights: [] },
+  reality: { type: 'rouge', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: [], appellation: 'Morgon', region: 'Beaujolais', country: 'France', abv: '', price: '', purchasePlace: '' },
+})
 const FIXTURES = [
+  morgon('test-morgon-amateur', 'amateur'),
+  morgon('test-morgon-expert', 'expert'),
   record('test-aveugle', 'rouge', 'Saint-Joseph', {
     mode: 'blind', hypotheses: { grapes: ['Grenache'], confidence: 3, country: 'France', region: 'Rhône', appellation: 'Cornas', vintage: '', vintageRange: null, producer: '', climate: null, soil: null, styleGuess: null },
     comparison: { matches: { type: 'exact', grapes: 'exact', region: 'exact' }, insights: [] },
@@ -167,6 +175,14 @@ async function main() {
 
   await go('/comparison/test-aveugle-rose')
   check('Profil d\'un rosé : vagues de corps et de vivacité', await page.locator('.track-wave').count() === 2 && /Vivacité/.test(await text()) && /rosés de Grenache|Tavel/.test(await text()))
+
+  // Comparaison : la leçon de goût d'abord ; le cépage d'une appellation à cépage unique, au Débutant et à l'Amateur
+  await go('/comparison/test-morgon-amateur')
+  const order = await page.evaluate(() => [...document.querySelectorAll('.card-title, .card h2, .card h3')].map(e => e.innerText).join('|'))
+  check('Comparaison : « Ce que tu as goûté » et la carte avant le tableau', /Ce que tu as goûté[\s\S]*carte des saveurs/i.test(order) && (await text()).search(/Ce que tu as goûté/i) < (await text()).search(/Mes hypothèses/i), order)
+  check('Comparaison (Amateur) : Morgon sans cépage noté → repère Gamay', /se fait presque toujours avec le Gamay/.test(await text()) && /Gamay/.test(await page.locator('svg.flavor').innerHTML()))
+  await go('/comparison/test-morgon-expert')
+  check('Comparaison (Expert) : pas de cépage déduit', !/se fait presque toujours/.test(await text()) && await page.locator('svg.flavor').count() === 0)
 
   // Mon palais : trois blancs à l'aveugle presque typiques → pas de faux penchant (régression v4.7, écart introuvable)
   await go('/palate')

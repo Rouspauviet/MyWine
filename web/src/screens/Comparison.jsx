@@ -2,7 +2,7 @@
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useState } from 'react'
 import { FileText, Lightbulb, Share2, Check, GraduationCap, Heart } from 'lucide-react'
-import { buildLesson } from '../utils/pedagogy'
+import { buildLesson, lessonRecord } from '../utils/pedagogy'
 import { Screen, Header, Body, Footer, Card, Loading, useAsync, ExitButtons } from '../components/Layout'
 import * as db from '../db/db'
 import { matchBadge } from '../utils/comparison'
@@ -113,6 +113,18 @@ export function HostNote({ record }) {
   )
 }
 
+// La leçon de goût, en tête (décision 2026-12-06-comparaison-gout-d-abord) : ce que tu as perçu face au profil
+// typique du vin révélé. `record` passe par lessonRecord (cépage d'une appellation à cépage unique).
+export function TasteCard({ record }) {
+  const profile = buildProfile(record)
+  if (!profile) return null
+  return (
+    <Card title="Ce que tu as goûté">
+      <ProfileChart profile={profile} />
+    </Card>
+  )
+}
+
 // Fiche pédagogique : le profil typique du cépage et de la région, rapproché de ce qui a été perçu
 export function Lesson({ record }) {
   const navigate = useNavigate()
@@ -129,7 +141,9 @@ export function Lesson({ record }) {
   if (!aiProfile && !lesson.grapes.length && !lesson.region && !app?.a_propos && app?.type !== 'VSIG' && !soils.length && !vintage) return null
   return (
     <Card title="Pour comprendre">
-      {profile && <ProfileChart profile={profile} />}
+      {record.deducedGrape && (
+        <p className="insight"><GraduationCap size={16} /><span>Tu n'as pas noté de cépage : {record.reality.appellation} se fait presque toujours avec le {record.deducedGrape}, c'est lui qui sert de repère ici.</span></p>
+      )}
       {aiProfile && (
         <p className="lesson-text"><strong>Ce qu'on attend de ce vin.</strong> {aiProfile} <span className="ai-tag">rédigé par l'assistant IA</span></p>
       )}
@@ -291,6 +305,7 @@ export default function Comparison() {
 
   const known = hasReality(record.reality)
   const summary = summarize(record.comparison?.matches)
+  const lesson = lessonRecord(record)
 
   if (revealing && known) {
     const done = () => { setRevealing(false); navigate(location.pathname, { replace: true }) }
@@ -301,6 +316,9 @@ export default function Comparison() {
     <Screen>
       <Header title="Comparaison" label={record.session ? `Hôte : ${record.session.hostName}` : known ? 'Tes hypothèses vs la réalité' : 'Bouteille inconnue'} />
       <Body>
+        <HostNote record={record} />
+        <TasteCard record={lesson} />
+        <FlavorCard record={lesson} />
         <section className="card summary">
           <p className="summary-main">
             {summary || (known ? 'Rien à comparer' : 'Comparaison impossible')}
@@ -311,11 +329,9 @@ export default function Comparison() {
               : 'Complète la fiche plus tard pour comparer tes hypothèses.'}
           </p>
         </section>
-        <HostNote record={record} />
         <ComparisonTable record={record} />
         <OriginMap record={record} />
-        <FlavorCard record={record} />
-        <Lesson record={record} />
+        <Lesson record={lesson} />
         <Insights record={record} />
       </Body>
       <Footer className="column">

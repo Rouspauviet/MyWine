@@ -72,11 +72,12 @@ Ce tableau est **la seule source** de l'état du projet : `CLAUDE.md`, la Roadma
 | Carte : cépages placés d'après leur fiche (pas les assemblages) ; fiches vérifiées sur sources spécialisées | ✅ En ligne (v4.9) | [décision](decisions/2026-12-05-carte-placee-par-cepage.md) |
 | Base fondée sur des sources : sucre par couleur et couleurs d'après l'INAO (249 liens), volumes des Douanes (283 appellations), vins de cépage (Alsace…), climat du Rhône nord, 34 couleurs ajoutées, doutes dans les entrées et A_RELIRE généré ; profil des rosés et bulles ; pistes d'origine regroupées ; positions des réponses en un seul endroit ; base dans un fichier à part | ✅ En ligne (v4.10) | [cohérence](decisions/2026-12-05-coherence-de-la-base.md), [profil et pistes](decisions/2026-12-05-profil-roses-bulles-et-pistes-groupees.md) |
 | Mémoire rapide : une photo ou un nom, « tu as aimé ? », c'est gardé ; le reste replié ; lecture d'étiquette finie après l'enregistrement | 🚧 Sur `dev` | [décision](decisions/2026-12-06-memoire-rapide.md) |
+| Comparaison : la leçon de goût d'abord ; Morgon sans cépage → repère Gamay (Débutant, Amateur, Mémoire) | 🚧 Sur `dev` | [décision](decisions/2026-12-06-comparaison-gout-d-abord.md) |
 | Prochaines étapes | Relecture œnologique (A_RELIRE.md, généré : 73 doutes) ; cahiers de relecture par région (pilote Rhône) ; cahiers des charges INAO en PDF (alcool minimal, règles de sucre — le serveur de documents de l'INAO coupe la connexion depuis le cloud : à déposer à la main) ; couleurs INAO encore absentes (IGP) ; refonte de « Mon palais » ; bulles par style ; carte des vins doux | [Roadmap](roadmap.md) |
 
 ### Pour reprendre (état au 2026-12-02, v4.10.1)
 
-- **Tests** : `check:knowledge` 206/206 cas, 46/46 étiquettes, 0 erreur, 3 avertissements (écarts connus) ; `test:ecrans` 29/29 ;
+- **Tests** : `check:knowledge` 206/206 cas, 46/46 étiquettes, 0 erreur, 3 avertissements (écarts connus) ; `test:ecrans` 32/32 ;
   `mesure:moteur` : cépage principal en tête 67 % (88 % dans les 3), appellation 47 % (75 %), origine 38 % (67 %).
 - **Sources de la base** : INAO (produits, couleurs, sec/doux — accès réseau `www.inao.gouv.fr` dans l'environnement),
   Douanes (volumes 2023-2024 — `www.douane.gouv.fr`). Scripts de collecte non versionnés : à refaire au besoin

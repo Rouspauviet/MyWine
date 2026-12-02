@@ -84,12 +84,17 @@ Comportements :
 
 ## 6. Comparaison `/comparison/:id`
 
+La leçon de goût vient d'abord, le score ensuite — décision [comparaison-gout-d-abord](../decisions/2026-12-06-comparaison-gout-d-abord.md). Dans l'ordre :
+
+- Carte "Ce que tu as goûté" : **le profil comparé** — une vague par axe (tanins, corps, acidité ; corps et vivacité pour un rosé ou des bulles) : où se situent la plupart des vins de l'appellation révélée (sinon du cépage), avec le repère "Toi" et un mot (« au cœur », « un peu plus que la plupart »…), puis les arômes typiques, ceux qui ont été sentis mis en avant.
+- Carte "Sur la carte des saveurs", celle du type de vin (rouges, blancs, rosés, bulles) : la tache du cépage de la bouteille, à la couleur du vin (« la plupart des Chenin Blanc »), la piste du dégustateur en pointillé, et l'endroit où sa perception plaçait le vin. Les autres cépages sont des points (plein = raisin noir, anneau = raisin blanc), quelques repères nommés. Toucher un cépage ouvre sa fiche (`/grape/:name`) — décision [carte-des-saveurs-v2](../decisions/2026-12-05-carte-des-saveurs-v2.md).
 - Résumé : "3 justes · 1 proche · 1 à revoir" + confiance annoncée.
 - Tableau côte à côte **Mes hypothèses | badge | La réalité** pour : type, cépages, pays, région, appellation, millésime, producteur.
 - Carte "D'où il vient" : carte de France avec la région de la bouteille et, si elle diffère, la région supposée reliée par un trait. Absente pour un vin étranger ou une région hors de la base.
-- Carte "Sur la carte des saveurs", celle du type de vin (rouges, blancs, rosés, bulles) : la tache du cépage de la bouteille, à la couleur du vin (« la plupart des Chenin Blanc »), la piste du dégustateur en pointillé, et l'endroit où sa perception plaçait le vin. Les autres cépages sont des points (plein = raisin noir, anneau = raisin blanc), quelques repères nommés. Toucher un cépage ouvre sa fiche (`/grape/:name`) — décision [carte-des-saveurs-v2](../decisions/2026-12-05-carte-des-saveurs-v2.md).
-- Carte "Pour comprendre" : en tête, **le profil comparé** — une vague par axe (tanins, corps, acidité ; corps et vivacité pour un rosé ou des bulles) : où se situent la plupart des vins de l'appellation révélée (sinon du cépage), avec le repère "Toi" et un mot (« au cœur », « un peu plus que la plupart »…), puis les arômes typiques, ceux qui ont été sentis mis en avant (rouges et blancs dont le cépage est dans la base). Suivent le profil typique du cépage et de la région, et rapprochement avec la perception. Une perception identique au profil est confirmée ("Des tanins marqués : c'est typique du cépage Syrah"), une perception opposée est expliquée sans jugement, une perception voisine n'est pas commentée.
+- Carte "Pour comprendre" : le profil typique du cépage et de la région, de l'appellation, des sols et du millésime, et le rapprochement avec la perception. Une perception identique au profil est confirmée ("Des tanins marqués : c'est typique du cépage Syrah"), une perception opposée est expliquée sans jugement, une perception voisine n'est pas commentée.
 - Carte "À retenir" : jusqu'à 2 indices déduits de la structure perçue, plus climat et sol perçus.
+
+**Cépage d'une appellation à cépage unique** (Débutant, Amateur ; jamais Confirmé ni Expert) : si aucun cépage n'a été noté à la révélation et que l'appellation n'en a qu'un (Morgon → Gamay), il sert de repère au profil, à la carte et à « Pour comprendre », avec une phrase qui le dit. Il n'est ni écrit sur la fiche ni compté dans le tableau.
 
 Règles de comparaison (`web/src/utils/comparison.js`) :
 

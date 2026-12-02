@@ -5,7 +5,8 @@ import { Pencil, Trash2, Heart, Users } from 'lucide-react'
 import { Screen, Header, Body, Footer, Card, InfoRow, ConfirmModal, Loading, useAsync, ExitButtons } from '../components/Layout'
 import { RATING_LABELS } from '../components/Inputs'
 import { listFields } from '../components/Forms'
-import { ComparisonTable, Insights, summarize, ShareResultButton, HostNote, Lesson, OriginMap, FlavorCard } from './Comparison'
+import { ComparisonTable, Insights, summarize, ShareResultButton, HostNote, Lesson, OriginMap, FlavorCard, TasteCard } from './Comparison'
+import { lessonRecord } from '../utils/pedagogy'
 import { LEVELS } from '../data/levels'
 import * as db from '../db/db'
 import { usePhotoUrls } from '../utils/photos'
@@ -67,6 +68,7 @@ export default function Entry() {
   const isBlind = record.mode === 'blind'
   const known = hasReality(r)
   const summary = summarize(record.comparison?.matches)
+  const lesson = lessonRecord(record)
 
   const remove = async () => {
     await db.deleteRecord(id)
@@ -149,6 +151,8 @@ export default function Entry() {
 
         {isBlind && (
           <>
+            <TasteCard record={lesson} />
+            <FlavorCard record={lesson} />
             {summary && (
               <section className="card summary">
                 <p className="summary-main">{summary}</p>
@@ -158,8 +162,7 @@ export default function Entry() {
             <ComparisonTable record={record} />
             {summary && <ShareResultButton record={record} />}
             <OriginMap record={record} />
-            <FlavorCard record={record} />
-            <Lesson record={record} />
+            <Lesson record={lesson} />
             <Insights record={record} />
 
             <Card title="Perception sensorielle" tight>
@@ -179,8 +182,8 @@ export default function Entry() {
 
         {/* Souvenir sans dégustation à l'aveugle : la fiche pédagogique seule */}
         {!isBlind && <OriginMap record={record} />}
-        {!isBlind && <FlavorCard record={record} />}
-        {!isBlind && <Lesson record={record} />}
+        {!isBlind && <FlavorCard record={lesson} />}
+        {!isBlind && <Lesson record={lesson} />}
       </Body>
       {endOfFlow && <Footer><ExitButtons /></Footer>}
 

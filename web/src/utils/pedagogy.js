@@ -2,6 +2,7 @@
 // Calculée à l'affichage à partir de la base de connaissances : rien n'est stocké sur la fiche.
 // Ton : on explique, on ne note pas. Un écart avec le profil typique n'est jamais une faute.
 import { findGrape, findRegion } from '../data/vues'
+import { appellationNamed, colorEntry } from '../data/knowledgeBase'
 
 // Ramène la saisie du dégustateur sur l'échelle de la base de connaissances
 const TANNIN_LEVEL = { t1: 'faible', t2: 'faible', t3: 'moyen', t4: 'fort', t5: 'fort' }
@@ -93,4 +94,24 @@ export function buildLesson(record) {
     region: region ? { name: region.name, about: region.about } : null,
     lines,
   }
+}
+
+// ─── Le cépage d'une appellation à cépage unique (décision 2026-12-06-comparaison-gout-d-abord) ─────────────────
+// Un Morgon rouge se fait au Gamay : si le dégustateur n'a pas noté de cépage, la leçon de goût (profil, carte des
+// saveurs, fiche du cépage) peut quand même s'appuyer dessus. Seulement pour une appellation dont la couleur n'a
+// qu'un cépage majoritaire (les autres, s'il y en a, rares). Jamais au Confirmé ni à l'Expert : faire ce lien fait
+// partie de leur exercice. En Mémoire, ce n'est pas un exercice : on le déduit aussi.
+const DEDUCE_LEVELS = new Set(['debutant', 'amateur'])
+export function grapeOfAppellation(reality) {
+  const app = appellationNamed(reality?.appellation ?? '')
+  if (!app || ['IGP', 'VSIG'].includes(app.type) || !reality.type) return null
+  const shares = colorEntry(app.couleurs?.[reality.type])?.grapes ?? []
+  const main = shares.filter(g => g.share === 'majoritaire')
+  return main.length === 1 && shares.every(g => g === main[0] || g.share === 'rare') ? main[0].name : null
+}
+export function lessonRecord(record) {
+  if (record.reality?.grapes?.length) return record
+  if (record.mode === 'blind' && !DEDUCE_LEVELS.has(record.level ?? 'amateur')) return record
+  const grape = grapeOfAppellation(record.reality)
+  return grape ? { ...record, reality: { ...record.reality, grapes: [grape] }, deducedGrape: grape } : record
 }
