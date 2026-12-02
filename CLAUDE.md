@@ -60,6 +60,7 @@ npm run dev              # http://localhost:5173 (accessible aussi depuis le té
 npm run build            # vérifie la base de connaissances puis génère web/dist
 npm run check:knowledge  # vérifie la base, rejoue les cas, régénère knowledge/INDEX.md (-- --avertissements, -- --couverture)
 npm run test:ecrans      # après build : parcourt les écrans clés en taille iPhone, hors ligne compris
+npm run mesure:moteur    # mode projet : justesse et calibration du moteur sur les vins de référence, par réglage
 ```
 
 ## How we work

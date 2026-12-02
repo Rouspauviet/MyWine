@@ -163,6 +163,7 @@ Aucune bibliothèque de graphiques : tout est en SVG ou en HTML/CSS écrits dans
 |---|---|
 | `components/RevealSequence.jsx` | Mise en scène de la révélation. Jouée quand la Comparaison est ouverte avec `state: { reveal: true }` (posé par `Reveal.jsx`), puis l'état est retiré |
 | `utils/profile.js` | `buildProfile(record)` : perception face à la vague de la référence la plus précise — l'appellation révélée, sinon le cépage principal (`reference`, `axes`, `aromas`, `extra`) ; `null` si la comparaison n'a pas de sens |
+| `scripts/mesure-moteur.mjs` | Mode projet : rejoue les vins de référence avec différents `PARAMS` du moteur (log-loss, calibration, validation croisée par lieu, bootstrap) — décision 2026-12-04-moteur-mesure-et-vagues |
 | `utils/distribution.js` | Répartitions continues (décision 2026-12-04-profil-continu) : `grapeDistribution`, `appellationDistribution`, `referenceFor`, `curve`, `placeIn` (au cœur / en bordure / rare), `splatOf` (tache de la carte). Tirées des signatures, jamais utilisées par le moteur |
 | `components/Charts.jsx` | `ProfileChart` (une vague par axe), `StackBar` (barre empilée), `BarList` (classement) |
 | `data/franceMap.js`, `components/FranceMap.jsx` | Contour de France simplifié et position des quatorze régions, calculés à partir de coordonnées approximatives. Deux usages : `real` / `guess` (Comparaison) ou `counts` (Mon palais) |

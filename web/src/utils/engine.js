@@ -9,8 +9,25 @@
 import { KB, colorEntry, sharesOf, appellationNamed, grapeNamed, placeNamed } from '../data/knowledgeBase'
 import { OBSERVABLES, FREQUENCIES, SHARES, COMMONNESS, optionOf, observableOf } from '../data/vocabulary'
 import { nameKey } from './text'
+import { grapeDistribution, density, POSITIONS } from './distribution'
 
-const BASE = 0.3                 // probabilité « neutre » d'une observation : au-dessus elle renforce, en dessous elle affaiblit
+// Réglages du moteur. Les valeurs par défaut sont celles de l'app ; l'outil de mesure (scripts/mesure-moteur.mjs)
+// les fait varier, puis appelle resetEngine(). Ne pas les modifier ailleurs.
+export const PARAMS = {
+  base: 0.3,        // probabilité « neutre » d'une observation : au-dessus elle renforce, en dessous elle affaiblit
+  clip: 0.01,       // plus petite probabilité retenue pour une observation (un écart n'élimine jamais une piste)
+  temperature: 1,   // > 1 : pistes moins tranchées ; < 1 : plus tranchées (ne change pas l'ordre)
+  wholeList: false, // true : les parts (« piste forte ») se calculent sur toutes les pistes, pas seulement les premières
+  // Comment la fiche d'un cépage (tanins, corps, acidité de 1 à 5) devient des probabilités par réponse :
+  //   'crans'  : la réponse la plus proche « souvent », ses voisines « parfois » (comportement de l'app)
+  //   'cloche' : une gaussienne centrée sur la fiche, d'écart-type `spread`
+  //   'vagues' : la vague du cépage tirée de ses appellations (utils/distribution.js)
+  kernel: 'crans',
+  spread: 0.7,
+  peak: 0.75,       // probabilité au sommet de la cloche ou de la vague
+  decay: 0.45,      // une réponse voisine de celles qu'écrit une signature : × decay par cran d'écart
+  decayPlace: 0.45, // le même, pour juger une région ou un pays (un mélange de nombreuses appellations)
+}
 const ABSENT_SHARE = 0.04        // cépage absent de la liste d'une région : pas impossible, mais peu probable
 const KEYS = new Map()  // les mêmes noms reviennent sans cesse : on ne les normalise qu'une fois
 const key = (s) => { const raw = s ?? ''; let k = KEYS.get(raw); if (k === undefined) { k = nameKey(raw); KEYS.set(raw, k) } return k }
@@ -24,8 +41,12 @@ function memo(cache, object, sub, compute) {
   if (!byObject.has(sub)) byObject.set(sub, compute())
   return byObject.get(sub)
 }
-const COMPILED = new WeakMap(), ENTRIES = new WeakMap(), SOURCES = new WeakMap()
+let COMPILED = new WeakMap(), ENTRIES = new WeakMap(), SOURCES = new WeakMap()
 const APP_SOURCES = new Map()
+// Oublie ce qui a été calculé (après un changement de PARAMS ou de la base, pour l'outil de mesure)
+export function resetEngine() {
+  COMPILED = new WeakMap(); ENTRIES = new WeakMap(); SOURCES = new WeakMap(); APP_SOURCES.clear(); grapeCache.clear()
+}
 
 // ─── Observations ──────────────────────────────────────────────────────────────
 
@@ -67,7 +88,8 @@ function compileSignatureNow(color, written) {
     } else if (spec && typeof spec === 'object') {
       for (const [written, word] of Object.entries(spec)) {
         const option = optionOf(field, written)
-        if (option && FREQUENCIES[word] != null) map.set(option.value, FREQUENCIES[word])
+        const p = typeof word === 'number' ? word : FREQUENCIES[word]   // un nombre : probabilité continue (noyaux 'cloche', 'vagues')
+        if (option && p != null) map.set(option.value, p)
       }
     }
     if (map.size) compiled[cle] = map
@@ -115,6 +137,7 @@ export function grapeSignature(grape, color) {
     if ((color === 'rouge' || color === 'blanc') && grape.corps) derived.alcool = HEAT_BY_BODY[grape.corps]
     if (grape.familles?.length) derived.aromes = Object.fromEntries(grape.familles.map(f => [f, 'souvent']))
     if (grape.aromes?.length) derived.aromes_precis = Object.fromEntries(grape.aromes.map(a => [a, 'souvent']))
+    if (PARAMS.kernel !== 'crans') Object.assign(derived, smoothProfile(grape, color))
     written = { ...derived, ...(grape.signature ?? {}) }
   } else {
     written = grape.signatures?.[color] ?? null
@@ -124,8 +147,27 @@ export function grapeSignature(grape, color) {
   return compiled
 }
 
+// Les champs ordonnés du profil d'un cépage en probabilités continues ('cloche' ou 'vagues') :
+// { cle: { libellé de réponse: probabilité } }
+const AXIS_OF = { tanins: 'tannin', corps: 'body', texture: 'body', acidite: 'acidity' }
+function smoothProfile(grape, color) {
+  const positions = POSITIONS[color]
+  if (!positions) return {}
+  const fiche = { tannin: grape.tanins, body: grape.corps, acidity: grape.acidite }
+  const wave = PARAMS.kernel === 'vagues' ? grapeDistribution(grape.nom) : null
+  const out = {}
+  for (const [axis, { cle, values }] of Object.entries(positions)) {
+    if (fiche[axis] == null) continue
+    const xs = Object.entries(values)
+    const at = wave ? (x) => density(wave, axis, x) : (x) => Math.exp(-((x - fiche[axis]) ** 2) / (2 * PARAMS.spread ** 2))
+    const top = Math.max(...Array.from({ length: 41 }, (_, i) => at(1 + i / 10))) || 1
+    out[cle] = Object.fromEntries(xs.map(([label, x]) => [label, PARAMS.peak * at(x) / top]))
+  }
+  return out
+}
+
 // Probabilité d'une valeur observée selon une signature ; null = la signature ne dit rien de ce champ
-function probability(field, map, value) {
+function probability(field, map, value, decay = PARAMS.decay) {
   if (!map) return null
   if (map.has(value)) return map.get(value)
   if (field.ordered) {
@@ -133,7 +175,7 @@ function probability(field, map, value) {
     let best = 0
     for (const [v, p] of map) {
       const d = Math.abs(field.options.findIndex(o => o.value === v) - index)
-      best = Math.max(best, p * Math.pow(0.45, d))
+      best = Math.max(best, p * Math.pow(decay, d))
     }
     return Math.max(field.unlisted * 0.6, best)
   }
@@ -141,11 +183,11 @@ function probability(field, map, value) {
 }
 
 // Un « avis » sur une observation : la moyenne pondérée de plusieurs signatures (mélange de cépages)
-function mixedProbability(field, sources, value) {
+function mixedProbability(field, sources, value, decay) {
   let total = 0
   let weight = 0
   for (const { signature, weight: w } of sources) {
-    const p = probability(field, signature?.[field.cle], value)
+    const p = probability(field, signature?.[field.cle], value, decay)
     if (p == null) continue
     total += w * p
     weight += w
@@ -172,17 +214,17 @@ const phraseOf = (field, value) => {
 const WORD_OF = (p) => (p >= 0.85 ? 'toujours' : p >= 0.55 ? 'souvent' : p >= 0.3 ? 'parfois' : p >= 0.08 ? 'rarement' : 'jamais')
 
 // Score des observations selon des sources (signatures pondérées) : { log, fits, gaps, evidence }
-function judge(obs, sources) {
+function judge(obs, sources, decay = PARAMS.decay) {
   let log = 0
   let evidence = 0
   const fits = []
   const gaps = []
   for (const { field, values } of obs) {
     for (const value of values) {
-      const p = mixedProbability(field, sources, value)
+      const p = mixedProbability(field, sources, value, decay)
       if (p == null) continue
       evidence++
-      log += Math.log(Math.max(p, 0.01) / BASE)
+      log += Math.log(Math.max(p, PARAMS.clip) / PARAMS.base)
       if (p >= 0.5) fits.push({ text: phraseOf(field, value), word: WORD_OF(p), p })
       else if (p <= 0.15 && field.unlisted < 0.3) gaps.push({ text: phraseOf(field, value), word: WORD_OF(p), p })
     }
@@ -276,10 +318,12 @@ function shareIn(entry, grapeName) {
 
 // Probabilités relatives (pour dire « piste forte » / « possible ») à partir des scores
 function finish(items, max) {
-  const top = items.sort((a, b) => b.score - a.score).slice(0, Math.max(max, 1) * 3)
+  const sorted = items.sort((a, b) => b.score - a.score)
+  const top = PARAMS.wholeList ? sorted : sorted.slice(0, Math.max(max, 1) * 3)
   const best = top[0]?.score ?? 0
-  const sum = top.reduce((s, it) => s + Math.exp(it.score - best), 0) || 1
-  return top.slice(0, max).map(it => ({ ...it, share: Math.exp(it.score - best) / sum }))
+  const T = PARAMS.temperature
+  const sum = top.reduce((s, it) => s + Math.exp((it.score - best) / T), 0) || 1
+  return top.slice(0, max).map(it => ({ ...it, share: Math.exp((it.score - best) / T) / sum }))
 }
 
 // ─── Pistes ────────────────────────────────────────────────────────────────────
@@ -330,7 +374,7 @@ export function rankRegions(record, { grape = '', max = 3, among = null } = {}) 
     const entry = colorEntryOf(r, color, 'par_couleur')
     // Signature propre de la région d'abord ; sinon ce que disent ses appellations, puis ses cépages
     const sources = entry?.signature ? sourcesFor(entry, color) : [...appellationSources(r.nom, color), ...sourcesFor(entry, color)]
-    const verdict = judge(obs, sources)
+    const verdict = judge(obs, sources, PARAMS.decayPlace)
     const grapeShare = grape ? (shareIn(entry, grape) ?? ABSENT_SHARE) : 1
     const colorKnown = entry ? 1 : 0.15
     return { name: r.nom, score: Math.log(commonness(entry?.frequence ?? r.frequence)) + Math.log(grapeShare) + Math.log(colorKnown) + verdict.log, ...verdict }

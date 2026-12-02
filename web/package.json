@@ -8,6 +8,7 @@
     "build": "npm run check:knowledge && vite build",
     "preview": "vite preview",
     "check:knowledge": "node --import ./scripts/register-loader.mjs scripts/check-knowledge.mjs",
+    "mesure:moteur": "node --import ./scripts/register-loader.mjs scripts/mesure-moteur.mjs",
     "test:ecrans": "node scripts/test-ecrans.mjs"
   },
   "dependencies": {
