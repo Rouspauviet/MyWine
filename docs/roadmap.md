@@ -107,7 +107,7 @@ Après le cycle « savoir » (base fondée sur l'INAO et les Douanes), servir ce
    Gamay) **pour Débutant et Amateur seulement** : au Confirmé et à l'Expert, faire ce lien fait partie de l'exercice
    (un sommelier qui cherche plus compliqué qu'un Pessac-Léognan ne doit pas recevoir la réponse « évidente »).
    Garder en tête : des testeurs débutants (v3) ne connaissaient pas les noms de cépages proposés.
-3. **Le récapitulatif de la table** (dégustation à plusieurs) : sur quoi la table était d'accord ; formulaire de l'hôte allégé.
+3. 🚧 Fait sur `dev` ([décision](decisions/2026-12-06-la-table.md)) — **Le récapitulatif de la table** (dégustation à plusieurs) : sur quoi la table était d'accord ; formulaire de l'hôte allégé.
 4. 🚧 Fait sur `dev` ([décision](decisions/2026-12-06-mon-palais-ce-que-tu-aimes.md)) — **Refonte de « Mon palais »** : le lieu où se rejoignent l'Aveugle et la Mémoire (perçu, aimé, penchants).
 
 ## Prochain chantier — validation en conditions réelles ⏳

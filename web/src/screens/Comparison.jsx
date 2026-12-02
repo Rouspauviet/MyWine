@@ -17,6 +17,7 @@ import { grapePath } from './Grape'
 import { ProfileChart } from '../components/Charts'
 import FranceMap from '../components/FranceMap'
 import RevealSequence from '../components/RevealSequence'
+import { TableShare } from '../components/Table'
 import { MAP_REGIONS } from '../data/franceMap'
 import { usePhotoUrls } from '../utils/photos'
 import { buildShareImage } from '../utils/shareCard'
@@ -317,6 +318,7 @@ export default function Comparison() {
       <Header title="Comparaison" label={record.session ? `Hôte : ${record.session.hostName}` : known ? 'Tes hypothèses vs la réalité' : 'Bouteille inconnue'} />
       <Body>
         <HostNote record={record} />
+        {known && <TableShare record={record} />}
         <TasteCard record={lesson} />
         <FlavorCard record={lesson} />
         <section className="card summary">

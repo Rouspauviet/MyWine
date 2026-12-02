@@ -197,8 +197,8 @@ Les quatre propositions rendent l'exercice accessible, mais le hasard donne une 
 - À observer : la fiche est-elle lue ? Trop longue, trop savante ?
 
 ### Comment faire exister le groupe sans serveur ?
-Aujourd'hui chacun partage son résumé dans la messagerie. Il manque la vue d'ensemble : sur quoi la table était d'accord.
-- Piste sans serveur : chaque invité montre un QR code de son résultat, l'hôte les scanne
+*Réponse (2026-12-02, [décision la-table](decisions/2026-12-06-la-table.md)) : chaque invité montre un QR code de son résultat, l'hôte les scanne et voit ce que la table a perçu.*
+- Fait sans serveur : chaque invité montre un QR code de son résultat, l'hôte les scanne
 - Piste avec serveur : session en direct (voir [Roadmap](roadmap.md))
 
 ### L'étiquette ne dit pas le goût

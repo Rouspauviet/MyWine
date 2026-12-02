@@ -126,6 +126,12 @@ Les points marqués **(auto)** sont vérifiés par `npm run test:ecrans` : à re
 - [ ] App installée sur iPhone : coller le lien dans le champ de la clé → "Ouvrir le lien de partage"
 - [ ] La sauvegarde exportée ne contient pas la clé
 
+### La table (à plusieurs)
+
+- [ ] Invité : « Montrer mon résultat à l'hôte » → prénom, QR code ; « Envoyer le lien »
+- [ ] Hôte : carte « 4 · La table » → scanner deux téléphones → « La table » : prénoms, perçu de la table, pistes comptées
+- [ ] Un résultat d'une autre dégustation est refusé ; rescanner le même invité ne le compte pas deux fois
+
 ### Parcours Mémoire
 
 - [ ] Accueil → "Mémoriser un vin" → enregistrer à vide → message de validation

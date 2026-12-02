@@ -51,7 +51,7 @@ L'app part de ce que le joueur a noté aux étapes Perception et Structure, jama
 
 ### 1. Bouteille `/host/new`
 
-Prénom de l'hôte (mémorisé) + formulaire bouteille habituel, photos comprises.
+Prénom de l'hôte (mémorisé) + formulaire bouteille **allégé** : photo, type, appellation, cépages, millésime — ce qui sert aux propositions des invités ; le reste replié sous « Compléter la bouteille » (décision [la-table](../decisions/2026-12-06-la-table.md)).
 
 - Minimum : nom du vin, producteur ou appellation.
 - Cépage, région (ou pays) et millésime alimentent les choix multiples : un bandeau le rappelle.
@@ -61,11 +61,16 @@ Prénom de l'hôte (mémorisé) + formulaire bouteille habituel, photos comprise
 
 ### 2. Invitation `/host/:id`
 
-Trois cartes, dans l'ordre de la soirée :
+Quatre cartes, dans l'ordre de la soirée :
 
 1. **Invite tes convives** — QR code + bouton "Partager le lien" (feuille de partage du téléphone).
 2. **Laisse-les déguster** — rappel : servir sans montrer la bouteille.
 3. **Révèle la bouteille** — le code de révélation (4 lettres) est **masqué par défaut** ; l'hôte l'affiche quand tout le monde a fini et l'annonce à voix haute.
+4. **La table** — l'hôte scanne le QR code du résultat de chaque invité (ou colle le lien qu'un invité lui a envoyé). Un résultat d'une autre dégustation ou abîmé est refusé. Dès le premier, la carte **« La table »** s'affiche (aussi sur la fiche de la bouteille) :
+   - « À table : Léa, Max, Sam. 2 sur 3 ont aimé. »
+   - **Ce que la table a perçu** : la moyenne de la table sur chaque axe face au profil typique de la bouteille (les vagues de la comparaison, « La table » à la place de « Toi »), d'accord ou avis partagés, les arômes les plus cités ;
+   - **les cépages et origines proposés**, comptés, la bonne réponse cochée — jamais de prénom à côté d'une réponse (pas de classement).
+   Les résultats sont rangés dans la fiche de l'hôte (`table`), sur son téléphone seulement.
 
 L'écran se rouvre depuis la fiche de la bouteille ("Rouvrir l'invitation et le code").
 
@@ -112,7 +117,7 @@ Pas de formulaire bouteille : un champ "code de révélation". Code faux → mes
 
 ### 4. Comparaison
 
-Identique au mode Aveugle (mise en scène de la révélation comprise, juste après le code), **sans score ni classement**, avec en plus le mot de l'hôte et la fiche "Pour comprendre" (profil typique du cépage et de la région, rapproché de ce que l'invité a perçu, plus le texte de l'assistant si l'hôte en a joint un). Bouton "Partager mon résultat" : une image à envoyer dans la messagerie du groupe ; à défaut, ce résumé texte :
+Identique au mode Aveugle (mise en scène de la révélation comprise, juste après le code), **sans score ni classement**, avec en tête la carte **« Pour la table »** : « Montrer mon résultat à l'hôte » → son prénom (mémorisé), un QR code à faire scanner, et « Envoyer le lien » pour un hôte à distance. Ce résultat contient : prénom, niveau, type supposé, cépages, origine et millésime devinés, les trois axes perçus, les familles d'arômes, « Tu as aimé ? » ; avec en plus le mot de l'hôte et la fiche "Pour comprendre" (profil typique du cépage et de la région, rapproché de ce que l'invité a perçu, plus le texte de l'assistant si l'hôte en a joint un). Bouton "Partager mon résultat" : une image à envoyer dans la messagerie du groupe ; à défaut, ce résumé texte :
 
 ```
 Ma dégustation à l'aveugle — Les Vignes de Test
@@ -134,7 +139,8 @@ Ma dégustation à l'aveugle — Les Vignes de Test
 
 ## Limites connues
 
-- Pas de salle d'attente, pas de révélation simultanée, pas de vue de groupe : il faudrait un serveur.
+- Pas de salle d'attente ni de révélation simultanée : il faudrait un serveur. La vue de groupe passe par l'hôte, qui scanne chaque résultat.
+- Un lien de résultat ouvert ailleurs que sur la carte « La table » mène à l'accueil.
 - Les photos de l'hôte ne sont pas transmises aux invités.
 - Modifier la bouteille après avoir créé l'invitation ne met pas à jour le lien déjà partagé.
 - Nécessite HTTPS : ne fonctionne pas sur l'adresse de test en Wi-Fi local.

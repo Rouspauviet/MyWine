@@ -40,12 +40,13 @@ function AxisTrack({ label, ends, you, dist, axis, place }) {
 }
 
 // Sans perception (fiche cépage, entraînement), seule la vague est montrée
-export function ProfileChart({ profile, solo = false }) {
+// `who` : qui est le repère (« Toi », ou « La table » pour une dégustation à plusieurs)
+export function ProfileChart({ profile, solo = false, who = 'Toi' }) {
   return (
     <div className="profile">
       {!solo && (
         <div className="legend">
-          <span><span className="legend-mark you" /> Toi</span>
+          <span><span className="legend-mark you" /> {who}</span>
           <span><span className="legend-mark wave" /> Où se situent la plupart des {profile.reference.name}</span>
         </div>
       )}
@@ -60,7 +61,7 @@ export function ProfileChart({ profile, solo = false }) {
               </span>
             ))}
           </div>
-          {profile.extra?.length > 0 && <p className="muted left">Tu as aussi senti : {profile.extra.join(', ').toLowerCase()}.</p>}
+          {profile.extra?.length > 0 && who === 'Toi' && <p className="muted left">Tu as aussi senti : {profile.extra.join(', ').toLowerCase()}.</p>}
         </div>
       )}
     </div>

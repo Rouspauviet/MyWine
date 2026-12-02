@@ -176,9 +176,11 @@ export const listFields = (keys) => keys.map(k => FIELD_NAMES[k] ?? k).join(', '
 // Identité réelle de la bouteille — utilisée à la Révélation, en Mémoire et en modification
 // `quick` (Mémoriser un vin) : la photo, ou un seul nom ; le reste est replié sous « Compléter la bouteille »
 // (décision 2026-12-06-memoire-rapide). `reading` : voir LabelReader.
-export function BottleForm({ value, onChange, photoDraft, quick = false, reading }) {
+// `essentials` (l'hôte, décision 2026-12-06-la-table) : ce qui sert aux propositions des invités — type, appellation,
+// cépages, millésime ; le reste replié.
+export function BottleForm({ value, onChange, photoDraft, quick = false, essentials = false, reading }) {
   const [inferred, setInferred] = useState(null) // ce que l'appellation a permis de remplir
-  const [open, setOpen] = useState(!quick)
+  const [open, setOpen] = useState(!quick && !essentials)
   const [name, setNameText] = useState('')
 
   // Toute modification passe par le moteur : une appellation connue complète les champs encore vides
@@ -206,11 +208,42 @@ export function BottleForm({ value, onChange, photoDraft, quick = false, reading
 
   const photosAndReading = (
     <>
-      <Field label={quick ? 'Une photo de l\'étiquette' : 'Photos'} optional={!quick}>
-        <PhotoPicker draft={photoDraft} wide={quick} />
+      <Field label={quick || essentials ? 'Une photo de l\'étiquette' : 'Photos'} optional={!quick}>
+        <PhotoPicker draft={photoDraft} wide={quick || essentials} />
       </Field>
-      <LabelReader value={value} onChange={update} photoDraft={photoDraft} reading={reading} quiet={quick && !open} />
+      <LabelReader value={value} onChange={update} photoDraft={photoDraft} reading={reading} quiet={(quick || essentials) && !open} />
     </>
+  )
+
+  const appellationField = (
+    <>
+      <Field label="Appellation">
+        <AppellationInput
+          value={value.appellation}
+          onChange={v => set('appellation', v)}
+          onPickAppellation={pickAppellation}
+          placeholder="Ex : Pommard, IGP Pays d'Oc, Barolo…"
+        />
+      </Field>
+      {inferred && (
+        <p className="muted left">D'après l'appellation {inferred.appellation} : {listFields(inferred.fields)} remplis.</p>
+      )}
+    </>
+  )
+
+  if (!open && essentials) return (
+    <Card title="La bouteille">
+      {photosAndReading}
+      <Field label="Type">
+        <ChipGroup options={WINE_TYPES} value={value.type} onChange={v => set('type', v)} dots />
+      </Field>
+      {appellationField}
+      <Field label="Cépage(s)">
+        <TagInput tags={value.grapes} onChange={v => set('grapes', v)} suggestions={GRAPE_VARIETIES_SORTED} placeholder="Ex : Chardonnay, Pinot Noir" />
+      </Field>
+      <TextField label="Millésime" value={value.vintage} onChange={v => set('vintage', v.replace(/\D/g, '').slice(0, 4))} inputMode="numeric" placeholder="Ex : 2020" />
+      <button type="button" className="link-btn" onClick={() => setOpen(true)}>Compléter la bouteille</button>
+    </Card>
   )
 
   if (!open) return (
@@ -238,17 +271,7 @@ export function BottleForm({ value, onChange, photoDraft, quick = false, reading
       <TextField label="Cuvée / Nom du vin" value={value.cuvee} onChange={v => set('cuvee', v)} placeholder="Ex : La Bergerie des Centenaires" />
       <TextField label="Producteur / Domaine" value={value.producer} onChange={v => set('producer', v)} placeholder="Ex : Clos des Centenaires" />
 
-      <Field label="Appellation">
-        <AppellationInput
-          value={value.appellation}
-          onChange={v => set('appellation', v)}
-          onPickAppellation={pickAppellation}
-          placeholder="Ex : Pommard, IGP Pays d'Oc, Barolo…"
-        />
-      </Field>
-      {inferred && (
-        <p className="muted left">D'après l'appellation {inferred.appellation} : {listFields(inferred.fields)} remplis.</p>
-      )}
+      {appellationField}
 
       <div className="input-row">
         <Field label="Région">

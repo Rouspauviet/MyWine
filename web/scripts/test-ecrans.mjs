@@ -39,7 +39,20 @@ const morgon = (id, level) => record(id, 'rouge', 'Morgon', {
   comparison: { matches: { type: 'exact' }, insights: [] },
   reality: { type: 'rouge', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: [], appellation: 'Morgon', region: 'Beaujolais', country: 'France', abv: '', price: '', purchasePlace: '' },
 })
+// La table (décision 2026-12-06-la-table) : l'hôte d'un Saint-Joseph, une invitée de cette dégustation, un invité d'une autre
+const hostSession = { role: 'host', id: 'sess-table', hostName: 'Camille', code: 'ABCD', token: 'x', hostNote: '', aiProfile: '' }
+const guestOf = (id, sessionId) => record(id, 'rouge', 'Saint-Joseph', {
+  mode: 'blind', session: { role: 'guest', id: sessionId, hostName: 'Camille', mcq: {}, k: {} },
+  structure: { v: 2, data: { taninIntensity: 't4', body: 'ample' } }, perception: { robe: [], aromaIntensity: 3, aromaFamilies: ['Fruits noirs', 'Épices'], aromaNotes: [], notes: '' },
+  hypotheses: { grapes: ['Syrah'], confidence: 3, country: 'France', region: 'Rhône', appellation: '', vintage: '', vintageRange: null, producer: '', climate: null, soil: null, styleGuess: null },
+  comparison: { matches: { type: 'exact', grapes: 'exact', region: 'exact' }, insights: [] },
+  style: { category: null, feel: [], overallImpression: '', rating: 5, favorite: false, pairings: [], context: '' },
+  reality: { type: 'rouge', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Syrah'], appellation: 'Saint-Joseph', region: 'Rhône', country: 'France', abv: '', price: '', purchasePlace: '' },
+})
 const FIXTURES = [
+  record('test-hote', 'rouge', 'Saint-Joseph', { session: hostSession, reality: { type: 'rouge', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Syrah'], appellation: 'Saint-Joseph', region: 'Rhône', country: 'France', abv: '', price: '', purchasePlace: '' } }),
+  guestOf('test-invitee', 'sess-table'),
+  guestOf('test-autre', 'sess-autre'),
   morgon('test-morgon-amateur', 'amateur'),
   morgon('test-morgon-expert', 'expert'),
   record('test-aveugle', 'rouge', 'Saint-Joseph', {
@@ -183,6 +196,42 @@ async function main() {
   check('Comparaison (Amateur) : Morgon sans cépage noté → repère Gamay', /se fait presque toujours avec le Gamay/.test(await text()) && /Gamay/.test(await page.locator('svg.flavor').innerHTML()))
   await go('/comparison/test-morgon-expert')
   check('Comparaison (Expert) : pas de cépage déduit', !/se fait presque toujours/.test(await text()) && await page.locator('svg.flavor').count() === 0)
+
+  // La table : l'invitée envoie son résultat, l'hôte le colle ; un résultat d'une autre dégustation est refusé
+  await page.evaluate(() => { window.__sent = []; Object.defineProperty(navigator, 'share', { value: async (d) => { window.__sent.push(d.url) }, configurable: true }) })
+  const linkOf = async (id) => {
+    await go('/comparison/' + id)
+    await page.evaluate(() => { window.__sent = []; Object.defineProperty(navigator, 'share', { value: async (d) => { window.__sent.push(d.url) }, configurable: true }) })
+    await page.getByRole('button', { name: /Montrer mon résultat/ }).click(); await page.waitForTimeout(300)
+    await page.locator('#guest-name').fill('Léa')
+    await page.getByRole('button', { name: /Envoyer le lien/ }).click(); await page.waitForTimeout(300)
+    return page.evaluate(() => window.__sent[0])
+  }
+  const mine = await linkOf('test-invitee')
+  const other = await linkOf('test-autre')
+  check('La table : l\'invitée a un QR code et un lien de résultat', /#\/table\//.test(mine ?? '') && await page.locator('img.qr').count() === 1)
+  await go('/host/test-hote')
+  const paste = async (link) => {
+    await page.getByRole('button', { name: /Scanner/ }).click(); await page.waitForTimeout(300)
+    await page.locator('input[aria-label="Lien d\'un résultat"]').fill(link)
+    await page.getByRole('button', { name: /Ajouter ce résultat/ }).click(); await page.waitForTimeout(600)
+  }
+  await paste(other)
+  check('La table : un résultat d\'une autre dégustation est refusé', /autre dégustation/.test(await text()))
+  await page.getByRole('button', { name: 'Arrêter' }).click()
+  await paste(mine)
+  const recap = await text()
+  check('La table : le récapitulatif réunit l\'invitée — perception, pistes comptées, bonne réponse', /Résultat de Léa ajouté/.test(recap) && /À table : Léa/.test(recap) && /Ce que la table a perçu/.test(recap) && /Les cépages proposés/.test(recap) && /1 sur 1 a aimé/.test(recap))
+  await go('/host/new')
+  check('Hôte : formulaire allégé (le reste replié)', /Compléter la bouteille/.test(await text()) && !/Lieu d'achat/.test(await text()) && /Millésime/.test(await text()))
+  // les fiches de la table ne doivent pas peser sur Mon palais
+  await page.evaluate(async () => {
+    await new Promise((ok, ko) => {
+      const q = indexedDB.open('mywine', 1)
+      q.onsuccess = () => { const tx = q.result.transaction('records', 'readwrite'); ['test-hote', 'test-invitee', 'test-autre'].forEach(id => tx.objectStore('records').delete(id)); tx.oncomplete = ok; tx.onerror = ko }
+      q.onerror = ko
+    })
+  })
 
   // Mon palais : trois blancs à l'aveugle presque typiques → pas de faux penchant (régression v4.7, écart introuvable)
   await go('/palate')

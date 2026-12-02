@@ -7,6 +7,7 @@ import { RATING_LABELS } from '../components/Inputs'
 import { listFields } from '../components/Forms'
 import { ComparisonTable, Insights, summarize, ShareResultButton, HostNote, Lesson, OriginMap, FlavorCard, TasteCard } from './Comparison'
 import { lessonRecord } from '../utils/pedagogy'
+import { TableShare, TableRecap } from '../components/Table'
 import { LEVELS } from '../data/levels'
 import * as db from '../db/db'
 import { usePhotoUrls } from '../utils/photos'
@@ -130,6 +131,8 @@ export default function Entry() {
         )}
 
         <HostNote record={record} />
+        <TableRecap record={record} />
+        {isBlind && known && <TableShare record={record} />}
 
         <Card title="Mon impression" tight>
           <InfoRow label="Date" value={formatDate(record.tastedAt || record.createdAt, true)} />

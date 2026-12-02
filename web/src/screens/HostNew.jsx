@@ -61,12 +61,12 @@ export default function HostNew() {
         )}
         {error && <p className="banner error">{error}</p>}
         <p className="banner">
-          Plus tu renseignes la bouteille, plus la comparaison de tes invités sera riche. Cépage, région (ou pays) et millésime servent aux choix multiples des débutants.
+          L'appellation, le cépage et le millésime servent aux propositions de tes invités. Le reste est facultatif.
         </p>
         <Card title="L'hôte">
           <TextField label="Ton prénom" value={hostName} onChange={setHostName} placeholder="Ex : Camille" autoCapitalize="words" />
         </Card>
-        <BottleForm value={rec.reality} onChange={reality => setRec(r => ({ ...r, reality }))} photoDraft={photoDraft} />
+        <BottleForm value={rec.reality} onChange={reality => setRec(r => ({ ...r, reality }))} photoDraft={photoDraft} essentials />
         <Card title="Ton mot pour la révélation">
           <TextField
             label="Pourquoi cette bouteille ?"

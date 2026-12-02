@@ -170,6 +170,7 @@ Aucune bibliothèque de graphiques : tout est en SVG ou en HTML/CSS écrits dans
 | `utils/engine.js` · `PARAMS` | Réglages du moteur, valeurs de l'app par défaut ; `resetEngine()` après un changement (outil de mesure). `sweet: 'gradue'` : un cépage est doux selon la part de vins doux parmi ses appellations (décision cepages-doux) |
 | `components/Charts.jsx` | `ProfileChart` (une vague par axe), `StackBar` (barre empilée), `BarList` (classement) |
 | `data/franceMap.js`, `components/FranceMap.jsx` | Contour de France simplifié et position des quatorze régions, calculés à partir de coordonnées approximatives. Deux usages : `real` / `guess` (Comparaison) ou `counts` (Mon palais) |
+| `utils/table.js`, `components/Table.jsx` | La table : `resultOf` / `resultLink` (invité), `readResult` (hôte : identifiant de la dégustation, chaque champ vérifié et borné, texte seulement), `tableSummary` (moyenne perçue → `buildProfile(record, perceived)`, pistes comptées). `TableShare`, `TableScan`, `TableRecap` |
 | `utils/palate.js`, `screens/Palate.jsx` | `buildPalate(records)` : ce que je bois, reconnais, mes penchants, et `tastes` — par type, la zone des vins aimés sur la carte des saveurs (place du cépage, ou du cépage d'une appellation à cépage unique), la phrase, les cépages à essayer. Rien n'est stocké. `FlavorMap` reçoit `likedZone`, `mine`, `named` |
 | `data/sensory.js`, `components/Sensory.jsx` | `RobePicker`, `AromaWheel`, `Gauge`. Chaque robe et chaque famille aromatique renvoie à un token `--robe-*` ou `--aroma-*`. Un champ de `STRUCTURE_FIELDS` marqué `scale: true` passe par la jauge |
 | `data/vues.js` (profils) | Profils fins (1 à 5), arômes précis, régions et pays de chaque cépage ; `aromasOf(famille, type)` : arômes précis d'une famille pour une couleur de vin |
@@ -278,6 +279,7 @@ Deux magasins :
   // perception.aromaNotes: []      arômes précis (Confirmé, Expert) ; absent des anciennes fiches
   cluesUsed: 0,                    // indices demandés pendant une dégustation à plusieurs
   reasoningUsed: false,            // ancien bouton « Aide-moi à raisonner » (Amateur, v2) ; seulement lu sur les anciennes fiches
+  // table: [{ id, n, l, t, g, o, y, p, f, k }]  fiche de l'hôte : résultats des invités scannés (décision la-table) ; absent des anciennes fiches
   readLater: [],                   // champs remplis par une lecture d'étiquette finie après l'enregistrement (« à vérifier ») ; effacé quand on corrige la fiche
 
   // ── Commun aux deux modes ──

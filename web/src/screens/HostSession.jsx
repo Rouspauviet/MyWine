@@ -1,4 +1,5 @@
-// Dégustation à plusieurs — côté hôte : QR code d'invitation à montrer, puis code de révélation à annoncer
+// Dégustation à plusieurs — côté hôte : QR code d'invitation à montrer, code de révélation à annoncer, puis les
+// résultats de la table à réunir (décision 2026-12-06-la-table)
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import QRCode from 'qrcode'
@@ -7,13 +8,14 @@ import { Screen, Header, Body, Footer, Card, Loading, useAsync } from '../compon
 import * as db from '../db/db'
 import { invitationLink } from '../utils/session'
 import { recordTitle } from '../utils/text'
+import { TableScan, TableRecap } from '../components/Table'
 
 const QR_SIZE = 720 // pixels du QR généré ; l'affichage est mis à l'échelle en CSS
 
 export default function HostSession() {
   const navigate = useNavigate()
   const { id } = useParams()
-  const { data: record } = useAsync(() => db.getRecord(id), [id])
+  const { data: record, reload } = useAsync(() => db.getRecord(id), [id])
   const [qr, setQr] = useState(null)
   const [showCode, setShowCode] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -71,6 +73,11 @@ export default function HostSession() {
             {showCode ? <><EyeOff size={18} /> Masquer le code</> : <><Eye size={18} /> Afficher le code de révélation</>}
           </button>
         </Card>
+
+        <Card title="4 · La table">
+          <TableScan record={record} onSave={async (next) => { await db.saveRecord(next); reload() }} />
+        </Card>
+        <TableRecap record={record} />
       </Body>
       <Footer>
         <button className="btn btn-ghost grow" onClick={() => navigate(`/entry/${id}`)}>

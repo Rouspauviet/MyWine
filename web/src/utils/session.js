@@ -44,13 +44,13 @@ async function pipeBytes(bytes, transform) {
   return new Uint8Array(await new Response(stream).arrayBuffer())
 }
 
-async function encodeToken(obj) {
+export async function encodeToken(obj) {
   const json = new TextEncoder().encode(JSON.stringify(obj))
   if (!canCompress) return bytesToBase64Url(json)
   return COMPRESSED + bytesToBase64Url(await pipeBytes(json, new CompressionStream('deflate-raw')))
 }
 
-async function decodeToken(token) {
+export async function decodeToken(token) {
   let bytes
   if (token.startsWith(COMPRESSED)) {
     if (!canCompress) throw new Error('décompression indisponible')

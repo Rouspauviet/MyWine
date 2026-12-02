@@ -74,11 +74,12 @@ Ce tableau est **la seule source** de l'état du projet : `CLAUDE.md`, la Roadma
 | Mémoire rapide : une photo ou un nom, « tu as aimé ? », c'est gardé ; le reste replié ; lecture d'étiquette finie après l'enregistrement | 🚧 Sur `dev` | [décision](decisions/2026-12-06-memoire-rapide.md) |
 | Comparaison : la leçon de goût d'abord ; Morgon sans cépage → repère Gamay (Débutant, Amateur, Mémoire) | 🚧 Sur `dev` | [décision](decisions/2026-12-06-comparaison-gout-d-abord.md) |
 | Mon palais refondu : ce que tu aimes (phrase, tache sur la carte des saveurs, cépages à essayer), palais à l'aveugle, ce que tu bois | 🚧 Sur `dev` | [décision](decisions/2026-12-06-mon-palais-ce-que-tu-aimes.md) |
+| La table : résultats des invités réunis par l'hôte en QR code (ce que la table a perçu, pistes comptées) ; formulaire de l'hôte allégé | 🚧 Sur `dev` | [décision](decisions/2026-12-06-la-table.md) |
 | Prochaines étapes | Relecture œnologique (A_RELIRE.md, généré : 73 doutes) ; cahiers de relecture par région (pilote Rhône) ; cahiers des charges INAO en PDF (alcool minimal, règles de sucre — le serveur de documents de l'INAO coupe la connexion depuis le cloud : à déposer à la main) ; couleurs INAO encore absentes (IGP) ; bulles par style ; carte des vins doux | [Roadmap](roadmap.md) |
 
 ### Pour reprendre (état au 2026-12-02, v4.10.1)
 
-- **Tests** : `check:knowledge` 206/206 cas, 46/46 étiquettes, 0 erreur, 3 avertissements (écarts connus) ; `test:ecrans` 35/35 ;
+- **Tests** : `check:knowledge` 206/206 cas, 46/46 étiquettes, 0 erreur, 3 avertissements (écarts connus) ; `test:ecrans` 39/39 ;
   `mesure:moteur` : cépage principal en tête 67 % (88 % dans les 3), appellation 47 % (75 %), origine 38 % (67 %).
 - **Sources de la base** : INAO (produits, couleurs, sec/doux — accès réseau `www.inao.gouv.fr` dans l'environnement),
   Douanes (volumes 2023-2024 — `www.douane.gouv.fr`). Scripts de collecte non versionnés : à refaire au besoin

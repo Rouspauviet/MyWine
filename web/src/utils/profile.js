@@ -58,14 +58,15 @@ export function typicalAxes(grape) {
 // sinon le cépage principal (décision 2026-12-04-profil-continu).
 //   reference : { name, kind: 'appellation' | 'cepage' } · axes : voir axesOf
 //   aromas : [{ name, found }] arômes typiques du cépage · extra : ce que le dégustateur a senti en plus
-export function buildProfile(record) {
+// `perceived` : par défaut celle du dégustateur ; la table (utils/table.js) passe la moyenne de ses invités
+export function buildProfile(record, perceived = perceivedOf(record)) {
   // rouges, blancs, et depuis la décision profil-roses-bulles, rosés et bulles (corps, vivacité)
   if (record.mode !== 'blind' || !['rouge', 'blanc', 'rose', 'petillant'].includes(record.wineType) || record.reality?.type !== record.wineType) return null
   const grape = mainGrapeOf(record)   // arômes typiques : seulement un rouge ou un blanc du cépage de sa couleur
   const first = (record.reality?.grapes ?? []).find(Boolean)
   const dist = referenceFor(record.reality, grape?.name ?? first, record.wineType)
   if (!dist) return null
-  const axes = axesOf(dist, perceivedOf(record))
+  const axes = axesOf(dist, perceived)
   const smelled = record.perception?.aromaFamilies ?? []
   const aromas = grape ? grape.aromas.map(name => ({ name, found: smelled.includes(name) })) : []
   const extra = grape ? smelled.filter(name => !grape.aromas.includes(name)) : []
