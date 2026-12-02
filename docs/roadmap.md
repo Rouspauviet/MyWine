@@ -97,6 +97,19 @@ Pistes de remplacement, à décider :
 - Conclusion : il faudrait à la fois un catalogue couvrant les vins de cavistes (seul Vivino l'a, il n'est pas ouvert) et un modèle entraîné pour les étiquettes. Hors de portée d'une app locale et gratuite aujourd'hui. Pour lire une étiquette, l'assistant Claude (avec clé) reste la meilleure voie.
 - Piste **statistiques pour la base** : faite avec les notes Wine Enthusiast → `web/knowledge/outils/propositions/avis-wine-enthusiast.md` (106 appellations-couleurs, ~20 000 notes). X-Wines reste à regarder pour les parts de cépages.
 
+## Prochain cycle — le côté « moi » (ordre validé le 2026-12-02)
+
+Après le cycle « savoir » (base fondée sur l'INAO et les Douanes), servir ce que l'utilisateur aime et vit :
+
+1. **Mémoire rapide** — le vrai blocage du mode Mémoire aujourd'hui : une photo, « tu as aimé ? », et c'est gardé ;
+   le reste replié ([décision proposée](decisions/2026-12-06-memoire-rapide.md)).
+2. **La leçon de goût en tête de la comparaison**, et le cépage déduit d'une appellation à cépage unique (Morgon →
+   Gamay) **pour Débutant et Amateur seulement** : au Confirmé et à l'Expert, faire ce lien fait partie de l'exercice
+   (un sommelier qui cherche plus compliqué qu'un Pessac-Léognan ne doit pas recevoir la réponse « évidente »).
+   Garder en tête : des testeurs débutants (v3) ne connaissaient pas les noms de cépages proposés.
+3. **Le récapitulatif de la table** (dégustation à plusieurs) : sur quoi la table était d'accord ; formulaire de l'hôte allégé.
+4. **Refonte de « Mon palais »**, en dernier : le lieu où se rejoignent l'Aveugle et la Mémoire (perçu, aimé, penchants).
+
 ## Prochain chantier — validation en conditions réelles ⏳
 
 | Priorité | Tâche |
