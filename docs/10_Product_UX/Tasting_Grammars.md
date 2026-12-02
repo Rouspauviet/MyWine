@@ -1,5 +1,11 @@
 # Grammaires de dégustation par type de vin
 
+> **En bref** — Chaque type de vin (rouge, blanc, rosé, pétillant, orange, clairet, autre) a son propre
+> formulaire, parce qu'on ne goûte pas les mêmes choses : tanins pour un rouge, bulles et dosage pour un
+> pétillant, texture phénolique pour un orange. Le type choisi est une hypothèse du dégustateur, jamais
+> corrigée. Ce qui est commun (intensité, longueur, notes libres, style) est mutualisé ; le reste jamais
+> (§ Mutualisation). Correspondance avec le code : § Dans le code (`wineData.js`, `STRUCTURE_FIELDS`).
+
 > **Principe** : la couleur du vin est une hypothèse utilisateur, jamais une vérité.
 > Le formulaire suit l'hypothèse, pas la réalité. On ne corrige jamais.
 >

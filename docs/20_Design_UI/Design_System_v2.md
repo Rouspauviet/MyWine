@@ -1,5 +1,11 @@
 # Design System v2 — MyWine
 
+> **En bref** — Une interface « carnet de dégustation » : fonds crème chauds, encre sépia, contrastes doux ;
+> elle ne doit jamais attirer plus l'attention que le vin. Règle : toute valeur visuelle vient de
+> `web/src/styles/tokens.css` (palette, typographie, espacements, rayons, ombres), jamais en dur.
+> Lire selon le besoin : couleurs → §2 · texte → §3 · marges → §4 · boutons et états → §6, §12 ·
+> mise en page → §7 · contraste → §10 · mode sombre (backlog) → §11.
+
 > Tout ce document est exprimé en règles, pas en opinions.
 > Aucune valeur ne peut être contournée dans un composant — tout passe par `web/src/styles/tokens.css`.
 >

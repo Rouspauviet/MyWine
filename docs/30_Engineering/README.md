@@ -1,5 +1,12 @@
 # 30 — Engineering
 
+> **En bref** — React + Vite, PWA hors ligne, données dans IndexedDB, sans serveur. Le contenu vin vient
+> de `web/knowledge/` (YAML transformés en modules au build ; appellations : un dossier lu comme une liste),
+> exploité par `src/utils/engine.js` (pistes) et `src/utils/knowledge.js` (déductions, lecture d'étiquette) ;
+> les noms se retrouvent par les index de `src/data/knowledgeBase.js`. Lire selon le besoin : arborescence →
+> Structure · URL → Routes · moteur → Base de connaissances et moteur · à plusieurs → Dégustation à
+> plusieurs · IA → Assistant IA · iOS/Safari → Pièges.
+
 Architecture technique, routes, pièges. Modèle de données → [Data_Model.md](Data_Model.md).
 
 ## Stack

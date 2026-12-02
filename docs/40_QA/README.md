@@ -1,6 +1,11 @@
 # 40 — QA
 
-Checklist de test manuelle. Pas de tests automatisés pour l'instant.
+> **En bref** — Tests automatiques : `cd web && npm run check:knowledge` vérifie la base et rejoue les cas de
+> dégustation (`knowledge/cas.yaml`) et de lecture d'étiquette (`knowledge/cas-etiquettes.yaml`) ; le build
+> les lance aussi. Le reste se teste à la main, en vue mobile, avec la checklist ci-dessous ; noter en bas
+> ce qui a été vérifié et quand.
+
+Checklist de test manuelle.
 
 ## Avant de tester
 

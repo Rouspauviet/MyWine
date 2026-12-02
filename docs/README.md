@@ -55,7 +55,7 @@ Ce tableau est **la seule source** de l'état du projet : `CLAUDE.md`, la Roadma
 | Base de connaissances + moteur de pistes | ✅ En ligne : toute la France (Corse détaillée), 18 pays dont Italie et Espagne complètes — 447 appellations, 104 cépages, cas de test ; 🚧 relecture par des œnologues | [sommaire](../web/knowledge/INDEX.md), [guide](../web/knowledge/README.md), [doutes](../web/knowledge/A_RELIRE.md) |
 | « Vin de France » hors appellation | ✅ En ligne | [décision](60_Decisions/2026-12-03-vin-de-france.md) |
 | Données publiques : pas de reconnaissance par l'image ; propositions chiffrées (Wine Enthusiast) pour contrôler la base | ✅ | [décision](60_Decisions/2026-12-03-donnees-publiques-reconnaissance-et-base.md) |
-| Audit : base en un fichier par région/pays, sommaire généré, moteur 10× plus rapide, docs allégées | ✅ Branche de travail | [décision](60_Decisions/2026-12-03-base-en-fichiers-et-sommaire.md) |
+| Audit : base en un fichier par région/pays, sommaire généré, moteur 10× plus rapide, un seul index des noms, tests de lecture d'étiquette, docs résumées, icônes allégées | ✅ Branche de travail, à mettre en ligne | [décision](60_Decisions/2026-12-03-base-en-fichiers-et-sommaire.md) |
 | Prochaines étapes | Retours des testeurs ; relecture œnologique ; robe rouge pour les pétillants (Lambrusco) | [Roadmap](70_Backlog/Roadmap.md) |
 
 ---
