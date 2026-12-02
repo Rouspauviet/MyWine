@@ -351,6 +351,9 @@
   a_propos: >-
     Citron, fleurs blanches et, avec l'âge, une note minérale dite "de pétrole". Acidité
     très vive.
+  # vendanges tardives et sélections de grains nobles (Alsace), Spätlese à Trockenbeerenauslese (Allemagne)
+  signature:
+    sucrosite: { Sec: souvent, Demi-sec: parfois, Moelleux: parfois, Liquoreux: parfois }
 
 - nom: Gewurztraminer
   statut: à relire
@@ -368,6 +371,9 @@
   a_propos: >-
     Explosif au nez : rose, litchi, épices. Bouche ample, peu acide, souvent avec un peu de
     sucre.
+  # vendanges tardives et sélections de grains nobles (Alsace), Spätlese à Trockenbeerenauslese (Allemagne)
+  signature:
+    sucrosite: { Sec: souvent, Demi-sec: parfois, Moelleux: parfois, Liquoreux: parfois }
 
 - nom: Viognier
   statut: à relire
@@ -400,6 +406,9 @@
   a_propos: >-
     Poire, fruits jaunes, notes fumées et miellées. Rond en Alsace, plus léger et neutre en
     Italie.
+  # vendanges tardives et sélections de grains nobles (Alsace), Spätlese à Trockenbeerenauslese (Allemagne)
+  signature:
+    sucrosite: { Sec: souvent, Demi-sec: parfois, Moelleux: parfois, Liquoreux: parfois }
 
 - nom: Melon de Bourgogne
   statut: à relire

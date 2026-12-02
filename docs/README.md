@@ -67,7 +67,7 @@ Ce tableau est **la seule source** de l'état du projet : `CLAUDE.md`, la Roadma
 | Vins de référence (~500, mode projet) : couverture du formulaire, justesse du moteur par niveau ; robes en gouttes de vin ; code et docs réorganisés | ✅ En ligne (v4.6) | [décision](decisions/2026-12-03-vins-de-reference.md) |
 | Profil en vagues et carte des saveurs en taches floues ; à la révélation, comparaison à l'appellation | ✅ En ligne (v4.7) | [décision](decisions/2026-12-04-profil-continu.md) |
 | Moteur mesuré (`npm run mesure:moteur`) : BASE, température, cloche, vagues, largeurs — aucun gain établi, moteur inchangé ; 11 fiches cépage recalées | ✅ En ligne (v4.7.1) | [décision](decisions/2026-12-04-moteur-mesure-et-vagues.md) |
-| Cépages et sucre : noter « liquoreux » oriente vers les cépages de vins doux (cépage en tête 64 → 75 % sur les vins doux) | ✅ sur `dev` | [décision](decisions/2026-12-04-cepages-doux.md) |
+| Cépages et sucre : noter « liquoreux » oriente vers les cépages de vins doux (cépage en tête 61 → 81 % sur les vins doux) | ✅ sur `dev` | [décision](decisions/2026-12-04-cepages-doux.md) |
 | Prochaines étapes | Retours des testeurs ; relecture œnologique (dont 35 écarts fiche / appellations) ; données de dégustation indépendantes pour remesurer le moteur ; libellé « piste forte » | [Roadmap](roadmap.md) | [Roadmap](roadmap.md) |
 
 ---

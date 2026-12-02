@@ -27,10 +27,11 @@ export const PARAMS = {
   peak: 0.75,       // probabilité au sommet de la cloche ou de la vague
   decay: 0.45,      // une réponse voisine de celles qu'écrit une signature : × decay par cran d'écart
   decayPlace: 0.45, // le même, pour juger une région ou un pays (un mélange de nombreuses appellations)
-  // Cépages et sucre : 'non' (le cépage ne dit rien du sucre) · 'sucre' (un cépage sans appellation de vins doux
+  // Cépages et sucre : 'non' (le cépage ne dit rien du sucre) · 'gradue' (selon la part de vins doux parmi ses
+  // appellations) · 'sucre' (tout ou rien : un cépage sans appellation de vins doux
   // l'est rarement) · 'complet' (en plus, un vin noté moelleux, liquoreux ou doux est comparé aux appellations
   // douces du cépage — Chenin du Layon, Sémillon de Sauternes — plutôt qu'à sa fiche, qui décrit le vin sec)
-  sweet: 'sucre',    // mesuré : vins doux, cépage en tête 64 → 75 % ; vins secs inchangés (décision 2026-12-04-cepages-doux)
+  sweet: 'gradue',   // mesuré : gain établi sur les vins doux et sur l'ensemble (décision 2026-12-04-cepages-doux)
 }
 const ABSENT_SHARE = 0.04        // cépage absent de la liste d'une région : pas impossible, mais peu probable
 const KEYS = new Map()  // les mêmes noms reviennent sans cesse : on ne les normalise qu'une fois
@@ -49,7 +50,7 @@ let COMPILED = new WeakMap(), ENTRIES = new WeakMap(), SOURCES = new WeakMap()
 const APP_SOURCES = new Map()
 // Oublie ce qui a été calculé (après un changement de PARAMS ou de la base, pour l'outil de mesure)
 export function resetEngine() {
-  COMPILED = new WeakMap(); ENTRIES = new WeakMap(); SOURCES = new WeakMap(); APP_SOURCES.clear(); grapeCache.clear(); SWEET_SOURCES.clear()
+  COMPILED = new WeakMap(); ENTRIES = new WeakMap(); SOURCES = new WeakMap(); APP_SOURCES.clear(); grapeCache.clear(); SWEET_SOURCES.clear(); GRADED.clear()
 }
 
 // ─── Observations ──────────────────────────────────────────────────────────────
@@ -351,12 +352,36 @@ function sweetSources(grape, color) {
   }
   return SWEET_SOURCES.get(k)
 }
+// La part de vins doux parmi les appellations où le cépage compte (pondérées) → un avis gradué sur le sucre :
+// le Sémillon (Sauternes, Barsac, Loupiac…) est souvent doux, le Chardonnay (le seul Macvin) rarement
+const GRADED = new Map()
+function gradedSugar(g, color) {
+  const k = g.nom + '|' + color
+  if (!GRADED.has(k)) {
+    let all = 0, sweet = 0
+    for (const a of KB.appellations) {
+      const entry = colorEntryOf(a, color, 'couleurs')
+      const share = entry?.grapes.find(x => key(grapeNamed(x.name)?.nom ?? x.name) === key(g.nom))?.share
+      if (!['majoritaire', 'fréquent'].includes(share)) continue
+      const w = shareWeight(share) * commonness(entry.frequence ?? a.frequence, 'peu courante')
+      all += w
+      if (a.doux) sweet += w
+    }
+    const f = all ? sweet / all : 0
+    const s = Math.min(1, 2 * f)
+    GRADED.set(k, compileSignature(color, { sucrosite: color === 'blanc'
+      ? { Sec: 0.7, 'Demi-sec': 0.4, Moelleux: 0.12 + 0.6 * s, Liquoreux: 0.12 + 0.6 * s }
+      : { Sec: 0.9, 'Légèrement sucré': 0.12, Doux: 0.02 + 0.68 * s } }))
+  }
+  return GRADED.get(k)
+}
+
 // Les sources d'avis d'un cépage pour ces notes : sa signature, plus ce que la base sait de lui en vin doux
 function grapeSources(g, color, obs) {
   const signature = grapeSignature(g, color)
   if (!signature || PARAMS.sweet === 'non' || !['blanc', 'rouge'].includes(color) || g.couleur !== color) return signature ? [{ signature, weight: 1 }] : []
   const sweet = sweetSources(g, color)
-  const sugar = compileSignature(color, { sucrosite: SUGAR[color][sweet.length ? 'mixte' : 'sec'] })
+  const sugar = PARAMS.sweet === 'gradue' ? gradedSugar(g, color) : compileSignature(color, { sucrosite: SUGAR[color][sweet.length ? 'mixte' : 'sec'] })
   if (PARAMS.sweet === 'complet' && sweet.length && isSweet(obs, color)) {
     // les appellations douces décrivent les champs qu'elles écrivent ; la fiche, le reste
     const described = new Set(sweet.flatMap(x => Object.keys(x.signature)))

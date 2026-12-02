@@ -288,7 +288,7 @@ for (const family of ['cloche', 'vagues']) {
 // ── Cépages en vins doux (PARAMS.sweet) : sur tous les vins, et sur les seuls vins notés moelleux, liquoreux ou doux ──
 {
   const sweetWine = (w) => ['Moelleux', 'Liquoreux', 'Doux'].includes(w.sucre)
-  const modes = ['non', 'sucre', 'complet'].map(sweet => ({ sweet, rows: scoresWith({ ...DEFAULTS, sweet }) }))   // « non » : le moteur d'avant la décision cépages-doux
+  const modes = ['non', 'sucre', 'gradue', 'complet'].map(sweet => ({ sweet, rows: scoresWith({ ...DEFAULTS, sweet }) }))   // « non » : le moteur d'avant la décision cépages-doux
   Object.assign(PARAMS, DEFAULTS); resetEngine()
   for (const m of modes) {
     table(`Cépages et sucre : « ${m.sweet} » — tous les vins`, m.rows, 1)

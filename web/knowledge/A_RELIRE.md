@@ -132,3 +132,11 @@ assemblages : un écart n'est donc pas une erreur en soi.
   différents sous un même cépage ; Falanghina, corps 3 contre 1,5 : signature campanienne peut-être trop maigre.
 - Cinsault, Mondeuse, Sciaccarellu, Carignan, Niellucciu, Mauzac, Ugni Blanc, Bobal, Carménère : écarts modérés,
   cohérents avec le rôle d'assemblage de ces cépages.
+
+## Cépages et sucre — 2026-12-04
+
+- Riesling, Gewurztraminer, Pinot Gris : sucrosité ajoutée à la fiche (sec souvent ; demi-sec, moelleux, liquoreux
+  parfois) pour les vendanges tardives et sélections de grains nobles, qui ne sont pas des appellations à part.
+- Le moteur lit désormais le drapeau `doux` des appellations pour savoir quels cépages font des vins doux
+  (décision 2026-12-04-cepages-doux) : un drapeau oublié ou abusif se voit maintenant dans les pistes de cépage.
+  À vérifier en priorité : Macvin du Jura (vin de liqueur, compte comme doux), Pineau des Charentes, Floc de Gascogne.
