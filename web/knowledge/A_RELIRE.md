@@ -25,13 +25,11 @@
 
 ## Appellations · france/bordeaux.yaml
 
-- **Médoc** — L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Médoc** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 - **Entre-Deux-Mers** — L'INAO reconnaît aussi : rouge — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Crémant de Bordeaux** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 
 ## Appellations · france/bourgogne.yaml
 
-- **Crémant de Bourgogne** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 - **Chablis Premier Cru** — « Boisé : rarement » vrai pour la plupart des Chablis, moins pour certains premiers crus élevés en fût.
 - **Chablis Grand Cru** — « Boisé : rarement » vrai pour la plupart des Chablis, moins pour certains grands crus élevés en fût.
 - **Corton-Charlemagne** — Notes publiques : « fruits tropicaux » — mot du dégustateur, non retenu, à discuter.
@@ -39,7 +37,6 @@
 
 ## Appellations · france/champagne.yaml
 
-- **Champagne** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 - **Coteaux Champenois** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 
 ## Appellations · france/corse.yaml
@@ -50,18 +47,16 @@
 ## Appellations · france/jura.yaml
 
 - **Arbois** — Blancs : signature mêlant ouillé et sous voile — styles non distingués.
-- **Arbois** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Arbois** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 - **Côtes du Jura** — Blancs : signature mêlant ouillé et sous voile (Oxydatif parfois) — styles non distingués.
-- **Côtes du Jura** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Crémant du Jura** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Côtes du Jura** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 - **Macvin du Jura** — Vin de liqueur : compte comme doux pour le sucre des cépages (Chardonnay, Savagnin) — à confirmer.
 
 ## Appellations · france/languedoc.yaml
 
-- **Pic Saint-Loup** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Malepère** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Cabardès** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Crémant de Limoux** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Pic Saint-Loup** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Malepère** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Cabardès** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 
 ## Appellations · france/loire.yaml
 
@@ -69,58 +64,57 @@
 - **Coteaux d'Ancenis** — Blanc de Malvoisie (Pinot Gris) souvent moelleux ; pas de signature écrite.
 - **Anjou** — Notes de dégustation publiques : blancs souvent boisés, amande et noix (Chenins secs élevés en fût) — non retenu, à regarder.
 - **Saumur** — Notes de dégustation publiques : blancs souvent boisés (élevage en fût de certains Chenins) — non retenu, à regarder.
-- **Saumur** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Crémant de Loire** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Touraine Amboise** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Touraine Mesland** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Bourgueil** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Saint-Nicolas-de-Bourgueil** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Cheverny** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Valençay** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Orléans** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Saumur** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Touraine Amboise** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Touraine Mesland** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Bourgueil** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Saint-Nicolas-de-Bourgueil** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Cheverny** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Valençay** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Orléans** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 - **Menetou-Salon** — Signature très proche de Sancerre, peu distinctive : à affiner.
-- **Menetou-Salon** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Menetou-Salon** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 - **Quincy** — Signature très proche de Sancerre, peu distinctive : à affiner.
 - **Reuilly** — Signature très proche de Sancerre, peu distinctive : à affiner.
 - **Coteaux du Giennois** — Signature très proche de Sancerre, peu distinctive : à affiner.
-- **Coteaux du Giennois** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Côte Roannaise** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Saint-Pourçain** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Coteaux du Giennois** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Côte Roannaise** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Saint-Pourçain** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 
 ## Appellations · france/provence.yaml
 
 - **Côtes de Provence** — Rosé : Grenache et Cinsault « majoritaire » à égalité ; Tibouren cité sans fiche.
-- **Cassis** — L'INAO reconnaît aussi : rouge — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Cassis** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 
 ## Appellations · france/rhone.yaml
 
 - **Hermitage** — Notes publiques : « boisé, vanille, cèdre » (élevage moderne) — non retenu, à discuter.
 - **Cornas** — Notes publiques : « boisé, vanille, cèdre » (élevage moderne) — non retenu, à discuter.
-- **Gigondas** — L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Rasteau** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Gigondas** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Rasteau** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 - **Vinsobres** — L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 - **Costières de Nîmes** — Rattachée au Rhône (administrativement), géographiquement en Languedoc : signature écrite en conséquence.
 
 ## Appellations · france/roussillon.yaml
 
-- **Maury** — L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Banyuls** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Maury** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Banyuls** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 
 ## Appellations · france/savoie.yaml
 
 - **Vin de Savoie** — Crus (Apremont, Chignin, Abymes…) non distingués ; Crépy y est intégré depuis 2018.
-- **Vin de Savoie** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Vin de Savoie** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 - **Bugey** — Vivacité « fraîche » malgré le sucre (Cerdon) à confirmer.
-- **Bugey** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Bugey** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 
 ## Appellations · france/sud-ouest.yaml
 
-- **Côtes du Marmandais** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Buzet** — L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Gaillac** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Marcillac** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Estaing** — L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
-- **Béarn** — L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
+- **Côtes du Marmandais** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Buzet** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Gaillac** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Marcillac** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Estaing** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Béarn** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
 
 ## Cépages
 
@@ -141,4 +135,4 @@
 
 ## Cépages cités sans fiche
 
-Tibouren (8), Rondinella (4), Molette (3), Xarel·lo (3), Parellada (3), Touriga Franca (3), Malvasia (3), Grillo (3), Ribolla Gialla (3), Counoise (2), Trincadeira (2), Loureiro (2), Sercial (2), Müller-Thurgau (2), Petite Arvine (2), Hárslevelű (2), Bonarda (2), Pineau d'Aunis (2), Courbu (2), Friulano (2), Grechetto (2), Malvasia Nera (2), Catarratto (2), Dornfelder (1), Zweigelt (1), Agiorgitiko (1), Codivarta (1), Abouriou (1), Duras (1), Len de l'El (1), Baroque (1), Merseguera (1), Treixadura (1), Carricante (1), Schiava (1), Vernaccia (1), Frappato (1), Refosco (1), Nero di Troia (1), Tinta Negra (1)
+Tibouren (8), Rondinella (4), Molette (3), Xarel·lo (3), Parellada (3), Touriga Franca (3), Malvasia (3), Grillo (3), Ribolla Gialla (3), Counoise (2), Trincadeira (2), Loureiro (2), Sercial (2), Müller-Thurgau (2), Petite Arvine (2), Hárslevelű (2), Bonarda (2), Pineau d'Aunis (2), Abouriou (2), Duras (2), Courbu (2), Friulano (2), Grechetto (2), Malvasia Nera (2), Catarratto (2), Dornfelder (1), Zweigelt (1), Agiorgitiko (1), Codivarta (1), Len de l'El (1), Baroque (1), Merseguera (1), Treixadura (1), Carricante (1), Schiava (1), Vernaccia (1), Frappato (1), Refosco (1), Nero di Troia (1), Tinta Negra (1)

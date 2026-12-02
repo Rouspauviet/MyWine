@@ -337,8 +337,10 @@
         sucrosite: { Sec: souvent }
         vivacite: { Fraîche: souvent, Souple: parfois }
         corps: { Moyen: souvent }
+    blanc:
+      cepages: { Clairette: majoritaire, Grenache Blanc: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-vacqueyras
   statut: à relire
@@ -464,8 +466,12 @@
         acidite: { Moyenne: souvent, Faible: parfois }
         tanins: { Présents: souvent, Marqués: parfois }
         longueur: { Moyenne: souvent, Longue: parfois }
+    rose:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent }
+    blanc:
+      cepages: { Grenache Blanc: majoritaire, Clairette: fréquent, Roussanne: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-lirac
   statut: à relire

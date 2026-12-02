@@ -101,9 +101,13 @@
         corps: { Ample: toujours }
         longueur: { Longue: souvent }
         tanins: { Présents: souvent }
+    blanc:
+      sucre: doux
+      cepages: { Grenache Blanc: majoritaire, Macabeo: fréquent }
+
   doux: true
   doute:
-    - "L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-banyuls
   statut: à relire
@@ -131,9 +135,13 @@
         corps: { Ample: toujours }
         longueur: { Longue: souvent }
         tanins: { Présents: souvent }
+    blanc:
+      sucre: doux
+      cepages: { Grenache Blanc: majoritaire, Macabeo: fréquent }
+
   doux: true
   doute:
-    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-collioure
   statut: à relire

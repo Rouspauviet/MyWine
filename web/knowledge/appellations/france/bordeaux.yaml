@@ -103,8 +103,10 @@
         tanins: { Présents: souvent, Marqués: souvent }
         acidite: { Fraîche: souvent, Moyenne: souvent }
         longueur: { Moyenne: souvent }
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-haut-medoc
   statut: à relire
@@ -958,5 +960,3 @@
         aromes: { Agrumes: souvent, Pomme/Poire: souvent, Brioche: parfois }
         registre: { Fruit frais dominant: souvent }
         dosage: { Brut: souvent }
-  doute:
-    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."

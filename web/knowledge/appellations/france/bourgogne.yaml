@@ -132,9 +132,6 @@
         dosage: { Brut: souvent }
         registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }
         vivacite: { Fraîche: souvent }
-  doute:
-    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
-
 - id: fr-aoc-petit-chablis
   statut: à relire
   nom: Petit Chablis

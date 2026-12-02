@@ -62,9 +62,12 @@
           tanins: { Discrets: souvent }
           acidite: { Fraîche: souvent }
           corps: { Léger: souvent }
+    rose:
+      cepages: { Mondeuse: fréquent, Gamay: fréquent, Pinot Noir: fréquent }
+
   doute:
     - "Crus (Apremont, Chignin, Abymes…) non distingués ; Crépy y est intégré depuis 2018."
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 
 - id: fr-aoc-roussette-de-savoie
@@ -171,9 +174,12 @@
         dosage: { Demi-sec: souvent, Doux: parfois }
         registre: { Fruit frais dominant: souvent }
         corps: { Léger: souvent }
+    rose:
+      cepages: { Gamay: fréquent, Pinot Noir: fréquent, Mondeuse: fréquent }
+
   doute:
     - "Vivacité « fraîche » malgré le sucre (Cerdon) à confirmer."
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-roussette-du-bugey
   statut: à relire

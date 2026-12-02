@@ -110,8 +110,10 @@
         corps: { Ample: souvent, Moyen: parfois }
         acidite: { Fraîche: souvent }
         longueur: { Longue: parfois, Moyenne: souvent }
+    rose:
+      cepages: { Syrah: majoritaire, Grenache: fréquent, Mourvèdre: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-languedoc-pezenas
   statut: à relire
@@ -457,8 +459,10 @@
         tanins: { Présents: souvent }
         acidite: { Moyenne: souvent, Fraîche: parfois }
         corps: { Moyen: souvent }
+    rose:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Malbec: fréquent, Cabernet Sauvignon: minoritaire }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-cabardes
   statut: à relire
@@ -484,8 +488,10 @@
         aromes_precis: { Cassis: parfois, Mûre: parfois }
         tanins: { Présents: souvent }
         corps: { Moyen: souvent }
+    rose:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent, Syrah: fréquent, Grenache: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-limoux
   statut: à relire
@@ -540,9 +546,6 @@
         bulles: { Fines: souvent }
         dosage: { Brut: souvent }
         vivacite: { Fraîche: souvent }
-  doute:
-    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
-
 - id: fr-aoc-blanquette-de-limoux
   statut: à relire
   nom: Blanquette de Limoux

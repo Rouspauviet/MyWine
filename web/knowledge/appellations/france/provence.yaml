@@ -174,8 +174,10 @@
         vivacite: { Fraîche: souvent }
         corps: { Léger: souvent, Moyen: parfois }
         structure: { Aucune: souvent, Légère présence: parfois }
+    rouge:
+      cepages: { Grenache: majoritaire, Mourvèdre: fréquent, Cinsault: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : rouge — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-bandol
   statut: à relire

@@ -234,8 +234,12 @@
         tanins: { Présents: souvent }
         acidite: { Moyenne: souvent, Fraîche: parfois }
         corps: { Moyen: souvent }
+    rose:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Abouriou: minoritaire, Syrah: minoritaire }
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-duras
   statut: à relire
@@ -293,8 +297,12 @@
         tanins: { Présents: souvent }
         acidite: { Moyenne: souvent, Fraîche: parfois }
         corps: { Moyen: souvent }
+    rose:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Malbec: minoritaire }
+    blanc:
+      cepages: { Sémillon: majoritaire, Sauvignon Blanc: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-cahors
   statut: à relire
@@ -368,8 +376,10 @@
         dosage: { Demi-sec: souvent, Brut: parfois }
         registre: { Fruit frais dominant: souvent }
         bulles: { Fines: souvent }
+    rose:
+      cepages: { Duras: fréquent, Fer Servadou: fréquent, Syrah: fréquent, Gamay: minoritaire }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-fronton
   statut: à relire
@@ -428,8 +438,10 @@
         tanins: { Présents: souvent }
         acidite: { Fraîche: souvent }
         corps: { Léger: souvent, Moyen: parfois }
+    rose:
+      cepages: { Fer Servadou: majoritaire }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-entraygues-le-fel
   statut: à relire
@@ -485,8 +497,10 @@
     blanc:
       frequence: rare
       cepages: { Chenin Blanc: majoritaire }
+    rose:
+      cepages: { Fer Servadou: fréquent, Gamay: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-saint-sardos
   statut: à relire
@@ -727,8 +741,10 @@
         sucrosite: { Sec: souvent }
         vivacite: { Fraîche: souvent }
         corps: { Moyen: souvent }
+    blanc:
+      cepages: { Gros Manseng: majoritaire, Petit Manseng: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-igp-gers
   statut: à relire

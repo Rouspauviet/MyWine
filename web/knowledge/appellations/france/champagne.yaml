@@ -28,9 +28,6 @@
         dosage: { Brut: souvent, Brut nature: parfois }
         registre: { Levure/Brioche: souvent, Fruit frais dominant: parfois }
         vivacite: { Fraîche: souvent, Très vive: parfois }
-  doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
-
 - id: fr-aoc-coteaux-champenois
   statut: à relire
   nom: Coteaux Champenois

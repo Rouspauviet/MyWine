@@ -504,9 +504,12 @@
         bulles: { Fines: souvent }
         dosage: { Brut: souvent }
         vivacite: { Fraîche: souvent, Très vive: parfois }
+    rose:
+      cepages: { Cabernet Franc: majoritaire, Cabernet Sauvignon: minoritaire }
+
   doute:
     - "Notes de dégustation publiques : blancs souvent boisés (élevage en fût de certains Chenins) — non retenu, à regarder."
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-saumur-champigny
   statut: à relire
@@ -561,9 +564,6 @@
         bulles: { Fines: souvent }
         dosage: { Brut: souvent }
         vivacite: { Fraîche: souvent, Très vive: parfois }
-  doute:
-    - "L'INAO reconnaît aussi : blanc, rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
-
 - id: fr-aoc-touraine
   statut: à relire
   nom: Touraine
@@ -640,8 +640,10 @@
         aromes_precis: { Coing: souvent, Pomme: souvent, Cire d'abeille: parfois, Acacia: parfois }
         acidite: { Vive: souvent }
         texture: { Souple: souvent, Onctueuse: parfois }
+    rose:
+      cepages: { Malbec: majoritaire, Cabernet Franc: fréquent, Gamay: minoritaire }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-touraine-azay-le-rideau
   statut: à relire
@@ -709,8 +711,10 @@
         aromes_precis: { Coing: souvent, Pomme: souvent, Cire d'abeille: parfois, Acacia: parfois }
         acidite: { Vive: souvent }
         texture: { Souple: souvent, Onctueuse: parfois }
+    rose:
+      cepages: { Gamay: majoritaire, Cabernet Franc: fréquent, Malbec: minoritaire }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-vouvray
   statut: à relire
@@ -855,8 +859,10 @@
         acidite: { Fraîche: souvent }
         corps: { Moyen: souvent }
         maturite: { Fruit frais: souvent }
+    rose:
+      cepages: { Cabernet Franc: majoritaire, Cabernet Sauvignon: rare }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-saint-nicolas-de-bourgueil
   statut: à relire
@@ -884,8 +890,10 @@
         acidite: { Fraîche: souvent }
         corps: { Léger: souvent, Moyen: parfois }
         maturite: { Fruit frais: souvent }
+    rose:
+      cepages: { Cabernet Franc: majoritaire }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-cheverny
   statut: à relire
@@ -922,8 +930,10 @@
         acidite: { Fraîche: souvent }
         corps: { Léger: souvent }
         tanins_texture: { Soyeux: parfois }
+    rose:
+      cepages: { Pinot Noir: majoritaire, Gamay: fréquent, Malbec: rare }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-cour-cheverny
   statut: à relire
@@ -984,8 +994,10 @@
         acidite: { Fraîche: souvent }
         corps: { Léger: souvent }
         maturite: { Fruit frais: souvent }
+    rose:
+      cepages: { Gamay: fréquent, Pinot Noir: fréquent, Malbec: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-orleans
   statut: à relire
@@ -1016,8 +1028,10 @@
     blanc:
       frequence: rare
       cepages: { Chardonnay: majoritaire, Pinot Gris: minoritaire }
+    rose:
+      cepages: { Pinot Meunier: majoritaire, Pinot Noir: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-orleans-clery
   statut: à relire
@@ -1157,9 +1171,12 @@
         acidite: { Fraîche: souvent }
         corps: { Léger: souvent }
         tanins_texture: { Soyeux: parfois }
+    rose:
+      cepages: { Pinot Noir: majoritaire }
+
   doute:
     - "Signature très proche de Sancerre, peu distinctive : à affiner."
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-quincy
   statut: à relire
@@ -1267,9 +1284,12 @@
         acidite: { Fraîche: souvent }
         corps: { Léger: souvent }
         tanins_texture: { Soyeux: parfois }
+    rose:
+      cepages: { Pinot Noir: fréquent, Gamay: fréquent }
+
   doute:
     - "Signature très proche de Sancerre, peu distinctive : à affiner."
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-cote-roannaise
   statut: à relire
@@ -1297,8 +1317,10 @@
         acidite: { Fraîche: souvent }
         corps: { Léger: souvent }
         maturite: { Fruit frais: souvent }
+    rose:
+      cepages: { Gamay: majoritaire }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-aoc-saint-pourcain
   statut: à relire
@@ -1333,8 +1355,10 @@
         aromes: { Agrumes: souvent, Floral: souvent }
         acidite: { Vive: souvent }
         texture: { Légère et sèche: souvent }
+    rose:
+      cepages: { Gamay: majoritaire, Pinot Noir: fréquent }
   doute:
-    - "L'INAO reconnaît aussi : rosé — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO."
+    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
 
 - id: fr-igp-val-de-loire
   statut: à relire
