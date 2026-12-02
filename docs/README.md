@@ -36,7 +36,7 @@ Architecture détaillée de `web/src/` → [30_Engineering/README.md](30_Enginee
 
 | Branche | Rôle | En ligne |
 |---|---|---|
-| `main` | Version publiée (v4.3) — chaque push est une mise en ligne chez les testeurs (règle 13) | https://rouspauviet.github.io/MyWine/ |
+| `main` | Version publiée (v4.4) — chaque push est une mise en ligne chez les testeurs (règle 13) | https://rouspauviet.github.io/MyWine/ |
 | branche de travail | Celle qu'indique la session (dernièrement `test/winesensed`) ; fusionnée dans `main` sur demande | — |
 | `archive/…` | `archive/v3-derniers-tests` : la v3 telle qu'aux derniers tests sur iPhone · `archive/v2.5` : la version en ligne avant la v4 | Ne pas modifier |
 
@@ -55,8 +55,8 @@ Ce tableau est **la seule source** de l'état du projet : `CLAUDE.md`, la Roadma
 | Base de connaissances + moteur de pistes | ✅ En ligne : toute la France (Corse détaillée), 18 pays dont Italie et Espagne complètes — 447 appellations, 104 cépages, cas de test ; 🚧 relecture par des œnologues | [sommaire](../web/knowledge/INDEX.md), [guide](../web/knowledge/README.md), [doutes](../web/knowledge/A_RELIRE.md) |
 | « Vin de France » hors appellation | ✅ En ligne | [décision](60_Decisions/2026-12-03-vin-de-france.md) |
 | Données publiques : pas de reconnaissance par l'image ; propositions chiffrées (Wine Enthusiast) pour contrôler la base | ✅ | [décision](60_Decisions/2026-12-03-donnees-publiques-reconnaissance-et-base.md) |
-| Audit : base en un fichier par région/pays, sommaire généré, moteur 10× plus rapide, un seul index des noms, tests de lecture d'étiquette, docs résumées, icônes allégées | ✅ Branche de travail, à mettre en ligne | [décision](60_Decisions/2026-12-03-base-en-fichiers-et-sommaire.md) |
-| Logogramme : icône, accueil, révélation (le rond se trace puis se ferme), traces de verre dans le journal | ✅ Branche de travail, à mettre en ligne | [décision](60_Decisions/2026-12-03-logogramme.md) |
+| Audit : base en un fichier par région/pays, sommaire généré, moteur 10× plus rapide, un seul index des noms, tests de lecture d'étiquette, docs résumées, icônes allégées | ✅ En ligne (v4.4) | [décision](60_Decisions/2026-12-03-base-en-fichiers-et-sommaire.md) |
+| Logogramme : icône, accueil, révélation (le rond se trace puis se ferme), traces de verre dans le journal | ✅ En ligne (v4.4) | [décision](60_Decisions/2026-12-03-logogramme.md) |
 | Prochaines étapes | Retours des testeurs ; relecture œnologique ; robe rouge pour les pétillants (Lambrusco) | [Roadmap](70_Backlog/Roadmap.md) |
 
 ---
