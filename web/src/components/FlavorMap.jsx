@@ -15,9 +15,9 @@ import { FLAVOR_AXES } from '../utils/profile'
 import { grapesOf, grapeSplat } from '../utils/distribution'
 import { grapeNamed } from '../data/knowledgeBase'
 
-const WIDTH = 320
-const HEIGHT = 300
-const PAD = { left: 10, right: 10, top: 20, bottom: 24 }
+export const WIDTH = 320
+export const HEIGHT = 300
+export const PAD = { left: 10, right: 10, top: 20, bottom: 24 }
 const MARGIN = 0.6         // marge autour des cépages : chaque carte est cadrée sur les siens
 const LANDMARKS = 7        // cépages repères nommés, parmi les plus présents
 const CORE = 1             // contour de la tache : le cœur (1 écart-type, « la plupart de ces vins »)
@@ -32,7 +32,7 @@ const jitter = (i) => ({ dx: i ? Math.cos(i * 2.4) * Math.sqrt(i) * 3 : 0, dy: i
 
 // Cadrage et positions d'un type de vin, calculés une fois
 const FRAMES = new Map()
-function frameOf(type) {
+export function frameOf(type) {
   if (!FRAMES.has(type)) {
     const grapes = grapesOf(type).map(dist => ({ dist, ...grapeSplat(dist.name, type), skin: grapeNamed(dist.name)?.couleur ?? 'blanc' }))
     if (!grapes.length) { FRAMES.set(type, null); return null }
@@ -52,7 +52,7 @@ function frameOf(type) {
 
 // Pose les noms un à un, dans l'ordre d'importance : jamais hors du cadre, jamais sur un autre nom ni sur « Toi ».
 // Un nom important (`force`) est posé quoi qu'il arrive ; un repère sans place est simplement omis.
-function placeLabels(items, blocked) {
+export function placeLabels(items, blocked) {
   const boxes = [...blocked]
   const inside = (b) => b[0] >= PAD.left + 3 && b[2] <= WIDTH - PAD.right - 3 && b[1] >= PAD.top + 3 && b[3] <= HEIGHT - PAD.bottom - 3
   const free = (b) => boxes.every(o => b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3])

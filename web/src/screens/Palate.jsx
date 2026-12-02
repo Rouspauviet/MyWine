@@ -1,7 +1,7 @@
 // Mon palais — ce que tu aimes (et pourquoi), ton palais à l'aveugle, ce que tu bois — décision
 // 2026-12-06-mon-palais-ce-que-tu-aimes. Un portrait, pas un bulletin : ni score, ni niveau, ni comparaison avec d'autres.
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Lightbulb, GraduationCap } from 'lucide-react'
 import { Screen, Header, Body, Footer, Card, Loading, useAsync } from '../components/Layout'
 import { StackBar, BarList } from '../components/Charts'
@@ -10,6 +10,7 @@ import * as db from '../db/db'
 import { buildPalate } from '../utils/palate'
 import FlavorMap from '../components/FlavorMap'
 import { grapePath } from './Grape'
+import PalateProto, { PROTO_NAMES } from '../components/PalateProto'   // PROTOTYPES (2026-12-02), à retirer
 
 // Noms des types de vin, au singulier et au pluriel
 const WINE_WORDS = { rouge: ['rouge', 'rouges'], blanc: ['blanc', 'blancs'], rose: ['rosé', 'rosés'], petillant: ['vin à bulles', 'vins à bulles'] }
@@ -19,6 +20,7 @@ export default function Palate() {
   const navigate = useNavigate()
   const { data: records } = useAsync(() => db.listRecords(), [])
   const [region, setRegion] = useState(null)
+  const vue = useSearchParams()[0].get('vue')   // PROTOTYPES : ?vue=tache|constellation|taches|familles
 
   if (records === undefined) return <Loading />
   const palate = buildPalate(records)
@@ -47,7 +49,8 @@ export default function Palate() {
       <Header title="Mon palais" label={`${palate.total} ${palate.total > 1 ? 'vins' : 'vin'} au journal`} onBack={back} />
       <Body>
         <Card title="Ce que tu aimes">
-          {complete.map(t => (
+          {vue === 'tache' && <p className="proto-banner">Prototype — {PROTO_NAMES.tache}</p>}
+          {PROTO_NAMES[vue] && vue !== 'tache' ? <PalateProto view={vue} records={records} /> : complete.map(t => (
             <div key={t.type} className="chart-block">
               <p className="lesson-text"><strong>{t.sentence}</strong>{t.likedGrapes.length > 0 && ` Tes vins aimés : ${t.likedGrapes.join(', ')}.`}</p>
               <FlavorMap color={t.type} likedZone={t.zone} mine={t.mine} named={t.toTry} onPick={name => navigate(grapePath(name))} />
