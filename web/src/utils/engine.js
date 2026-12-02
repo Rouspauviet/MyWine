@@ -27,6 +27,10 @@ export const PARAMS = {
   peak: 0.75,       // probabilité au sommet de la cloche ou de la vague
   decay: 0.45,      // une réponse voisine de celles qu'écrit une signature : × decay par cran d'écart
   decayPlace: 0.45, // le même, pour juger une région ou un pays (un mélange de nombreuses appellations)
+  // Cépages et sucre : 'non' (le cépage ne dit rien du sucre) · 'sucre' (un cépage sans appellation de vins doux
+  // l'est rarement) · 'complet' (en plus, un vin noté moelleux, liquoreux ou doux est comparé aux appellations
+  // douces du cépage — Chenin du Layon, Sémillon de Sauternes — plutôt qu'à sa fiche, qui décrit le vin sec)
+  sweet: 'sucre',    // mesuré : vins doux, cépage en tête 64 → 75 % ; vins secs inchangés (décision 2026-12-04-cepages-doux)
 }
 const ABSENT_SHARE = 0.04        // cépage absent de la liste d'une région : pas impossible, mais peu probable
 const KEYS = new Map()  // les mêmes noms reviennent sans cesse : on ne les normalise qu'une fois
@@ -45,7 +49,7 @@ let COMPILED = new WeakMap(), ENTRIES = new WeakMap(), SOURCES = new WeakMap()
 const APP_SOURCES = new Map()
 // Oublie ce qui a été calculé (après un changement de PARAMS ou de la base, pour l'outil de mesure)
 export function resetEngine() {
-  COMPILED = new WeakMap(); ENTRIES = new WeakMap(); SOURCES = new WeakMap(); APP_SOURCES.clear(); grapeCache.clear()
+  COMPILED = new WeakMap(); ENTRIES = new WeakMap(); SOURCES = new WeakMap(); APP_SOURCES.clear(); grapeCache.clear(); SWEET_SOURCES.clear()
 }
 
 // ─── Observations ──────────────────────────────────────────────────────────────
@@ -330,6 +334,38 @@ function finish(items, max) {
 // Chaque fonction renvoie [{ name, score, share (0..1, relatif aux autres pistes), fits, gaps, evidence }]
 // fits / gaps : [{ text: « tanins soyeux », word: « souvent » }]
 
+// ─── Cépages en vins doux ───────────────────────────────────────────────────────
+const SWEET_VALUES = { blanc: ['moelleux', 'liquoreux'], rouge: ['doux'], rose: [] }
+const isSweet = (obs, color) => obs.some(o => o.field.cle === 'sucrosite' && o.values.some(v => (SWEET_VALUES[color] ?? []).includes(v)))
+// Les appellations de vins doux où ce cépage compte (majoritaire ou fréquent) : [{ signature, weight }]
+const SWEET_SOURCES = new Map()
+function sweetSources(grape, color) {
+  const k = grape.nom + '|' + color
+  if (!SWEET_SOURCES.has(k)) {
+    SWEET_SOURCES.set(k, KB.appellations.filter(a => a.doux).flatMap(a => {
+      const entry = colorEntryOf(a, color, 'couleurs')
+      const share = entry?.grapes.find(g => key(grapeNamed(g.name)?.nom ?? g.name) === key(grape.nom))?.share
+      if (!entry?.signature || !['majoritaire', 'fréquent'].includes(share)) return []
+      return [{ signature: compileSignature(color, entry.signature), weight: shareWeight(share) * commonness(entry.frequence ?? a.frequence, 'peu courante') }]
+    }))
+  }
+  return SWEET_SOURCES.get(k)
+}
+// Les sources d'avis d'un cépage pour ces notes : sa signature, plus ce que la base sait de lui en vin doux
+function grapeSources(g, color, obs) {
+  const signature = grapeSignature(g, color)
+  if (!signature || PARAMS.sweet === 'non' || !['blanc', 'rouge'].includes(color) || g.couleur !== color) return signature ? [{ signature, weight: 1 }] : []
+  const sweet = sweetSources(g, color)
+  const sugar = compileSignature(color, { sucrosite: SUGAR[color][sweet.length ? 'mixte' : 'sec'] })
+  if (PARAMS.sweet === 'complet' && sweet.length && isSweet(obs, color)) {
+    // les appellations douces décrivent les champs qu'elles écrivent ; la fiche, le reste
+    const described = new Set(sweet.flatMap(x => Object.keys(x.signature)))
+    const rest = Object.fromEntries(Object.entries(signature).filter(([cle]) => !described.has(cle)))
+    return [...sweet, { signature: { ...rest, sucrosite: undefined }, weight: 1 }, { signature: sugar, weight: 1 }]
+  }
+  return [{ signature: { ...sugar, ...signature }, weight: 1 }]   // un sucre écrit dans la fiche l'emporte
+}
+
 // Cépages, d'après les notes ; `region` / `appellation` choisies resserrent sur leurs cépages.
 export function rankGrapes(record, { region = '', appellation = '', max = 5, among = null } = {}) {
   const { color, obs } = observe(record)
@@ -341,8 +377,8 @@ export function rankGrapes(record, { region = '', appellation = '', max = 5, amo
     ? among.map(n => grapeNamed(n) ?? { nom: n })
     : KB.cepages.filter(g => g.couleur === color || g.signatures?.[color] || (context && shareIn(context, g.nom) != null))
   const items = pool.map(g => {
-    const signature = g.couleur ? grapeSignature(g, color) : null
-    const verdict = signature ? judge(obs, [{ signature, weight: 1 }]) : { log: 0, fits: [], gaps: [], evidence: 0 }
+    const sources = g.couleur ? grapeSources(g, color, obs) : []
+    const verdict = sources.length ? judge(obs, sources) : { log: 0, fits: [], gaps: [], evidence: 0 }
     const share = context ? (shareIn(context, g.nom) ?? ABSENT_SHARE) : 1
     return { name: g.nom, score: Math.log(commonness(g.frequence)) + Math.log(share) + verdict.log, ...verdict, inContext: context ? shareIn(context, g.nom) != null : null }
   })

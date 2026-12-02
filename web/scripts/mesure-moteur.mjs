@@ -52,7 +52,7 @@ for (const file of readdirSync(DIR).filter(f => f.endsWith('.yaml')).sort()) {
     const full = recordOf(v.notes)
     if (!place || !full) continue
     wines.push({ name: v.vin, app: app.nom, place, foreign, color: full.wineType, full, beginner: recordOf(v.notes, BEGINNER_FIELDS[full.wineType]),
-      grape: v.cepages?.length ? (grapeNamed(v.cepages[0])?.nom ?? v.cepages[0]) : null })
+      grape: v.cepages?.length ? (grapeNamed(v.cepages[0])?.nom ?? v.cepages[0]) : null, sucre: v.notes?.sucrosite ?? null })
   }
 }
 
@@ -282,5 +282,27 @@ for (const family of ['cloche', 'vagues']) {
     for (let b = 0; b < 1000; b++) boot.push(mean(Array.from({ length: places.length }, () => grouped.get(places[Math.floor(rand() * places.length)])).flat().map(x => x.d)))
     boot.sort((a, b) => a - b)
     console.log(`  ${t.label} : gain de log-loss ${mean(per.map(x => x.d)).toFixed(3)} [${boot[25].toFixed(3)} ; ${boot[974].toFixed(3)}]`)
+  }
+}
+
+// ── Cépages en vins doux (PARAMS.sweet) : sur tous les vins, et sur les seuls vins notés moelleux, liquoreux ou doux ──
+{
+  const sweetWine = (w) => ['Moelleux', 'Liquoreux', 'Doux'].includes(w.sucre)
+  const modes = ['non', 'sucre', 'complet'].map(sweet => ({ sweet, rows: scoresWith({ ...DEFAULTS, sweet }) }))   // « non » : le moteur d'avant la décision cépages-doux
+  Object.assign(PARAMS, DEFAULTS); resetEngine()
+  for (const m of modes) {
+    table(`Cépages et sucre : « ${m.sweet} » — tous les vins`, m.rows, 1)
+    table(`Cépages et sucre : « ${m.sweet} » — vins doux seulement (${wines.filter(sweetWine).length})`, m.rows.filter(r => sweetWine(r.wine)), 1)
+  }
+  for (const m of modes.slice(1)) {
+    for (const [label, keep] of [['tous les vins', () => true], ['vins doux', (r) => sweetWine(r.wine)]]) {
+      const per = m.rows.map((r, i) => ({ r, i })).filter(x => x.r.task === 'cepage' && keep(x.r))
+        .map(({ r, i }) => ({ place: r.place, d: Math.log(Math.max(judgeRow(r, 1).p, EPS)) - Math.log(Math.max(judgeRow(modes[0].rows[i], 1).p, EPS)) }))
+      const grouped = new Map(places.map(p => [p, per.filter(x => x.place === p)]))
+      const boot = []
+      for (let b = 0; b < 1000; b++) boot.push(mean(Array.from({ length: places.length }, () => grouped.get(places[Math.floor(rand() * places.length)])).flat().map(x => x.d)))
+      boot.sort((a, b) => a - b)
+      console.log(`  « ${m.sweet} » face à « non », tâche cépage, ${label} : gain ${mean(per.map(x => x.d)).toFixed(3)} [${boot[25].toFixed(3)} ; ${boot[974].toFixed(3)}]`)
+    }
   }
 }
