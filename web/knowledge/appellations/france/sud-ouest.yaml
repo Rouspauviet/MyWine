@@ -332,6 +332,8 @@
       frequence: rare
       cepages: { Mauzac: majoritaire }
       signature:
+        corps: { Léger: souvent, Moyen: parfois }
+        vivacite: { Fraîche: souvent, Souple: parfois }
         robe: { Jaune pâle: souvent }
         aromes: { Pomme/Poire: toujours }
         dosage: { Demi-sec: souvent, Brut: parfois }

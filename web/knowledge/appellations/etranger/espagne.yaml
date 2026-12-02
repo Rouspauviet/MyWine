@@ -186,6 +186,7 @@
     petillant:
       cepages: { Macabeo: majoritaire, Xarel·lo: fréquent, Parellada: fréquent, Chardonnay: minoritaire }
       signature:
+        corps: { Moyen: souvent, Léger: parfois }
         robe: { Jaune pâle: souvent, Doré: parfois }
         aromes: { Brioche: souvent, Pomme/Poire: souvent, Agrumes: parfois, Toast: parfois }
         registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }

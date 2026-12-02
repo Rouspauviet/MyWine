@@ -140,3 +140,11 @@ assemblages : un écart n'est donc pas une erreur en soi.
 - Le moteur lit désormais le drapeau `doux` des appellations pour savoir quels cépages font des vins doux
   (décision 2026-12-04-cepages-doux) : un drapeau oublié ou abusif se voit maintenant dans les pistes de cépage.
   À vérifier en priorité : Macvin du Jura (vin de liqueur, compte comme doux), Pineau des Charentes, Floc de Gascogne.
+
+## Bulles : corps et vivacité — 2026-12-05
+
+Pour la carte des saveurs des bulles (décision 2026-12-05-carte-des-saveurs-v2), corps et vivacité écrits dans les
+signatures pétillantes qui ne les avaient pas (21 appellations). Repères : Crémant d'Alsace, Seyssel, Blanquette et
+Gaillac légers ; Champagne moyen, parfois ample (blancs de noirs vineux) ou léger (blancs de blancs) ; Vouvray et
+Franciacorta parfois amples ; Saint-Péray (Marsanne, Roussanne) et vins doux (Clairette de Die, Moscato) souples.
+À confirmer : Lambrusco (corps moyen), Bugey-Cerdon (vivacité fraîche malgré le sucre).

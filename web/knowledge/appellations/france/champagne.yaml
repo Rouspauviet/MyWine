@@ -18,6 +18,7 @@
     petillant:
       cepages: { Pinot Noir: majoritaire, Pinot Meunier: majoritaire, Chardonnay: majoritaire }
       signature:
+        corps: { Moyen: souvent, Ample: parfois, Léger: parfois }
         effervescence: { Mousseux: toujours }
         robe: { Jaune pâle: souvent, Doré: parfois }
         aromes: { Brioche: souvent, Pomme/Poire: souvent, Agrumes: souvent, Toast: parfois, Noisette: parfois }

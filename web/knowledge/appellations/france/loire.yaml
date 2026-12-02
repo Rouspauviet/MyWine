@@ -461,6 +461,7 @@
     petillant:
       cepages: { Chenin Blanc: majoritaire, Chardonnay: fréquent, Cabernet Franc: fréquent }
       signature:
+        corps: { Moyen: souvent, Léger: parfois }
         robe: { Jaune pâle: souvent }
         aromes: { Pomme/Poire: souvent, Agrumes: souvent, Brioche: parfois }
         registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }
@@ -511,6 +512,7 @@
     petillant:
       cepages: { Chenin Blanc: majoritaire, Chardonnay: fréquent, Cabernet Franc: fréquent }
       signature:
+        corps: { Moyen: souvent, Léger: parfois }
         robe: { Jaune pâle: souvent }
         aromes: { Pomme/Poire: souvent, Agrumes: souvent, Brioche: parfois }
         registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }
@@ -680,6 +682,7 @@
     petillant:
       cepages: { Chenin Blanc: majoritaire }
       signature:
+        corps: { Moyen: souvent, Ample: parfois }
         robe: { Jaune pâle: souvent }
         aromes: { Pomme/Poire: souvent, Agrumes: parfois, Brioche: parfois }
         registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }
@@ -713,6 +716,7 @@
     petillant:
       cepages: { Chenin Blanc: majoritaire }
       signature:
+        corps: { Moyen: souvent }
         robe: { Jaune pâle: souvent }
         aromes: { Pomme/Poire: souvent, Agrumes: souvent, Brioche: parfois }
         registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }

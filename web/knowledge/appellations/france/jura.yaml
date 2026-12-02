@@ -122,6 +122,7 @@
     petillant:
       cepages: { Chardonnay: majoritaire, Pinot Noir: fréquent, Poulsard: minoritaire, Savagnin: minoritaire }
       signature:
+        corps: { Moyen: souvent }
         robe: { Jaune pâle: souvent }
         aromes: { Pomme/Poire: souvent, Agrumes: souvent }
         bulles: { Fines: souvent }

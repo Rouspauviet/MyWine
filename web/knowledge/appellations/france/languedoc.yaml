@@ -499,6 +499,7 @@
     petillant:
       cepages: { Chardonnay: majoritaire, Chenin Blanc: fréquent, Mauzac: minoritaire, Pinot Noir: minoritaire }
       signature:
+        corps: { Moyen: souvent, Léger: parfois }
         robe: { Jaune pâle: souvent }
         aromes: { Pomme/Poire: souvent, Agrumes: souvent, Brioche: parfois }
         bulles: { Fines: souvent }
@@ -522,6 +523,7 @@
     petillant:
       cepages: { Mauzac: majoritaire, Chardonnay: minoritaire, Chenin Blanc: minoritaire }
       signature:
+        corps: { Léger: souvent, Moyen: parfois }
         robe: { Jaune pâle: souvent }
         aromes: { Pomme/Poire: toujours }
         bulles: { Fines: souvent, Moyennes: parfois }

@@ -85,6 +85,7 @@
       frequence: rare
       cepages: { Molette: fréquent, Altesse: fréquent }
       signature:
+        corps: { Léger: souvent }
         robe: { Jaune pâle: souvent }
         aromes: { Pomme/Poire: souvent }
         bulles: { Fines: souvent }
@@ -126,6 +127,7 @@
     petillant:
       cepages: { Chardonnay: fréquent, Gamay: fréquent, Poulsard: minoritaire }
       signature:
+        vivacite: { Fraîche: souvent }
         robe: { Rosé: souvent, Jaune pâle: parfois }
         aromes: { Fraise: souvent }
         dosage: { Demi-sec: souvent, Doux: parfois }

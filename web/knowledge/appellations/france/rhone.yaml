@@ -229,6 +229,7 @@
       frequence: rare
       cepages: { Marsanne: majoritaire, Roussanne: fréquent }
       signature:
+        vivacite: { Souple: souvent, Fraîche: parfois }
         robe: { Jaune pâle: souvent }
         aromes: { Pomme/Poire: souvent, Brioche: parfois }
         bulles: { Fines: souvent }
@@ -821,6 +822,7 @@
     petillant:
       cepages: { Muscat: majoritaire, Clairette: fréquent }
       signature:
+        vivacite: { Souple: souvent, Fraîche: parfois }
         robe: { Jaune pâle: souvent }
         aromes: { Agrumes: parfois, Pomme/Poire: parfois }
         dosage: { Doux: souvent, Demi-sec: souvent, Brut: rarement }

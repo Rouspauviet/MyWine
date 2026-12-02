@@ -117,6 +117,7 @@
     petillant:
       cepages: { Chardonnay: majoritaire, Pinot Noir: fréquent, Aligoté: minoritaire, Gamay: minoritaire }
       signature:
+        corps: { Moyen: souvent, Léger: parfois }
         robe: { Jaune pâle: souvent, Blanc cristallin: parfois }
         aromes: { Pomme/Poire: souvent, Agrumes: souvent, Brioche: parfois }
         bulles: { Fines: souvent }

@@ -85,6 +85,7 @@
     petillant:
       cepages: { Muscat: majoritaire }
       signature:
+        vivacite: { Souple: souvent, Fraîche: parfois }
         effervescence: { Perlant: souvent, Pétillant: parfois }
         aromes: { Floral: souvent, Agrumes: parfois, Pomme/Poire: parfois }
         robe: { Jaune pâle: souvent }
@@ -352,6 +353,7 @@
     petillant:
       cepages: { Chardonnay: majoritaire, Pinot Noir: fréquent, Pinot Blanc: minoritaire }
       signature:
+        corps: { Moyen: souvent, Ample: parfois }
         robe: { Jaune pâle: souvent, Doré: parfois }
         aromes: { Brioche: souvent, Pomme/Poire: souvent, Agrumes: parfois, Toast: parfois }
         registre: { Levure/Brioche: souvent, Fruit frais dominant: parfois }
@@ -516,6 +518,8 @@
     petillant:
       cepages: { Lambrusco: majoritaire }
       signature:
+        corps: { Moyen: souvent, Léger: parfois }
+        vivacite: { Fraîche: souvent }
         robe: { Rouge violacé: souvent, Rosé soutenu: parfois }
         effervescence: { Pétillant: souvent, Perlant: parfois }
         aromes: { Fraise: souvent }
@@ -793,6 +797,7 @@
     petillant:
       cepages: { Chardonnay: majoritaire, Pinot Noir: minoritaire }
       signature:
+        corps: { Moyen: souvent, Léger: parfois }
         robe: { Jaune pâle: souvent, Doré: parfois }
         aromes: { Brioche: souvent, Pomme/Poire: souvent, Agrumes: parfois, Toast: parfois }
         registre: { Levure/Brioche: souvent, Fruit frais dominant: parfois }
