@@ -6,7 +6,7 @@
 // Ce fichier est du code, pas du contenu : il est tiré du formulaire (data/formulaire.js) et il est lu
 // par la vérification de la base pour refuser les mots inconnus.
 import { ROBE_OPTIONS_BY_TYPE, AROMA_FAMILIES_BY_TYPE } from './wineData'
-import { AROMA_DETAILS } from './grapeProfiles'
+import { AROMA_DETAILS } from './vues'
 import { STRUCTURE } from './formulaire'
 
 // Les types de vin qu'une signature peut décrire (les « couleurs » de la base)

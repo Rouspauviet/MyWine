@@ -2,8 +2,8 @@
 // fraîcheur (vertical). Deux cépages proches se ressemblent en bouche, et se confondent à l'aveugle.
 // On y pose ce que le dégustateur a perçu (`you`), la vraie bouteille (`real`) ou son journal (`counts`).
 // Ne montre que la base de connaissances : rien ici ne peut révéler la bouteille d'une dégustation.
-import { GRAPES } from '../data/wineKnowledge'
-import { fineProfile } from '../data/grapeProfiles'
+import { GRAPES } from '../data/vues'
+import { fineProfile } from '../data/vues'
 import { flavorPoint, FLAVOR_AXES, SCALE_MAX } from '../utils/profile'
 
 const WIDTH = 320

@@ -15,7 +15,7 @@ import { buildClues, focusFor } from '../utils/session'
 import { reason } from '../utils/reasoning'
 import StepHypotheses from '../components/Hypotheses'
 import { RobePicker, AromaWheel, Gauge } from '../components/Sensory'
-import { AROMA_DETAILS } from '../data/grapeProfiles'
+import { AROMA_DETAILS } from '../data/vues'
 import { recordTitle } from '../utils/text'
 import { Lightbulb, Sparkles } from 'lucide-react'
 

@@ -4,9 +4,9 @@
 // Les propositions de choix multiples (niveau Débutant) voyagent en clair : bonne réponse + leurres.
 import { generateId, normalize } from './text'
 import { COUNTRIES } from '../data/wineData'
-import { REGIONS } from '../data/appellations'
+import { REGION_NAMES as REGIONS } from '../data/vues'
 import { commonGrapesFor } from '../data/levels'
-import { findGrape, findRegion, findCountry, climateOf, grapeKey, GRAPE_STYLES, CLIMATE_CLUES } from '../data/wineKnowledge'
+import { findGrape, findRegion, findCountry, climateOf, grapeKey, GRAPE_STYLES, CLIMATE_CLUES } from '../data/vues'
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ' // sans I ni O, trop faciles à confondre à l'oral
 const CODE_LENGTH = 4

@@ -6,10 +6,11 @@ import { readPhotoText } from '../utils/ocr'
 import { Field, TextField, ChipGroup, TagInput, SuggestInput, RatingStars, Switch } from './Inputs'
 import { Card } from './Layout'
 import { WINE_TYPES, COUNTRIES, PAIRING_SUGGESTIONS, FEEL_OPTIONS } from '../data/wineData'
-import { GRAPE_VARIETIES_SORTED } from '../data/grapeVarieties'
-import { searchAppellations, REGIONS } from '../data/appellations'
+import { GRAPE_VARIETIES_SORTED } from '../data/vues'
+import { searchAppellations, REGION_NAMES as REGIONS } from '../data/vues'
 import { normalize } from '../utils/text'
-import { completeFromAppellation, parseLabelText } from '../utils/knowledge'
+import { completeFromAppellation } from '../utils/origines'
+import { parseLabelText } from '../utils/etiquette'
 
 // Appellation avec autocomplétion : choisir une suggestion renvoie aussi région et pays
 export function AppellationInput({ value, onChange, onPickAppellation, placeholder }) {

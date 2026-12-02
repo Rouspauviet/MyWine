@@ -8,8 +8,8 @@ import { ProfileChart } from '../components/Charts'
 import FlavorMap from '../components/FlavorMap'
 import FranceMap from '../components/FranceMap'
 import * as db from '../db/db'
-import { findGrape, grapeKey, STYLE_LABELS } from '../data/wineKnowledge'
-import { fineProfile } from '../data/grapeProfiles'
+import { findGrape, grapeKey, STYLE_LABELS } from '../data/vues'
+import { fineProfile } from '../data/vues'
 import { typicalAxes } from '../utils/profile'
 
 export const grapePath = (name) => `/grape/${encodeURIComponent(name)}`

@@ -329,7 +329,7 @@ if (cas.length && !errors.length) {
 const labelResults = []
 const labelCases = base['cas-etiquettes'] ?? []
 if (labelCases.length && !errors.length) {
-  const { parseLabelText } = await import('../src/utils/knowledge.js')
+  const { parseLabelText } = await import('../src/utils/etiquette.js')
   const FIELDS = { appellation: 'appellation', millesime: 'vintage', producteur: 'producer', cepages: 'grapes', type: 'type' }
   for (const c of labelCases) {
     const name = c?.nom ?? '?'

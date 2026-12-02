@@ -1,8 +1,8 @@
 // Profil comparé — ce que le dégustateur a perçu, face au profil typique du cépage révélé.
 // Sert au profil comparé, à la carte des saveurs et aux penchants de "Mon palais".
 // Tout est ramené sur une échelle de 1 à 5. Ce sont des tendances : un écart n'est jamais une faute.
-import { findGrape } from '../data/wineKnowledge'
-import { fineProfile } from '../data/grapeProfiles'
+import { findGrape } from '../data/vues'
+import { fineProfile } from '../data/vues'
 
 export const SCALE_MAX = 5
 

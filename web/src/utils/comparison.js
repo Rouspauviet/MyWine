@@ -1,7 +1,7 @@
 // Logique de comparaison hypothèses ↔ réalité — MyWine
 import { normalize } from './text'
-import { isOutsideAppellation } from './knowledge'
-import { grapeKey } from '../data/wineKnowledge'
+import { isOutsideAppellation } from './origines'
+import { grapeKey } from '../data/vues'
 
 // Compare deux listes de cépages
 function matchGrapes(hypoList, realList) {

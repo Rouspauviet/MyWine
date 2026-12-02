@@ -1,7 +1,7 @@
 // Lecture d'une photo d'étiquette SUR L'APPAREIL, sans clé ni réseau une fois le moteur chargé
 // (décision 2026-12-01-lecture-photo-sur-l-appareil).
 // Le moteur (Tesseract) lit les lettres, même approximativement ; c'est le moteur de connaissances
-// (utils/knowledge.js) qui comprend le texte et corrige les mots écorchés, parce qu'il ne cherche
+// (utils/etiquette.js) qui comprend le texte et corrige les mots écorchés, parce qu'il ne cherche
 // qu'un vocabulaire fermé : les appellations connues, un millésime, un producteur…
 // La photo ne quitte jamais le téléphone.
 

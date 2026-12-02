@@ -3,7 +3,7 @@
 // pour proposer un climat probable et des cépages compatibles, chacun avec ses raisons.
 // Rien ici ne lit la vraie bouteille : ce raisonnement ne peut donc rien révéler.
 // Ce sont des tendances : on propose des pistes, on ne corrige pas.
-import { findGrape } from '../data/wineKnowledge'
+import { findGrape } from '../data/vues'
 import { rankGrapes, evidenceOf } from './engine'
 import { perceivedOf, flavorPoint } from './profile'
 

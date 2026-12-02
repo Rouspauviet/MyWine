@@ -1,7 +1,7 @@
 // "Mon palais" — portrait calculé à l'affichage à partir du journal : rien n'est stocké.
 // Ni score ni classement : on décrit ce que la personne boit, aime et reconnaît.
 import { WINE_TYPES } from '../data/wineData'
-import { findGrape, grapeKey } from '../data/wineKnowledge'
+import { findGrape, grapeKey } from '../data/vues'
 import { MAP_REGIONS } from '../data/franceMap'
 import { normalize } from './text'
 import { buildProfile, PROFILE_AXES } from './profile'

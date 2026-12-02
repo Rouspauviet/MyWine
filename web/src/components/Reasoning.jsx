@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { Lightbulb, Check } from 'lucide-react'
 import { Field, ChipGroup } from './Inputs'
 import { CLIMATE_OPTIONS } from '../data/wineData'
-import { STYLE_LABELS, findGrape } from '../data/wineKnowledge'
+import { STYLE_LABELS, findGrape } from '../data/vues'
 import { listInWords } from '../utils/reasoning'
 import FlavorMap from './FlavorMap'
 

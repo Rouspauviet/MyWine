@@ -1,7 +1,7 @@
 // Fiche "Pour comprendre" — relie ce que le dégustateur a perçu au profil typique du vin révélé.
 // Calculée à l'affichage à partir de la base de connaissances : rien n'est stocké sur la fiche.
 // Ton : on explique, on ne note pas. Un écart avec le profil typique n'est jamais une faute.
-import { findGrape, findRegion } from '../data/wineKnowledge'
+import { findGrape, findRegion } from '../data/vues'
 
 // Ramène la saisie du dégustateur sur l'échelle de la base de connaissances
 const TANNIN_LEVEL = { t1: 'faible', t2: 'faible', t3: 'moyen', t4: 'fort', t5: 'fort' }
