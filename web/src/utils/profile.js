@@ -3,6 +3,7 @@
 // Tout est ramené sur une échelle de 1 à 5. Ce sont des tendances : un écart n'est jamais une faute.
 import { findGrape } from '../data/vues'
 import { grapeIdentity, referenceFor, placeIn } from './distribution'
+import { AXES_BY_TYPE } from '../data/formulaire'
 
 export const SCALE_MAX = 5
 
@@ -12,30 +13,13 @@ export const PROFILE_AXES = [
   { key: 'acidity', label: 'Acidité', ends: ['Faible', 'Vive'] },
 ]
 
-// La saisie ramenée sur l'échelle de 1 à 5. Une saisie à trois niveaux se place à 1,5 · 3 · 4,5 :
-// "ample" couvre ainsi les cépages notés 4 comme ceux notés 5. Mêmes positions que les signatures
-// (utils/distribution.js : POSITIONS), pour que la perception se pose au bon endroit de la vague.
-const TANNIN = { t1: 1, t2: 2, t3: 3, t4: 4, t5: 5 }
-const THREE = { low: 1.5, mid: 3, high: 4.5 }
-const BODY_RED = { leger: THREE.low, moyen: THREE.mid, ample: THREE.high }
-const ACIDITY_RED = { faible: 1, moyenne: 2.5, fraiche: 4, vive: 5 }
-const ACIDITY_WHITE = { plate: 1, souple: 2, fraiche: 3, vive: 4, tranchante: 5 }
-const BODY_WHITE = { legere: 1.5, souple: 3, onctueuse: 4, grasse: 5 }
-const VIVACITY = { plate: 1, souple: 2.33, fraiche: 3.67, vive: 5 }
-
-// Ce que le dégustateur a noté : { tannin, body, acidity } de 1 à 5, null si non noté
+// La saisie ramenée sur l'échelle de 1 à 5 : positions écrites une seule fois, dans data/formulaire.js (AXES_BY_TYPE),
+// les mêmes que celles des signatures (utils/distribution.js), pour que la perception se pose au bon endroit de la vague.
 export function perceivedOf(record) {
   const data = record.structure?.v === 2 ? (record.structure.data ?? {}) : {}
-  if (record.wineType === 'rouge') {
-    return { tannin: TANNIN[data.taninIntensity] ?? null, body: BODY_RED[data.body] ?? null, acidity: ACIDITY_RED[data.acidity] ?? null }
-  }
-  if (record.wineType === 'blanc') {
-    return { tannin: null, body: BODY_WHITE[data.texture] ?? null, acidity: ACIDITY_WHITE[data.acidity] ?? null }
-  }
-  if (record.wineType === 'rose' || record.wineType === 'petillant') {
-    return { tannin: null, body: BODY_RED[data.body] ?? null, acidity: VIVACITY[data.vivacity] ?? null }
-  }
-  return { tannin: null, body: null, acidity: null }
+  const axes = AXES_BY_TYPE[record.wineType] ?? {}
+  const at = (axis) => (axes[axis] ? axes[axis].values[data[axes[axis].key]] ?? null : null)
+  return { tannin: at('tannin'), body: at('body'), acidity: at('acidity') }
 }
 
 // Le cépage principal de la bouteille, s'il est dans la base et si son profil s'applique à ce vin.

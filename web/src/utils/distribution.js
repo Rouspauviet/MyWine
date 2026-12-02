@@ -7,33 +7,14 @@
 // Rien n'est ajouté à la base : tout est calculé ici, une fois par cépage ou appellation. Le moteur n'en dépend pas.
 import { KB, colorEntry, grapeNamed, appellationNamed, sugarOf, signatureFor } from '../data/knowledgeBase'
 import { SHARES, COMMONNESS, FREQUENCIES } from '../data/vocabulary'
-import { TANNIN_INTENSITY, BODY_3, ACIDITY_RED, ACIDITY_5, TEXTURE_WHITE, VIVACITY } from '../data/wineData'
+import { AXES_BY_TYPE } from '../data/formulaire'
 
 export const FLOOR = 0.5        // écart-type minimal : le flou de la perception (un cran d'écart reste « en bordure »)
 const FICHE_SPREAD = 0.6 // écart-type d'une fiche cépage seule
 
-// Les réponses du formulaire ramenées sur l'échelle de 1 à 5 — les mêmes positions que la perception (profile.js)
-const at = (options, values) => Object.fromEntries(options.map((o, i) => [o.label, values[i]]))
-export const POSITIONS = {
-  rouge: {
-    tannin: { cle: 'tanins', values: at(TANNIN_INTENSITY, [1, 2, 3, 4, 5]) },
-    body: { cle: 'corps', values: at(BODY_3, [1.5, 3, 4.5]) },
-    acidity: { cle: 'acidite', values: at(ACIDITY_RED, [1, 2.5, 4, 5]) },
-  },
-  blanc: {
-    body: { cle: 'texture', values: at(TEXTURE_WHITE, [1.5, 3, 4, 5]) },
-    acidity: { cle: 'acidite', values: at(ACIDITY_5, [1, 2, 3, 4, 5]) },
-  },
-  // rosés et bulles : la fraîcheur se dit « vivacité » dans leur formulaire (carte des saveurs v2)
-  rose: {
-    body: { cle: 'corps', values: at(BODY_3, [1.5, 3, 4.5]) },
-    acidity: { cle: 'vivacite', values: at(VIVACITY, [1, 2.33, 3.67, 5]) },
-  },
-  petillant: {
-    body: { cle: 'corps', values: at(BODY_3, [1.5, 3, 4.5]) },
-    acidity: { cle: 'vivacite', values: at(VIVACITY, [1, 2.33, 3.67, 5]) },
-  },
-}
+// Les réponses du formulaire ramenées sur l'échelle de 1 à 5 — tirées de data/formulaire.js (seule source)
+export const POSITIONS = Object.fromEntries(Object.entries(AXES_BY_TYPE).filter(([type]) => ['rouge', 'blanc', 'rose', 'petillant'].includes(type))
+  .map(([type, axes]) => [type, Object.fromEntries(Object.entries(axes).map(([axis, a]) => [axis, { cle: a.cle, values: a.labels }]))]))
 const AXES = { rouge: ['tannin', 'body', 'acidity'], blanc: ['body', 'acidity'], rose: ['body', 'acidity'], petillant: ['body', 'acidity'] }
 // Ce qui décrit ce que le vin est (rarement / jamais disent ce qu'il n'est pas : ils n'entrent pas dans la vague)
 const PRESENT = ['toujours', 'souvent', 'parfois']
