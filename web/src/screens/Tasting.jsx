@@ -16,7 +16,7 @@ import {
   VIVACITY, PERCEIVED_SWEETNESS, LIGHT_STRUCTURE,
   BUBBLE_QUALITY, PERCEIVED_DOSAGE, SPARKLING_REGISTER,
   PHENOLIC_INTENSITY, PHENOLIC_TYPE, BITTERNESS, BITTERNESS_TYPE, OXIDATIVE_REGISTER, RESIDUAL_ACIDITY,
-  BODY_3, FINISH_3,
+  BODY_3, FINISH_3, SWEETNESS_WHITE, SWEETNESS_RED, HEAT, EFFERVESCENCE, PERLANT,
 } from '../data/wineData'
 import { DEFAULT_LEVEL } from '../data/levels'
 import { buildClues, focusFor } from '../utils/session'
@@ -269,6 +269,10 @@ function StepPerception({ wineType, level, value, onChange }) {
 // scale : les options vont du plus faible au plus fort → saisie par une jauge plutôt que par des pastilles
 
 const FINISH_HINT = 'Combien de temps le goût reste en bouche après avoir avalé.'
+// Ordre de la bouche : le sucre se sent dès l'attaque, la chaleur de l'alcool en fin de bouche, avant la longueur
+// (décision 2026-12-03-formulaire-sucre-chaleur-aromes)
+const HEAT_HINT = "La chaleur de l'alcool en fin de bouche, dans la gorge. Chaleureux = souvent un climat chaud ou un raisin très mûr."
+const HEAT_FIELD = { key: 'heat', label: "Chaleur (alcool)", options: HEAT, scale: true, optional: true, hint: HEAT_HINT }
 
 const STRUCTURE_FIELDS = {
   rouge: [
@@ -277,24 +281,31 @@ const STRUCTURE_FIELDS = {
     { key: 'fruitMaturity', label: 'Maturité du fruit', options: FRUIT_MATURITY, optional: true },
     { key: 'body', label: 'Corps', options: BODY_3, scale: true, beginner: true, hint: 'Corps ample = sensation de volume et de densité en bouche.' },
     { key: 'acidity', label: 'Acidité', options: ACIDITY_RED, scale: true, optional: true },
+    { ...HEAT_FIELD, beginner: true },
     { key: 'finish', label: 'Longueur', options: FINISH_3, scale: true, optional: true, beginner: true, hint: FINISH_HINT },
+    { key: 'perceivedSweetness', label: 'Sucrosité', options: SWEETNESS_RED, scale: true, optional: true, hint: 'Un rouge est presque toujours sec. Doux : un vin muté comme un Porto, un Banyuls, un Maury.' },
   ],
   blanc: [
+    { key: 'perceivedSweetness', label: 'Sucrosité', options: SWEETNESS_WHITE, scale: true, optional: true, beginner: true, hint: "Le sucre se sent dès l'attaque, sur le bout de la langue. Moelleux ou liquoreux : un vin doux (Sauternes, Coteaux du Layon, vendanges tardives)." },
     { key: 'acidity', label: 'Acidité', options: ACIDITY_5, scale: true, beginner: true, hint: 'Tranchante = salivation nette, tension forte. Plate = impression molle, manque de fraîcheur.' },
     { key: 'texture', label: 'Texture / Gras', options: TEXTURE_WHITE, scale: true, beginner: true, hint: "Onctueuse = richesse qui contrebalance l'acidité. Légère et sèche = vin tendu, nerveux." },
     { key: 'minerality', label: 'Minéralité', options: MINERALITY, scale: true, hint: "Craie, silex, iode — impression de minéral humide ou de pierre. Marqueur d'origine fort." },
     { key: 'mineralityType', label: 'Type de minéralité', options: MINERALITY_TYPE, multi: true, optional: true, showIf: d => d.minerality && d.minerality !== 'absente' },
     { key: 'boise', label: 'Boisé', options: OAK, scale: true, optional: true },
+    { ...HEAT_FIELD, beginner: true },
     { key: 'finish', label: 'Longueur', options: FINISH_3, scale: true, optional: true, beginner: true, hint: FINISH_HINT },
+    { key: 'perlant', label: 'Une pointe de gaz ?', options: PERLANT, optional: true, hint: 'Quelques bulles fines qui piquent à peine la langue : Muscadet sur lie, Vinho Verde, Gaillac perlé.' },
   ],
   rose: [
     { key: 'vivacity', label: 'Vivacité / Fraîcheur', options: VIVACITY, scale: true, beginner: true, hint: 'Vif = le vin fait saliver et rafraîchit. Plat = il paraît mou.' },
     { key: 'body', label: 'Corps', options: BODY_3, scale: true, optional: true },
     { key: 'perceivedSweetness', label: 'Sucrosité perçue', options: PERCEIVED_SWEETNESS, scale: true, beginner: true, hint: 'Sec = aucune impression de sucre.' },
     { key: 'lightStructure', label: 'Structure légère', options: LIGHT_STRUCTURE, scale: true, optional: true },
+    HEAT_FIELD,
     { key: 'finish', label: 'Longueur', options: FINISH_3, scale: true, optional: true },
   ],
   petillant: [
+    { key: 'effervescence', label: 'Effervescence', options: EFFERVESCENCE, scale: true, beginner: true, optional: true, hint: 'Perlant = quelques bulles qui piquent à peine (Moscato d\'Asti, pétillant naturel). Mousseux = une vraie mousse (Champagne, Crémant).' },
     { key: 'bubbleQuality', label: 'Qualité des bulles', options: BUBBLE_QUALITY, beginner: true, hint: 'Très fines et persistantes = signe de qualité (méthode traditionnelle). Grossières = méthode cuve.' },
     { key: 'perceivedDosage', label: 'Dosage perçu', options: PERCEIVED_DOSAGE, scale: true, beginner: true, hint: "Difficile à deviner à l'aveugle, mais l'exercice est pertinent. Brut nature = très sec, minéral." },
     { key: 'sparklingRegister', label: 'Registre aromatique', options: SPARKLING_REGISTER, optional: true },

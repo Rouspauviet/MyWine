@@ -14,7 +14,16 @@ createRoot(document.getElementById('root')).render(
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
     try {
-      await navigator.serviceWorker.register('./sw.js')
+      // Une page déjà servie par un service worker qui en voit arriver un nouveau : c'est une mise à jour
+      const hadController = !!navigator.serviceWorker.controller
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController) return
+        window.__mywineUpdateReady = true
+        window.dispatchEvent(new Event('mywine:update'))
+      })
+      const registered = await navigator.serviceWorker.register('./sw.js')
+      // l'app revient au premier plan (téléphone) : on regarde s'il existe une nouvelle version
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') registered.update().catch(() => {}) })
       const registration = await navigator.serviceWorker.ready
       // On transmet la liste des fichiers déjà chargés pour qu'ils soient mis en cache dès la première visite
       const page = location.href.split('#')[0]

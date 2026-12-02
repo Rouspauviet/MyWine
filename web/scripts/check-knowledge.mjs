@@ -154,6 +154,10 @@ for (const a of aromes) {
   if (!isList(a?.precis) || !a.precis.length) err('aromes.yaml', a?.famille ?? '?', 'precis doit être une liste d\'arômes, ex. [Cassis, Mûre]')
 }
 
+// Arômes précis qu'on peut cocher dans le formulaire (aromes.yaml) : une fiche cépage ne cite que ceux-là,
+// sinon le moteur ne pourrait jamais les rapprocher d'une dégustation
+const PRECISE = new Set(aromes.flatMap(a => a?.precis ?? []))
+
 // ── cepages.yaml ──
 const GRAPE_KEYS = ['nom', 'synonymes', 'couleur', 'style', 'robe', 'tanins', 'corps', 'acidite', 'familles', 'aromes', 'confusions', 'regions', 'etranger', 'a_propos', 'frequence', 'signature', 'signatures']
 for (const c of cepages) {
@@ -175,6 +179,7 @@ for (const c of cepages) {
   if (!c?.familles?.length) warn(f, name, 'aucune famille d\'arômes : le raisonnement ne pourra pas s\'appuyer sur le nez')
   if (!isList(c?.aromes ?? [])) err(f, name, 'aromes doit être une liste, ex. [Cassis, Cèdre]')
   for (const other of c?.confusions ?? []) if (!grapeNames.has(norm(other))) err(f, name, `confusion « ${other} » : ce cépage n'est pas décrit dans cepages.yaml (ajoute-le ou retire-le)`)
+  for (const a of c?.aromes ?? []) if (!PRECISE.has(a)) err(f, name, `arôme « ${a} » : il n'est pas dans aromes.yaml, le dégustateur ne peut pas le cocher (ajoute-le à sa famille ou choisis un arôme de la liste)`)
   for (const r of c?.regions ?? []) if (!regionNames.has(norm(r))) err(f, name, `région « ${r} » inconnue de regions.yaml`)
   for (const p of c?.etranger ?? []) if (!KNOWN_COUNTRIES.has(norm(p))) warn(f, name, `pays « ${p} » inconnu de pays.yaml : il ne sera pas proposé comme origine`)
   if (!isText(c?.a_propos)) err(f, name, 'a_propos manquant (2 ou 3 phrases pour la fiche cépage)')

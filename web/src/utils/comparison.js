@@ -57,6 +57,9 @@ function buildInsights(wineType, data) {
     if (is('acidity', 'fraiche') && is('body', 'leger')) {
       out.push('Acidité fraîche + corps léger : souvent un climat frais ou un cépage peu extrait (Pinot Noir, Gamay…).')
     }
+    if (is('heat', 'chaleureuse', 'brulante')) {
+      out.push('Finale chaleureuse : beaucoup d\'alcool, souvent un climat chaud ou un raisin très mûr.')
+    }
     if (is('fruitMaturity', 'tertiaire')) {
       out.push('Tertiaire dominant : souvent le signe d\'un vin déjà évolué.')
     }
@@ -68,6 +71,9 @@ function buildInsights(wineType, data) {
     }
     if (is('texture', 'onctueuse', 'grasse') && is('boise', 'present', 'dominant')) {
       out.push('Gras + boisé : élevage en fût probable, style souvent associé au Chardonnay.')
+    }
+    if (is('perceivedSweetness', 'moelleux', 'liquoreux') && is('acidity', 'vive', 'tranchante')) {
+      out.push('Sucre et acidité vive ensemble : l\'équilibre des grands vins doux, ceux qui vieillissent longtemps.')
     }
     if (is('minerality', 'marquee')) {
       out.push('Minéralité marquée : souvent un terroir frais, sols calcaires ou siliceux.')

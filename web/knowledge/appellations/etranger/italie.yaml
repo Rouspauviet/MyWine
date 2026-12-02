@@ -85,8 +85,9 @@
     petillant:
       cepages: { Muscat: majoritaire }
       signature:
+        effervescence: { Perlant: souvent, Pétillant: parfois }
+        aromes: { Floral: souvent, Agrumes: parfois, Pomme/Poire: parfois }
         robe: { Jaune pâle: souvent }
-        aromes: { Agrumes: parfois, Pomme/Poire: parfois }
         dosage: { Doux: toujours }
         registre: { Fruit frais dominant: toujours }
         bulles: { Fines: souvent }
@@ -303,6 +304,7 @@
     petillant:
       cepages: { Glera: majoritaire }
       signature:
+        effervescence: { Mousseux: souvent, Pétillant: parfois }
         robe: { Jaune pâle: souvent }
         aromes: { Pomme/Poire: souvent, Agrumes: parfois }
         registre: { Fruit frais dominant: toujours }
@@ -514,7 +516,8 @@
     petillant:
       cepages: { Lambrusco: majoritaire }
       signature:
-        robe: { Rosé: souvent }
+        robe: { Rouge violacé: souvent, Rosé soutenu: parfois }
+        effervescence: { Pétillant: souvent, Perlant: parfois }
         aromes: { Fraise: souvent }
         bulles: { Vives et piquantes: souvent, Moyennes: parfois }
         dosage: { Brut: parfois, Demi-sec: parfois }

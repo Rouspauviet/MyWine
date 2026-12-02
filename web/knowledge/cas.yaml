@@ -822,3 +822,56 @@
   notes: { type: blanc, robe: Jaune pâle, acidite: Fraîche, texture: Souple, aromes: [Agrumes, Floral], aromes_precis: [Citron, Amande] }
   choisi: { region: Corse }
   attendu: { cepage: Vermentino }
+
+# ── Sucre, chaleur, bulles ──
+
+- nom: "Sans rien choisir : rouge doux et brûlant → Roussillon"
+  notes: { type: rouge, robe: Grenat, corps: Ample, sucrosite: Doux, alcool: Brûlante, aromes: [Fruits noirs] }
+  attendu: { region: Roussillon, dans_les: 1 }
+
+- nom: "Rouge doux, Roussillon choisi → Banyuls ou Maury"
+  notes: { type: rouge, robe: Grenat, corps: Ample, sucrosite: Doux, alcool: Brûlante, maturite: Fruit cuit/confit, aromes: [Fruits noirs, Épices] }
+  choisi: { region: Roussillon }
+  attendu: { appellation: Banyuls, dans_les: 3 }
+
+- nom: "Blanc liquoreux, Bordeaux choisi → Sauternes"
+  notes: { type: blanc, robe: Or, sucrosite: Liquoreux, texture: Grasse et ronde, aromes: [Miel/Cire, Fruits tropicaux] }
+  choisi: { region: Bordeaux }
+  attendu: { appellation: Sauternes, dans_les: 3 }
+
+- nom: "Blanc moelleux, Loire choisie → Coteaux du Layon"
+  notes: { type: blanc, robe: Jaune doré, sucrosite: Moelleux, acidite: Vive, aromes: [Miel/Cire, Fruits à chair blanche] }
+  choisi: { region: Loire }
+  attendu: { appellation: Coteaux du Layon, dans_les: 4 }
+
+- nom: "Sans rien choisir : rouge clair, léger, peu d'alcool → Bourgogne"
+  notes: { type: rouge, robe: Rubis clair, corps: Léger, alcool: Légère, aromes: [Fruits rouges] }
+  attendu: { region: Bourgogne, dans_les: 2 }
+
+- nom: "Sans rien choisir : rouge ample et chaleureux → Rhône ou Languedoc"
+  notes: { type: rouge, robe: Grenat, corps: Ample, alcool: Chaleureuse, aromes: [Fruits rouges, Épices] }
+  attendu: { region: Rhône, dans_les: 2 }
+
+- nom: "Rouge chaleureux, Rhône choisi → Grenache"
+  notes: { type: rouge, robe: Grenat, corps: Ample, alcool: Chaleureuse, aromes: [Fruits rouges, Épices] }
+  choisi: { region: Rhône }
+  attendu: { cepage: Grenache, dans_les: 2 }
+
+- nom: "Pétillant perlant, doux, floral → Italie"
+  notes: { type: petillant, robe: Jaune pâle, effervescence: Perlant, dosage: Doux, aromes: [Floral] }
+  attendu: { pays: Italie }
+
+- nom: "Pétillant rouge violacé → Lambrusco (Italie choisie)"
+  notes: { type: petillant, robe: Rouge violacé, effervescence: Pétillant, aromes: [Fraise] }
+  choisi: { pays: Italie }
+  attendu: { appellation: Lambrusco }
+
+- nom: "Riesling au nez de pétrole, Alsace choisie"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, aromes: [Agrumes, Minéral], aromes_precis: [Pétrole] }
+  choisi: { region: Alsace }
+  attendu: { cepage: Riesling, dans_les: 1 }
+
+- nom: "Muscadet perlant, Loire choisie"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, perlant: Petit perlant, aromes: [Agrumes, Minéral] }
+  choisi: { region: Loire }
+  attendu: { cepage: Melon de Bourgogne, dans_les: 2 }

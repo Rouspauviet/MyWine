@@ -50,7 +50,7 @@
   corps: 3
   acidite: 4
   familles: [Fruits rouges, Végétal, Floral]
-  aromes: [Framboise, Violette, Poivron, Graphite]
+  aromes: [Framboise, Violette, Poivron, Mine de crayon]
   confusions: [Cabernet Sauvignon, Merlot, Pinot Noir]
   regions: [Loire, Bordeaux, Sud-Ouest]
   etranger: [Italie, Argentine, Hongrie]
@@ -127,7 +127,7 @@
   corps: 4
   acidite: 2
   familles: [Fruits rouges, Épices]
-  aromes: [Fraise mûre, Garrigue, Épices douces, Réglisse]
+  aromes: [Fraise, Garrigue, Cannelle, Réglisse]
   confusions: [Syrah, Mourvèdre, Tempranillo]
   regions: [Rhône, Languedoc, Roussillon, Provence]
   etranger: [Espagne, Australie, Italie]
@@ -164,7 +164,7 @@
   corps: 4
   acidite: 4
   familles: [Fruits noirs, Épices, Terreux]
-  aromes: [Fruits noirs, Garrigue, Réglisse, Terre]
+  aromes: [Mûre, Garrigue, Réglisse, Humus]
   confusions: [Syrah, Mourvèdre, Grenache]
   regions: [Languedoc, Roussillon, Provence]
   etranger: [Espagne, Italie, Chili, Maroc]
@@ -182,7 +182,7 @@
   corps: 5
   acidite: 3
   familles: [Fruits noirs, Floral, Épices]
-  aromes: [Prune, Mûre, Violette, Cacao]
+  aromes: [Prune, Mûre, Violette, Chocolat]
   confusions: [Merlot, Syrah, Tannat]
   regions: [Sud-Ouest, Loire]
   etranger: [Argentine, Chili]
@@ -220,7 +220,7 @@
   corps: 3
   acidite: 5
   familles: [Fruits rouges, Terreux, Épices]
-  aromes: [Cerise acidulée, Herbes sèches, Tomate séchée, Cuir]
+  aromes: [Cerise, Herbes sèches, Tomate séchée, Cuir]
   confusions: [Nebbiolo, Tempranillo, Cabernet Franc]
   regions: [Corse]
   etranger: [Italie]
@@ -277,7 +277,7 @@
   corps: 5
   acidite: 2
   familles: [Fruits noirs, Épices]
-  aromes: [Mûre confite, Pruneau, Poivre, Cannelle]
+  aromes: [Mûre, Pruneau, Poivre, Cannelle]
   confusions: [Grenache, Syrah, Merlot]
   regions: []
   etranger: [États-Unis, Italie]
@@ -292,7 +292,7 @@
   style: blanc-ample
   corps: 4
   acidite: 3
-  familles: [Fruits à chair blanche, Agrumes, Boisé]
+  familles: [Fruits à chair blanche, Agrumes, Boisé, Pâtisserie]
   aromes: [Pomme, Citron, Beurre, Noisette]
   confusions: [Chenin Blanc, Viognier, Pinot Gris]
   regions: [Bourgogne, Champagne, Jura, Languedoc]
@@ -327,7 +327,7 @@
   corps: 3
   acidite: 5
   familles: [Fruits à chair blanche, "Miel/Cire", Floral, Minéral]
-  aromes: [Coing, Pomme, Miel, Cire]
+  aromes: [Coing, Pomme, Miel, Cire d'abeille]
   confusions: [Chardonnay, Sauvignon Blanc, Riesling]
   regions: [Loire]
   etranger: [Afrique du Sud]
@@ -360,7 +360,7 @@
   style: blanc-aromatique
   corps: 5
   acidite: 2
-  familles: [Floral, Fruits tropicaux, "Miel/Cire"]
+  familles: [Floral, Fruits tropicaux, "Miel/Cire", Épices]
   aromes: [Litchi, Rose, Gingembre, Miel]
   confusions: [Muscat, Viognier, Pinot Gris]
   regions: [Alsace]
@@ -393,7 +393,7 @@
   corps: 4
   acidite: 3
   familles: [Fruits à chair blanche, "Miel/Cire"]
-  aromes: [Poire, Fruits jaunes, Fumé, Miel]
+  aromes: [Poire, Pêche, Fumé, Miel]
   confusions: [Chardonnay, Gewurztraminer, Riesling]
   regions: [Alsace]
   etranger: [Italie, Allemagne, Nouvelle-Zélande, Hongrie]
@@ -409,7 +409,7 @@
   style: blanc-vif
   corps: 1
   acidite: 4
-  familles: [Agrumes, Minéral]
+  familles: [Agrumes, Minéral, Pâtisserie]
   aromes: [Citron, Pomme verte, Iode, Levure]
   confusions: [Sauvignon Blanc, Aligoté, Chardonnay]
   regions: [Loire]
@@ -426,7 +426,7 @@
   corps: 2
   acidite: 4
   familles: [Agrumes, Fruits à chair blanche]
-  aromes: [Citron, Pomme verte, Fleurs blanches, Noisette fraîche]
+  aromes: [Citron, Pomme verte, Fleurs blanches, Noisette]
   confusions: [Chardonnay, Melon de Bourgogne, Sauvignon Blanc]
   regions: [Bourgogne]
   etranger: []
@@ -441,7 +441,7 @@
   corps: 4
   acidite: 2
   familles: ["Miel/Cire", Fruits à chair blanche]
-  aromes: [Miel, Cire, Abricot, Citron confit]
+  aromes: [Miel, Cire d'abeille, Abricot, Citron confit]
   confusions: [Chardonnay, Chenin Blanc, Viognier]
   regions: [Bordeaux, Sud-Ouest]
   etranger: [Australie, Afrique du Sud]

@@ -2,16 +2,16 @@
 # Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
 
 - famille: Fruits noirs
-  precis: [Cassis, Mûre, Myrtille, Prune]
+  precis: [Cassis, Mûre, Myrtille, Prune, Cerise noire, Pruneau]
 
 - famille: Fruits rouges
-  precis: [Fraise, Framboise, Cerise, Groseille]
+  precis: [Fraise, Framboise, Cerise, Groseille, Bonbon]
 
 - famille: Floral
-  precis: [Violette, Rose, Pivoine, Fleurs blanches, Acacia]
+  precis: [Violette, Rose, Pivoine, Fleurs blanches, Acacia, Fleur d'oranger]
 
 - famille: Épices
-  precis: [Poivre, Réglisse, Clou de girofle, Cannelle]
+  precis: [Poivre, Réglisse, Clou de girofle, Cannelle, Gingembre]
 
 - famille: Terreux
   precis: [Sous-bois, Champignon, Humus, Truffe]
@@ -20,28 +20,31 @@
   precis: [Cuir, Gibier, Fumé]
 
 - famille: Végétal
-  precis: [Poivron, Herbe coupée, Buis, Menthe]
+  precis: [Poivron, Herbe coupée, Buis, Menthe, Garrigue, Herbes sèches, Olive noire, Fenouil, Tomate séchée, Bourgeon de cassis]
 
 - famille: Boisé
-  precis: [Vanille, Grillé, Cèdre, Café]
+  precis: [Vanille, Grillé, Cèdre, Café, Tabac, Chocolat, Mine de crayon]
 
 - famille: Balsamique
   precis: [Résine, Eucalyptus, Goudron]
 
 - famille: Agrumes
-  precis: [Citron, Pamplemousse, Orange, Zeste]
+  precis: [Citron, Pamplemousse, Orange, Zeste, Citron vert, Citron confit]
 
 - famille: Fruits à chair blanche
-  precis: [Pomme, Poire, Pêche, Coing]
+  precis: [Pomme, Poire, Pêche, Coing, Abricot, Pomme verte, Raisin frais]
 
 - famille: Fruits tropicaux
   precis: [Ananas, Mangue, Litchi, Fruit de la passion]
 
 - famille: Minéral
-  precis: [Silex, Craie, Pierre mouillée, Iode]
+  precis: [Silex, Craie, Pierre mouillée, Iode, Pétrole]
 
 - famille: "Miel/Cire"
   precis: [Miel, Cire d'abeille, Amande]
 
 - famille: Oxydatif
   precis: [Noix, Pomme blette, Curry]
+
+- famille: Pâtisserie
+  precis: [Beurre, Brioche, Noisette, Levure]

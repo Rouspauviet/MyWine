@@ -18,6 +18,8 @@
     blanc:
       cepages: { Riesling: majoritaire }
       signature:
+        sucrosite: { Sec: parfois, Demi-sec: souvent, Moelleux: parfois }
+        alcool: { Légère: souvent }
         robe: { Jaune pâle: souvent, Jaune citrin: parfois }
         aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: jamais }
         aromes_precis: { Citron: souvent, Pêche: parfois, Pierre mouillée: souvent, Pomme: parfois }

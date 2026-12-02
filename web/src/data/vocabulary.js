@@ -12,6 +12,7 @@ import {
   VIVACITY, PERCEIVED_SWEETNESS, LIGHT_STRUCTURE,
   BUBBLE_QUALITY, PERCEIVED_DOSAGE, SPARKLING_REGISTER,
   PHENOLIC_INTENSITY, PHENOLIC_TYPE, BITTERNESS, BITTERNESS_TYPE, OXIDATIVE_REGISTER, RESIDUAL_ACIDITY,
+  SWEETNESS_WHITE, SWEETNESS_RED, HEAT, EFFERVESCENCE, PERLANT,
 } from './wineData'
 import { AROMA_DETAILS } from './grapeProfiles'
 
@@ -25,7 +26,8 @@ const asOptions = (labels) => labels.map(l => ({ value: l, label: l }))
 function field(cle, where, options, { ordered = false, multi = false, unlisted = 0.12 } = {}) {
   return { cle, where, options, ordered, multi, unlisted }
 }
-const robe = (type) => field('robe', ['perception', 'robe'], asOptions(ROBE_OPTIONS_BY_TYPE[type] ?? []), { ordered: true })
+// La robe est une échelle (du plus clair au plus sombre), sauf pour le pétillant qui mélange blancs, rosés et rouges
+const robe = (type) => field('robe', ['perception', 'robe'], asOptions(ROBE_OPTIONS_BY_TYPE[type] ?? []), { ordered: type !== 'petillant' })
 // Les listes d'arômes de la base sont forcément incomplètes : un arôme non cité ne pèse presque rien
 const aromes = (type) => field('aromes', ['perception', 'aromaFamilies'], asOptions(AROMA_FAMILIES_BY_TYPE[type] ?? []), { multi: true, unlisted: 0.3 })
 const preciseFor = (type) => asOptions([...new Set((AROMA_FAMILIES_BY_TYPE[type] ?? []).flatMap(f => AROMA_DETAILS[f] ?? []))])
@@ -40,16 +42,21 @@ export const OBSERVABLES = {
     field('maturite', s('fruitMaturity'), FRUIT_MATURITY, { ordered: true }),
     field('corps', s('body'), BODY_3, { ordered: true }),
     field('acidite', s('acidity'), ACIDITY_RED, { ordered: true }),
+    field('alcool', s('heat'), HEAT, { ordered: true }),
     field('longueur', s('finish'), FINISH_3, { ordered: true }),
+    field('sucrosite', s('perceivedSweetness'), SWEETNESS_RED, { ordered: true }),
   ],
   blanc: [
     robe('blanc'), aromes('blanc'), aromesPrecis('blanc'),
+    field('sucrosite', s('perceivedSweetness'), SWEETNESS_WHITE, { ordered: true }),
     field('acidite', s('acidity'), ACIDITY_5, { ordered: true }),
     field('texture', s('texture'), TEXTURE_WHITE, { ordered: true }),
     field('mineralite', s('minerality'), MINERALITY, { ordered: true }),
     field('mineralite_type', s('mineralityType'), MINERALITY_TYPE, { multi: true }),
     field('boise', s('boise'), OAK, { ordered: true }),
+    field('alcool', s('heat'), HEAT, { ordered: true }),
     field('longueur', s('finish'), FINISH_3, { ordered: true }),
+    field('perlant', s('perlant'), PERLANT),
   ],
   rose: [
     robe('rose'), aromes('rose'),
@@ -57,10 +64,12 @@ export const OBSERVABLES = {
     field('corps', s('body'), BODY_3, { ordered: true }),
     field('sucrosite', s('perceivedSweetness'), PERCEIVED_SWEETNESS, { ordered: true }),
     field('structure', s('lightStructure'), LIGHT_STRUCTURE, { ordered: true }),
+    field('alcool', s('heat'), HEAT, { ordered: true }),
     field('longueur', s('finish'), FINISH_3, { ordered: true }),
   ],
   petillant: [
     robe('petillant'), aromes('petillant'),
+    field('effervescence', s('effervescence'), EFFERVESCENCE, { ordered: true }),
     field('bulles', s('bubbleQuality'), BUBBLE_QUALITY, { ordered: true }),
     field('dosage', s('perceivedDosage'), PERCEIVED_DOSAGE, { ordered: true }),
     field('registre', s('sparklingRegister'), SPARKLING_REGISTER),

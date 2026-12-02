@@ -63,7 +63,7 @@ export const ROBE_OPTIONS_BY_TYPE = {
   rouge:     ['Rubis clair', 'Rubis', 'Grenat', 'Pourpre', 'Tuilé', 'Brun'],
   blanc:     ['Jaune pâle', 'Jaune citrin', 'Jaune doré', 'Or', 'Ambré'],
   rose:      ['Rose pâle', 'Rose saumon', 'Rose framboise', 'Rose foncé', 'Orangé'],
-  petillant: ['Blanc cristallin', 'Jaune pâle', 'Rosé', 'Doré'],
+  petillant: ['Blanc cristallin', 'Jaune pâle', 'Rosé', 'Doré', 'Rosé soutenu', 'Rouge violacé'],
   orange:    ['Jaune ambré', 'Or cuivré', 'Tuilé orangé', 'Ocre', 'Brun orangé'],
   clairet:   ['Rose foncé', 'Rouge rosé', 'Grenat très pâle'],
 }
@@ -72,9 +72,9 @@ export const ROBE_OPTIONS_BY_TYPE = {
 
 export const AROMA_FAMILIES_BY_TYPE = {
   rouge:     ['Fruits noirs', 'Fruits rouges', 'Floral', 'Épices', 'Terreux', 'Animal', 'Végétal', 'Boisé', 'Balsamique'],
-  blanc:     ['Agrumes', 'Fruits à chair blanche', 'Fruits tropicaux', 'Floral', 'Minéral', 'Végétal', 'Miel/Cire', 'Boisé', 'Oxydatif'],
-  rose:      ['Fruits rouges légers', 'Fruits blancs', 'Floral', 'Agrumes', 'Bonbon/Confiture'],
-  petillant: ['Agrumes', 'Pomme/Poire', 'Ananas', 'Fraise', 'Brioche', 'Levure', 'Beurre', 'Noisette', 'Toast'],
+  blanc:     ['Agrumes', 'Fruits à chair blanche', 'Fruits tropicaux', 'Floral', 'Minéral', 'Végétal', 'Miel/Cire', 'Pâtisserie', 'Épices', 'Boisé', 'Oxydatif'],
+  rose:      ['Fruits rouges légers', 'Fruits blancs', 'Floral', 'Agrumes', 'Épices', 'Bonbon/Confiture'],
+  petillant: ['Agrumes', 'Pomme/Poire', 'Ananas', 'Fraise', 'Floral', 'Brioche', 'Levure', 'Beurre', 'Noisette', 'Toast'],
   orange:    ['Abricot sec', 'Coing', 'Figue', 'Mandarine confite', 'Noix', 'Thé', 'Épices douces', 'Miso/Fermenté', 'Fleurs séchées'],
   clairet:   ['Cerise', 'Groseille', 'Framboise', 'Cassis léger', 'Floral rouge', 'Épices légères'],
 }
@@ -144,6 +144,39 @@ export const VIVACITY = [
   { value: 'fraiche',label: 'Fraîche' },
   { value: 'vive',   label: 'Très vive' },
 ]
+
+// Sucrosité d'un blanc : du sec au liquoreux (perçue dès l'attaque)
+export const SWEETNESS_WHITE = [
+  { value: 'sec',       label: 'Sec' },
+  { value: 'demisec',   label: 'Demi-sec' },
+  { value: 'moelleux',  label: 'Moelleux' },
+  { value: 'liquoreux', label: 'Liquoreux' },
+]
+
+// Sucrosité d'un rouge : presque toujours sec ; doux pour les vins mutés (Porto, Banyuls, Maury…)
+export const SWEETNESS_RED = [
+  { value: 'sec',   label: 'Sec' },
+  { value: 'leger', label: 'Légèrement sucré' },
+  { value: 'doux',  label: 'Doux' },
+]
+
+// Chaleur de l'alcool, en fin de bouche : un des meilleurs indices du climat
+export const HEAT = [
+  { value: 'legere',      label: 'Légère' },
+  { value: 'equilibree',  label: 'Équilibrée' },
+  { value: 'chaleureuse', label: 'Chaleureuse' },
+  { value: 'brulante',    label: 'Brûlante' },
+]
+
+// Intensité de la mousse d'un pétillant
+export const EFFERVESCENCE = [
+  { value: 'perlant',   label: 'Perlant' },
+  { value: 'petillant', label: 'Pétillant' },
+  { value: 'mousseux',  label: 'Mousseux' },
+]
+
+// Un blanc tranquille peut garder un léger gaz (Muscadet sur lie, Vinho Verde, Gaillac perlé)
+export const PERLANT = [{ value: 'perlant', label: 'Petit perlant' }]
 
 export const PERCEIVED_SWEETNESS = [
   { value: 'sec',     label: 'Sec' },
@@ -249,6 +282,7 @@ export const ACIDITY_RED = [
   { value: 'faible',  label: 'Faible' },
   { value: 'moyenne', label: 'Moyenne' },
   { value: 'fraiche', label: 'Fraîche' },
+  { value: 'vive',    label: 'Vive' },
 ]
 
 export const OAK = [

@@ -17,6 +17,7 @@ import {
   BUBBLE_QUALITY, PERCEIVED_DOSAGE, SPARKLING_REGISTER,
   PHENOLIC_INTENSITY, PHENOLIC_TYPE, BITTERNESS, BITTERNESS_TYPE, OXIDATIVE_REGISTER, RESIDUAL_ACIDITY,
   BODY_3, FINISH_3,
+  SWEETNESS_WHITE, SWEETNESS_RED, HEAT, EFFERVESCENCE, PERLANT,
 } from '../data/wineData'
 
 // Lignes de la section Structure, par type : [libellé, clé, options, multi]
@@ -24,20 +25,22 @@ const STRUCTURE_ROWS = {
   rouge: [
     ['Tanins', 'taninIntensity', TANNIN_INTENSITY], ['Texture', 'taninTexture', TANNIN_TEXTURE, true],
     ['Fruit', 'fruitMaturity', FRUIT_MATURITY], ['Corps', 'body', BODY_3],
-    ['Acidité', 'acidity', ACIDITY_RED], ['Longueur', 'finish', FINISH_3],
+    ['Acidité', 'acidity', ACIDITY_RED], ['Chaleur', 'heat', HEAT], ['Longueur', 'finish', FINISH_3],
+    ['Sucrosité', 'perceivedSweetness', SWEETNESS_RED],
   ],
   blanc: [
-    ['Acidité', 'acidity', ACIDITY_5], ['Texture', 'texture', TEXTURE_WHITE],
+    ['Sucrosité', 'perceivedSweetness', SWEETNESS_WHITE], ['Acidité', 'acidity', ACIDITY_5], ['Texture', 'texture', TEXTURE_WHITE],
     ['Minéralité', 'minerality', MINERALITY], ['Type de minéralité', 'mineralityType', MINERALITY_TYPE, true],
-    ['Boisé', 'boise', OAK], ['Longueur', 'finish', FINISH_3],
+    ['Boisé', 'boise', OAK], ['Chaleur', 'heat', HEAT], ['Longueur', 'finish', FINISH_3],
+    ['Gaz', 'perlant', PERLANT],
   ],
   rose: [
     ['Vivacité', 'vivacity', VIVACITY], ['Corps', 'body', BODY_3],
     ['Sucrosité', 'perceivedSweetness', PERCEIVED_SWEETNESS], ['Structure', 'lightStructure', LIGHT_STRUCTURE],
-    ['Longueur', 'finish', FINISH_3],
+    ['Chaleur', 'heat', HEAT], ['Longueur', 'finish', FINISH_3],
   ],
   petillant: [
-    ['Bulles', 'bubbleQuality', BUBBLE_QUALITY], ['Dosage perçu', 'perceivedDosage', PERCEIVED_DOSAGE],
+    ['Effervescence', 'effervescence', EFFERVESCENCE], ['Bulles', 'bubbleQuality', BUBBLE_QUALITY], ['Dosage perçu', 'perceivedDosage', PERCEIVED_DOSAGE],
     ['Registre', 'sparklingRegister', SPARKLING_REGISTER], ['Vivacité', 'vivacity', VIVACITY],
     ['Corps', 'body', BODY_3],
   ],

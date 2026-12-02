@@ -90,14 +90,16 @@ Le jeton du lien est le JSON `{ v: 1, id, host, mcq, k, a?, s, i, c }`, compress
 
 | Type | Clés |
 |---|---|
-| rouge | `taninIntensity`, `taninTexture[]`, `fruitMaturity`, `body`, `acidity`, `finish` |
-| blanc | `acidity`, `texture`, `minerality`, `mineralityType[]`, `boise`, `finish` |
-| rose | `vivacity`, `body`, `perceivedSweetness`, `lightStructure`, `finish` |
-| petillant | `bubbleQuality`, `perceivedDosage`, `sparklingRegister`, `vivacity`, `body` |
+| rouge | `taninIntensity`, `taninTexture[]`, `fruitMaturity`, `body`, `acidity`, `heat`, `finish`, `perceivedSweetness` |
+| blanc | `perceivedSweetness`, `acidity`, `texture`, `minerality`, `mineralityType[]`, `boise`, `heat`, `finish`, `perlant` |
+| rose | `vivacity`, `body`, `perceivedSweetness`, `lightStructure`, `heat`, `finish` |
+| petillant | `effervescence`, `bubbleQuality`, `perceivedDosage`, `sparklingRegister`, `vivacity`, `body` |
 | orange | `phenolicIntensity`, `phenolicType[]`, `bitterness`, `bitternessType[]`, `oxidativeRegister`, `residualAcidity`, `finish` |
 | clairet, autre | `body`, `finish`, `paletteFree` |
 
-Les valeurs sont les `value` des listes de `wineData.js` ; l'affichage passe par `labelOf()`.
+Les valeurs sont les `value` des listes de `wineData.js` ; l'affichage passe par `labelOf()`. `perceivedSweetness` a des valeurs propres à chaque type (`SWEETNESS_WHITE`, `SWEETNESS_RED`, `PERCEIVED_SWEETNESS` pour le rosé) ; les clés ajoutées le 2026-12-03 (`heat`, `perlant`, `effervescence`, sucrosité du blanc et du rouge) sont absentes des fiches plus anciennes : « non noté ».
+
+`perception.robe` reste une liste (format historique) mais ne contient plus qu'une robe.
 
 ---
 

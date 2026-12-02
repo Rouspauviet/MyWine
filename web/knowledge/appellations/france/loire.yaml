@@ -43,6 +43,7 @@
     blanc:
       cepages: { Melon de Bourgogne: majoritaire }
       signature:
+        perlant: { Petit perlant: parfois }
         robe: { Jaune pâle: souvent }
         aromes: { Agrumes: souvent, Minéral: souvent, Fruits à chair blanche: parfois, Boisé: jamais }
         aromes_precis: { Citron: souvent, Iode: souvent, Pomme: parfois }
@@ -670,6 +671,7 @@
     blanc:
       cepages: { Chenin Blanc: majoritaire }
       signature:
+        sucrosite: { Sec: souvent, Demi-sec: souvent, Moelleux: parfois, Liquoreux: parfois }
         robe: { Jaune citrin: souvent, Jaune doré: parfois }
         aromes: { Fruits à chair blanche: souvent, Miel/Cire: souvent, Floral: parfois }
         aromes_precis: { Coing: souvent, Miel: parfois, Acacia: parfois, Pomme: parfois }

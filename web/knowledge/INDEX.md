@@ -2,7 +2,7 @@
 
 > Généré par `npm run check:knowledge` — ne pas modifier à la main. Format et règles : [README.md](README.md) · doutes : [A_RELIRE.md](A_RELIRE.md).
 
-**447 appellations · 104 cépages · 14 régions · 19 pays · 163 cas de test** — relus par un œnologue : 0 appellations, 0 cépages, 0 régions.
+**447 appellations · 104 cépages · 14 régions · 19 pays · 174 cas de test** — relus par un œnologue : 0 appellations, 0 cépages, 0 régions.
 
 | Fichier | Contenu |
 |---|---|
@@ -159,4 +159,4 @@ Italie *(rouge, blanc, pétillant, rosé)* · Espagne *(rouge, blanc, pétillant
 
 ## Cas de test, par section
 
-Bordeaux (lot de référence) (12) · Loire (21) · Beaujolais, Champagne, Alsace (8) · Rhône (15) · Languedoc, Roussillon, Provence (12) · Sud-Ouest, Jura, Savoie, Corse (13) · Bourgogne (13) · Pays étrangers (16) · Italie et Espagne (37) · Corse (16)
+Bordeaux (lot de référence) (12) · Loire (21) · Beaujolais, Champagne, Alsace (8) · Rhône (15) · Languedoc, Roussillon, Provence (12) · Sud-Ouest, Jura, Savoie, Corse (13) · Bourgogne (13) · Pays étrangers (16) · Italie et Espagne (37) · Corse (16) · Sucre, chaleur, bulles (11)

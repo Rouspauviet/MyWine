@@ -89,6 +89,11 @@ const ROBE_BY_DEPTH = {
   profond: { 'Pourpre': 'souvent', 'Grenat': 'parfois' },
 }
 const grapeCache = new Map()
+const HEAT_BY_BODY = {
+  1: { Légère: 'souvent', Équilibrée: 'parfois' }, 2: { Légère: 'souvent', Équilibrée: 'souvent' },
+  3: { Équilibrée: 'souvent', Légère: 'parfois', Chaleureuse: 'parfois' }, 4: { Équilibrée: 'souvent', Chaleureuse: 'souvent' },
+  5: { Chaleureuse: 'souvent', Brûlante: 'parfois', Équilibrée: 'parfois' },
+}
 export function grapeSignature(grape, color) {
   const cacheKey = `${grape.nom}|${color}`
   if (grapeCache.has(cacheKey)) return grapeCache.get(cacheKey)
@@ -99,12 +104,15 @@ export function grapeSignature(grape, color) {
     if (color === 'rouge') {
       if (grape.tanins) derived.tanins = around(fieldOf('tanins'), levelOf(grape.tanins, 5))
       if (grape.corps) derived.corps = around(fieldOf('corps'), levelOf(grape.corps, 3))
-      if (grape.acidite) derived.acidite = around(fieldOf('acidite'), levelOf(grape.acidite, 3))
+      // acidité d'un rouge (1 à 5) → Faible · Moyenne · Fraîche · Vive : « Vive » seulement pour les plus acides (Nebbiolo, Sangiovese)
+      if (grape.acidite) derived.acidite = around(fieldOf('acidite'), [0, 0, 1, 1, 2, 3][grape.acidite] ?? 1)
       if (grape.robe) derived.robe = ROBE_BY_DEPTH[grape.robe]
     } else if (color === 'blanc') {
       if (grape.acidite) derived.acidite = around(fieldOf('acidite'), levelOf(grape.acidite, 5))
       if (grape.corps) derived.texture = around(fieldOf('texture'), levelOf(grape.corps, 4))
     }
+    // un raisin qui donne du corps donne souvent de l'alcool (Grenache, Viognier) ; un raisin léger, peu (Pinot, Riesling)
+    if ((color === 'rouge' || color === 'blanc') && grape.corps) derived.alcool = HEAT_BY_BODY[grape.corps]
     if (grape.familles?.length) derived.aromes = Object.fromEntries(grape.familles.map(f => [f, 'souvent']))
     if (grape.aromes?.length) derived.aromes_precis = Object.fromEntries(grape.aromes.map(a => [a, 'souvent']))
     written = { ...derived, ...(grape.signature ?? {}) }
@@ -152,8 +160,12 @@ const FIELD_WORDS = {
   boise: 'boisé', vivacite: 'vivacité', sucrosite: '', structure: 'structure', bulles: 'bulles',
   dosage: '', registre: '', texture_phenolique: 'texture', type_phenolique: '', amers: 'amers',
   type_amers: 'amers', oxydatif: 'oxydatif', acidite_residuelle: 'acidité', aromes: '', aromes_precis: '',
+  effervescence: '', perlant: '',
 }
+// La chaleur se dit mieux en toutes lettres que « chaleur chaleureuse »
+const HEAT_PHRASES = { legere: 'peu d\'alcool', equilibree: 'alcool équilibré', chaleureuse: 'finale chaleureuse', brulante: 'alcool brûlant' }
 const phraseOf = (field, value) => {
+  if (field.cle === 'alcool' && HEAT_PHRASES[value]) return HEAT_PHRASES[value]
   const label = field.options.find(o => o.value === value)?.label ?? value
   return `${FIELD_WORDS[field.cle] ?? ''} ${label.toLowerCase()}`.trim()
 }
@@ -195,8 +207,44 @@ function colorEntryOf(holder, color, field) {
 function colorEntryNow(holder, color, field) {
   const byColor = holder?.[field]
   if (!byColor) return null
-  return colorEntry(byColor[color]) ?? ((color === 'rose' || color === 'clairet') ? colorEntry(byColor.rouge) : null)
+  const entry = colorEntry(byColor[color]) ?? ((color === 'rose' || color === 'clairet') ? colorEntry(byColor.rouge) : null)
+  if (entry) entry.implied = impliedFor(holder, color, field)
+  return entry
 }
+
+// ─── Ce que la base dit sans l'écrire (décision 2026-12-03-formulaire-sucre-chaleur-aromes) ───
+// Le sucre d'une appellation se déduit de son drapeau « doux », la chaleur de l'alcool du climat de sa
+// région ou de son pays. Une signature écrite par un œnologue l'emporte toujours sur ces déductions.
+const SUGAR = {
+  // doux : une appellation de vins doux · sec : une appellation de vins secs · mixte : une région qui fait les deux
+  blanc: { doux: { Moelleux: 'souvent', Liquoreux: 'souvent', 'Demi-sec': 'parfois', Sec: 'rarement' }, sec: { Sec: 'souvent', 'Demi-sec': 'parfois', Moelleux: 'rarement', Liquoreux: 'rarement' },
+    mixte: { Sec: 'souvent', 'Demi-sec': 'parfois', Moelleux: 'souvent', Liquoreux: 'souvent' } },
+  rouge: { doux: { Doux: 'souvent', 'Légèrement sucré': 'parfois', Sec: 'rarement' }, sec: { Sec: 'toujours', 'Légèrement sucré': 'rarement', Doux: 'jamais' },
+    mixte: { Sec: 'souvent', 'Légèrement sucré': 'parfois', Doux: 'souvent' } },
+  rose: { doux: { 'Demi-sec': 'souvent', 'Légèrement sucré': 'souvent', Sec: 'rarement' }, sec: { Sec: 'souvent', 'Légèrement sucré': 'parfois' },
+    mixte: { Sec: 'souvent', 'Légèrement sucré': 'parfois', 'Demi-sec': 'parfois' } },
+}
+const HEAT_BY_CLIMATE = {
+  chaud: { Chaleureuse: 'souvent', Brûlante: 'parfois', Équilibrée: 'parfois', Légère: 'rarement' },
+  tempere: { Équilibrée: 'souvent', Chaleureuse: 'parfois', Légère: 'parfois' },
+  frais: { Légère: 'souvent', Équilibrée: 'souvent', Chaleureuse: 'rarement', Brûlante: 'rarement' },
+}
+const climateOfPlace = (holder, field) => {
+  if (field === 'par_couleur') return holder.climat
+  if (key(holder.pays) !== key('France')) return KB.pays.find(p => key(p.nom) === key(holder.pays))?.climat
+  return KB.regions.find(r => key(r.nom) === key(holder.region))?.climat
+}
+function impliedFor(holder, color, field) {
+  if (!['rouge', 'blanc', 'rose'].includes(color)) return null
+  const implied = {}
+  const heat = HEAT_BY_CLIMATE[climateOfPlace(holder, field)]
+  if (heat) implied.alcool = heat
+  if (field === 'couleurs') implied.sucrosite = SUGAR[color][holder.doux ? 'doux' : 'sec']
+  // une région ou un pays : fait-il aussi des vins doux de cette couleur (Sauternes à Bordeaux, Banyuls en Roussillon) ?
+  else implied.sucrosite = SUGAR[color][KB.appellations.some(a => a.doux && a.couleurs?.[color] && inPlace(a, holder.nom)) ? 'mixte' : 'sec']
+  return Object.keys(implied).length ? implied : null
+}
+const IMPLIED_WEIGHT = 1.5      // autant qu'un cépage majoritaire et demi : la déduction compte, sans écraser les cépages
 const shareWeight = (share) => SHARES[share] ?? SHARES['minoritaire']
 
 // Sources d'avis pour une région ou une appellation : sa signature propre (si écrite) passe en premier ;
@@ -212,9 +260,12 @@ function sourcesNow(entry, color) {
     .filter(x => x.grape)
     .map(x => ({ signature: grapeSignature(x.grape, color), weight: x.w }))
     .filter(x => x.signature)
-  if (!own) return fromGrapes
+  // les déductions (sucre, chaleur) pour les champs que la signature propre ne décrit pas
+  const implied = entry.implied ? compileSignature(color, entry.implied) : null
+  const deduced = implied ? [{ signature: own ? Object.fromEntries(Object.entries(implied).filter(([cle]) => !own[cle])) : implied, weight: IMPLIED_WEIGHT }] : []
+  if (!own) return [...fromGrapes, ...deduced]
   // la signature propre l'emporte sur les champs qu'elle décrit
-  return [{ signature: own, weight: 100 }, ...fromGrapes.map(x => ({ weight: x.weight, signature: Object.fromEntries(Object.entries(x.signature).filter(([cle]) => !own[cle])) }))]
+  return [{ signature: own, weight: 100 }, ...fromGrapes.map(x => ({ weight: x.weight, signature: Object.fromEntries(Object.entries(x.signature).filter(([cle]) => !own[cle])) })), ...deduced]
 }
 
 // Part d'un cépage dans une entrée (null si l'entrée ne cite pas ce cépage)
@@ -265,8 +316,9 @@ function appellationSourcesNow(regionName, color) {
   return KB.appellations
     .filter(a => inPlace(a, regionName))
     .map(a => ({ a, entry: colorEntryOf(a, color, 'couleurs') }))
-    .filter(x => x.entry?.signature)
-    .map(x => ({ signature: compileSignature(color, x.entry.signature), weight: 2 * commonness(x.entry.frequence ?? x.a.frequence, 'peu courante') }))
+    // une appellation parle par sa signature ; une appellation de vins doux, aussi par son sucre
+    .filter(x => x.entry?.signature || (x.a.doux && x.entry?.implied?.sucrosite))
+    .map(x => ({ signature: compileSignature(color, { sucrosite: x.entry.implied?.sucrosite, ...(x.entry.signature ?? {}) }), weight: 2 * commonness(x.entry.frequence ?? x.a.frequence, 'peu courante') }))
 }
 
 // Régions françaises, d'après les notes ; un cépage choisi favorise les régions où il compte.

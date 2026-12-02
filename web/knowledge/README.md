@@ -53,12 +53,18 @@ tout autre mot et donne la liste des possibles. Par type de vin :
 
 | Type | Champs |
 |---|---|
-| rouge | `robe`, `aromes`, `aromes_precis`, `tanins`, `tanins_texture`, `maturite`, `corps`, `acidite`, `longueur` |
-| blanc | `robe`, `aromes`, `aromes_precis`, `acidite`, `texture`, `mineralite`, `mineralite_type`, `boise`, `longueur` |
-| rose | `robe`, `aromes`, `vivacite`, `corps`, `sucrosite`, `structure`, `longueur` |
-| petillant | `robe`, `aromes`, `bulles`, `dosage`, `registre`, `vivacite`, `corps` |
+| rouge | `robe`, `aromes`, `aromes_precis`, `tanins`, `tanins_texture`, `maturite`, `corps`, `acidite`, `alcool`, `longueur`, `sucrosite` |
+| blanc | `robe`, `aromes`, `aromes_precis`, `sucrosite`, `acidite`, `texture`, `mineralite`, `mineralite_type`, `boise`, `alcool`, `longueur`, `perlant` |
+| rose | `robe`, `aromes`, `vivacite`, `corps`, `sucrosite`, `structure`, `alcool`, `longueur` |
+| petillant | `robe`, `aromes`, `effervescence`, `bulles`, `dosage`, `registre`, `vivacite`, `corps` |
 | orange | `robe`, `aromes`, `texture_phenolique`, `type_phenolique`, `amers`, `type_amers`, `oxydatif`, `acidite_residuelle`, `longueur` |
 | clairet | `robe`, `aromes` |
+
+**Sucre et chaleur se déduisent si vous ne les écrivez pas** : une appellation `doux: true` attend un vin
+moelleux ou liquoreux (doux pour un rouge), les autres un vin sec ; la chaleur de l'alcool suit le climat de la
+région ou du pays, et le corps des cépages. N'écrivez `sucrosite` ou `alcool` que là où c'est différent
+(une Moselle souvent demi-sèche, un Vouvray qui va du sec au liquoreux). Les arômes d'une fiche cépage
+doivent être dans `aromes.yaml` : sinon personne ne pourrait les cocher.
 
 Les valeurs sont celles affichées dans l'app (« Soyeux », « Poudre de cacao », « Grasse et ronde »…).
 Pour un champ à échelle, écrire seulement `boise: souvent` veut dire « boisé présent, à un degré ou un autre ».

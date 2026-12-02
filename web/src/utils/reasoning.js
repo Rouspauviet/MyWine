@@ -10,7 +10,11 @@ import { perceivedOf, flavorPoint } from './profile'
 // ─── Lecture des notes sur des axes communs ──────────────────────────────────
 
 const TANNIN = { t1: 'faible', t2: 'faible', t3: 'moyen', t4: 'fort', t5: 'fort' }
-const ACIDITY_RED = { faible: 'faible', moyenne: 'moyenne', fraiche: 'haute' }
+const ACIDITY_RED = { faible: 'faible', moyenne: 'moyenne', fraiche: 'haute', vive: 'haute' }
+// Chaleur de l'alcool : l'un des meilleurs indices du climat
+const HEAT = { legere: 'faible', equilibree: 'moyen', chaleureuse: 'fort', brulante: 'fort' }
+// Un vin doux : le miel et l'or y viennent du raisin (pourriture noble, passerillage), pas de l'âge
+const SWEET = ['moelleux', 'liquoreux', 'doux']
 const ACIDITY_WHITE = { plate: 'faible', souple: 'faible', fraiche: 'moyenne', vive: 'haute', tranchante: 'haute' }
 const BODY_WHITE = { legere: 'leger', souple: 'moyen', onctueuse: 'ample', grasse: 'ample' }
 
@@ -30,6 +34,8 @@ const NOTE_PHRASES = {
   acidity: { faible: 'peu d\'acidité', moyenne: 'une acidité moyenne', haute: 'une acidité vive' },
   maturity: { frais: 'un fruit frais', mur: 'un fruit mûr', cuit: 'un fruit cuit ou confit' },
   depth: { clair: 'une robe claire', moyen: 'une robe moyennement soutenue', profond: 'une robe sombre' },
+  heat: { faible: 'peu d\'alcool', moyen: 'un alcool équilibré', fort: 'une finale chaleureuse' },
+  sweet: { demisec: 'un peu de sucre', moelleux: 'un vin moelleux', liquoreux: 'un vin liquoreux', leger: 'un peu de sucre', doux: 'un vin doux' },
 }
 
 // Le raisonnement ne vaut que pour les rouges et les blancs tranquilles : les profils de cépage
@@ -49,16 +55,20 @@ export function readNotes(record) {
     notes.body = data.body
     notes.acidity = ACIDITY_RED[data.acidity]
     notes.maturity = NOTE_PHRASES.maturity[data.fruitMaturity] ? data.fruitMaturity : undefined
+    notes.heat = HEAT[data.heat]
+    notes.sweet = NOTE_PHRASES.sweet[data.perceivedSweetness] ? data.perceivedSweetness : undefined
   } else if (color === 'blanc') {
     notes.body = BODY_WHITE[data.texture]
     notes.acidity = ACIDITY_WHITE[data.acidity]
+    notes.heat = HEAT[data.heat]
+    notes.sweet = NOTE_PHRASES.sweet[data.perceivedSweetness] ? data.perceivedSweetness : undefined
   }
   return notes
 }
 
 // Ce que le joueur a noté, en mots : ['des tanins discrets', 'un corps léger', 'des arômes de fruits rouges']
 function notePhrases(notes) {
-  const phrases = ['depth', 'tannin', 'body', 'acidity', 'maturity']
+  const phrases = ['sweet', 'depth', 'tannin', 'body', 'acidity', 'heat', 'maturity']
     .filter(axis => notes[axis])
     .map(axis => NOTE_PHRASES[axis][notes[axis]])
   if (notes.aromas.length) phrases.push(`des arômes (${notes.aromas.slice(0, 3).join(', ').toLowerCase()})`)
@@ -71,6 +81,9 @@ function notePhrases(notes) {
 function climateLean(notes) {
   const cool = []
   const warm = []
+  // la chaleur de l'alcool d'abord : c'est l'indice le plus direct
+  if (notes.heat === 'fort') warm.push(NOTE_PHRASES.heat.fort)
+  if (notes.heat === 'faible') cool.push(NOTE_PHRASES.heat.faible)
   if (notes.acidity === 'haute') cool.push(NOTE_PHRASES.acidity.haute)
   if (notes.acidity === 'faible') warm.push(NOTE_PHRASES.acidity.faible)
   if (notes.body === 'leger') cool.push(NOTE_PHRASES.body.leger)
@@ -120,11 +133,12 @@ export function reason(record) {
 // Ce que la robe et les arômes disent de l'âge du vin (tous types) : { value: 'jeune' | 'evolue', reasons } ou null
 export function ageLean(record) {
   const robe = record.perception?.robe?.[0]
-  const aged = (record.perception?.aromaFamilies ?? []).filter(a => AGED_AROMAS.includes(a))
+  const sweet = SWEET.includes(record.structure?.data?.perceivedSweetness)
+  const aged = (record.perception?.aromaFamilies ?? []).filter(a => AGED_AROMAS.includes(a) && !(sweet && a === 'Miel/Cire'))
   const young = []
   const old = []
   if (ROBE_AGE[robe] === 'jeune') young.push(`une robe ${robe.toLowerCase()}`)
-  if (ROBE_AGE[robe] === 'evolue') old.push(`une robe ${robe.toLowerCase()}`)
+  if (ROBE_AGE[robe] === 'evolue' && !(sweet && robe === 'Or')) old.push(`une robe ${robe.toLowerCase()}`)
   if (aged.length) old.push(`des arômes ${aged.join(', ').toLowerCase()}`)
   if (old.length > young.length) return { value: 'evolue', reasons: old }
   if (young.length > old.length) return { value: 'jeune', reasons: young }

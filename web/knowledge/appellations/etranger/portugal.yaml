@@ -66,6 +66,7 @@
     blanc:
       cepages: { Albariño: fréquent, Loureiro: fréquent }
       signature:
+        perlant: { Petit perlant: parfois }
         robe: { Jaune pâle: toujours }
         aromes: { Agrumes: souvent, Fruits à chair blanche: parfois }
         aromes_precis: { Citron: souvent, Pomme: parfois }

@@ -97,3 +97,9 @@ Reste pour les œnologues humains : les noms officiels de La Clape et Pic Saint-
 - Fiches ajoutées : Biancu Gentile, Carcaghjolu Neru. Cités sans fiche : Codivarta. Restent hors base : Morescola, Barbarossa, Genovese, Rossola.
 - Sans rien choisir, un rouge clair poivré et framboisé sort d'abord Beaujolais, Bourgogne, Loire, Jura avant la Corse : normal (régions bien plus courantes, profils proches) ; la Corse sort dès que le Sciaccarellu est choisi.
 - Écritures corses reconnues sur les étiquettes : Vermentinu, Malvasia di Corsica, « Corse Calvi », « Corse Sartène »….
+
+## Sucre, chaleur, bulles — 2026-12-03
+
+- Nouveaux champs du formulaire (décision 2026-12-03-formulaire-sucre-chaleur-aromes) : sucrosité (blanc, rouge), chaleur de l'alcool (rouge, blanc, rosé), effervescence (pétillant), petit perlant (blanc). Le moteur les déduit tant qu'aucune signature ne les écrit : sucre d'après le drapeau « doux » de l'appellation (et, pour une région, s'il y existe des vins doux de cette couleur), chaleur d'après le climat de la région ou du pays et le corps du cépage. À affiner par des signatures écrites là où c'est faux (ex. Riesling allemand demi-sec : fait pour la Moselle seulement).
+- Signatures ajoutées : effervescence (Champagne mousseux, Moscato d'Asti perlant, Lambrusco pétillant et rouge violacé, Prosecco), petit perlant (Muscadet Sèvre et Maine, Vinho Verde), sucrosité (Moselle, Vouvray).
+- Arômes : 34 arômes cités par les fiches cépage ajoutés à la roue (pétrole, olive noire, garrigue, fleur d'oranger…), et une famille Pâtisserie (beurre, brioche, noisette, levure) pour les blancs élevés sur lies ; quelques écritures alignées (Cire → Cire d'abeille, Graphite → Mine de crayon, Cacao → Chocolat…).

@@ -57,7 +57,8 @@
 | P0 | Relecture de la base par les œnologues, en partant de `web/knowledge/A_RELIRE.md` |
 | ✅ | Pays étrangers, première version : 18 pays, ~70 appellations (décision 2026-12-03-pays-etrangers) |
 | ✅ | Relecture de l'étranger et Italie/Espagne complétées (+62 appellations, 16 cépages) |
-| P2 | Compléter l'étranger : Allemagne, Autriche, Portugal, Nouveau Monde ; robe rouge pour les pétillants (Lambrusco) |
+| ✅ | Trous du formulaire : sucrosité, chaleur, effervescence, perlant, robes rouges des pétillants, 34 arômes (décision 2026-12-03-formulaire-sucre-chaleur-aromes) |
+| P2 | Compléter l'étranger : Allemagne, Autriche, Portugal, Nouveau Monde |
 | P1 | Ajuster les seuils du moteur (valeurs des fréquences, « piste forte ») sur des dégustations réelles |
 | P2 | Aperçu de l'app par proposition de modification de la base, pour les œnologues |
 | P2 | Écran caché « Base de connaissances » pour relire le contenu tel qu'il est affiché |
@@ -118,7 +119,7 @@ Pistes de remplacement, à décider :
 | P2 | Carte hors de France | La carte ne couvre que les régions françaises |
 | P1 | Filtres journal avancés | Type, région, note minimale, fourchette de prix, tri |
 | P2 | Mode sombre | Doubler les tokens dans `tokens.css` (`prefers-color-scheme`) |
-| P2 | Grammaire dédiée Clairet / vins doux / mutés | Aujourd'hui en saisie libre |
+| P2 | Grammaire dédiée Clairet | Aujourd'hui en saisie libre (les vins doux et mutés ont maintenant leur sucrosité) |
 | P2 | Appellations étrangères | Le référentiel ne couvre que la France |
 | P2 | Session multi-bouteilles | Plusieurs vins à l'aveugle dans une même soirée, révélation groupée |
 | P2 | Export lisible | CSV ou PDF d'une fiche |

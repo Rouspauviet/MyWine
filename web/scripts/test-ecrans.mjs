@@ -90,6 +90,10 @@ async function main() {
     await swatches.nth(0).click(); await swatches.nth(1).click(); await page.waitForTimeout(200)
     check('Dégustation : une seule robe choisie à la fois', await page.locator('.swatch.active').count() === 1)
   } else check('Dégustation : nuancier de robe affiché', false, 'pas de nuancier trouvé')
+  // Bouche d'un rouge : la chaleur de l'alcool avant la longueur, la sucrosité en dernier
+  await page.getByRole('button', { name: /Suivant/ }).click(); await page.waitForTimeout(500)
+  const mouth = await text()
+  check('Structure d\'un rouge : chaleur avant longueur, sucrosité ensuite', /Chaleur \(alcool\)[\s\S]*Longueur[\s\S]*Sucrosité/.test(mouth))
 
   // Révélation : le rond se trace puis se ferme ; Grenache / Garnacha compte comme juste
   await page.evaluate(() => window.history.replaceState({ usr: { reveal: true }, key: 'test', idx: 0 }, '', '#/comparison/test-aveugle'))

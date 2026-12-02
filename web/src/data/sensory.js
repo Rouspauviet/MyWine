@@ -9,6 +9,7 @@ export const ROBE_TOKENS = {
   'Blanc cristallin': 'cristallin', 'Rosé': 'rose-saumon', 'Doré': 'jaune-dore',
   'Jaune ambré': 'ambre', 'Or cuivré': 'cuivre', 'Tuilé orangé': 'tuile-orange', 'Ocre': 'ocre', 'Brun orangé': 'brun-orange',
   'Rouge rosé': 'rouge-rose', 'Grenat très pâle': 'grenat-pale',
+  'Rosé soutenu': 'rose-fonce', 'Rouge violacé': 'pourpre',
 }
 
 // Famille aromatique → groupe de couleur, token `--aroma-<groupe>`
@@ -24,7 +25,7 @@ const AROMA_GROUPS = {
   'boise': ['Boisé', 'Toast', 'Noisette', 'Noix'],
   'terre': ['Terreux', 'Animal', 'Miso/Fermenté', 'Levure'],
   'mineral': ['Minéral'],
-  'patisserie': ['Miel/Cire', 'Brioche', 'Beurre', 'Bonbon/Confiture'],
+  'patisserie': ['Miel/Cire', 'Pâtisserie', 'Brioche', 'Beurre', 'Bonbon/Confiture'],
   'evolue': ['Balsamique', 'Oxydatif'],
 }
 
