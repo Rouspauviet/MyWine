@@ -154,25 +154,6 @@ export function placeIn(dist, axis, x) {
   return { zone: here >= 0.6 ? 'coeur' : here >= 0.1 ? 'bord' : 'rare', side }
 }
 
-// La tache d'une répartition sur la carte des saveurs : centre et covariance sur (matière, fraîcheur).
-// Matière d'un rouge = moyenne des tanins et du corps, comme la perception (profile.js : flavorPoint).
-export function splatOf(dist) {
-  const matter = (c) => dist.color === 'rouge'
-    ? { m: (c.tannin.m + c.body.m) / 2, v: (c.tannin.v + c.body.v) / 4 }
-    : c.body
-  const comps = dist.comps.map(c => ({ x: matter(c), y: c.acidity, w: c.w }))
-  const W = comps.reduce((s, c) => s + c.w, 0)
-  const mx = comps.reduce((s, c) => s + c.w * c.x.m, 0) / W
-  const my = comps.reduce((s, c) => s + c.w * c.y.m, 0) / W
-  const vx = comps.reduce((s, c) => s + c.w * (c.x.v + (c.x.m - mx) ** 2), 0) / W
-  const vy = comps.reduce((s, c) => s + c.w * (c.y.v + (c.y.m - my) ** 2), 0) / W
-  const cov = comps.reduce((s, c) => s + c.w * (c.x.m - mx) * (c.y.m - my), 0) / W
-  // axes de l'ellipse (valeurs propres) et son angle
-  const tr = vx + vy, det = vx * vy - cov * cov, r = Math.sqrt(Math.max(tr * tr / 4 - det, 0))
-  const l1 = tr / 2 + r, l2 = Math.max(tr / 2 - r, 1e-4)
-  const angle = Math.abs(cov) > 1e-9 ? Math.atan2(l1 - vx, cov) * 180 / Math.PI : (vx >= vy ? 0 : 90)
-  return { x: mx, y: my, sx: Math.sqrt(l1), sy: Math.sqrt(l2), angle }
-}
 
 // ─── La tache d'un cépage sur la carte des saveurs (carte v3) ──────────────────────────────────────────
 // Le centre vient de l'identité propre du cépage : sa fiche dans sa couleur (tanins, corps, acidité), ou sa

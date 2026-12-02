@@ -48,7 +48,9 @@ Les points marqués **(auto)** sont vérifiés par `npm run test:ecrans` : à re
 - [ ] Accueil et journal → "Mon palais" : types, cépages, carte de France (toucher une région), préférences, reconnaissance à l'aveugle, penchants ; journal vide → message d'attente (pas de carte des saveurs : en pause)
 - [ ] Débutant, étape Hypothèses (rouge ou blanc, corps ou tanins et acidité notés) : carte des saveurs avec le point "Toi" ; Amateur : la carte dans "Aide-moi à raisonner"
 - [ ] Comparaison : carte des saveurs du type de vin (rouge, blanc, rosé, bulles) — tache du cépage à la couleur du vin, piste en pointillé, « Toi », noms lisibles dans le cadre ; toucher un cépage ouvre sa fiche
-- [ ] Comparaison : profil comparé en vagues, comparé à l'appellation révélée
+- [ ] Comparaison : profil comparé en vagues, comparé à l'appellation révélée (rouge, blanc, rosé, bulles : corps et vivacité)
+- [ ] Hypothèses : pistes d'origine regroupées (« Plutôt Loire, Bourgogne ou Alsace », barre, liste au toucher)
+- [ ] Mise en ligne : « Une nouvelle version est prête » sur l'accueil après une mise en ligne (revenir sur l'app depuis une autre)
 - [ ] Fiche cépage : profil, arômes, voisins, carte de France, bouteilles du journal ; cépage hors base → message
 - [ ] Confirmé : "Plus précisément" sous la roue ; retirer une famille retire ses arômes précis ; visibles sur la fiche
 - [ ] Débutant avec une dégustation antérieure du même type : "Par rapport à…" règle la jauge du corps
