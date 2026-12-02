@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [calcaire, schiste, granit]
+  volume_hl: 853714
   a_propos: >-
     La capitale du rosé : très pâle, sec, léger, agrumes et petits fruits rouges ; aussi des rouges
     et des blancs.
@@ -55,6 +56,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
+  volume_hl: 232165
   a_propos: >-
     Autour d'Aix : des rosés pâles et fruités, et des rouges où le Cabernet rejoint le Grenache et
     la Syrah.
@@ -99,6 +101,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  volume_hl: 1170
   a_propos: >-
     Une minuscule appellation près d'Aix, sur des éboulis calcaires : blancs, rosés et rouges de
     garde, rares.
@@ -142,6 +145,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  volume_hl: 7670
   a_propos: >-
     Le blanc des calanques, près de Marseille : frais, floral, une note saline ; idéal avec la
     bouillabaisse.
@@ -176,6 +180,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
+  volume_hl: 51065
   a_propos: >-
     Le grand rouge de Provence, de Mourvèdre, sur des restanques face à la mer : sombre, tannique,
     garrigue et cuir, de longue garde. Un rosé plus vineux que la moyenne.
@@ -219,6 +224,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  volume_hl: 6527
   a_propos: >-
     Au pied des Alpilles, souvent en bio : des rouges de Grenache, Syrah et Cabernet, fruités et
     épicés.
@@ -262,6 +268,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
+  volume_hl: 125041
   a_propos: >-
     Le cœur frais et vallonné du Var : des rosés pâles et vifs.
   couleurs:
@@ -305,6 +312,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  volume_hl: 10705
   a_propos: Le vignoble le plus haut et le plus frais de Provence, en Haute-Provence.
   couleurs:
     rouge:
@@ -345,6 +353,7 @@
   alias: [IGP Méditerranée, IGP Mediterranee]
   alias_faibles: []
   frequence: courante
+  volume_hl: 689481
   a_propos: >-
     Les vins de pays de tout le sud-est : surtout des rosés pâles.
   couleurs:
@@ -362,6 +371,7 @@
   alias: [IGP Var]
   alias_faibles: []
   frequence: peu courante
+  volume_hl: 231597
   a_propos: >-
     Les vins de pays du Var : rosés et rouges.
   couleurs:
@@ -379,6 +389,7 @@
   alias: [Bouches du Rhone]
   alias_faibles: []
   frequence: peu courante
+  volume_hl: 39182
   a_propos: Les vins de pays des Bouches-du-Rhône.
   couleurs:
     rouge:
@@ -395,6 +406,7 @@
   alias: [IGP Alpilles]
   alias_faibles: []
   frequence: rare
+  volume_hl: 26093
   a_propos: >-
     Autour des Alpilles : rouges et rosés, parfois de grands domaines.
   couleurs:

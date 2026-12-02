@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste, granit, sable]
+  volume_hl: 45177
   a_propos: >-
     Le blanc du pays nantais, près de l'océan : léger, sec, citronné, avec une note iodée qui
     appelle les huîtres.
@@ -36,6 +37,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste, granit]
+  volume_hl: 162138
   a_propos: >-
     Le cœur du Muscadet. Souvent « sur lie » : le vin reste sur ses levures, ce qui lui donne un peu
     de gras et parfois un léger perlant.
@@ -63,6 +65,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, sable]
+  volume_hl: 6532
   a_propos: >-
     Le Muscadet du lac de Grand-Lieu, sur des sols légers : un peu plus souple et fruité que celui
     de Sèvre et Maine.
@@ -88,6 +91,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, granit]
+  volume_hl: 2917
   a_propos: >-
     Le Muscadet le plus à l'est, sur les coteaux de la Loire vers Ancenis : un peu plus ample, moins
     iodé.
@@ -113,6 +117,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste, sable]
+  volume_hl: 15806
   a_propos: >-
     Le plus vif des blancs nantais, issu de la Folle Blanche : très léger, acidulé, sans artifice.
   couleurs:
@@ -136,6 +141,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, granit]
+  volume_hl: 3959
   a_propos: >-
     Des vins de Vendée, proches de l'océan : rosés et rouges légers, blancs vifs.
   couleurs:
@@ -176,6 +182,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, granit]
+  volume_hl: 6562
   a_propos: >-
     Des rouges et rosés de Gamay légers, et un blanc de Pinot Gris (Malvoisie) parfois moelleux.
   couleurs:
@@ -211,6 +218,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste, calcaire]
+  volume_hl: 66451
   a_propos: >-
     L'appellation générale de l'Anjou : rouges de Cabernet souples et frais, blancs de Chenin secs
     et fruités.
@@ -244,6 +252,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
+  volume_hl: 1323
   a_propos: Un rouge de Gamay de l'Anjou, léger et fruité, à boire jeune.
   couleurs:
     rouge:
@@ -267,6 +276,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste]
+  volume_hl: 5565
   a_propos: >-
     Les meilleurs rouges de l'Anjou : du Cabernet plus mûr et plus structuré, sur des schistes.
   couleurs:
@@ -291,6 +301,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
+  volume_hl: 2125
   a_propos: Un village de l'Anjou aux rouges de Cabernet plus denses, sur les schistes de l'Aubance.
   couleurs:
     rouge:
@@ -338,6 +349,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste]
+  volume_hl: 31996
   a_propos: >-
     Le liquoreux de l'Anjou : du Chenin passerillé ou botrytisé, miel et coing, porté par une belle
     acidité.
@@ -363,6 +375,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
+  volume_hl: 3341
   a_propos: Un moelleux de Chenin plus léger que le Layon, fruité et frais.
   couleurs:
     blanc:
@@ -386,6 +399,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
+  volume_hl: 435
   a_propos: >-
     Un grand liquoreux de Chenin, sur les coteaux du Layon : riche, confit, d'une grande longueur.
   couleurs:
@@ -410,6 +424,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
+  volume_hl: 54
   a_propos: >-
     Le grand cru des coteaux du Layon : un liquoreux de Chenin dense, confit, à la fraîcheur
     intacte.
@@ -435,6 +450,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire]
+  volume_hl: 157908
   a_propos: >-
     Le pays du tuffeau, un calcaire blanc : Chenin sec et tendu, rouges de Cabernet Franc, et
     beaucoup de fines bulles.
@@ -479,6 +495,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire]
+  volume_hl: 76225
   a_propos: >-
     Le rouge de Saumur sur le tuffeau : Cabernet Franc fruité et frais, aux tanins fins, la
     framboise croquante.
@@ -505,6 +522,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire]
+  volume_hl: 243323
   a_propos: >-
     Le crémant de toute la Loire, souvent né dans les caves de tuffeau de Saumur : bulles fines,
     pomme et agrumes.
@@ -530,6 +548,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, silex]
+  volume_hl: 187157
   a_propos: >-
     Le grand vignoble de Touraine : Sauvignon vif et fruité, rouges légers de Gamay, de Côt ou de
     Cabernet.
@@ -572,6 +591,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, silex]
+  volume_hl: 2619
   a_propos: >-
     Près d'Amboise, une spécialité de Côt (Malbec) : rouges plus sombres et poivrés que le reste de
     la Touraine.
@@ -603,6 +623,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  volume_hl: 1087
   a_propos: >-
     Un petit village de Touraine : Chenin sec et délicat, et un rosé de Grolleau.
   couleurs:
@@ -633,6 +654,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, silex, sable]
+  volume_hl: 2378
   a_propos: >-
     Au nord-est de Touraine : rouges d'assemblage Gamay–Cabernet–Côt souples et fruités, blancs de
     Chenin.
@@ -666,6 +688,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, silex]
+  volume_hl: 104699
   a_propos: >-
     Le grand Chenin de Touraine, du sec au moelleux selon l'année, et en fines bulles : coing, miel,
     et toujours de l'acidité.
@@ -700,6 +723,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, silex, calcaire]
+  volume_hl: 16333
   a_propos: >-
     La voisine de Vouvray, de l'autre côté de la Loire : Chenin plus vif et plus tendu, souvent en
     sec et en fines bulles.
@@ -734,6 +758,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, sable, graves]
+  volume_hl: 89854
   a_propos: >-
     Le grand rouge de Cabernet Franc de Touraine : sur les sables, léger et fruité ; sur le tuffeau,
     plus profond, avec la violette et le poivron.
@@ -777,6 +802,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, graves, sable]
+  volume_hl: 51182
   a_propos: >-
     Le Cabernet Franc de la rive droite de la Loire : plus charpenté que ses voisins, mûre et
     framboise, tanins présents.
@@ -802,6 +828,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [sable, graves]
+  volume_hl: 60602
   a_propos: >-
     Le voisin de Bourgueil, sur des sables et graviers : Cabernet Franc plus léger et gourmand, à
     boire jeune.
@@ -827,6 +854,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, argile, silex]
+  volume_hl: 30520
   a_propos: >-
     Près de Blois : un blanc assemblé, Sauvignon vif adouci de Chardonnay, et des rouges légers de
     Pinot Noir et de Gamay.
@@ -861,6 +889,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, argile]
+  volume_hl: 2901
   a_propos: >-
     Une curiosité : le Romorantin, cépage local, en blanc sec très vif, miellé et cireux avec l'âge.
   couleurs:
@@ -883,6 +912,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, silex]
+  volume_hl: 10301
   a_propos: >-
     À l'est de la Touraine : Sauvignon vif et rouges légers d'assemblage (Gamay, Pinot, Côt).
   couleurs:
@@ -916,6 +946,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, graves]
+  volume_hl: 904
   a_propos: >-
     Le vignoble d'Orléans : rouges légers où domine le Pinot Meunier, rare en vin tranquille, et un
     blanc de Chardonnay.
@@ -944,6 +975,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, graves]
+  volume_hl: 318
   a_propos: >-
     Un rouge de Cabernet Franc des bords de Loire, près d'Orléans : léger et frais.
   couleurs:
@@ -968,6 +1000,7 @@
   alias_faibles: []
   frequence: courante
   sols: [silex, calcaire, argile]
+  volume_hl: 78670
   a_propos: >-
     Le Sauvignon de la rive droite, face à Sancerre : sur les silex, une note de pierre à fusil et
     de fumé, des agrumes, une grande tension.
@@ -995,6 +1028,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [calcaire, silex, argile]
+  volume_hl: 177815
   a_propos: >-
     Le plus connu des Sauvignons : agrumes, buis, pierre à fusil, très vif. Aussi des rouges et
     rosés légers de Pinot Noir.
@@ -1041,6 +1075,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
+  volume_hl: 31934
   a_propos: >-
     Le voisin de Sancerre, un peu plus souple et fruité : Sauvignon aux agrumes, et rouges légers de
     Pinot Noir.
@@ -1075,6 +1110,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, graves]
+  volume_hl: 22344
   a_propos: >-
     Un Sauvignon du Berry sur des sables et graviers : très aromatique, vif et léger.
   couleurs:
@@ -1098,6 +1134,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, calcaire]
+  volume_hl: 14808
   a_propos: >-
     Près de Quincy : Sauvignon vif, rouges légers de Pinot Noir, et un rosé original de Pinot Gris.
   couleurs:
@@ -1139,6 +1176,7 @@
   alias_faibles: []
   frequence: rare
   sols: [silex, calcaire]
+  volume_hl: 9316
   a_propos: >-
     Au nord de Pouilly : Sauvignon léger et vif, rouges d'assemblage Pinot Noir–Gamay.
   couleurs:
@@ -1172,6 +1210,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit]
+  volume_hl: 6150
   a_propos: >-
     Un Gamay des coteaux granitiques de la haute Loire, proche du Beaujolais : fruit croquant et
     poivre.
@@ -1197,6 +1236,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, granit, sable]
+  volume_hl: 20202
   a_propos: >-
     Un vieux vignoble de l'Allier : rouges Gamay–Pinot légers, et un blanc où le Tressallier, cépage
     local, apporte une note florale.
@@ -1228,6 +1268,7 @@
   alias: [IGP Val de Loire]
   alias_faibles: []
   frequence: courante
+  volume_hl: 264132
   a_propos: >-
     Les vins de pays de toute la vallée de la Loire, souvent de cépage : Sauvignon, Chardonnay,
     Gamay, Cabernet.
@@ -1266,6 +1307,7 @@
   alias: []
   alias_faibles: []
   frequence: rare
+  volume_hl: 54
   a_propos: >-
     Petits vins de pays du Berry : Sauvignon, Gamay, Pinot.
   couleurs:
@@ -1282,8 +1324,9 @@
   pays: France
   alias: [Rose d Anjou, Rosé d Anjou]
   alias_faibles: []
-  frequence: très courante
+  frequence: courante
   sols: [schiste, calcaire]
+  volume_hl: 96077
   a_propos: >-
     Un des rosés les plus vendus de France : tendre, légèrement sucré, aux fruits rouges et au
     bonbon, surtout de Grolleau.
@@ -1307,6 +1350,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste, calcaire]
+  volume_hl: 311224
   a_propos: >-
     Le rosé demi-sec de l'Anjou, à base de Cabernet : plus coloré et plus fruité que le Rosé
     d'Anjou, framboise et fraise.
@@ -1330,6 +1374,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste, calcaire]
+  volume_hl: 36541
   a_propos: >-
     Le rosé sec de l'Anjou et de la Touraine : vif, léger, aux petits fruits rouges.
   couleurs:

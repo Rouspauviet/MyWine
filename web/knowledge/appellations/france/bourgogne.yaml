@@ -11,6 +11,7 @@
   alias_faibles: [Burgundy]
   frequence: très courante
   sols: [calcaire, argile, marnes]
+  volume_hl: 296259
   a_propos: >-
     L'appellation régionale : un Pinot Noir léger aux fruits rouges, un Chardonnay souple et fruité.
     La porte d'entrée de la Bourgogne.
@@ -54,6 +55,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
+  volume_hl: 89351
   a_propos: >-
     Le blanc vif de la Bourgogne, d'Aligoté : citron, pomme verte, très frais ; la base du kir.
   couleurs:
@@ -77,6 +79,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  volume_hl: 7802
   a_propos: >-
     Un rouge léger qui assemble Gamay et Pinot Noir : fruité, simple, à boire jeune.
   couleurs:
@@ -110,6 +113,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
+  volume_hl: 226985
   a_propos: >-
     Les bulles de Bourgogne, de Chardonnay et de Pinot Noir : fines, fraîches, une note de brioche ;
     proches d'un Champagne, en plus fruité.
@@ -135,6 +139,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
+  volume_hl: 69315
   a_propos: >-
     Le plus simple des Chablis, sur les plateaux : léger, citronné, très vif, à boire jeune.
   couleurs:
@@ -161,6 +166,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [calcaire, marnes]
+  volume_hl: 204522
   a_propos: >-
     Le Chardonnay du nord de la Bourgogne, sur des marnes à fossiles d'huîtres : vif, citronné,
     minéral, rarement boisé.
@@ -187,6 +193,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, marnes]
+  volume_hl: 37167
   a_propos: >-
     Les meilleurs coteaux de Chablis : plus de profondeur et de longueur, la même tension minérale.
   couleurs:
@@ -213,6 +220,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 3495
   a_propos: >-
     Sept climats sur un seul coteau face à Chablis : des blancs denses, parfois boisés, minéraux et
     de grande garde.
@@ -240,6 +248,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  volume_hl: 7083
   a_propos: >-
     Un rouge de l'Yonne, près de Chablis : Pinot Noir plus coloré et plus ferme, parfois avec un peu
     de César.
@@ -265,6 +274,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 9343
   a_propos: >-
     La seule appellation de Sauvignon en Bourgogne, près de Chablis : vif, agrumes et buis.
   couleurs:
@@ -287,6 +297,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 10668
   a_propos: >-
     Le premier village de la Côte de Nuits en venant de Dijon : des rouges fruités, et le seul rosé
     de village de Bourgogne.
@@ -332,6 +343,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 4125
   a_propos: >-
     Un village de la Côte de Nuits aux rouges solides et un peu rustiques jeunes, proches de Gevrey.
   couleurs:
@@ -368,6 +380,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, marnes]
+  volume_hl: 14921
   a_propos: >-
     Le plus grand village rouge de la Côte de Nuits : un Pinot Noir puissant, sombre, aux fruits
     noirs et au sous-bois, de garde.
@@ -394,6 +407,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 3344
   a_propos: >-
     Entre Gevrey et Chambolle, et un peu des deux : des rouges à la fois charpentés et fins.
   couleurs:
@@ -430,6 +444,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
+  volume_hl: 4844
   a_propos: >-
     Le village le plus délicat de la Côte de Nuits : un Pinot Noir fin, floral (violette, rose), aux
     tanins soyeux.
@@ -456,6 +471,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  volume_hl: 462
   a_propos: >-
     Le petit village autour du Clos de Vougeot : quelques rouges et un blanc rare.
   couleurs:
@@ -492,6 +508,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 5090
   a_propos: >-
     Le village des plus grands crus de Bourgogne : un Pinot Noir dense et soyeux, épices et fruits
     noirs, d'une grande longueur.
@@ -518,6 +535,7 @@
   alias_faibles: [NSG]
   frequence: courante
   sols: [calcaire, marnes, argile]
+  volume_hl: 9566
   a_propos: >-
     La ville qui donne son nom à la Côte : des rouges charnus et terriens, aux tanins fermes, fruits
     noirs et épices.
@@ -555,6 +573,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 5748
   a_propos: >-
     Les villages des deux extrémités de la Côte de Nuits : un Pinot Noir fruité et plus simple.
   couleurs:
@@ -590,6 +609,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 4355
   a_propos: >-
     Au pied de la colline de Corton : des rouges fruités, un peu fermes, et quelques blancs.
   couleurs:
@@ -625,6 +645,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 6264
   a_propos: >-
     Un village niché derrière Corton : rouges frais et blancs vifs, minéraux.
   couleurs:
@@ -661,6 +682,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 4247
   a_propos: >-
     Le village de la colline de Corton : des rouges parmi les plus charpentés de la Côte de Beaune.
   couleurs:
@@ -696,6 +718,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, sable, argile]
+  volume_hl: 13699
   a_propos: >-
     Un vallon près de Beaune : des rouges légers, gourmands et fruités.
   couleurs:
@@ -731,6 +754,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, argile]
+  volume_hl: 5784
   a_propos: >-
     Dans la plaine, au nord de Beaune : un Pinot Noir souple et fruité, à boire assez jeune.
   couleurs:
@@ -766,6 +790,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, marnes]
+  volume_hl: 14902
   a_propos: >-
     La capitale du vin de Bourgogne : des rouges ronds et fruités, entre finesse et chair.
   couleurs:
@@ -801,6 +826,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, marnes]
+  volume_hl: 11153
   a_propos: >-
     Le rouge le plus charpenté de la Côte de Beaune : sombre, ferme, fruits noirs, qui demande du
     temps.
@@ -826,6 +852,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
+  volume_hl: 7680
   a_propos: >-
     La voisine de Pommard, tout en finesse : un Pinot Noir floral et soyeux, la dentelle de la Côte
     de Beaune.
@@ -851,6 +878,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 4763
   a_propos: >-
     Un petit village entre Volnay et Meursault : des rouges fins et frais.
   couleurs:
@@ -886,6 +914,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
+  volume_hl: 7568
   a_propos: >-
     Un village perché derrière Puligny : des blancs vifs et minéraux, proches de ses illustres
     voisins pour moins cher.
@@ -923,6 +952,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 5966
   a_propos: >-
     Un vallon derrière Meursault : rouges frais et blancs tendus.
   couleurs:
@@ -958,6 +988,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, marnes]
+  volume_hl: 18805
   a_propos: >-
     Le blanc gras et généreux de la Côte de Beaune : noisette, beurre, grillé, une bouche ample.
   couleurs:
@@ -993,6 +1024,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
+  volume_hl: 10900
   a_propos: >-
     Le blanc le plus fin et le plus tendu de la Côte de Beaune : agrumes, fleurs blanches,
     minéralité.
@@ -1030,6 +1062,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 15231
   a_propos: >-
     La voisine de Puligny : des blancs plus amples, noisette et fruits blancs, et aussi des rouges.
   couleurs:
@@ -1065,6 +1098,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 13991
   a_propos: >-
     Au sud de la Côte de Beaune : des rouges charpentés et un peu rustiques jeunes.
   couleurs:
@@ -1100,6 +1134,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 8712
   a_propos: >-
     La pointe sud de la Côte de Beaune : des rouges solides, fruités, à bon prix.
   couleurs:
@@ -1159,6 +1194,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 2763
   a_propos: >-
     Le seul grand cru rouge de la Côte de Beaune, sur la colline de Corton : puissant, ferme, de
     garde.
@@ -1196,6 +1232,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 2103
   a_propos: >-
     Le grand cru blanc de la colline de Corton : un Chardonnay dense, minéral et de longue garde.
   couleurs:
@@ -1221,6 +1258,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  volume_hl: 314
   a_propos: >-
     Le plus célèbre grand cru blanc du monde, entre Puligny et Chassagne : dense, profond, d'une
     longueur immense.
@@ -1247,6 +1285,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 781
   a_propos: >-
     Le grand cru le plus célèbre de Gevrey : un Pinot Noir puissant, profond et de très longue
     garde.
@@ -1273,6 +1312,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
+  volume_hl: 1472
   a_propos: >-
     Le grand clos des moines cisterciens : un grand cru rouge charnu, aux styles variés selon les
     nombreux propriétaires.
@@ -1299,6 +1339,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  volume_hl: 258
   a_propos: >-
     Le grand cru de Chambolle : la quintessence de la finesse, floral et soyeux.
   couleurs:
@@ -1335,6 +1376,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 228
   a_propos: >-
     Un grand cru de Vosne-Romanée : riche, velouté, épicé.
   couleurs:
@@ -1386,6 +1428,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 3109
   a_propos: >-
     Le seul village dédié à l'Aligoté, en Côte chalonnaise : un Aligoté plus profond et plus rond
     que d'ordinaire.
@@ -1411,6 +1454,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 16150
   a_propos: >-
     Au nord de la Côte chalonnaise : des blancs vifs et fruités, souvent aussi en crémant, et des
     rouges légers.
@@ -1447,6 +1491,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, marnes, argile]
+  volume_hl: 25378
   a_propos: >-
     La plus grande appellation de la Côte chalonnaise : des rouges fruités et assez fermes, à bon
     prix.
@@ -1483,6 +1528,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 13750
   a_propos: Un village chalonnais réputé pour ses rouges fruités et frais.
   couleurs:
     rouge:
@@ -1517,6 +1563,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
+  volume_hl: 20731
   a_propos: >-
     Le blanc du sud de la Côte chalonnaise : un Chardonnay vif et fruité, souvent en premier cru.
   couleurs:
@@ -1541,6 +1588,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
+  volume_hl: 23870
   a_propos: >-
     Le Mâconnais : des blancs de Chardonnay souples et fruités, souvent avec le nom du village
     (Mâcon-Azé, Mâcon-Lugny…), et quelques rouges de Gamay.
@@ -1585,6 +1633,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
+  volume_hl: 244009
   a_propos: >-
     Le Mâcon blanc des meilleurs villages : un Chardonnay fruité, floral, sans boisé marqué.
   couleurs:
@@ -1608,6 +1657,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
+  volume_hl: 41003
   a_propos: >-
     Le grand blanc du Mâconnais, sous les roches de Solutré : un Chardonnay riche et mûr, fruits
     jaunes, souvent boisé.
@@ -1632,6 +1682,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  volume_hl: 1834
   a_propos: Une petite voisine de Pouilly-Fuissé, au style proche mais plus léger.
   couleurs:
     blanc:
@@ -1654,6 +1705,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  volume_hl: 2767
   a_propos: >-
     Une autre petite voisine de Pouilly-Fuissé : un Chardonnay mûr et rond.
   couleurs:
@@ -1677,6 +1729,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
+  volume_hl: 43128
   a_propos: >-
     Autour de Pouilly-Fuissé : un Chardonnay frais et floral, plus léger que son voisin.
   couleurs:
@@ -1700,6 +1753,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  volume_hl: 27226
   a_propos: >-
     Au nord du Mâconnais : un Chardonnay mûr, parfois tendre, aux fruits jaunes.
   couleurs:

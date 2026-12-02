@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [marnes, calcaire]
+  volume_hl: 31155
   a_propos: >-
     La capitale du Jura : rouges très clairs de Poulsard et Trousseau, blancs de Chardonnay et de
     Savagnin, ouillés (frais) ou « sous voile » (oxydatifs, noix).
@@ -43,6 +44,7 @@
   alias_faibles: []
   frequence: rare
   sols: [marnes]
+  volume_hl: 1446
   a_propos: >-
     L'appellation du vin jaune : du Savagnin élevé six ans sous un voile de levures, sans être
     complété. Noix, curry, épices, d'une longueur immense ; en clavelin de 62 cl.
@@ -66,6 +68,7 @@
   alias_faibles: [Etoile]
   frequence: rare
   sols: [marnes]
+  volume_hl: 2640
   a_propos: >-
     Un petit village au sol semé de fossiles en étoile : des blancs fins de Chardonnay et Savagnin.
   couleurs:
@@ -87,6 +90,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [marnes, calcaire]
+  volume_hl: 20570
   a_propos: >-
     L'appellation générale du Jura : tous les styles, des rouges légers aux blancs oxydatifs.
   couleurs:
@@ -116,6 +120,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [marnes, calcaire]
+  volume_hl: 17233
   a_propos: >-
     Les bulles du Jura, surtout de Chardonnay : fines, fraîches, pomme et agrumes.
   couleurs:
@@ -139,6 +144,7 @@
   alias_faibles: []
   frequence: rare
   sols: [marnes]
+  volume_hl: 2846
   a_propos: >-
     Un apéritif du Jura : du moût de raisin muté au marc, doux, fruité, aux notes de noix et de
     pruneau.

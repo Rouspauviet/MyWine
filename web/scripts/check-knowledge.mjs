@@ -232,7 +232,7 @@ for (const p of pays) {
 }
 
 // ── appellations/ (un fichier par région et par pays) ──
-const APP_KEYS = ['id', 'nom', 'type', 'region', 'pays', 'alias', 'alias_faibles', 'couleurs', 'doux', 'frequence', 'sols', 'a_propos', 'climat', 'doute', 'sources', 'inao']
+const APP_KEYS = ['id', 'nom', 'type', 'region', 'pays', 'alias', 'alias_faibles', 'couleurs', 'doux', 'frequence', 'sols', 'a_propos', 'climat', 'doute', 'sources', 'inao', 'volume_hl']
 // Mentions officielles : France (AOC, AOP, IGP), Italie (DOCG, DOC, IGT), Espagne (DOCa, DOQ, DO), Portugal (DOC),
 // Allemagne et Autriche (Qualitätswein, DAC), États-Unis (AVA), Afrique du Sud (WO), Australie et autres (GI)
 const APP_TYPES = ['AOC', 'AOP', 'IGP', 'DOCG', 'DOC', 'IGT', 'DOCa', 'DOQ', 'DO', 'Qualitätswein', 'DAC', 'AVA', 'WO', 'GI', 'VSIG']

@@ -11,6 +11,7 @@
   alias_faibles: [Savoie]
   frequence: courante
   sols: [calcaire, argile]
+  volume_hl: 91969
   a_propos: >-
     Les vins des Alpes, souvent avec le nom d'un cru (Apremont, Chignin, Abymes…) : blancs de
     Jacquère légers et vifs, rouges poivrés de Mondeuse.
@@ -72,6 +73,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  volume_hl: 2504
   a_propos: >-
     Le blanc d'Altesse de Savoie : plus ample et plus parfumé que la Jacquère, fleurs et fruits
     blancs.
@@ -96,6 +98,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  volume_hl: 2299
   a_propos: >-
     Sur le Rhône, au nord de la Savoie : blancs d'Altesse et bulles légères.
   couleurs:
@@ -129,6 +132,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
+  volume_hl: 16004
   a_propos: >-
     Dans l'Ain : rouges légers et bulles, dont le Cerdon, un rosé pétillant doux de Gamay.
   couleurs:
@@ -171,6 +175,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
+  volume_hl: 706
   a_propos: L'Altesse du Bugey, florale et fraîche.
   couleurs:
     blanc:

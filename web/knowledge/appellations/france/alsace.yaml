@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [marnes, calcaire, granit, schiste]
+  volume_hl: 628430
   a_propos: >-
     Des vins de cépage, rarement boisés, dans des flûtes : Riesling vif, Gewurztraminer exubérant
     (rose, litchi), Pinot Gris ample, Sylvaner et Pinot Blanc légers.
@@ -86,6 +87,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [marnes, calcaire, granit, schiste]
+  volume_hl: 28908
   a_propos: >-
     51 coteaux classés, pour quatre cépages nobles : Riesling, Gewurztraminer, Pinot Gris, Muscat.
     Plus de concentration, parfois une pointe de sucre.
@@ -138,6 +140,7 @@
   alias_faibles: []
   frequence: courante
   sols: [marnes, calcaire]
+  volume_hl: 337307
   a_propos: >-
     Les bulles d'Alsace, surtout de Pinot Blanc : fraîches, pomme et fleurs, très populaires en
     France.

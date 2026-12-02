@@ -72,6 +72,16 @@ ne sont pas des appellations à part (vendanges tardives d'Alsace, Spätlese), �
 `signature` de sa fiche (Riesling, Gewurztraminer, Pinot Gris). Les appellations `doux` ne comptent pas dans
 les profils et la carte des saveurs des vins secs (décisions cepages-doux, carte-des-saveurs-v2).
 
+**Des faits sourcés, pas des généralités** (décision coherence-de-la-base) :
+- `volume_hl` : volume moyen produit, d'après les déclarations de récolte des Douanes (open data, récoltes
+  2023 et 2024). C'est une donnée, pas la `frequence` : celle-ci dit la chance de croiser le vin au restaurant ou
+  chez un caviste (Pommard produit peu mais se croise souvent). Un grand écart entre les deux est à justifier.
+- `sucre` (par couleur) : `sec`, `doux` ou `sec_et_doux`, d'après les produits officiels de l'INAO (ex. « Jurançon »
+  doux et « Jurançon sec »). Prime sur l'ancien drapeau `doux` de l'appellation.
+- `par_cepage` (par couleur) : pour les appellations de vins de cépage (Alsace…), la signature de chaque cépage.
+- `climat` : seulement quand il diffère de celui de la région (Rhône nord continental…).
+- `inao` : le lien de la fiche produit officielle ; `doute` : ce qui reste à vérifier, à côté du contenu concerné.
+
 **Profils et carte des saveurs sont tirés des signatures d'appellations** : `corps`/`texture` et `acidite`
 (`vivacite` pour un rosé ou des bulles) y placent chaque cépage. Une signature qui les omet laisse le cépage
 hors de la carte de ce type de vin.

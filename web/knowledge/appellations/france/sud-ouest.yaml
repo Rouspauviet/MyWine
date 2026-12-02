@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: courante
   sols: [argile, calcaire, graves]
+  volume_hl: 179470
   a_propos: >-
     Le voisin de Bordeaux, en Dordogne : mêmes cépages, des rouges souples et fruités et des blancs
     vifs, souvent à petit prix.
@@ -53,6 +54,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, calcaire]
+  volume_hl: 58922
   a_propos: Des Bergerac plus concentrés en rouge, et des blancs moelleux.
   couleurs:
     rouge:
@@ -84,6 +86,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, graves, argile]
+  volume_hl: 14053
   a_propos: >-
     Le cru rouge de Bergerac, sur une colline au sable ferrugineux : plus tannique et de garde.
   couleurs:
@@ -107,6 +110,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire]
+  volume_hl: 56290
   a_propos: >-
     Le grand liquoreux de Bergerac, cousin du Sauternes : miel, abricot, fruits confits.
   couleurs:
@@ -130,6 +134,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, sable]
+  volume_hl: 1321
   a_propos: Un petit moelleux léger de Bergerac, délicat.
   couleurs:
     blanc:
@@ -152,6 +157,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, calcaire]
+  volume_hl: 187
   a_propos: Un liquoreux rare de Bergerac, riche et confit.
   couleurs:
     blanc:
@@ -174,6 +180,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, calcaire]
+  volume_hl: 3696
   a_propos: >-
     L'ouest de Bergerac, à la frontière de Saint-Émilion : blancs secs vifs et rouges de Merlot.
   couleurs:
@@ -206,6 +213,7 @@
   alias_faibles: [Marmandais]
   frequence: rare
   sols: [graves, sable, argile]
+  volume_hl: 29390
   a_propos: >-
     Entre Bordeaux et Gascogne : des rouges fruités où l'Abouriou local rejoint Merlot et Cabernet.
   couleurs:
@@ -229,6 +237,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, calcaire]
+  volume_hl: 35414
   a_propos: >-
     Le prolongement de l'Entre-deux-Mers : rouges souples et Sauvignons vifs.
   couleurs:
@@ -260,6 +269,7 @@
   alias_faibles: []
   frequence: rare
   sols: [graves, argile]
+  volume_hl: 55404
   a_propos: >-
     Sur la Garonne, en Lot-et-Garonne : des rouges de type bordelais, ronds et fruités.
   couleurs:
@@ -283,6 +293,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, graves]
+  volume_hl: 55748
   a_propos: >-
     Le « vin noir » du Lot : le Malbec (Côt), très sombre, fruits noirs, tanins fermes, de garde.
   couleurs:
@@ -307,6 +318,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile, graves]
+  volume_hl: 95898
   a_propos: >-
     Un des plus vieux vignobles de France, plein de cépages locaux : rouges poivrés (Duras, Fer),
     blancs de Mauzac et de Len de l'El, et des bulles « méthode ancestrale ».
@@ -350,6 +362,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [graves, sable]
+  volume_hl: 28185
   a_propos: >-
     Le vin de Toulouse, de Négrette : un rouge souple, violette et fruits rouges, à boire jeune.
   couleurs:
@@ -381,6 +394,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, schiste]
+  volume_hl: 4889
   a_propos: >-
     Un rouge de l'Aveyron, de Fer Servadou (Mansois) : léger, cassis et poivron, très frais.
   couleurs:
@@ -404,6 +418,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit, schiste]
+  volume_hl: 73
   a_propos: >-
     Un minuscule vignoble de l'Aveyron : rouges légers et blancs de Chenin vifs.
   couleurs:
@@ -430,6 +445,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, argile]
+  volume_hl: 189
   a_propos: >-
     Un autre minuscule vignoble de l'Aveyron : rouges légers, blancs de Chenin.
   couleurs:
@@ -456,6 +472,7 @@
   alias_faibles: []
   frequence: rare
   sols: [graves, argile]
+  volume_hl: 2458
   a_propos: >-
     Près de Toulouse : un rouge de Syrah et de Tannat.
   couleurs:
@@ -479,6 +496,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire]
+  volume_hl: 25641
   a_propos: >-
     Le moelleux du Béarn, de Petit Manseng passerillé : fruits exotiques, miel, et une acidité
     éclatante qui l'empêche d'être lourd.
@@ -503,6 +521,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire]
+  volume_hl: 17072
   a_propos: >-
     Le Jurançon en sec, de Gros Manseng : vif, agrumes et fruits exotiques, très tendu.
   couleurs:
@@ -525,6 +544,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire, graves]
+  volume_hl: 30624
   a_propos: >-
     Le Tannat dans toute sa puissance : un rouge très sombre et très tannique, de longue garde, le
     vin du cassoulet et du magret.
@@ -551,6 +571,7 @@
   alias_faibles: [Pacherenc]
   frequence: rare
   sols: [argile, graves]
+  volume_hl: 9237
   a_propos: >-
     Le blanc de Madiran, sec ou moelleux, de Manseng : fruits exotiques et vivacité.
   couleurs:
@@ -573,6 +594,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, argile]
+  volume_hl: 5670
   a_propos: >-
     Le vignoble basque, en terrasses : rouges de Tannat et Cabernet Franc, plus frais et moins
     tanniques que Madiran.
@@ -615,6 +637,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, sable]
+  volume_hl: 8915
   a_propos: >-
     Dans les Landes : rouges de Tannat, et un blanc original de Baroque.
   couleurs:
@@ -650,6 +673,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, graves]
+  volume_hl: 7406
   a_propos: Les rouges et rosés du Béarn, de Tannat et de Cabernet.
   couleurs:
     rouge:
@@ -677,9 +701,10 @@
   type: IGP
   region: Sud-Ouest
   pays: France
-  alias: [IGP Gers, Côtes de Gascogne, Cotes de Gascogne]
+  alias: [IGP Gers]
   alias_faibles: []
-  frequence: courante
+  frequence: rare
+  volume_hl: 176
   a_propos: >-
     Les vins de pays du Gers (Côtes de Gascogne) : surtout des blancs vifs et fruités de Colombard
     et d'Ugni Blanc, parfois de Manseng.
@@ -698,6 +723,7 @@
   alias: [IGP Landes]
   alias_faibles: []
   frequence: rare
+  volume_hl: 18093
   a_propos: Les vins de pays des Landes.
   couleurs:
     rouge:
@@ -760,6 +786,7 @@
   alias: [IGP Dordogne]
   alias_faibles: [Périgord, Perigord]
   frequence: rare
+  volume_hl: 4012
   a_propos: Les vins de pays de Dordogne.
   couleurs:
     rouge:
@@ -776,6 +803,7 @@
   alias: [Comte Tolosan]
   alias_faibles: []
   frequence: courante
+  volume_hl: 127469
   a_propos: >-
     Le grand vin de pays de tout le Sud-Ouest : rouges, rosés et blancs de cépages variés.
   couleurs:
@@ -795,6 +823,7 @@
   alias: []
   alias_faibles: []
   frequence: rare
+  volume_hl: 5455
   a_propos: >-
     Au sud de Cahors : rouges de Cabernet Franc et de Malbec.
   couleurs:
@@ -810,6 +839,7 @@
   alias: []
   alias_faibles: []
   frequence: rare
+  volume_hl: 2380
   a_propos: Un minuscule vin de pays du Lot.
   couleurs:
     rouge:
@@ -824,6 +854,7 @@
   alias: [IGP Côtes de Gascogne, Cotes de Gascogne]
   alias_faibles: []
   frequence: très courante
+  volume_hl: 1076932
   a_propos: >-
     Les blancs de Gascogne, vifs, fruités et bon marché : Colombard, Ugni Blanc, Gros Manseng,
     Sauvignon ; pamplemousse et fruits exotiques.

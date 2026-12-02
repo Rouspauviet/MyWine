@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [argile, calcaire, graves]
+  volume_hl: 1803929
   a_propos: >-
     L'appellation de toute la région : des vins de tous les jours, souples et fruités, en
     rouge surtout, mais aussi en blanc sec, en rosé et en clairet.
@@ -83,6 +84,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves, argile, calcaire]
+  volume_hl: 183207
   a_propos: >-
     Le nord de la presqu'île, sur des sols plus argileux que le Haut-Médoc : des rouges
     structurés mais accessibles, où le Merlot compte autant que le Cabernet.
@@ -107,6 +109,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves, argile]
+  volume_hl: 155107
   a_propos: >-
     La rive gauche des grands crus classés : Cabernet Sauvignon et Merlot sur des croupes de
     graves, des rouges droits, cassis et cèdre, faits pour la garde.
@@ -130,6 +133,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves]
+  volume_hl: 48101
   a_propos: >-
     Le plus puissant des Médoc : des Cabernet Sauvignon sombres, cassis, cèdre et mine de
     crayon, aux tanins serrés qui demandent du temps.
@@ -155,6 +159,7 @@
   alias_faibles: []
   frequence: courante
   sols: [argile, graves, calcaire]
+  volume_hl: 51293
   a_propos: >-
     Le plus au nord des grands Médoc : des sols plus argileux et frais, plus de Merlot, des
     rouges robustes, aux tanins fermes, parfois un peu rustiques jeunes.
@@ -179,6 +184,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves]
+  volume_hl: 37943
   a_propos: >-
     Entre Pauillac et Margaux, l'équilibre du Médoc : de la puissance sans dureté, des
     tanins fins et une grande longueur.
@@ -205,6 +211,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves]
+  volume_hl: 54964
   a_propos: >-
     La plus « féminine » des appellations du Médoc : des graves maigres et profondes donnent
     des tanins fins et soyeux, et un nez floral (violette) sur le cassis.
@@ -230,6 +237,7 @@
   alias_faibles: [Moulis]
   frequence: peu courante
   sols: [graves, argile, calcaire]
+  volume_hl: 17053
   a_propos: >-
     Une petite appellation du centre du Médoc, aux sols variés : des rouges charnus, où le
     Merlot arrondit le Cabernet.
@@ -254,6 +262,7 @@
   alias_faibles: [Listrac]
   frequence: peu courante
   sols: [argile, calcaire, graves]
+  volume_hl: 7102
   a_propos: >-
     Le point le plus haut du Médoc, sur argile et calcaire : des rouges plus frais et plus
     fermes, où le Merlot domine souvent.
@@ -278,6 +287,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, sable]
+  volume_hl: 49220
   a_propos: >-
     La rive droite et son village perché : des rouges de Merlot, ronds et fruités, plus
     simples que les Grands Crus.
@@ -303,6 +313,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, sable]
+  volume_hl: 163720
   a_propos: >-
     Le plateau calcaire et ses côtes : Merlot et Cabernet Franc, des rouges amples et
     veloutés, souvent boisés, avec la fraîcheur du calcaire.
@@ -329,6 +340,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, graves]
+  volume_hl: 29102
   a_propos: >-
     Une toute petite appellation sur argile et graves : des Merlot opulents, veloutés, aux
     arômes de prune et de truffe.
@@ -355,6 +367,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [graves, sable, argile]
+  volume_hl: 38819
   a_propos: >-
     La voisine de Pomerol : le même style rond et fruité, en plus simple.
   couleurs:
@@ -379,6 +392,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire]
+  volume_hl: 23035
   a_propos: >-
     Des coteaux au-dessus de la Dordogne : des Merlot plus tanniques et plus rustiques que
     leurs voisins, qui gagnent à attendre.
@@ -404,6 +418,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
+  volume_hl: 4223
   a_propos: >-
     Le cœur de Fronsac, sur le calcaire : le même caractère, avec plus de fraîcheur et de
     finesse.
@@ -429,6 +444,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves, sable]
+  volume_hl: 114402
   a_propos: >-
     Le sud de Bordeaux, qui a donné son nom à ses sols de galets : des rouges fins aux notes
     fumées, et des blancs secs où le Sémillon apporte du gras.
@@ -461,6 +477,7 @@
   alias_faibles: []
   frequence: courante
   sols: [graves, sable]
+  volume_hl: 75081
   a_propos: >-
     Le berceau des Graves, aux portes de Bordeaux : des rouges fins et fumés, et de grands
     blancs élevés en barriques, gras et vifs à la fois.
@@ -496,6 +513,7 @@
   frequence: courante
   doux: true
   sols: [graves, argile, calcaire]
+  volume_hl: 18657
   a_propos: >-
     Le grand liquoreux de Bordeaux : le brouillard d'automne du Ciron fait naître la
     pourriture noble sur le Sémillon. Miel, abricot confit, safran.
@@ -520,6 +538,7 @@
   frequence: peu courante
   doux: true
   sols: [calcaire, argile]
+  volume_hl: 4086
   a_propos: >-
     La voisine de Sauternes, sur un plateau calcaire : des liquoreux un peu plus vifs et
     plus légers.
@@ -542,6 +561,7 @@
   alias_faibles: []
   frequence: courante
   sols: [argile, calcaire]
+  volume_hl: 80861
   a_propos: >-
     Entre Garonne et Dordogne : des blancs secs vifs et désaltérants, Sauvignon en tête,
     rarement boisés.
@@ -565,6 +585,7 @@
   alias_faibles: [Blaye]
   frequence: courante
   sols: [argile, calcaire]
+  volume_hl: 201437
   a_propos: >-
     La rive droite de l'estuaire : des rouges de Merlot souples et fruités, à boire assez
     jeunes.
@@ -599,6 +620,7 @@
   alias_faibles: [Bourg]
   frequence: peu courante
   sols: [argile, calcaire]
+  volume_hl: 98674
   a_propos: >-
     Des coteaux face au Médoc : des rouges colorés et charnus, où le Malbec garde une petite
     place.
@@ -633,6 +655,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire]
+  volume_hl: 48672
   a_propos: >-
     Le prolongement de Saint-Émilion vers l'est : le même calcaire, des Merlot fruités et
     frais, souvent de belles affaires.
@@ -658,6 +681,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, calcaire]
+  volume_hl: 11463
   a_propos: >-
     Les coteaux les plus à l'est de la rive droite : des rouges frais et fruités.
   couleurs:
@@ -691,6 +715,7 @@
   alias_faibles: []
   frequence: courante
   sols: [argile, calcaire]
+  volume_hl: 64371
   a_propos: >-
     L'appellation des coteaux de la rive droite et de la Garonne : des rouges de Merlot
     ronds et fruités.
@@ -726,6 +751,7 @@
   frequence: rare
   doux: true
   sols: [argile, calcaire]
+  volume_hl: 4592
   a_propos: >-
     Face à Sauternes, sur l'autre rive : des liquoreux plus légers et fruités.
   couleurs:
@@ -748,6 +774,7 @@
   frequence: rare
   doux: true
   sols: [calcaire, argile]
+  volume_hl: 5274
   a_propos: >-
     Des coteaux calcaires face à Sauternes : des liquoreux fins, au fruit frais.
   couleurs:
@@ -770,6 +797,7 @@
   frequence: rare
   doux: true
   sols: [argile, calcaire, graves]
+  volume_hl: 1075
   a_propos: >-
     Des liquoreux et moelleux des Côtes de Bordeaux, légers et faciles.
   couleurs:
@@ -792,6 +820,7 @@
   frequence: rare
   doux: true
   sols: [graves, calcaire]
+  volume_hl: 81
   a_propos: >-
     Une enclave des Graves : des liquoreux délicats, entre Sauternes et blancs secs.
   couleurs:
@@ -813,6 +842,7 @@
   alias_faibles: []
   frequence: rare
   sols: [graves, sable]
+  volume_hl: 13839
   a_propos: >-
     Une petite enclave de graves dans l'Entre-deux-Mers : des rouges souples et des blancs
     secs.
@@ -846,6 +876,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, calcaire]
+  volume_hl: 5492
   a_propos: >-
     L'extrême est du Bordelais, aux portes de Bergerac : des rouges de Merlot et quelques
     blancs moelleux.
@@ -879,6 +910,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, calcaire]
+  volume_hl: 133740
   a_propos: >-
     Les bulles de Bordeaux, en méthode traditionnelle : Sémillon et Sauvignon pour le blanc,
     Cabernet Franc et Merlot pour le rosé.

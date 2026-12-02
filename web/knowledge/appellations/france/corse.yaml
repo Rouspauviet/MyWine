@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit]
+  volume_hl: 8148
   a_propos: >-
     Les coteaux de granit autour d'Ajaccio : le pays du Sciaccarellu, un rouge clair, poivré, à la
     framboise, fin et frais plus que puissant ; des rosés très pâles et des blancs floraux.
@@ -53,6 +54,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile, schiste]
+  volume_hl: 14416
   a_propos: >-
     Au nord, autour de Saint-Florent, le seul vrai îlot calcaire de l'île : un Niellucciu presque
     seul, cerise et réglisse, aux tanins fermes et à la belle fraîcheur, et des Vermentinu amples et
@@ -99,6 +101,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, calcaire]
+  volume_hl: 561
   a_propos: >-
     Un vin doux naturel de Muscat à petits grains, au cap Corse et à Patrimonio : raisin frais,
     fleurs, agrumes confits, plus frais et moins lourd que bien des muscats.
@@ -123,6 +126,7 @@
   alias_faibles: []
   frequence: courante
   sols: [granit, schiste, argile]
+  volume_hl: 74055
   a_propos: >-
     L'appellation de toute l'île, surtout de la plaine orientale : d'abord des rosés pâles et frais,
     puis des rouges souples et épicés et des blancs de Vermentinu. Une note de maquis revient
@@ -166,6 +170,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit, argile]
+  volume_hl: 8273
   a_propos: >-
     La Balagne, au nord-ouest, sous le soleil : des rouges d'assemblage mûrs et épicés, des rosés
     fruités et des Vermentinu parfumés, floraux.
@@ -208,6 +213,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit]
+  volume_hl: 5274
   a_propos: >-
     L'extrême sud, le vignoble le plus venté de France : des rouges plus sombres et plus fermes, où
     l'on retrouve des cépages oubliés comme le Carcaghjolu Neru, et des rosés de caractère.
@@ -248,6 +254,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit, sable]
+  volume_hl: 2676
   a_propos: >-
     Sur les arènes granitiques au bord de la mer, au sud-est : des vins frais et fruités, rosés vifs
     et rouges légers, faits pour l'été.
@@ -288,6 +295,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit]
+  volume_hl: 9417
   a_propos: >-
     Le sud-ouest granitique, entre maquis et montagne : un Sciaccarellu un peu plus solaire et plus
     long qu'à Ajaccio, poivre, framboise, réglisse.
@@ -328,6 +336,7 @@
   alias: [Ile de Beaute, IGP Ile de Beaute]
   alias_faibles: []
   frequence: peu courante
+  volume_hl: 216007
   a_propos: >-
     Les vins de pays de Corse : cépages corses et internationaux.
   couleurs:
@@ -348,6 +357,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
+  volume_hl: 910
   a_propos: >-
     Le doigt montagneux du nord de l'île, sur schistes, battu par les vents : surtout des blancs de
     Vermentinu très salins et tendus, iode et citron, parmi les plus minéraux de Corse.
