@@ -4,6 +4,7 @@
 //   Gauge      : jauge pour une échelle ordonnée (tanins, acidité, corps, longueur…)
 // Les valeurs renvoyées sont les mêmes que celles des pastilles de texte : le modèle de données ne change pas.
 import { robeToken, aromaToken } from '../data/sensory'
+import { stainPath } from '../utils/ink'
 
 const toggleIn = (list, value) => {
   const current = Array.isArray(list) ? list : []
@@ -11,6 +12,19 @@ const toggleIn = (list, value) => {
 }
 
 // ─── Robe ────────────────────────────────────────────────────────────────────
+
+// Une robe = une goutte de ce vin séchée sur le papier du carnet (décision 2026-12-03-gouttes-de-robe) :
+// plate, un peu irrégulière, le bord plus soutenu que le centre comme une vraie tache. Même esprit que le logogramme.
+function RobeStain({ name }) {
+  const color = `var(${robeToken(name) ?? '--surface-alt'})`
+  const d = stainPath(name)
+  return (
+    <svg className="swatch-color" viewBox="0 0 100 100" aria-hidden="true" style={{ color }}>
+      <path d={d} className="stain-fill" />
+      <path d={d} className="stain-rim" />
+    </svg>
+  )
+}
 
 // Une seule robe : un vin n'a qu'une couleur. Gardée en liste (format des fiches existantes) ; toucher la robe
 // choisie la retire. Une ancienne fiche à plusieurs robes reste lisible, et le prochain choix n'en garde qu'une.
@@ -22,7 +36,7 @@ export function RobePicker({ options, value, onChange }) {
         const active = selected.includes(name)
         return (
           <button type="button" key={name} className={`swatch ${active ? 'active' : ''}`} aria-pressed={active} onClick={() => onChange(active && selected.length === 1 ? [] : [name])}>
-            <span className="swatch-color" style={{ background: `var(${robeToken(name) ?? '--surface-alt'})` }} />
+            <RobeStain name={name} />
             <span className="swatch-name">{name}</span>
           </button>
         )

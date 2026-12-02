@@ -602,10 +602,13 @@ button.banner { text-align: left; width: 100%; }
 /* ── Nuancier de la robe ── */
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--swatch) + var(--s-8)), 1fr)); gap: var(--s-2); }
 .swatch { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-1); border-radius: var(--r-lg); border: 1px solid transparent; min-height: var(--tap); }
-.swatch-color { width: var(--swatch); height: var(--swatch); border-radius: var(--r-full); border: 1px solid var(--border-strong); box-shadow: inset 0 calc(-1 * var(--s-2)) var(--s-3) var(--shade); }
+.swatch-color { width: var(--swatch); height: var(--swatch); overflow: visible; }
+/* la goutte : un aplat, et un bord plus soutenu (le vin se dépose au bord en séchant) */
+.stain-fill { fill: currentColor; opacity: var(--stain-fill); }
+.stain-rim { fill: none; stroke: color-mix(in srgb, currentColor var(--stain-rim-mix), var(--text)); stroke-width: var(--stain-rim); stroke-linejoin: round; }
 .swatch-name { font-size: var(--f-xs); line-height: 1.2; text-align: center; color: var(--text-secondary); }
 .swatch.active { background: var(--primary-subtle); border-color: var(--primary-border); }
-.swatch.active .swatch-color { outline: var(--stroke) solid var(--primary); outline-offset: var(--stroke); }
+.swatch.active .stain-rim { stroke: var(--primary); stroke-width: var(--stain-rim-active); }
 .swatch.active .swatch-name { color: var(--primary); font-weight: var(--w-semibold); }
 
 /* ── Roue des arômes ── */

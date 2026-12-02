@@ -5,29 +5,11 @@
 //   closed   : la goutte tombe et le cercle se ferme — la question a sa réponse
 //   ink      : bords d'encre irréguliers (pour les grandes tailles ; inutile en vignette)
 import { useId, useMemo } from 'react'
+import { randomFrom, waviness } from '../utils/ink'
 
 const CX = 256, CY = 262, R = 158
 const GAP = [-62, -18]                       // l'ouverture, en degrés (en haut à droite)
 const ARC = 360 - (GAP[1] - GAP[0])          // ce que couvre le trait
-
-// Petit générateur pseudo-aléatoire, déterministe pour une même graine
-function randomFrom(seed) {
-  let h = 2166136261
-  for (const c of String(seed)) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
-  return () => {
-    h += 0x6D2B79F5
-    let t = h
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-// Épaisseur du trait qui varie doucement le long du cercle
-function waviness(rand) {
-  const waves = [2, 3, 5, 7].map(k => ({ k, a: 0.6 + rand(), p: rand() * 6.28 }))
-  return (t) => waves.reduce((s, w) => s + w.a * Math.sin(w.k * t + w.p) / w.k, 0)
-}
 
 // Le trait plein, d'un angle à l'autre, effilé aux deux bouts
 function strokePath(rand, from, to, r = R, base = 26, vary = 18, steps = 160) {

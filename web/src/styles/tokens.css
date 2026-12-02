@@ -51,7 +51,6 @@
   --wine-autre:      #9A8A7E;
 
   --overlay:         rgba(28, 21, 18, 0.55);
-  --shade:           rgba(28, 21, 18, 0.12);  /* ombre intérieure d'une pastille de robe */
 
   /* ── Robes (nuancier de la saisie sensorielle) ── */
   --robe-rubis-clair:    #C2475A;
@@ -121,6 +120,10 @@
   /* ── Dimensions ── */
   --app-max: 520px;   /* largeur max de l'app sur grand écran */
   --tap: 44px;        /* cible tactile minimale */
+  --stain-fill: 0.92;        /* goutte de robe : aplat presque plein */
+  --stain-rim: 5;            /* épaisseur du bord de la goutte (unités du dessin, 100 = la goutte) */
+  --stain-rim-active: 8;     /* bord de la goutte choisie */
+  --stain-rim-mix: 72%;      /* bord = couleur du vin assombrie */
   --thumb: 64px;      /* vignette du journal */
   --logo-home: 72px;  /* logogramme de l'accueil */
   --logo-reveal: 112px; /* logogramme de la révélation */
