@@ -10,7 +10,7 @@ import { SHARES, COMMONNESS, FREQUENCIES } from '../data/vocabulary'
 import { TANNIN_INTENSITY, BODY_3, ACIDITY_RED, ACIDITY_5, TEXTURE_WHITE, VIVACITY } from '../data/wineData'
 
 export const FLOOR = 0.5        // écart-type minimal : le flou de la perception (un cran d'écart reste « en bordure »)
-export const FICHE_SPREAD = 0.6 // écart-type d'une fiche cépage seule
+const FICHE_SPREAD = 0.6 // écart-type d'une fiche cépage seule
 
 // Les réponses du formulaire ramenées sur l'échelle de 1 à 5 — les mêmes positions que la perception (profile.js)
 const at = (options, values) => Object.fromEntries(options.map((o, i) => [o.label, values[i]]))
@@ -127,7 +127,7 @@ export function grapesOf(type) {
 
 // La vague d'une appellation pour une couleur, si sa signature renseigne tous les axes (sinon null)
 const APP_CACHE = new Map()
-export function appellationDistribution(name, color) {
+function appellationDistribution(name, color) {
   const app = appellationNamed(name)
   if (!app || !AXES[color]) return null
   const key = app.nom + '|' + color

@@ -66,6 +66,16 @@ région ou du pays, et le corps des cépages. N'écrivez `sucrosite` ou `alcool`
 (une Moselle souvent demi-sèche, un Vouvray qui va du sec au liquoreux). Les arômes d'une fiche cépage
 doivent être dans `aromes.yaml` : sinon personne ne pourrait les cocher.
 
+**Le drapeau `doux` compte aussi pour les cépages** : un cépage est jugé « souvent doux » selon la part de vins
+doux parmi les appellations où il est majoritaire ou fréquent (Sémillon : Sauternes, Barsac…). Si ses vins doux
+ne sont pas des appellations à part (vendanges tardives d'Alsace, Spätlese), écrivez `sucrosite` dans la
+`signature` de sa fiche (Riesling, Gewurztraminer, Pinot Gris). Les appellations `doux` ne comptent pas dans
+les profils et la carte des saveurs des vins secs (décisions cepages-doux, carte-des-saveurs-v2).
+
+**Profils et carte des saveurs sont tirés des signatures d'appellations** : `corps`/`texture` et `acidite`
+(`vivacite` pour un rosé ou des bulles) y placent chaque cépage. Une signature qui les omet laisse le cépage
+hors de la carte de ce type de vin.
+
 Les valeurs sont celles affichées dans l'app (« Soyeux », « Poudre de cacao », « Grasse et ronde »…).
 Pour un champ à échelle, écrire seulement `boise: souvent` veut dire « boisé présent, à un degré ou un autre ».
 

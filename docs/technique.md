@@ -170,7 +170,7 @@ Aucune bibliothèque de graphiques : tout est en SVG ou en HTML/CSS écrits dans
 | `data/franceMap.js`, `components/FranceMap.jsx` | Contour de France simplifié et position des quatorze régions, calculés à partir de coordonnées approximatives. Deux usages : `real` / `guess` (Comparaison) ou `counts` (Mon palais) |
 | `utils/palate.js`, `screens/Palate.jsx` | `buildPalate(records)` : ce que je bois, aime, reconnais, et mes penchants. Rien n'est stocké |
 | `data/sensory.js`, `components/Sensory.jsx` | `RobePicker`, `AromaWheel`, `Gauge`. Chaque robe et chaque famille aromatique renvoie à un token `--robe-*` ou `--aroma-*`. Un champ de `STRUCTURE_FIELDS` marqué `scale: true` passe par la jauge |
-| `data/vues.js` (profils) | Profils fins (1 à 5), arômes précis, régions et pays de chaque cépage ; `AROMA_DETAILS` : arômes précis par famille |
+| `data/vues.js` (profils) | Profils fins (1 à 5), arômes précis, régions et pays de chaque cépage ; `aromasOf(famille, type)` : arômes précis d'une famille pour une couleur de vin |
 | `utils/profile.js` | Aussi : `perceivedOf(record)` (la saisie ramenée de 1 à 5), `typicalAxes(grape)`, `flavorPoint(profil, couleur)` |
 | `components/FlavorMap.jsx` | Carte des saveurs v2, une par type (`color` : rouge, blanc, rose, petillant). Props : `real` (tache pleine), `guess` (contour pointillé), `near` (contours légers), `you` (perception), `onPick`. Cadrée sur les cépages du type ; tous les cépages en points (peau du raisin), 7 repères nommés ; les noms sont posés sans chevauchement ni débordement, ceux de `real` et `guess` toujours |
 | `screens/Grape.jsx` (`/grape/:name`), `screens/Quiz.jsx` (`/quiz`) | Fiche cépage et entraînement. `grapePath(nom)` donne le lien vers une fiche |

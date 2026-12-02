@@ -48,6 +48,12 @@ const FIXTURES = [
     reality: { type: 'blanc', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Chenin'], appellation: 'Savennières', region: 'Loire', country: 'France', abv: '', price: '', purchasePlace: '' },
   }),
   record('test-rose', 'rose', 'Tavel', { reality: { type: 'rose', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Grenache'], appellation: 'Tavel', region: 'Rhône', country: 'France', abv: '', price: '', purchasePlace: '' } }),
+  // deux autres blancs à l'aveugle, perçus au cœur : avec le premier, trois dégustations et aucun penchant net
+  ...['2', '3'].map(n => record(`test-aveugle-blanc-${n}`, 'blanc', 'Savennières', {
+    mode: 'blind', structure: { v: 2, data: { texture: 'onctueuse', acidity: 'vive' } },
+    comparison: { matches: { type: 'exact', grapes: 'exact', region: 'exact' }, insights: [] },
+    reality: { type: 'blanc', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Chenin Blanc'], appellation: 'Savennières', region: 'Loire', country: 'France', abv: '', price: '', purchasePlace: '' },
+  })),
 ]
 
 async function main() {
@@ -134,6 +140,10 @@ async function main() {
   check('Carte des saveurs : un rosé a sa carte, raisins noirs et blancs', await page.locator('svg.flavor.type-rose .zone-real').count() === 1)
   await go('/grape/Chenin Blanc')
   check('Carte des saveurs (cépage et voisins) : noms dans le cadre, sans chevauchement', await mapFits())
+
+  // Mon palais : trois blancs à l'aveugle presque typiques → pas de faux penchant (régression v4.7, écart introuvable)
+  await go('/palate')
+  check('Mon palais : pas de faux penchant', /Aucun penchant net/.test(await text()) && !/NaN|undefined/.test(await text()))
 
   // Écrans chargés à la demande
   for (const [route, expected] of [['/grape/Garnacha', /Grenache/], ['/quiz', /Quel cépage/], ['/palate', /Mon palais/], ['/settings', /Réglages|Assistant/], ['/group', /plusieurs/i]]) {

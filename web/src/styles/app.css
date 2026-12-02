@@ -543,7 +543,6 @@ button.banner { text-align: left; width: 100%; }
 .legend-mark { width: var(--s-3); height: var(--s-3); border-radius: var(--r-full); flex-shrink: 0; box-sizing: border-box; }
 .legend-mark.you, .legend-mark.real { background: var(--primary); }
 .legend-mark.wave { border-radius: var(--r-full) var(--r-full) 0 0; background: var(--primary-subtle); border-bottom: var(--stroke) solid var(--primary); }
-.legend-mark.typical { border: var(--stroke) solid var(--text-secondary); background: var(--surface); }
 .legend-mark.guess { border: var(--stroke) solid var(--close); background: var(--close-subtle); }
 .chart-title { font-size: var(--f-sm); font-weight: var(--w-semibold); color: var(--text); }
 .chart-block { display: flex; flex-direction: column; gap: var(--s-2); }
@@ -556,7 +555,6 @@ button.banner { text-align: left; width: 100%; }
 .track-line { position: absolute; left: 0; right: 0; top: 50%; height: var(--stroke); background: var(--border-strong); transform: translateY(-50%); }
 .track-stop { position: absolute; top: 50%; width: var(--s-2); height: var(--s-2); border-radius: var(--r-full); background: var(--border-strong); transform: translate(-50%, -50%); }
 .track-mark { position: absolute; top: 50%; border-radius: var(--r-full); transform: translate(-50%, -50%); box-sizing: border-box; }
-.track-mark.typical { width: calc(var(--mark) + var(--s-2)); height: calc(var(--mark) + var(--s-2)); border: var(--stroke) solid var(--text-secondary); background: var(--surface); }
 .track-mark.you { width: var(--mark); height: var(--mark); background: var(--primary); box-shadow: var(--shadow-sm); }
 .track-mark.you.same { width: var(--s-3); height: var(--s-3); background: var(--match); }
 .track.wave { height: var(--s-12); }

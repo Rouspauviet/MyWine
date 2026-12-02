@@ -51,9 +51,11 @@ export function mainGrapeOf(record) {
 // Les axes d'une répartition : [{ key, label, ends, you, dist, place }]
 //   dist  : la vague (utils/distribution.js) · you : la perception (null si non notée)
 //   place : { zone: 'coeur' | 'bord' | 'rare', side } — où la perception tombe dans la vague
+//   gap   : -1, 0 ou 1 — hors du cœur, plus ou moins que la plupart (les penchants de « Mon palais » en font la moyenne)
 const axesOf = (dist, perceived = {}) => PROFILE_AXES.filter(axis => dist.axes.includes(axis.key)).map(axis => {
   const you = perceived[axis.key] ?? null
-  return { ...axis, you, dist, place: you === null ? null : placeIn(dist, axis.key, you) }
+  const place = you === null ? null : placeIn(dist, axis.key, you)
+  return { ...axis, you, dist, place, gap: !place || place.zone === 'coeur' ? 0 : place.side }
 })
 
 // Les axes d'un cépage seul (fiche cépage, entraînement)

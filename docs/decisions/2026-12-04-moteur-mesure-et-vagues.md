@@ -51,7 +51,10 @@ Règle posée : aucune modification sans mesure.
 
 ## Conséquences
 
-- Le moteur de l'app ne change pas. Les réglages et l'outil restent, pour remesurer à chaque évolution de la base.
+- Le moteur de l'app ne change pas. L'outil et les réglages encore utiles restent (base, plancher, température,
+  largeurs `decay` / `decayPlace`, sucre des cépages), pour remesurer à chaque évolution de la base. Les variantes
+  écartées (fiche en cloche ou en vague, sucre en tout-ou-rien, sucre gradué des régions) ont été retirées du code
+  le 2026-12-02 : leurs résultats restent ici.
 - 11 fiches cépage ont été recalées à part (contenu, `A_RELIRE.md`) ; la mesure a été faite après.
 - À rejouer quand des données indépendantes existeront : « lieux plus tolérants » d'abord.
 

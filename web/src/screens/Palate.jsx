@@ -4,8 +4,6 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Lightbulb, GraduationCap } from 'lucide-react'
 import { Screen, Header, Body, Footer, Card, Loading, useAsync } from '../components/Layout'
-import { findGrape } from '../data/vues'
-import { grapePath } from './Grape'
 import { StackBar, BarList } from '../components/Charts'
 import FranceMap from '../components/FranceMap'
 import * as db from '../db/db'
@@ -36,8 +34,6 @@ export default function Palate() {
   }
 
   const regionNames = Object.keys(palate.regionCounts)
-  // Une carte des saveurs par couleur goûtée
-  const tastedColors = ['rouge', 'blanc'].filter(color => Object.keys(palate.grapeCounts).some(name => findGrape(name)?.color === color))
   const liked = palate.likedGrapes.length > 0 || palate.likedRegions.length > 0
 
   return (
@@ -124,7 +120,7 @@ export default function Palate() {
           {palate.leanings.length > 0 ? (
             <>
               {palate.leanings.map(l => (
-                <p key={l.key} className="insight"><Lightbulb size={16} /><span>Tu perçois souvent {l.text} que le profil typique du cépage ({l.count} dégustations).</span></p>
+                <p key={l.key} className="insight"><Lightbulb size={16} /><span>Tu perçois souvent {l.text} que la plupart des vins dégustés ({l.count} dégustations).</span></p>
               ))}
               <p className="muted left">Ce n'est pas une erreur, c'est ton palais. Le savoir aide à ajuster tes hypothèses.</p>
             </>

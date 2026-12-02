@@ -1,10 +1,10 @@
 // Mesure du moteur de pistes (mode projet, jamais chargé dans l'app) — chantier « modèle probabiliste ».
 // Rejoue les vins de référence (knowledge/tests/references/) avec différents réglages du moteur (PARAMS)
 // et dit, pour chaque tâche, si la bonne réponse sort en tête, et surtout si les probabilités affichées
-// (« piste forte », « piste possible ») sont honnêtes.
+// (« piste la plus probable », « piste possible ») sont honnêtes.
 //
 // Usage : npm run mesure:moteur            (V0 + recherche des réglages + validation croisée)
-//         npm run mesure:moteur -- --vite  (seulement V0, les réglages de l'app)
+//         npm run mesure:moteur -- --v0    (seulement V0, les réglages de l'app)
 //
 // Méthode (docs/decisions/2026-12-04-moteur-mesure-et-vagues.md) :
 //   - les cas de knowledge/tests/cas.yaml ne servent pas : ils ont été ajustés pour passer, ils sont biaisés ;
@@ -99,7 +99,7 @@ function judgeRow(row, T) {
 function metrics(rows, T) {
   const j = rows.map(r => judgeRow(r, T))
   const n = j.length || 1
-  const strong = j.filter(x => x.top >= 0.35)
+  const strong = j.filter(x => x.top >= 0.35)   // ce que l'app appelle « piste la plus probable »
   const shown = j.filter(x => x.shown >= 0.35)
   // calibration : la confiance de la première piste face à sa justesse, en 5 tranches (ECE)
   const bins = Array.from({ length: 5 }, () => ({ n: 0, conf: 0, ok: 0 }))
@@ -122,7 +122,7 @@ const lossOf = (rows, T) => rows.reduce((s, r) => s - Math.log(Math.max(judgeRow
 const pct = (x) => x == null ? '  —  ' : `${(x * 100).toFixed(0).padStart(3)} %`
 function table(title, rowsByTask, T) {
   console.log(`\n${title}`)
-  console.log('  tâche                                  n    top1   top3   log-loss   « piste forte » juste   écart de calibration   (affiché aujourd\'hui)')
+  console.log('  tâche                                  n    top1   top3   log-loss   « la plus probable » juste   écart de calibration   (affiché aujourd\'hui)')
   for (const t of TASKS) {
     const m = metrics(rowsByTask.filter(r => r.task === t.key), T)
     console.log(`  ${t.label.padEnd(36)} ${String(m.n).padStart(4)}  ${pct(m.top1)}  ${pct(m.top3)}   ${m.logloss.toFixed(2).padStart(6)}     ${pct(m.forte)} (sur ${m.forteN})`.padEnd(100) + `   ${(m.ece * 100).toFixed(0)} pts`.padEnd(24) + `${pct(m.shownForte)} (sur ${m.shownN})`)
@@ -182,50 +182,10 @@ gains.sort((a, b) => a - b)
 console.log(`  Gain moyen de log-loss (V0 − réglé) : ${mean(perRow.map(r => r.v0 - r.cv)).toFixed(3)} · intervalle à 95 % : [${gains[25].toFixed(3)} ; ${gains[974].toFixed(3)}]`)
 console.log('  (un intervalle qui contient 0 : le gain n\'est pas établi)')
 
-// ── Point 3 : la fiche d'un cépage en crans, en cloche ou en vague (PARAMS.kernel) ──
-// Mêmes base, plancher et température qu'en V0 : seule la façon de lire la fiche change.
-// Seule la tâche « cépage » dépend directement des fiches ; les autres en dépendent quand une signature manque.
-const families = {
-  crans: [{ kernel: 'crans' }],
-  cloche: [0.7, 1, 1.3, 1.7, 2.2].flatMap(spread => [0.5, 0.6, 0.75].map(peak => ({ kernel: 'cloche', spread, peak }))),
-  vagues: [0.45, 0.6, 0.75].map(peak => ({ kernel: 'vagues', peak })),
-}
-const configs = Object.entries(families).flatMap(([family, list]) => list.map(c => ({ family, c, rows: scoresWith({ ...DEFAULTS, ...c }) })))
-Object.assign(PARAMS, DEFAULTS); resetEngine()
+// Perte (log-loss totale, température 1) sur les questions retenues par `keep`
 const lossFor = (rows, keep) => rows.reduce((s, r) => keep(r) ? s - Math.log(Math.max(judgeRow(r, 1).p, EPS)) : s, 0)
-const label = (c) => c.kernel + (c.spread ? ` σ ${c.spread}` : '') + (c.peak ? ` sommet ${c.peak}` : '')
-for (const [family] of Object.entries(families)) {
-  const fam = configs.filter(x => x.family === family)
-  const pick = fam.reduce((b, x) => (lossFor(x.rows, () => true) < lossFor(b.rows, () => true) ? x : b))
-  table(`Noyau « ${family} » — meilleur réglage sur tous les vins : ${label(pick.c)}`, pick.rows, 1)
-}
-// Validation croisée par lieu, noyau et réglage choisis sur 4/5 des lieux
-for (const family of ['cloche', 'vagues']) {
-  const fam = configs.filter(x => x.family === family)
-  const rowsCV = []
-  for (let k = 0; k < 5; k++) {
-    const train = (r) => foldOf.get(r.place) !== k
-    const pick = fam.reduce((b, x) => (lossFor(x.rows, train) < lossFor(b.rows, train) ? x : b))
-    pick.rows.forEach((r, i) => { if (!train(r)) rowsCV.push({ place: r.place, task: r.task, v0: -Math.log(Math.max(judgeRow(v0[i], 1).p, EPS)), cv: -Math.log(Math.max(judgeRow(r, 1).p, EPS)) }) })
-  }
-  console.log(`\nValidation croisée — « ${family} » face aux crans (V0)`)
-  for (const t of TASKS) {
-    const rows = rowsCV.filter(r => r.task === t.key)
-    console.log(`  ${t.label.padEnd(36)} log-loss ${mean(rows.map(r => r.v0)).toFixed(2)} → ${mean(rows.map(r => r.cv)).toFixed(2)}`)
-  }
-  const grouped = new Map(places.map(p => [p, rowsCV.filter(r => r.place === p)]))
-  const boot = []
-  for (let b = 0; b < 1000; b++) boot.push(mean(Array.from({ length: places.length }, () => grouped.get(places[Math.floor(rand() * places.length)])).flat().map(r => r.v0 - r.cv)))
-  boot.sort((a, b) => a - b)
-  const cep = rowsCV.filter(r => r.task === 'cepage')
-  const bootC = []
-  const groupedC = new Map(places.map(p => [p, cep.filter(r => r.place === p)]))
-  for (let b = 0; b < 1000; b++) bootC.push(mean(Array.from({ length: places.length }, () => groupedC.get(places[Math.floor(rand() * places.length)])).flat().map(r => r.v0 - r.cv)))
-  bootC.sort((a, b) => a - b)
-  console.log(`  Gain moyen (toutes tâches) : ${mean(rowsCV.map(r => r.v0 - r.cv)).toFixed(3)} [${boot[25].toFixed(3)} ; ${boot[974].toFixed(3)}] · tâche cépage : ${mean(cep.map(r => r.v0 - r.cv)).toFixed(3)} [${bootC[25].toFixed(3)} ; ${bootC[974].toFixed(3)}]`)
-}
 
-// ── Point 4 : régions, pays et appellations — le débordement d'une signature sur les réponses voisines ──
+// ── Régions, pays et appellations — le débordement d'une signature sur les réponses voisines ──
 // Une signature écrit « acidité : souvent vive » ; « fraîche » (un cran plus bas) reçoit souvent × decay.
 // C'est la « largeur » des vagues des lieux : petite = signatures tranchées, grande = tolérantes.
 {
@@ -288,7 +248,7 @@ for (const family of ['cloche', 'vagues']) {
 // ── Cépages en vins doux (PARAMS.sweet) : sur tous les vins, et sur les seuls vins notés moelleux, liquoreux ou doux ──
 {
   const sweetWine = (w) => ['Moelleux', 'Liquoreux', 'Doux'].includes(w.sucre)
-  const modes = ['non', 'sucre', 'gradue', 'complet'].map(sweet => ({ sweet, rows: scoresWith({ ...DEFAULTS, sweet }) }))   // « non » : le moteur d'avant la décision cépages-doux
+  const modes = ['non', 'gradue'].map(sweet => ({ sweet, rows: scoresWith({ ...DEFAULTS, sweet }) }))   // « non » : le moteur d'avant la décision cépages-doux
   Object.assign(PARAMS, DEFAULTS); resetEngine()
   for (const m of modes) {
     table(`Cépages et sucre : « ${m.sweet} » — tous les vins`, m.rows, 1)
@@ -304,23 +264,5 @@ for (const family of ['cloche', 'vagues']) {
       boot.sort((a, b) => a - b)
       console.log(`  « ${m.sweet} » face à « non », tâche cépage, ${label} : gain ${mean(per.map(x => x.d)).toFixed(3)} [${boot[25].toFixed(3)} ; ${boot[974].toFixed(3)}]`)
     }
-  }
-}
-
-// ── Régions et pays : sucre binaire ou gradué (PARAMS.sweetPlace) ──
-{
-  const sweetWine = (w) => ['Moelleux', 'Liquoreux', 'Doux'].includes(w.sucre)
-  const base = scoresWith({ ...DEFAULTS, sweetPlace: 'binaire' })
-  const graded = scoresWith({ ...DEFAULTS, sweetPlace: 'gradue' })
-  Object.assign(PARAMS, DEFAULTS); resetEngine()
-  table('Régions et pays, sucre gradué — vins doux seulement', graded.filter(r => sweetWine(r.wine)), 1)
-  for (const task of ['debutant', 'origine', 'appellation']) for (const [label, keep] of [['tous les vins', () => true], ['vins doux', (r) => sweetWine(r.wine)]]) {
-    const per = graded.map((r, i) => ({ r, i })).filter(x => x.r.task === task && keep(x.r))
-      .map(({ r, i }) => ({ place: r.place, d: Math.log(Math.max(judgeRow(r, 1).p, EPS)) - Math.log(Math.max(judgeRow(base[i], 1).p, EPS)) }))
-    const grouped = new Map(places.map(p => [p, per.filter(x => x.place === p)]))
-    const boot = []
-    for (let b = 0; b < 1000; b++) boot.push(mean(Array.from({ length: places.length }, () => grouped.get(places[Math.floor(rand() * places.length)])).flat().map(x => x.d)))
-    boot.sort((a, b) => a - b)
-    console.log(`  gradué face à binaire, ${task}, ${label} : gain ${mean(per.map(x => x.d)).toFixed(3)} [${boot[25].toFixed(3)} ; ${boot[974].toFixed(3)}]`)
   }
 }

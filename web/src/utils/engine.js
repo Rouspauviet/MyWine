@@ -9,7 +9,6 @@
 import { KB, colorEntry, sharesOf, appellationNamed, grapeNamed, placeNamed } from '../data/knowledgeBase'
 import { OBSERVABLES, FREQUENCIES, SHARES, COMMONNESS, optionOf, observableOf } from '../data/vocabulary'
 import { nameKey } from './text'
-import { grapeDistribution, density, POSITIONS } from './distribution'
 
 // Réglages du moteur. Les valeurs par défaut sont celles de l'app ; l'outil de mesure (scripts/mesure-moteur.mjs)
 // les fait varier, puis appelle resetEngine(). Ne pas les modifier ailleurs.
@@ -18,22 +17,14 @@ export const PARAMS = {
   clip: 0.01,       // plus petite probabilité retenue pour une observation (un écart n'élimine jamais une piste)
   temperature: 1,   // > 1 : pistes moins tranchées ; < 1 : plus tranchées (ne change pas l'ordre)
   wholeList: false, // true : les parts (« piste la plus probable ») se calculent sur toutes les pistes, pas seulement les premières
-  // Comment la fiche d'un cépage (tanins, corps, acidité de 1 à 5) devient des probabilités par réponse :
-  //   'crans'  : la réponse la plus proche « souvent », ses voisines « parfois » (comportement de l'app)
-  //   'cloche' : une gaussienne centrée sur la fiche, d'écart-type `spread`
-  //   'vagues' : la vague du cépage tirée de ses appellations (utils/distribution.js)
-  kernel: 'crans',
-  spread: 0.7,
-  peak: 0.75,       // probabilité au sommet de la cloche ou de la vague
   decay: 0.45,      // une réponse voisine de celles qu'écrit une signature : × decay par cran d'écart
   decayPlace: 0.45, // le même, pour juger une région ou un pays (un mélange de nombreuses appellations)
-  // Cépages et sucre : 'non' (le cépage ne dit rien du sucre) · 'gradue' (selon la part de vins doux parmi ses
-  // appellations) · 'sucre' (tout ou rien : un cépage sans appellation de vins doux
-  // l'est rarement) · 'complet' (en plus, un vin noté moelleux, liquoreux ou doux est comparé aux appellations
-  // douces du cépage — Chenin du Layon, Sémillon de Sauternes — plutôt qu'à sa fiche, qui décrit le vin sec)
-  sweetPlace: 'binaire', // le même pour une région ou un pays : 'binaire' (fait-elle des vins doux ?) ou 'gradue'
-  sweet: 'gradue',   // mesuré : gain établi sur les vins doux et sur l'ensemble (décision 2026-12-04-cepages-doux)
+  // Cépages et sucre : 'gradue' (selon la part de vins doux parmi ses appellations — décision cepages-doux)
+  // ou 'non' (le cépage ne dit rien du sucre : le moteur d'avant, pour comparer)
+  sweet: 'gradue',
 }
+// Variantes mesurées et écartées, retirées du code (résultats : décisions moteur-mesure-et-vagues, cepages-doux) :
+// fiche en cloche ou en vague, sucre en tout-ou-rien ou par appellations douces, sucre gradué des régions.
 const ABSENT_SHARE = 0.04        // cépage absent de la liste d'une région : pas impossible, mais peu probable
 const KEYS = new Map()  // les mêmes noms reviennent sans cesse : on ne les normalise qu'une fois
 const key = (s) => { const raw = s ?? ''; let k = KEYS.get(raw); if (k === undefined) { k = nameKey(raw); KEYS.set(raw, k) } return k }
@@ -51,7 +42,7 @@ let COMPILED = new WeakMap(), ENTRIES = new WeakMap(), SOURCES = new WeakMap()
 const APP_SOURCES = new Map()
 // Oublie ce qui a été calculé (après un changement de PARAMS ou de la base, pour l'outil de mesure)
 export function resetEngine() {
-  COMPILED = new WeakMap(); ENTRIES = new WeakMap(); SOURCES = new WeakMap(); APP_SOURCES.clear(); grapeCache.clear(); SWEET_SOURCES.clear(); GRADED.clear()
+  COMPILED = new WeakMap(); ENTRIES = new WeakMap(); SOURCES = new WeakMap(); APP_SOURCES.clear(); grapeCache.clear(); GRADED.clear()
 }
 
 // ─── Observations ──────────────────────────────────────────────────────────────
@@ -143,7 +134,6 @@ export function grapeSignature(grape, color) {
     if ((color === 'rouge' || color === 'blanc') && grape.corps) derived.alcool = HEAT_BY_BODY[grape.corps]
     if (grape.familles?.length) derived.aromes = Object.fromEntries(grape.familles.map(f => [f, 'souvent']))
     if (grape.aromes?.length) derived.aromes_precis = Object.fromEntries(grape.aromes.map(a => [a, 'souvent']))
-    if (PARAMS.kernel !== 'crans') Object.assign(derived, smoothProfile(grape, color))
     written = { ...derived, ...(grape.signature ?? {}) }
   } else {
     written = grape.signatures?.[color] ?? null
@@ -151,25 +141,6 @@ export function grapeSignature(grape, color) {
   const compiled = written ? compileSignature(color, written) : null
   grapeCache.set(cacheKey, compiled)
   return compiled
-}
-
-// Les champs ordonnés du profil d'un cépage en probabilités continues ('cloche' ou 'vagues') :
-// { cle: { libellé de réponse: probabilité } }
-const AXIS_OF = { tanins: 'tannin', corps: 'body', texture: 'body', acidite: 'acidity' }
-function smoothProfile(grape, color) {
-  const positions = POSITIONS[color]
-  if (!positions) return {}
-  const fiche = { tannin: grape.tanins, body: grape.corps, acidity: grape.acidite }
-  const wave = PARAMS.kernel === 'vagues' ? grapeDistribution(grape.nom) : null
-  const out = {}
-  for (const [axis, { cle, values }] of Object.entries(positions)) {
-    if (fiche[axis] == null) continue
-    const xs = Object.entries(values)
-    const at = wave ? (x) => density(wave, axis, x) : (x) => Math.exp(-((x - fiche[axis]) ** 2) / (2 * PARAMS.spread ** 2))
-    const top = Math.max(...Array.from({ length: 41 }, (_, i) => at(1 + i / 10))) || 1
-    out[cle] = Object.fromEntries(xs.map(([label, x]) => [label, PARAMS.peak * at(x) / top]))
-  }
-  return out
 }
 
 // Probabilité d'une valeur observée selon une signature ; null = la signature ne dit rien de ce champ
@@ -289,24 +260,8 @@ function impliedFor(holder, color, field) {
   if (heat) implied.alcool = heat
   if (field === 'couleurs') implied.sucrosite = SUGAR[color][holder.doux ? 'doux' : 'sec']
   // une région ou un pays : fait-il aussi des vins doux de cette couleur (Sauternes à Bordeaux, Banyuls en Roussillon) ?
-  else if (PARAMS.sweetPlace === 'gradue' && (color === 'blanc' || color === 'rouge')) implied.sucrosite = placeSugar(holder.nom, color)
   else implied.sucrosite = SUGAR[color][KB.appellations.some(a => a.doux && a.couleurs?.[color] && inPlace(a, holder.nom)) ? 'mixte' : 'sec']
   return Object.keys(implied).length ? implied : null
-}
-// Sucre d'une région ou d'un pays, gradué par la part de vins doux parmi ses appellations de cette couleur
-// (Sauternes et Monbazillac pèsent à Bordeaux et dans le Sud-Ouest ; le seul Macvin, peu dans le Jura)
-function placeSugar(name, color) {
-  let all = 0, sweet = 0
-  for (const a of KB.appellations) {
-    if (!a.couleurs?.[color] || !inPlace(a, name)) continue
-    const w = commonness(colorEntry(a.couleurs[color])?.frequence ?? a.frequence, 'peu courante')
-    all += w
-    if (a.doux) sweet += w
-  }
-  const s = Math.min(1, 2 * (all ? sweet / all : 0))
-  return color === 'blanc'
-    ? { Sec: 0.7, 'Demi-sec': 0.4, Moelleux: 0.12 + 0.6 * s, Liquoreux: 0.12 + 0.6 * s }
-    : { Sec: 0.9, 'Légèrement sucré': 0.12, Doux: 0.02 + 0.68 * s }
 }
 const IMPLIED_WEIGHT = 1.5      // autant qu'un cépage majoritaire et demi : la déduction compte, sans écraser les cépages
 const shareWeight = (share) => SHARES[share] ?? SHARES['minoritaire']
@@ -348,27 +303,7 @@ function finish(items, max) {
   return top.slice(0, max).map(it => ({ ...it, share: Math.exp((it.score - best) / T) / sum }))
 }
 
-// ─── Pistes ────────────────────────────────────────────────────────────────────
-// Chaque fonction renvoie [{ name, score, share (0..1, relatif aux autres pistes), fits, gaps, evidence }]
-// fits / gaps : [{ text: « tanins soyeux », word: « souvent » }]
-
 // ─── Cépages en vins doux ───────────────────────────────────────────────────────
-const SWEET_VALUES = { blanc: ['moelleux', 'liquoreux'], rouge: ['doux'], rose: [] }
-const isSweet = (obs, color) => obs.some(o => o.field.cle === 'sucrosite' && o.values.some(v => (SWEET_VALUES[color] ?? []).includes(v)))
-// Les appellations de vins doux où ce cépage compte (majoritaire ou fréquent) : [{ signature, weight }]
-const SWEET_SOURCES = new Map()
-function sweetSources(grape, color) {
-  const k = grape.nom + '|' + color
-  if (!SWEET_SOURCES.has(k)) {
-    SWEET_SOURCES.set(k, KB.appellations.filter(a => a.doux).flatMap(a => {
-      const entry = colorEntryOf(a, color, 'couleurs')
-      const share = entry?.grapes.find(g => key(grapeNamed(g.name)?.nom ?? g.name) === key(grape.nom))?.share
-      if (!entry?.signature || !['majoritaire', 'fréquent'].includes(share)) return []
-      return [{ signature: compileSignature(color, entry.signature), weight: shareWeight(share) * commonness(entry.frequence ?? a.frequence, 'peu courante') }]
-    }))
-  }
-  return SWEET_SOURCES.get(k)
-}
 // La part de vins doux parmi les appellations où le cépage compte (pondérées) → un avis gradué sur le sucre :
 // le Sémillon (Sauternes, Barsac, Loupiac…) est souvent doux, le Chardonnay (le seul Macvin) rarement
 const GRADED = new Map()
@@ -394,19 +329,16 @@ function gradedSugar(g, color) {
 }
 
 // Les sources d'avis d'un cépage pour ces notes : sa signature, plus ce que la base sait de lui en vin doux
-function grapeSources(g, color, obs) {
+function grapeSources(g, color) {
   const signature = grapeSignature(g, color)
-  if (!signature || PARAMS.sweet === 'non' || !['blanc', 'rouge'].includes(color) || g.couleur !== color) return signature ? [{ signature, weight: 1 }] : []
-  const sweet = sweetSources(g, color)
-  const sugar = PARAMS.sweet === 'gradue' ? gradedSugar(g, color) : compileSignature(color, { sucrosite: SUGAR[color][sweet.length ? 'mixte' : 'sec'] })
-  if (PARAMS.sweet === 'complet' && sweet.length && isSweet(obs, color)) {
-    // les appellations douces décrivent les champs qu'elles écrivent ; la fiche, le reste
-    const described = new Set(sweet.flatMap(x => Object.keys(x.signature)))
-    const rest = Object.fromEntries(Object.entries(signature).filter(([cle]) => !described.has(cle)))
-    return [...sweet, { signature: { ...rest, sucrosite: undefined }, weight: 1 }, { signature: sugar, weight: 1 }]
-  }
-  return [{ signature: { ...sugar, ...signature }, weight: 1 }]   // un sucre écrit dans la fiche l'emporte
+  if (!signature) return []
+  if (PARAMS.sweet === 'non' || !['blanc', 'rouge'].includes(color) || g.couleur !== color) return [{ signature, weight: 1 }]
+  return [{ signature: { ...gradedSugar(g, color), ...signature }, weight: 1 }]   // un sucre écrit dans la fiche l'emporte
 }
+
+// ─── Pistes ────────────────────────────────────────────────────────────────────
+// Chaque fonction renvoie [{ name, score, share (0..1, relatif aux autres pistes), fits, gaps, evidence }]
+// fits / gaps : [{ text: « tanins soyeux », word: « souvent » }]
 
 // Cépages, d'après les notes ; `region` / `appellation` choisies resserrent sur leurs cépages.
 export function rankGrapes(record, { region = '', appellation = '', max = 5, among = null } = {}) {
@@ -419,7 +351,7 @@ export function rankGrapes(record, { region = '', appellation = '', max = 5, amo
     ? among.map(n => grapeNamed(n) ?? { nom: n })
     : KB.cepages.filter(g => g.couleur === color || g.signatures?.[color] || (context && shareIn(context, g.nom) != null))
   const items = pool.map(g => {
-    const sources = g.couleur ? grapeSources(g, color, obs) : []
+    const sources = g.couleur ? grapeSources(g, color) : []
     const verdict = sources.length ? judge(obs, sources) : { log: 0, fits: [], gaps: [], evidence: 0 }
     const share = context ? (shareIn(context, g.nom) ?? ABSENT_SHARE) : 1
     return { name: g.nom, score: Math.log(commonness(g.frequence)) + Math.log(share) + verdict.log, ...verdict, inContext: context ? shareIn(context, g.nom) != null : null }
