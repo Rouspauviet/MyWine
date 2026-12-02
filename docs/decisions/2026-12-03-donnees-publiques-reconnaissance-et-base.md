@@ -6,7 +6,7 @@
 
 Un grand jeu de données ouvert pouvait servir à deux choses : **reconnaître la bouteille** sur une photo (comme
 Vivino), et **nourrir la base** avec des fréquences réelles plutôt qu'écrites de mémoire. Essais menés sur la
-branche `test/winesensed` (détails dans la [Roadmap](../70_Backlog/Roadmap.md), section « Piste — WineSensed et données publiques »).
+branche `test/winesensed` (détails dans la [Roadmap](../roadmap.md), section « Piste — WineSensed et données publiques »).
 
 - **WineSensed** (900 000 photos Vivino) : le jeu publié n'identifie que 108 vins ; inutilisable pour l'un comme pour l'autre.
 - **Open Food Facts** (16 868 vins avec photos, licence libre) : 5 producteurs sur les 42 du jeu de test y figurent

@@ -1,10 +1,10 @@
 # 2026-12-01 — Lire une étiquette sans IA : l'iPhone lit, l'app comprend
 
-> ⛔ **Remplacée** par [lecture-photo-sur-l-appareil](2026-12-01-lecture-photo-sur-l-appareil.md) puis [photo-souvenir-lecture-bonus](2026-12-03-photo-souvenir-lecture-bonus.md). Gardée pour l'historique.
+> ⛔ **Remplacée** par [lecture-photo-sur-l-appareil](../2026-12-01-lecture-photo-sur-l-appareil.md) puis [photo-souvenir-lecture-bonus](../2026-12-03-photo-souvenir-lecture-bonus.md). Gardée pour l'historique.
 
-> **Révisée le jour même** par [Lecture de la photo sur le téléphone](2026-12-01-lecture-photo-sur-l-appareil.md) : le geste « Scanner le texte » est abandonné (introuvable, peu naturel) au profit de la lecture directe de la photo, et l'appellation ne remplit plus les cépages. Le moteur de compréhension décrit ici reste en place.
+> **Révisée le jour même** par [Lecture de la photo sur le téléphone](../2026-12-01-lecture-photo-sur-l-appareil.md) : le geste « Scanner le texte » est abandonné (introuvable, peu naturel) au profit de la lecture directe de la photo, et l'appellation ne remplit plus les cépages. Le moteur de compréhension décrit ici reste en place.
 
-Fait partie du [moteur de connaissances](2026-12-01-moteur-de-connaissances.md).
+Fait partie du [moteur de connaissances](../2026-12-01-moteur-de-connaissances.md).
 
 ## Contexte
 

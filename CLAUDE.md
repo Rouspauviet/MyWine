@@ -9,10 +9,11 @@ Trois usages : **déguster à l'aveugle** avec un formulaire adapté à son nive
 |---|---|
 | Carte du dépôt, branches, **état du projet** (seule source), sources de vérité | [docs/README.md](docs/README.md) |
 | Contenu vin : **sommaire d'abord**, puis le fichier de la région ou du pays | [web/knowledge/INDEX.md](web/knowledge/INDEX.md) → `web/knowledge/appellations/{france,etranger}/*.yaml` ; format : [README](web/knowledge/README.md) |
-| Architecture du code, moteur, pièges web/iOS | [docs/30_Engineering/README.md](docs/30_Engineering/README.md) |
-| Parcours (Aveugle, Mémoire, À plusieurs) | [docs/10_Product_UX/Flows/](docs/10_Product_UX/Flows/) |
-| Visuel | [docs/20_Design_UI/Design_System_v2.md](docs/20_Design_UI/Design_System_v2.md) |
-| Pourquoi c'est ainsi (décisions, avec leur statut) | [docs/60_Decisions/README.md](docs/60_Decisions/README.md) |
+| Architecture du code, moteur, pièges web/iOS | [docs/technique.md](docs/technique.md) |
+| Parcours (Aveugle, Mémoire, À plusieurs) | [docs/parcours/](docs/parcours) |
+| Le formulaire de dégustation (champs, ordre, niveaux) | [docs/grammaires.md](docs/grammaires.md) → code : `web/src/data/formulaire.js` (seul endroit) |
+| Visuel | [docs/design.md](docs/design.md) |
+| Pourquoi c'est ainsi (décisions, avec leur statut) | [docs/decisions/README.md](docs/decisions/README.md) |
 | Rédiger la base comme un œnologue | skill `oenologue` (`.claude/skills/oenologue/SKILL.md`) |
 
 **Branches** : `main` = version en ligne ; `dev` = branche de travail (ou celle qu'indique la session), fusionnée dans `main` sur demande. Archives : `archive/v3-derniers-tests`, `archive/v2.5`.
@@ -29,7 +30,7 @@ Trois usages : **déguster à l'aveugle** avec un formulaire adapté à son nive
 5. **Rien de réel avant la révélation.** En Aveugle, aucune info sur la vraie bouteille avant l'étape Révélation ; le moteur ne lit que les notes du joueur ; chez un invité, la bouteille reste chiffrée jusqu'au code.
 6. **Bienveillance, pas de jugement.** Pas de note globale ni de classement entre personnes ; on dit « juste, proche, à revoir » champ par champ, et le niveau adapte l'aide sans juger.
 7. **La photo est un souvenir ; la lire est un bonus.** Lue sur le téléphone, elle n'y cherche que ce que la base connaît, ne remplit que les champs vides et, dans le doute, ne devine rien.
-8. **Pas de changement d'expérience sans décision écrite** dans `docs/60_Decisions/`.
+8. **Pas de changement d'expérience sans décision écrite** dans `docs/decisions/`.
 
 ### Contenu vin
 9. **Des tendances, pas des vérités.** Ce que disent la base et l'IA est présenté comme typique ; un écart n'est jamais une faute (un Vin de France s'écarte souvent volontairement).
@@ -65,7 +66,7 @@ npm run test:ecrans      # après build : parcourt les écrans clés en taille i
 
 **Priorités** : P0 = bloquant · P1 = important · P2 = amélioration.
 
-**Décision structurante** : créer `docs/60_Decisions/YYYY-MM-DD-titre-court.md` avec `## Contexte / ## Décision / ## Conséquences`.
+**Décision structurante** : créer `docs/decisions/YYYY-MM-DD-titre-court.md` avec `## Contexte / ## Décision / ## Conséquences`.
 
 **Commit** : l'IA peut commiter et pousser sur la branche de travail sans demander, par lots cohérents (une étape terminée et testée), pas à chaque petite modification. Toujours demander avant de pousser sur `main` ou de fusionner.
 **Langue** : Français pour les échanges et les commentaires de code.

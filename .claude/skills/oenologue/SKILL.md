@@ -14,11 +14,11 @@ sans IA (« D'après tes notes, pense à : Margaux — tanins soyeux : souvent �
 0. Lis `web/knowledge/INDEX.md` (sommaire généré) : ce qui existe déjà, dans quel fichier. N'ouvre ensuite que les fichiers de ton lot.
 1. Lis `web/knowledge/README.md` : format, mots permis, ce qui a de l'effet. Il fait foi.
 2. Lis le **lot de référence** : la région `Bordeaux` dans `web/knowledge/regions.yaml` et ses 33
-   appellations dans `web/knowledge/appellations/france/bordeaux.yaml`, et la section Bordeaux de `web/knowledge/cas.yaml`.
+   appellations dans `web/knowledge/appellations/france/bordeaux.yaml`, et la section Bordeaux de `web/knowledge/tests/cas.yaml`.
    Écris au même niveau de détail et dans le même style.
 3. Lance `cd web && npm run check:knowledge -- --couverture --avertissements` pour voir ce qui manque.
    **Ta propre connaissance du vin est la source principale** : fais-lui confiance et écris en œnologue.
-   Ensuite seulement, relis pour la région du lot `web/knowledge/propositions/avis-wine-enthusiast.md` (ce que des
+   Ensuite seulement, relis pour la région du lot `web/knowledge/outils/propositions/avis-wine-enthusiast.md` (ce que des
    notes de dégustation d'un magazine citent nettement plus que chez les voisines) comme un **contrôle** : un oubli
    à rattraper, ou un désaccord à signaler dans `A_RELIRE.md`. Ne le recopie jamais par principe : ces notes
    viennent de quelques dégustateurs, d'un seul magazine, et traduisent mal certains mots.
@@ -58,7 +58,7 @@ Pour chaque cépage cité mais pas encore décrit (liste de travail de la vérif
 - `producteurs.yaml` : seulement des producteurs **célèbres et sûrs**, pour aider la lecture d'étiquette.
   Jamais de producteur inventé.
 
-### Les cas de test (`cas.yaml`) — obligatoires
+### Les cas de test (`tests/cas.yaml`) — obligatoires
 **Au moins un cas par appellation décrite** (et un par couleur importante), écrit comme une vraie
 dégustation typique : `notes` avec les mots du formulaire, `choisi: { region: … }` si utile, `attendu`.
 Ajoute aussi un cas « sans rien choisir » qui doit retrouver la région.

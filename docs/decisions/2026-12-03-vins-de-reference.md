@@ -4,12 +4,12 @@
 
 ## Contexte
 
-Les cas de test (`cas.yaml`) vérifient des situations choisies ; ils ne disent ni si le formulaire permet de
+Les cas de test (`tests/cas.yaml`) vérifient des situations choisies ; ils ne disent ni si le formulaire permet de
 décrire tous les vins qui existent, ni à quel point le moteur aide vraiment un dégustateur, niveau par niveau.
 
 ## Décision
 
-- `web/knowledge/references/*.yaml` : environ 500 **vins typiques réels** (appellation, cépages, style), décrits
+- `web/knowledge/tests/references/*.yaml` : environ 500 **vins typiques réels** (appellation, cépages, style), décrits
   avec les mots du formulaire comme les noterait un dégustateur confirmé. Rouges, blancs secs, doux et mutés,
   rosés, pétillants, orange, clairets ; France et étranger ; jeunes et vieux vins, styles marginaux.
 - **Écrits indépendamment des signatures de la base** : le moteur ne se teste pas contre lui-même. Tout est

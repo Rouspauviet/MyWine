@@ -26,7 +26,7 @@
 
 1. ✅ **Cépages typiques par région et par couleur**, pour le petit cours du Débutant (`data/regionGrapes.js`).
 2. ✅ **Appellation → couleur(s), cépages typiques, région** pour les 255 AOC de la base (`data/appellationProfiles.js`). Taper « Saint-Émilion » remplit la fiche sans clé. À relire et compléter avec les cahiers des charges de l'INAO (données publiques).
-2 bis. ✅ **Lire le texte d'une étiquette** scanné par l'iPhone : décision [2026-12-01 — Étiquette sans IA](2026-12-01-etiquette-sans-ia.md).
+2 bis. ✅ **Lire le texte d'une étiquette** scanné par l'iPhone : décision [2026-12-01 — Étiquette sans IA](archives/2026-12-01-etiquette-sans-ia.md).
 3. **Le profil attendu, les indices et les leurres préparés par la base** pour la dégustation à plusieurs, ce que fait aujourd'hui l'assistant de l'hôte. L'assistant ne ferait plus que les affiner.
 4. **Plus de cépages** : de 30 à environ 60, dont les cépages locaux déjà cités par les petits cours (Savagnin, Mondeuse, Niellucciu…).
 5. **Sols et terroirs** pour le bonus du Confirmé : ce que le calcaire, l'argile, le granit, le schiste changent dans le verre, et où on les trouve.

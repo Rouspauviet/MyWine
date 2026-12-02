@@ -6,7 +6,7 @@
 > corrigée. Ce qui est commun (intensité, longueur, notes libres, style) est mutualisé ; le reste jamais
 > (§ Mutualisation). Correspondance avec le code : § Dans le code (`wineData.js`, `STRUCTURE_FIELDS`).
 
-> **Mise à jour 2026-12-03** ([décision](../60_Decisions/2026-12-03-formulaire-sucre-chaleur-aromes.md)) : ajout de la
+> **Mise à jour 2026-12-03** ([décision](decisions/2026-12-03-formulaire-sucre-chaleur-aromes.md)) : ajout de la
 > **sucrosité** (blanc : sec → liquoreux, en premier ; rouge : sec → doux, en dernier), de la **chaleur de
 > l'alcool** (rouge, blanc, rosé, avant la longueur), de l'**effervescence** (pétillant : perlant → mousseux, en
 > premier) et d'un **petit perlant** pour le blanc ; acidité « Vive » pour le rouge ; robes rosé soutenu et rouge

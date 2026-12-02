@@ -1,6 +1,6 @@
 # Parcours Dégustation à plusieurs
 
-*Source de vérité du parcours "Dégustation à plusieurs" et des niveaux. Implémentation : `web/src/screens/` (HostNew, HostSession, Join, Reveal) + `web/src/utils/session.js`. Décision : [2026-11-13](../../60_Decisions/2026-11-13-degustation-a-plusieurs.md).*
+*Source de vérité du parcours "Dégustation à plusieurs" et des niveaux. Implémentation : `web/src/screens/` (HostNew, HostSession, Join, Reveal) + `web/src/utils/session.js`. Décision : [2026-11-13](../decisions/2026-11-13-degustation-a-plusieurs.md).*
 
 > Intention de l'hôte : "J'ai acheté cette bouteille, je veux la faire deviner à mes invités."
 > Intention de l'invité : "Je déguste à l'aveugle à mon niveau, puis je découvre ce que c'était."
@@ -17,7 +17,7 @@ Aucun serveur : la bouteille voyage **chiffrée dans le lien**. Chaque participa
 
 ## Les quatre niveaux
 
-Choisis par chaque dégustateur (invité, ou en solo sur l'écran Sommeil). Le dernier choix est proposé par défaut la fois suivante. Le niveau règle le **degré d'aide**, il ne juge pas — décisions [`2026-11-14`](../../60_Decisions/2026-11-14-guidage-par-niveau.md), [`2026-12-01` — la région d'abord](../../60_Decisions/2026-12-01-region-d-abord-et-souvenir.md) et [`2026-12-01` — un écran qui raisonne](../../60_Decisions/2026-12-01-hypotheses-qui-raisonnent.md).
+Choisis par chaque dégustateur (invité, ou en solo sur l'écran Sommeil). Le dernier choix est proposé par défaut la fois suivante. Le niveau règle le **degré d'aide**, il ne juge pas — décisions [`2026-11-14`](../decisions/2026-11-14-guidage-par-niveau.md), [`2026-12-01` — la région d'abord](../decisions/2026-12-01-region-d-abord-et-souvenir.md) et [`2026-12-01` — un écran qui raisonne](../decisions/2026-12-01-hypotheses-qui-raisonnent.md).
 
 | | Débutant | Amateur | Confirmé | Expert |
 |---|---|---|---|---|
@@ -77,7 +77,7 @@ L'hôte ne déguste pas à l'aveugle : il connaît la bouteille.
 
 ### 0. Depuis l'app installée `/group` → `/join`
 
-Sur iPhone, un QR code scanné avec l'appareil photo s'ouvre dans Safari, dont le journal est séparé de celui de l'app installée. Celui qui a l'app passe donc par elle : "Dégustation à plusieurs" → "Rejoindre une dégustation" ouvre un lecteur de QR code, avec un champ pour coller le lien en secours. Sa fiche est alors rangée dans son journal. Décision [`2026-11-14`](../../60_Decisions/2026-11-14-rejoindre-depuis-l-app.md).
+Sur iPhone, un QR code scanné avec l'appareil photo s'ouvre dans Safari, dont le journal est séparé de celui de l'app installée. Celui qui a l'app passe donc par elle : "Dégustation à plusieurs" → "Rejoindre une dégustation" ouvre un lecteur de QR code, avec un champ pour coller le lien en secours. Sa fiche est alors rangée dans son journal. Décision [`2026-11-14`](../decisions/2026-11-14-rejoindre-depuis-l-app.md).
 
 - Appareil photo refusé ou indisponible : un message le dit, le collage du lien reste possible.
 - QR code ou lien qui n'est pas une invitation MyWine : message, la lecture continue.

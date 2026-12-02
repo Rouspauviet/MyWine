@@ -37,7 +37,7 @@ Qu'est-ce qui a été décidé ?
 | [2026-11-14-partage-assistant.md](2026-11-14-partage-assistant.md) | Prêter son assistant : lien chiffré + code de 8 lettres | ✅ En vigueur |
 | [2026-12-01-region-d-abord-et-souvenir.md](2026-12-01-region-d-abord-et-souvenir.md) | La région avant le cépage ; dégustation en 3 étapes ; « Tu as aimé ? » ; page « Ton souvenir » | ✅ En vigueur |
 | [2026-12-01-moteur-de-connaissances.md](2026-12-01-moteur-de-connaissances.md) | Tout ce qui aide vient d'une base embarquée ; la clé d'API n'est qu'un bonus | ✅ En vigueur |
-| [2026-12-01-etiquette-sans-ia.md](2026-12-01-etiquette-sans-ia.md) | Lire l'étiquette via le « Texte en direct » de l'iPhone | ⛔ Remplacée par lecture-photo-sur-l-appareil puis photo-souvenir-lecture-bonus |
+| [2026-12-01-etiquette-sans-ia.md](archives/2026-12-01-etiquette-sans-ia.md) | Lire l'étiquette via le « Texte en direct » de l'iPhone | ⛔ Remplacée par lecture-photo-sur-l-appareil puis photo-souvenir-lecture-bonus |
 | [2026-12-01-lecture-photo-sur-l-appareil.md](2026-12-01-lecture-photo-sur-l-appareil.md) | La photo est lue sur le téléphone (Tesseract), vocabulaire fermé | ♻️ Technique en vigueur ; l'ambition est revue par photo-souvenir-lecture-bonus |
 | [2026-12-01-hypotheses-qui-raisonnent.md](2026-12-01-hypotheses-qui-raisonnent.md) | Une question d'origine (région ou pays), pays et climat déduits ; aide selon le niveau | ✅ En vigueur |
 | [2026-12-01-base-de-connaissances-editable.md](2026-12-01-base-de-connaissances-editable.md) | Tout le contenu vin dans `web/knowledge/*.yaml`, vérifié automatiquement | ✅ En vigueur (fichiers d'appellations découpés : voir base-en-fichiers) |

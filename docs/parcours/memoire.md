@@ -23,7 +23,7 @@ Bouton "Mémoriser un vin" → `/memory/new`. Aucune fiche n'est créée en base
 | Champ | Détail |
 |---|---|
 | Photos | Une ou plusieurs, d'abord pour le **souvenir**. Sur iPhone : appareil photo ou photothèque. Compressées à 1600 px. Après la 1ʳᵉ, le bouton devient « Le dos de l'étiquette ». Avec une clé d'API valide : l'assistant lit les photos (champs vides uniquement). |
-| Lecture de l'étiquette | Bonus sans promesse — décision [`2026-12-03`](../../60_Decisions/2026-12-03-photo-souvenir-lecture-bonus.md). Sans clé : les photos sont lues ensemble sur le téléphone (devant et dos) ; l'app cherche l'appellation, le millésime, le producteur, le degré, le type. « Lu sur la photo : … Vérifie » si elle trouve, une ligne discrète sinon. Une appellation connue complète région, pays et couleur unique, jamais les cépages. Champs vides uniquement. |
+| Lecture de l'étiquette | Bonus sans promesse — décision [`2026-12-03`](../decisions/2026-12-03-photo-souvenir-lecture-bonus.md). Sans clé : les photos sont lues ensemble sur le téléphone (devant et dos) ; l'app cherche l'appellation, le millésime, le producteur, le degré, le type. « Lu sur la photo : … Vérifie » si elle trouve, une ligne discrète sinon. Une appellation connue complète région, pays et couleur unique, jamais les cépages. Champs vides uniquement. |
 | Type | Rouge · Blanc · Rosé · Pétillant · Orange · Clairet · Autre |
 | Cuvée / Nom du vin | |
 | Producteur / Domaine | |

@@ -38,6 +38,15 @@ for (const file of readdirSync(DIR).filter(f => f.endsWith('.yaml'))) {
     base[file.replace('.yaml', '')] = []
   }
 }
+// Les tests de la base : knowledge/tests/ (cas de dégustation, cas d'étiquettes ; references/ plus bas)
+const TEST_DIR = DIR + 'tests/'
+for (const file of ['cas.yaml', 'cas-etiquettes.yaml']) {
+  try {
+    const doc = YAML.parse(readFileSync(TEST_DIR + file, 'utf8'), { prettyErrors: true, uniqueKeys: true })
+    base[file.replace('.yaml', '')] = Array.isArray(doc) ? doc : []
+  } catch (e) { err('tests/' + file, '(syntaxe)', e.message.split('\n')[0]); base[file.replace('.yaml', '')] = [] }
+}
+
 // Les appellations : un fichier par région française et par pays (knowledge/appellations/)
 const APP_FILE = new Map()  // entrée → son fichier, pour les messages
 base.appellations = knowledgeFiles(DIR + 'appellations').flatMap(path => {
@@ -294,16 +303,16 @@ if (cas.length && !errors.length) {
   for (const c of cas) {
     const name = c?.nom ?? '?'
     const color = c?.notes?.type
-    if (!WINE_COLORS.includes(color)) { err('cas.yaml', name, `notes › type : ${WINE_COLORS.join(', ')}`); continue }
+    if (!WINE_COLORS.includes(color)) { err('tests/cas.yaml', name, `notes › type : ${WINE_COLORS.join(', ')}`); continue }
     // Les notes du cas → une fiche de dégustation, comme si le joueur avait rempli le formulaire
     const record = { wineType: color, perception: {}, structure: { v: 2, data: {} } }
     let ok = true
     for (const [cle, written] of Object.entries(c.notes)) {
       if (cle === 'type') continue
       const field = observableOf(color, cle)
-      if (!field) { err('cas.yaml', name, `notes › « ${cle} » n'est pas un champ du formulaire pour un ${color}`); ok = false; continue }
+      if (!field) { err('tests/cas.yaml', name, `notes › « ${cle} » n'est pas un champ du formulaire pour un ${color}`); ok = false; continue }
       const values = (Array.isArray(written) ? written : [written]).map(v => optionOf(field, v))
-      if (values.some(v => !v)) { err('cas.yaml', name, `notes › ${cle} : valeur inconnue (possibles : ${field.options.map(o => o.label).join(', ')})`); ok = false; continue }
+      if (values.some(v => !v)) { err('tests/cas.yaml', name, `notes › ${cle} : valeur inconnue (possibles : ${field.options.map(o => o.label).join(', ')})`); ok = false; continue }
       const stored = field.multi ? values.map(v => field.where[0] === 'perception' ? v.label : v.value) : (field.where[0] === 'perception' ? [values[0].label] : values[0].value)
       if (field.where[0] === 'perception') record.perception[field.where[1]] = stored
       else record.structure.data[field.where[1]] = stored
@@ -333,11 +342,11 @@ if (labelCases.length && !errors.length) {
   const FIELDS = { appellation: 'appellation', millesime: 'vintage', producteur: 'producer', cepages: 'grapes', type: 'type' }
   for (const c of labelCases) {
     const name = c?.nom ?? '?'
-    if (!isText(c?.texte)) { err('cas-etiquettes.yaml', name, 'texte manquant (après « texte: | », une ligne par ligne de l\'étiquette)'); continue }
+    if (!isText(c?.texte)) { err('tests/cas-etiquettes.yaml', name, 'texte manquant (après « texte: | », une ligne par ligne de l\'étiquette)'); continue }
     const got = parseLabelText(c.texte)
     for (const [field, wanted] of Object.entries(c.attendu ?? {})) {
       const key = FIELDS[field]
-      if (!key) { err('cas-etiquettes.yaml', name, `attendu › « ${field} » : ${Object.keys(FIELDS).join(', ')}`); continue }
+      if (!key) { err('tests/cas-etiquettes.yaml', name, `attendu › « ${field} » : ${Object.keys(FIELDS).join(', ')}`); continue }
       const value = got[key]
       const pass = field === 'cepages'
         ? [...(value ?? [])].map(norm).sort().join('|') === [...wanted].map(norm).sort().join('|')
@@ -351,13 +360,13 @@ if (labelCases.length && !errors.length) {
 // Des vins typiques réels, décrits comme un dégustateur confirmé remplirait le formulaire. Ils mesurent deux
 // choses : la couverture (chaque option du formulaire sert-elle ?) et la justesse du moteur, niveau par niveau.
 // Écrits indépendamment des signatures de la base, pour que le moteur ne se teste pas contre lui-même.
-const REF_DIR = DIR + 'references/'
+const REF_DIR = TEST_DIR + 'references/'
 const references = []
 for (const file of (() => { try { return readdirSync(REF_DIR).filter(f => f.endsWith('.yaml')).sort() } catch { return [] } })()) {
   try {
     const doc = YAML.parse(readFileSync(REF_DIR + file, 'utf8'), { prettyErrors: true, uniqueKeys: true })
-    for (const v of Array.isArray(doc) ? doc : []) references.push({ ...v, file: 'references/' + file })
-  } catch (e) { err('references/' + file, '(syntaxe)', e.message.split('\n')[0]) }
+    for (const v of Array.isArray(doc) ? doc : []) references.push({ ...v, file: 'tests/references/' + file })
+  } catch (e) { err('tests/references/' + file, '(syntaxe)', e.message.split('\n')[0]) }
 }
 // Ce que le Débutant remplit : tiré du formulaire (data/formulaire.js)
 const { BEGINNER_FIELDS: BEGINNER } = await import('../src/data/formulaire.js')
@@ -460,11 +469,11 @@ if (todo.length) {
     `| \`regions.yaml\` | les ${regions.length} régions françaises : cépages par couleur, petit cours |`,
     `| \`pays.yaml\` | les ${pays.length} pays (climat, voisins) ; ${pays.filter(p => p?.par_couleur).length} décrits comme des régions |`,
     `| \`cepages.yaml\` | ${cepages.length} fiches cépage ; \`autres-cepages.yaml\` : cépages seulement nommés |`,
-    '| `cas.yaml` | les cas de dégustation rejoués à chaque vérification (sections ci-dessous) |',
-    `| \`cas-etiquettes.yaml\` | ${labelCases.length} textes d'étiquette et ce que la lecture doit en tirer |`,
-    `| \`references/*.yaml\` | ${references.length} vins de référence (mode projet) : couverture du formulaire, justesse du moteur par niveau |`,
+    '| `tests/cas.yaml` | les cas de dégustation rejoués à chaque vérification (sections ci-dessous) |',
+    `| \`tests/cas-etiquettes.yaml\` | ${labelCases.length} textes d'étiquette et ce que la lecture doit en tirer |`,
+    `| \`tests/references/*.yaml\` | ${references.length} vins de référence (mode projet) : couverture du formulaire, justesse du moteur par niveau |`,
     '| `aromes.yaml`, `styles.yaml`, `climats.yaml`, `sols.yaml`, `assemblages.yaml`, `millesimes.yaml`, `producteurs.yaml` | vocabulaire et repères partagés |',
-    '| `propositions/` | propositions chiffrées tirées de notes de dégustation publiques (contrôle, pas vérité) |', '')
+    '| `outils/propositions/` | propositions chiffrées tirées de notes de dégustation publiques (contrôle, pas vérité) |', '')
   L.push('## Appellations, par fichier', '')
   const byFile = new Map()
   for (const a of appellations) { const f = APP_FILE.get(a); if (!byFile.has(f)) byFile.set(f, []); byFile.get(f).push(a) }
@@ -479,7 +488,7 @@ if (todo.length) {
   for (const color of ['rouge', 'blanc']) {
     L.push(`**${color === 'rouge' ? 'Rouges' : 'Blancs'}** : ` + cepages.filter(g => g?.couleur === color).map(g => g.nom).sort((x, y) => x.localeCompare(y, 'fr')).join(', '), '')
   }
-  const sections = [...readFileSync(DIR + 'cas.yaml', 'utf8').split(/^# ── /m).slice(1)].map(s => [s.split(' ──')[0], (s.match(/^- nom:/gm) ?? []).length])
+  const sections = [...readFileSync(TEST_DIR + 'cas.yaml', 'utf8').split(/^# ── /m).slice(1)].map(s => [s.split(' ──')[0], (s.match(/^- nom:/gm) ?? []).length])
   L.push('## Cas de test, par section', '', sections.map(([n, k]) => `${n} (${k})`).join(' · '), '')
   writeFileSync(DIR + 'INDEX.md', L.join('\n'))
 }
@@ -492,13 +501,13 @@ if (caseResults.length) {
   const failed = caseResults.filter(r => !r.pass)
   console.log(`Cas de dégustation : ${caseResults.length - failed.length}/${caseResults.length} réussis`)
   for (const r of failed) console.log(`  ✗ ${r.name} — ${r.kind} attendu « ${r.wanted} », pistes : ${r.got.join(', ') || 'aucune'}`)
-  if (failed.length) warnings.push(`⚠ cas.yaml : ${failed.length} cas échoué(s), voir ci-dessus`)
+  if (failed.length) warnings.push(`⚠ tests/cas.yaml : ${failed.length} cas échoué(s), voir ci-dessus`)
 }
 if (labelResults.length) {
   const failed = labelResults.filter(r => !r.pass)
   console.log(`Lecture d'étiquette : ${labelResults.length - failed.length}/${labelResults.length} réussis`)
   for (const r of failed) console.log(`  ✗ ${r.name} — ${r.field} attendu « ${Array.isArray(r.wanted) ? r.wanted.join(', ') : r.wanted} », lu : ${r.got ?? 'rien'}`)
-  if (failed.length) warnings.push(`⚠ cas-etiquettes.yaml : ${failed.length} lecture(s) ratée(s), voir ci-dessus`)
+  if (failed.length) warnings.push(`⚠ tests/cas-etiquettes.yaml : ${failed.length} lecture(s) ratée(s), voir ci-dessus`)
 }
 if (refStats.total) {
   const pct = (l) => `${Math.round(100 * l.ok / Math.max(1, l.n))} %`

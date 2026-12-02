@@ -4,7 +4,7 @@
 
 ## Contexte
 
-L'icône de l'app était une image provisoire. Elle est remplacée par un logogramme (`docs/20_Design_UI/brand/`) :
+L'icône de l'app était une image provisoire. Elle est remplacée par un logogramme (`docs/marque/`) :
 le rond laissé par un verre sur la page du carnet, tracé à l'encre, **ouvert** comme une question, avec une
 goutte détachée. Il dit ce que fait l'app : une dégustation est une intrigue, qui devient un souvenir.
 

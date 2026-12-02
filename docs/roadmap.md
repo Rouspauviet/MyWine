@@ -7,7 +7,7 @@
 | Période | Étape | État |
 |---|---|---|
 | Février 2026 | Phases 0–2 — PWA journal (React/Vite) | 🗄️ Supprimée |
-| Février → juin 2026 | Phases 4 → 5.x — app native Expo, modes Aveugle et Mémoire, OCR ML Kit | 🗄️ Supprimée ([décision 2026-11-13](../60_Decisions/2026-11-13-pivot-webapp.md)) |
+| Février → juin 2026 | Phases 4 → 5.x — app native Expo, modes Aveugle et Mémoire, OCR ML Kit | 🗄️ Supprimée ([décision 2026-11-13](decisions/2026-11-13-pivot-webapp.md)) |
 | Novembre 2026 | **Webapp v2.0** — réécriture PWA | ✅ |
 
 ## Webapp v2.0 — livré ✅
@@ -63,7 +63,7 @@
 | P2 | Aperçu de l'app par proposition de modification de la base, pour les œnologues |
 | P2 | Écran caché « Base de connaissances » pour relire le contenu tel qu'il est affiché |
 
-## Piste — WineSensed et données publiques ✅ (décision [2026-12-03](../60_Decisions/2026-12-03-donnees-publiques-reconnaissance-et-base.md))
+## Piste — WineSensed et données publiques ✅ (décision [2026-12-03](decisions/2026-12-03-donnees-publiques-reconnaissance-et-base.md))
 
 [WineSensed](https://data.dtu.dk/articles/dataset/WineSensed_Learning_to_Taste_A_Multimodal_Wine_Dataset/23376560) (NeurIPS 2023) : ~897 000 photos d'étiquettes prises par des utilisateurs de Vivino, ~824 000 avis, et pour chaque vin millésime, région, cépages, degré, prix.
 
@@ -95,7 +95,7 @@ Pistes de remplacement, à décider :
 - **Couverture** : 5 producteurs sur les 42 du jeu de test y figurent, et presque jamais la cuvée photographiée. C'est un catalogue de supermarché ; les bouteilles des testeurs viennent de cavistes.
 - **Précision** (empreinte d'image CLIP ViT-B/32 quantifiée, le modèle qui tournerait dans le navigateur) : une autre photo du même vin retrouve sa fiche parmi 15 443 vins en 1ʳᵉ position dans 14 % des cas, dans les 5 premières dans 22 %. Une partie des photos de requête sont des dos ou des tableaux nutritionnels, mais même face contre face le résultat reste faible. Les photos des testeurs (Lafont Menaut, Guicharde, Inama) arrivent entre la 102ᵉ et la 6 474ᵉ place.
 - Conclusion : il faudrait à la fois un catalogue couvrant les vins de cavistes (seul Vivino l'a, il n'est pas ouvert) et un modèle entraîné pour les étiquettes. Hors de portée d'une app locale et gratuite aujourd'hui. Pour lire une étiquette, l'assistant Claude (avec clé) reste la meilleure voie.
-- Piste **statistiques pour la base** : faite avec les notes Wine Enthusiast → `web/knowledge/propositions/avis-wine-enthusiast.md` (106 appellations-couleurs, ~20 000 notes). X-Wines reste à regarder pour les parts de cépages.
+- Piste **statistiques pour la base** : faite avec les notes Wine Enthusiast → `web/knowledge/outils/propositions/avis-wine-enthusiast.md` (106 appellations-couleurs, ~20 000 notes). X-Wines reste à regarder pour les parts de cépages.
 
 ## Prochain chantier — validation en conditions réelles ⏳
 
@@ -106,7 +106,7 @@ Pistes de remplacement, à décider :
 | ✅ | Fin de parcours : « Mon journal » / « Accueil » (1er retour testeur) — à mettre en ligne |
 | P0 | Tester l'assistant IA avec une vraie clé depuis l'iPhone : étiquette, recto/verso, invitation préparée vue chez un invité ; confirmer le modèle par défaut |
 | P0 | Une vraie dégustation à plusieurs : scan du QR code, lisibilité, compréhension par des débutants |
-| P0 | Dérouler la [checklist QA](../40_QA/README.md) sur un vrai iPhone : appareil photo, installation, zones sûres, clavier, export, hors ligne |
+| P0 | Dérouler la [checklist QA](qualite.md) sur un vrai iPhone : appareil photo, installation, zones sûres, clavier, export, hors ligne |
 | P1 | Corriger ce que le test iPhone révèle |
 
 ## Backlog

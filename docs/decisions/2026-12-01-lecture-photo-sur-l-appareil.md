@@ -1,6 +1,6 @@
 # 2026-12-01 — Lire la photo de l'étiquette sur le téléphone, sans IA
 
-Remplace la règle 7 (« pas de pipeline OCR maison ») et la partie « Scanner le texte » de la décision [Étiquette sans IA](2026-12-01-etiquette-sans-ia.md).
+Remplace la règle 7 (« pas de pipeline OCR maison ») et la partie « Scanner le texte » de la décision [Étiquette sans IA](archives/2026-12-01-etiquette-sans-ia.md).
 
 ## Contexte
 

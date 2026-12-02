@@ -10,11 +10,11 @@
 | `regions.yaml` | les 14 régions françaises : cépages par couleur, petit cours |
 | `pays.yaml` | les 19 pays (climat, voisins) ; 18 décrits comme des régions |
 | `cepages.yaml` | 104 fiches cépage ; `autres-cepages.yaml` : cépages seulement nommés |
-| `cas.yaml` | les cas de dégustation rejoués à chaque vérification (sections ci-dessous) |
-| `cas-etiquettes.yaml` | 19 textes d'étiquette et ce que la lecture doit en tirer |
-| `references/*.yaml` | 477 vins de référence (mode projet) : couverture du formulaire, justesse du moteur par niveau |
+| `tests/cas.yaml` | les cas de dégustation rejoués à chaque vérification (sections ci-dessous) |
+| `tests/cas-etiquettes.yaml` | 19 textes d'étiquette et ce que la lecture doit en tirer |
+| `tests/references/*.yaml` | 477 vins de référence (mode projet) : couverture du formulaire, justesse du moteur par niveau |
 | `aromes.yaml`, `styles.yaml`, `climats.yaml`, `sols.yaml`, `assemblages.yaml`, `millesimes.yaml`, `producteurs.yaml` | vocabulaire et repères partagés |
-| `propositions/` | propositions chiffrées tirées de notes de dégustation publiques (contrôle, pas vérité) |
+| `outils/propositions/` | propositions chiffrées tirées de notes de dégustation publiques (contrôle, pas vérité) |
 
 ## Appellations, par fichier
 

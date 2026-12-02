@@ -1,7 +1,7 @@
 // Partage de l'assistant IA avec un ami, sans serveur.
 // La clé d'API est chiffrée (AES-GCM) avec une clé dérivée d'un code de 8 lettres ; le lien transporte
 // le texte chiffré, le code se donne de vive voix. C'est un partage de confiance : l'ami détient
-// ensuite réellement la clé. Voir docs/60_Decisions/2026-11-14-partage-assistant.md
+// ensuite réellement la clé. Voir docs/decisions/2026-11-14-partage-assistant.md
 import { bytesToBase64Url, base64UrlToBytes, deriveKey, randomCode } from './session'
 import { AI_MODELS, DEFAULT_AI_MODEL } from './ai'
 

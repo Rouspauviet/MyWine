@@ -23,7 +23,7 @@ Puis regarder les écrans touchés en vue mobile. C'est la définition de « tes
 
 ## Mise en ligne — GitHub Pages
 
-Chaque push sur `main` est construit et publié par [`deploy.yml`](../../.github/workflows/deploy.yml) sur
+Chaque push sur `main` est construit et publié par [`deploy.yml`](../.github/workflows/deploy.yml) sur
 **https://rouspauviet.github.io/MyWine/** (GitHub Pages, source « GitHub Actions »). On travaille sur `dev` et on
 ne fusionne dans `main` qu'après accord.
 

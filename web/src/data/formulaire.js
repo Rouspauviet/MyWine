@@ -1,5 +1,5 @@
 // Le formulaire de dégustation — un seul endroit pour décrire chaque champ de l'étape Structure, par type de vin
-// (grammaires : docs/10_Product_UX/Tasting_Grammars.md). L'écran (screens/Tasting.jsx), la fiche (screens/Entry.jsx),
+// (grammaires : docs/grammaires.md). L'écran (screens/Tasting.jsx), la fiche (screens/Entry.jsx),
 // le moteur (data/vocabulary.js) et la vérification de la base en sont tous tirés : ajouter un champ ici suffit.
 //
 // Chaque champ, dans l'ordre de la bouche :

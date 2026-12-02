@@ -36,4 +36,4 @@
 - **Garde-fou anti-révélation** : les textes lus pendant la dégustation voyagent en clair. La consigne interdit à l'assistant de nommer la bouteille, et `revealsBottle()` écarte tout texte qui citerait le cépage, l'origine, la cuvée, le producteur ou le millésime ; on retombe alors sur la base intégrée.
 - Le lien est compressé (`deflate-raw`) pour rester scannable : environ 1100 caractères avec tout l'accompagnement.
 - Limite assumée : pas de commentaire personnalisé par invité, qui demanderait une clé chez chacun ou un serveur.
-- Vérifié contre la vraie API le jour même sur une étiquette simple : lecture juste avec Sonnet 5.5 et Haiku 5.5, environ 1 centime avec Sonnet pour une lecture et un profil attendu. Détail dans `docs/40_QA/README.md`. Les étiquettes difficiles restent à valider.
+- Vérifié contre la vraie API le jour même sur une étiquette simple : lecture juste avec Sonnet 5.5 et Haiku 5.5, environ 1 centime avec Sonnet pour une lecture et un profil attendu. Détail dans `docs/qualite.md`. Les étiquettes difficiles restent à valider.

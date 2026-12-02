@@ -1,6 +1,6 @@
 # 2026-12-03 — Combler les trous du formulaire : sucre, chaleur, effervescence, arômes
 
-**Statut : adoptée.** Complète les [grammaires de dégustation](../10_Product_UX/Tasting_Grammars.md).
+**Statut : adoptée.** Complète les [grammaires de dégustation](../grammaires.md).
 
 ## Contexte
 

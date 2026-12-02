@@ -28,7 +28,7 @@ Accueil
 
 Rituel : "Avant de découvrir ce vin… Ne regarde pas l'étiquette." En solo, l'app ne connaît pas la bouteille : le texte s'adresse au dégustateur, il ne prétend pas qu'elle est cachée quelque part.
 
-- Choix du **niveau** (Débutant / Amateur / Confirmé / Expert) : il règle le degré d'aide à chaque étape — voir [Group.md](Group.md#les-quatre-niveaux). Le dernier niveau choisi est proposé par défaut.
+- Choix du **niveau** (Débutant / Amateur / Confirmé / Expert) : il règle le degré d'aide à chaque étape — voir [Group.md](a-plusieurs.md#les-quatre-niveaux). Le dernier niveau choisi est proposé par défaut.
 - "Commencer la dégustation" → **crée le brouillon** (`mode: 'blind'`, `status: 'draft'`) puis ouvre le wizard. Le brouillon n'est pas créé avant ce clic : pas de brouillon orphelin.
 - Lien "Tu connais déjà ce vin ? → Mémorise-le" → `/memory/new`.
 
@@ -36,7 +36,7 @@ Rituel : "Avant de découvrir ce vin… Ne regarde pas l'étiquette." En solo, l
 
 Rouge · Blanc · Rosé · Pétillant · Orange · Clairet · Autre.
 
-- Le type est une **hypothèse**, jamais une vérité : il pilote le contenu des étapes Perception et Structure (voir [Tasting_Grammars.md](../Tasting_Grammars.md)).
+- Le type est une **hypothèse**, jamais une vérité : il pilote le contenu des étapes Perception et Structure (voir [grammaires.md](../grammaires.md)).
 - Changer de type après avoir saisi robe, arômes ou structure demande confirmation et efface ces trois éléments. Hypothèses et style sont conservés.
 - Clairet et Autre n'ont pas de grammaire dédiée : l'étape Structure passe en saisie libre (corps, longueur, notes).
 - Retour depuis l'étape 0 sans type choisi → le brouillon vide est supprimé.
@@ -48,14 +48,14 @@ Le tableau décrit le niveau **Amateur**. Débutant : moins de champs et hypoth�
 | Étape | Contenu |
 |---|---|
 | 1 · Perception | Robe sur un **nuancier** de pastilles colorées · intensité aromatique 1–5 · familles aromatiques sur une **roue des arômes** à toucher · notes libres |
-| 2 · Structure | Une grammaire par type : tanins (rouge), tension (blanc), fraîcheur (rosé), effervescence (pétillant), phénolique (orange). Dans l'ordre de la bouche : la sucrosité d'un blanc d'abord, la chaleur de l'alcool avant la longueur, la sucrosité d'un rouge en dernier ([décision](../../60_Decisions/2026-12-03-formulaire-sucre-chaleur-aromes.md)). Les échelles ordonnées (tanins, acidité, corps, longueur…) se saisissent sur une **jauge**, les choix non ordonnés restent des pastilles. Aides `?` à la demande. Champs conditionnels (ex : texture des tanins seulement si tanins présents). |
-| 3 · Hypothèses | « D'où vient-il ? » (région ou pays) : pays et climat sont déduits et ne sont plus demandés ; puis le cépage pas à pas (style, cépage ; le climat seulement si l'origine ne le dit pas) · âge · confiance. Bonus : l'appellation de la région. Le détail par niveau est dans [Group.md](Group.md#les-quatre-niveaux). |
+| 2 · Structure | Une grammaire par type : tanins (rouge), tension (blanc), fraîcheur (rosé), effervescence (pétillant), phénolique (orange). Dans l'ordre de la bouche : la sucrosité d'un blanc d'abord, la chaleur de l'alcool avant la longueur, la sucrosité d'un rouge en dernier ([décision](../decisions/2026-12-03-formulaire-sucre-chaleur-aromes.md)). Les échelles ordonnées (tanins, acidité, corps, longueur…) se saisissent sur une **jauge**, les choix non ordonnés restent des pastilles. Aides `?` à la demande. Champs conditionnels (ex : texture des tanins seulement si tanins présents). |
+| 3 · Hypothèses | « D'où vient-il ? » (région ou pays) : pays et climat sont déduits et ne sont plus demandés ; puis le cépage pas à pas (style, cépage ; le climat seulement si l'origine ne le dit pas) · âge · confiance. Bonus : l'appellation de la région. Le détail par niveau est dans [Group.md](a-plusieurs.md#les-quatre-niveaux). |
 
-Le côté journal ne fait plus partie du formulaire de dégustation — décision [`2026-12-01`](../../60_Decisions/2026-12-01-region-d-abord-et-souvenir.md) : « Tu as aimé ? » se demande à la Révélation, avant de voir l'étiquette ; le reste (coup de cœur, impression, **ressenti**, occasion, accords tout en bas) sur la page « Ton souvenir », après la Comparaison.
+Le côté journal ne fait plus partie du formulaire de dégustation — décision [`2026-12-01`](../decisions/2026-12-01-region-d-abord-et-souvenir.md) : « Tu as aimé ? » se demande à la Révélation, avant de voir l'étiquette ; le reste (coup de cœur, impression, **ressenti**, occasion, accords tout en bas) sur la page « Ton souvenir », après la Comparaison.
 
 Comportements :
 
-- **Saisie sensorielle** : on désigne ce qu'on voit et sent plutôt que de choisir un mot. Les valeurs enregistrées sont inchangées — décision [`2026-11-14`](../../60_Decisions/2026-11-14-experience-visuelle.md).
+- **Saisie sensorielle** : on désigne ce qu'on voit et sent plutôt que de choisir un mot. Les valeurs enregistrées sont inchangées — décision [`2026-11-14`](../decisions/2026-11-14-experience-visuelle.md).
 - **Arômes précis** (Confirmé, Expert) : sous la roue, "Plus précisément" propose les arômes des familles touchées (cassis, mûre, poivre…).
 - **Repère du Débutant** : à l'étape Structure, "Par rapport à {son dernier vin du même type}" — plus léger, pareil, plus ample — règle la jauge du corps.
 - **Carte des saveurs** à l'étape Hypothèses (Amateur, dans le raisonnement guidé) : "Voici où tes notes te placent", parmi les cépages de la base.
@@ -66,7 +66,7 @@ Comportements :
 
 ## 5. Révélation `/reveal/:id`
 
-*Dégustation à plusieurs : l'invité ne voit pas ces deux états mais un champ "code de révélation" — voir [Group.md](Group.md).*
+*Dégustation à plusieurs : l'invité ne voit pas ces deux états mais un champ "code de révélation" — voir [Group.md](a-plusieurs.md).*
 
 **État A — Le moment de vérité.** L'app ne sait rien de la bouteille : elle invite à aller la regarder et à la photographier, sans laisser croire qu'elle va la révéler elle-même. Quatre actions :
 

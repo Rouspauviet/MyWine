@@ -9,7 +9,7 @@
 # Usage :
 #   1. Télécharger les 3 fichiers parquet de https://huggingface.co/datasets/spawn99/wine-reviews (data/*.parquet)
 #   2. Exporter la base : cd web && node --import ./scripts/register-loader.mjs scripts/exporter-base.mjs > /tmp/kb.json
-#   3. python3 scripts/propositions-avis.py <dossier des parquet> /tmp/kb.json > knowledge/propositions/avis-wine-enthusiast.md
+#   3. python3 scripts/propositions-avis.py <dossier des parquet> /tmp/kb.json > knowledge/outils/propositions/avis-wine-enthusiast.md
 #
 # Méthode : pour chaque appellation et chaque couleur, la part des notes qui citent un descripteur
 # (traduit vers les mots du formulaire), comparée à la même part chez ses voisines (même région, même

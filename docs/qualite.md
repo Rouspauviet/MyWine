@@ -1,7 +1,7 @@
 # 40 — QA
 
 > **En bref** — Tests automatiques : `cd web && npm run check:knowledge` vérifie la base et rejoue les cas de
-> dégustation (`knowledge/cas.yaml`) et de lecture d'étiquette (`knowledge/cas-etiquettes.yaml`) ; le build
+> dégustation (`knowledge/tests/cas.yaml`) et de lecture d'étiquette (`knowledge/tests/cas-etiquettes.yaml`) ; le build
 > les lance aussi. Après `npm run build`, `npm run test:ecrans` parcourt les écrans clés en taille iPhone
 > (accueil, journal, Mémoire, robe unique, révélation, écrans à la demande, hors ligne). Le reste se teste à la main, en vue mobile, avec la checklist ci-dessous ; noter en bas
 > ce qui a été vérifié et quand.
@@ -11,7 +11,9 @@ Checklist de test manuelle.
 ## Avant de tester
 
 - En local : `cd web && npm run dev`, puis ouvrir `http://localhost:5173` en vue mobile (outils de développement → mode appareil).
-- Sur iPhone : voir [50_Release](../50_Release/README.md).
+- Sur iPhone : voir [publier.md](publier.md).
+
+Les points marqués **(auto)** sont vérifiés par `npm run test:ecrans` : à regarder à la main seulement sur iPhone.
 
 ## Checklist de régression
 
@@ -37,10 +39,10 @@ Checklist de test manuelle.
 
 ### Expérience visuelle (v4)
 
-- [ ] Perception : nuancier (plusieurs robes possibles), roue des arômes (toucher une part la colore, le centre compte les familles)
-- [ ] Structure : jauges pour tanins, corps, acidité, longueur ; retoucher le niveau choisi l'efface ; texture des tanins et maturité restent en pastilles
+- [ ] Perception : nuancier en gouttes de vin, **une seule robe** (auto), roue des arômes (toucher une part la colore, le centre compte les familles)
+- [ ] Structure : sucrosité d'un blanc en premier, chaleur avant la longueur (auto pour le rouge), sucrosité d'un rouge en dernier ; effervescence d'un pétillant en premier ; jauges pour tanins, corps, acidité, longueur ; retoucher le niveau choisi l'efface ; texture des tanins et maturité restent en pastilles
 - [ ] Une fiche créée avant la v3 s'ouvre et se modifie sans perte
-- [ ] Après "Comparer et enregistrer" (ou le code, à plusieurs) : réponses dévoilées une à une, puis la bouteille et sa photo ; "Tout révéler" saute ; rouvrir la comparaison ne rejoue pas
+- [ ] Après "Comparer et enregistrer" (ou le code, à plusieurs) : le logogramme se trace puis se ferme (auto) ; réponses dévoilées une à une, puis la bouteille et sa photo ; "Tout révéler" saute ; rouvrir la comparaison ne rejoue pas
 - [ ] Comparaison : carte "D'où il vient" (région réelle, hypothèse, trait), profil comparé en tête de "Pour comprendre"
 - [ ] "Partager mon résultat" : la feuille de partage propose une image ; en solo aussi
 - [ ] Accueil et journal → "Mon palais" : types, cépages, carte (toucher une région), préférences, reconnaissance à l'aveugle, penchants ; journal vide → message d'attente
@@ -153,7 +155,8 @@ Checklist de test manuelle.
 
 - [ ] Safari → Partager → Sur l'écran d'accueil → l'app s'ouvre sans barre d'adresse
 - [ ] Encoche et barre d'accueil : rien n'est masqué, les boutons du bas restent accessibles
-- [ ] Mode avion après une première visite → l'app s'ouvre et fonctionne
+- [ ] Mode avion après une première visite → l'app s'ouvre et fonctionne, écrans chargés à la demande compris (auto dans Chromium ; à vérifier sur iPhone)
+- [ ] Après une mise en ligne : l'accueil affiche « Une nouvelle version est prête » ; le toucher ouvre la nouvelle version
 - [ ] Aucun zoom automatique en touchant un champ
 - [ ] Clavier ouvert : le champ en cours de saisie reste visible
 

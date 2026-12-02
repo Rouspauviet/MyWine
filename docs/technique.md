@@ -2,12 +2,12 @@
 
 > **En bref** — React + Vite, PWA hors ligne, données dans IndexedDB, sans serveur. Le contenu vin vient
 > de `web/knowledge/` (YAML transformés en modules au build ; appellations : un dossier lu comme une liste),
-> exploité par `src/utils/engine.js` (pistes) et `src/utils/knowledge.js` (déductions, lecture d'étiquette) ;
+> exploité par `src/utils/engine.js` (pistes) `src/utils/origines.js` (déductions) et `src/utils/etiquette.js` (lecture d'étiquette) ;
 > les noms se retrouvent par les index de `src/data/knowledgeBase.js`. Lire selon le besoin : arborescence →
 > Structure · URL → Routes · moteur → Base de connaissances et moteur · à plusieurs → Dégustation à
 > plusieurs · IA → Assistant IA · iOS/Safari → Pièges.
 
-Architecture technique, routes, pièges. Modèle de données → [Data_Model.md](Data_Model.md).
+Architecture technique, routes, pièges ; le modèle de données est en fin de page.
 
 ## Stack
 
@@ -51,17 +51,12 @@ src/
   db/
     db.js                  ← modèle (newRecord, emptyReality…) + accès IndexedDB
   data/
-    wineData.js            ← vocabulaire du formulaire par type de vin (ce que l'on peut cocher)
-    vocabulary.js          ← ce même vocabulaire, vu par la base : champs des signatures, mots de fréquence
-    knowledgeBase.js       ← POINT D'ENTRÉE UNIQUE de la base (import des YAML, parts des cépages)
-    wineKnowledge.js       ← vue « cépages, régions, pays, styles » de la base (findGrape, grapeKey…)
-    grapeProfiles.js       ← vue « profils fins (1 à 5), arômes précis » de la base
-    regionGrapes.js        ← vue « cépages et petit cours par région et couleur »
-    appellationProfiles.js ← vue « couleurs et cépages par appellation »
-    appellationList.js     ← liste des appellations (forme attendue par les écrans)
-    appellations.js        ← recherche d'appellation, liste des régions
-    grapeVarieties.js      ← noms de cépages pour l'autocomplétion (tirés de la base)
-    levels.js              ← niveaux, préférences (niveau, prénom), cépages courants par couleur (tirés de la base)
+    wineData.js            ← les mots du formulaire (options de chaque champ, par type de vin)
+    formulaire.js          ← LE FORMULAIRE : champs de la bouche, ordre, niveaux, aides — seul endroit où l'on ajoute un champ
+    vocabulary.js          ← le formulaire vu par la base (tiré de formulaire.js) : champs des signatures, mots de fréquence
+    knowledgeBase.js       ← POINT D'ENTRÉE UNIQUE de la base (import des YAML, index des noms, parts des cépages)
+    vues.js                ← la base présentée pour les écrans : cépages (findGrape, grapeKey), régions, appellations, autocomplétion
+    levels.js              ← niveaux, préférences, cépages courants par couleur (tirés de la base)
     sensory.js, franceMap.js ← jetons de couleur de la saisie sensorielle, carte de France
   utils/
     text.js                ← normalize, dates, prix, libellés, titres de fiche
@@ -72,7 +67,9 @@ src/
     pedagogy.js            ← fiche "Pour comprendre" (calculée à l'affichage)
     ai.js                  ← assistant IA optionnel : clé locale (et clé refusée), lecture d'étiquette, profil attendu
     engine.js              ← MOTEUR DE PISTES : cépages, régions, appellations classés d'après les notes
-    knowledge.js           ← déductions (appellation, origine) et lecture du texte d'une étiquette
+    origines.js            ← déductions : appellation → région, pays, couleur ; origine choisie → pays, climat
+    etiquette.js           ← lecture du texte d'une étiquette (vocabulaire fermé, ne devine rien)
+    ink.js                 ← dessin à l'encre partagé (logogramme, gouttes de robe)
     ocr.js                 ← lecture de la photo d'étiquette sur l'appareil (Tesseract)
     reasoning.js           ← raisonnement guidé (notes en mots, climat, âge) bâti sur le moteur
     profile.js, palate.js, shareCard.js, aiShare.js ← v3 : profil comparé, Mon palais, image de résultat, prêt de l'assistant
@@ -136,7 +133,7 @@ Le niveau (`record.level`) est lu par `Tasting.jsx` : `STRUCTURE_FIELDS` marque 
 
 ## Base de connaissances et moteur
 
-Décisions : [moteur de connaissances](../60_Decisions/2026-12-01-moteur-de-connaissances.md), [base éditable](../60_Decisions/2026-12-01-base-de-connaissances-editable.md), [modèle probabiliste](../60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md). Guide pour écrire le contenu : [`web/knowledge/README.md`](../../web/knowledge/README.md).
+Décisions : [moteur de connaissances](decisions/2026-12-01-moteur-de-connaissances.md), [base éditable](decisions/2026-12-01-base-de-connaissances-editable.md), [modèle probabiliste](decisions/2026-12-02-modele-de-connaissances-probabiliste.md). Guide pour écrire le contenu : [`web/knowledge/README.md`](../web/knowledge/README.md).
 
 **Règle** : aucun contenu vin dans le code. Tout est dans `web/knowledge/` ; `data/knowledgeBase.js` les importe (les appellations via `appellations/*.yaml`, un dossier lu comme une liste) (le plugin Vite les transforme en modules à la construction) et les modules de `data/` en présentent des vues.
 
@@ -150,17 +147,17 @@ Décisions : [moteur de connaissances](../60_Decisions/2026-12-01-moteur-de-conn
 
 **Qui s'en sert** : `components/Hypotheses.jsx` (pistes selon le niveau), `utils/reasoning.js` (`reason(record)` : notes en mots, climat, âge, candidats — bâti sur le moteur, utilisé par le cépage pas à pas et la carte des saveurs), `screens/Comparison.jsx` (appellation, sols, millésime), `utils/session.js` (leurres et indices de la dégustation à plusieurs), `utils/pedagogy.js` (« Pour comprendre »).
 
-**Déductions et étiquette** (`utils/knowledge.js`) : `completeFromAppellation` (région, pays, couleur unique ; jamais les cépages), `withOrigin` (origine → pays et climat déduits, `hypotheses.deduced`), `parseLabelText` (appellation par mention légale, ligne seule ou correspondance approchée qui ne devine pas dans le doute ; millésime, degré, producteur — y compris ceux de `producteurs.yaml` —, type, cépages). `utils/ocr.js` lit la photo entière deux fois (noir et blanc par seuil local de Sauvola, puis gris agrandi ×1,5 ; mode « texte épars ») ; `LabelReader` (`Forms.jsx`) relit ensemble toutes les photos ajoutées (devant et dos de l'étiquette), ou passe par l'assistant IA si une clé valide existe. Sans résultat sûr, il ne dit qu'une ligne discrète ([décision](../60_Decisions/2026-12-03-photo-souvenir-lecture-bonus.md)).
+**Déductions et étiquette** (`utils/origines.js`, `utils/etiquette.js`) : `completeFromAppellation` (région, pays, couleur unique ; jamais les cépages), `withOrigin` (origine → pays et climat déduits, `hypotheses.deduced`), `parseLabelText` (appellation par mention légale, ligne seule ou correspondance approchée qui ne devine pas dans le doute ; millésime, degré, producteur — y compris ceux de `producteurs.yaml` —, type, cépages). `utils/ocr.js` lit la photo entière deux fois (noir et blanc par seuil local de Sauvola, puis gris agrandi ×1,5 ; mode « texte épars ») ; `LabelReader` (`Forms.jsx`) relit ensemble toutes les photos ajoutées (devant et dos de l'étiquette), ou passe par l'assistant IA si une clé valide existe. Sans résultat sûr, il ne dit qu'une ligne discrète ([décision](decisions/2026-12-03-photo-souvenir-lecture-bonus.md)).
 
 **Vérification** : `npm run check:knowledge` (lancée par `npm run build` et par `.github/workflows/knowledge.yml`) — vocabulaire, références croisées, doublons, rejeu de `cas.yaml` par le moteur ; `--avertissements` (liste de travail), `--couverture` (avancement par région, entrées relues). Les entrées portent `statut: à relire | relu`.
 
 **Rédiger la base** : skill `oenologue` (`.claude/skills/oenologue/SKILL.md`), une région par lot, Bordeaux servant de référence.
 
-`grapeKey()` dans `wineKnowledge.js` donne l'identité d'un cépage quel que soit son nom ("Grenache noir", "Cabernet-Sauvignon") : à utiliser pour toute comparaison de cépages.
+`grapeKey()` dans `data/vues.js` donne l'identité d'un cépage quel que soit son nom ("Grenache noir", "Cabernet-Sauvignon") : à utiliser pour toute comparaison de cépages.
 
 ## Expérience visuelle
 
-Aucune bibliothèque de graphiques : tout est en SVG ou en HTML/CSS écrits dans l'app. Décision [`2026-11-14`](../60_Decisions/2026-11-14-experience-visuelle.md).
+Aucune bibliothèque de graphiques : tout est en SVG ou en HTML/CSS écrits dans l'app. Décision [`2026-11-14`](decisions/2026-11-14-experience-visuelle.md).
 
 | Fichier | Rôle |
 |---|---|
@@ -170,7 +167,7 @@ Aucune bibliothèque de graphiques : tout est en SVG ou en HTML/CSS écrits dans
 | `data/franceMap.js`, `components/FranceMap.jsx` | Contour de France simplifié et position des quatorze régions, calculés à partir de coordonnées approximatives. Deux usages : `real` / `guess` (Comparaison) ou `counts` (Mon palais) |
 | `utils/palate.js`, `screens/Palate.jsx` | `buildPalate(records)` : ce que je bois, aime, reconnais, et mes penchants. Rien n'est stocké |
 | `data/sensory.js`, `components/Sensory.jsx` | `RobePicker`, `AromaWheel`, `Gauge`. Chaque robe et chaque famille aromatique renvoie à un token `--robe-*` ou `--aroma-*`. Un champ de `STRUCTURE_FIELDS` marqué `scale: true` passe par la jauge |
-| `data/grapeProfiles.js` | Profils fins (1 à 5), arômes précis, régions et pays de chaque cépage ; `AROMA_DETAILS` : arômes précis par famille |
+| `data/vues.js` (profils) | Profils fins (1 à 5), arômes précis, régions et pays de chaque cépage ; `AROMA_DETAILS` : arômes précis par famille |
 | `utils/profile.js` | Aussi : `perceivedOf(record)` (la saisie ramenée de 1 à 5), `bandOf`, `typicalAxes(grape)`, `flavorPoint(profil, couleur)` |
 | `components/FlavorMap.jsx` | Carte des saveurs. Props : `you` (perception), `real` (cépage de la bouteille), `near` (cépages à souligner), `counts` (journal), `onPick`. Les noms sont écartés automatiquement quand ils se chevauchent |
 | `screens/Grape.jsx` (`/grape/:name`), `screens/Quiz.jsx` (`/quiz`) | Fiche cépage et entraînement. `grapePath(nom)` donne le lien vers une fiche |
@@ -183,7 +180,7 @@ Les valeurs enregistrées par la saisie sensorielle sont les mêmes libellés qu
 `utils/ai.js`, via le SDK officiel `@anthropic-ai/sdk` importé dynamiquement (un fichier séparé, téléchargé seulement au premier usage).
 
 - **Clé** : saisie dans les paramètres, stockée en `localStorage` (`mywine.apiKey`), jamais affichée en entier (4 derniers caractères), absente de la sauvegarde exportée. Modèle choisi dans `mywine.aiModel`.
-- **Partage à un ami** (`utils/aiShare.js`, décision [`2026-11-14`](../60_Decisions/2026-11-14-partage-assistant.md)) : `createAssistantShare(apiKey, model)` chiffre la clé et le modèle (AES-GCM, PBKDF2 600 000 itérations) avec un code de 8 lettres tiré au hasard ; le lien `…/#/assistant/<jeton>` ne contient que le texte chiffré, le code se donne de vive voix. `openAssistantShare(token, code)` installe la clé chez l'ami et la marque prêtée (`mywine.apiKeyBorrowed`) : l'app ne propose pas de la repartager. Dans l'app installée, qui n'ouvre pas les liens, on colle le lien dans le champ de la clé. **Jamais dans le lien d'invitation** d'une dégustation : 4 lettres ne protègent pas une clé.
+- **Partage à un ami** (`utils/aiShare.js`, décision [`2026-11-14`](decisions/2026-11-14-partage-assistant.md)) : `createAssistantShare(apiKey, model)` chiffre la clé et le modèle (AES-GCM, PBKDF2 600 000 itérations) avec un code de 8 lettres tiré au hasard ; le lien `…/#/assistant/<jeton>` ne contient que le texte chiffré, le code se donne de vive voix. `openAssistantShare(token, code)` installe la clé chez l'ami et la marque prêtée (`mywine.apiKeyBorrowed`) : l'app ne propose pas de la repartager. Dans l'app installée, qui n'ouvre pas les liens, on colle le lien dans le champ de la clé. **Jamais dans le lien d'invitation** d'une dégustation : 4 lettres ne protègent pas une clé.
 - **Appel** : `askClaude()` — `messages.create` avec `output_config: { effort: 'low', format: { type: 'json_schema', schema } }`, puis `JSON.parse` du bloc texte. `dangerouslyAllowBrowser: true` est assumé : la clé est celle de l'utilisateur, sur son appareil.
 - **`readLabel(images)`** : une ou deux photos (base64) → champs de la bouteille. La consigne interdit d'inventer ; `LabelReader` (dans `Forms.jsx`) ne remplit que les champs vides.
 - **`prepareTasting(reality)`** : un seul appel à la création de l'invitation → `profile` (320 caractères, chiffré, lu après la révélation), `clues` (2 indices), `focus` (piste d'attention Débutant et Amateur), `grapeDecoys` et `placeDecoys`. Un échec de l'assistant n'empêche jamais de créer l'invitation : on retombe sur la base intégrée.
@@ -193,13 +190,13 @@ Les valeurs enregistrées par la saisie sensorielle sont les mêmes libellés qu
 - **Sans clé** : `hasApiKey()` est faux, aucun bouton ni carte IA n'apparaît hors des paramètres ; la lecture d'étiquette se fait sur l'appareil.
 - **Clé refusée** (expirée, supprimée, sans crédit) : `askClaude` enregistre son empreinte (`mywine.apiKeyRefused`) ; `canUseAssistant()` devient faux, plus aucun appel automatique jusqu'au changement de clé ; les paramètres le signalent.
 
-Tester sans dépenser : remplacer `window.fetch` pour les URL `api.anthropic.com` par une réponse simulée (voir la section "Vérifié" de [40_QA](../40_QA/README.md)).
+Tester sans dépenser : remplacer `window.fetch` pour les URL `api.anthropic.com` par une réponse simulée (voir la section "Vérifié" de [40_QA](qualite.md)).
 
 ## Hors ligne
 
 `sw.js` : fichiers `assets/` (noms hachés) en cache d'abord ; page et fichiers racine en réseau d'abord avec repli sur le cache. À chaque ouverture, la page envoie au service worker les fichiers déjà chargés et la liste complète de la version (`precache.json`, écrite au build) : tout est mis en cache, écrans chargés à la demande compris, et les fichiers des versions précédentes sont effacés. Les fichiers hachés sont lus en ignorant « Vary » (un import de module envoie Origin).
 
-Écrans chargés à la demande (`React.lazy` dans `App.jsx`) : réglages, à plusieurs, entraînement, Mon palais, fiches cépage. La base de connaissances est un fichier à part (`wineKnowledge-*.js`), retéléchargé seulement quand elle change.
+Écrans chargés à la demande (`React.lazy` dans `App.jsx`) : réglages, à plusieurs, entraînement, Mon palais, fiches cépage. La base de connaissances est un fichier JavaScript à part, retéléchargé seulement quand elle change.
 
 Dès qu'une fiche entre au journal, l'app demande au navigateur de ne pas purger ses données (`navigator.storage.persist`, dans `db.js`).
 
@@ -226,3 +223,149 @@ Le service worker n'est enregistré qu'en production et exige HTTPS (ou `localho
 | YAML : un texte qui contient « : » | L'écrire après `>-`, sur la ligne suivante ; sinon le fichier est illisible (la vérification le dit en clair) |
 | Exécuter le code de l'app dans Node (tests, vérification) | `node --import ./scripts/register-loader.mjs …` : gère les `.yaml` et les imports sans extension |
 | Barre d'état iPhone en mode app installée | iOS floute une bande sous l'heure : le haut des écrans utilise `--safe-top` (zone sûre + marge en `display-mode: standalone`) |
+
+
+---
+
+## Modèle de données
+
+*Source de vérité : `web/src/db/db.js`. Base IndexedDB `mywine`, version 1.*
+
+Deux magasins :
+
+| Magasin | Clé | Index | Contenu |
+|---|---|---|---|
+| `records` | `id` | `status` | Fiches du journal **et** brouillons de dégustation à l'aveugle |
+| `photos` | `id` | `recordId` | Photos compressées |
+
+---
+
+## `records`
+
+```js
+{
+  id: 'uuid',
+  mode: 'blind' | 'memory',
+  status: 'draft' | 'done',        // draft = dégustation à l'aveugle en cours, absente du journal
+  createdAt: 'ISO',
+  updatedAt: 'ISO',
+  tastedAt: 'YYYY-MM-DD',          // date de dégustation, modifiable ; sert au tri du journal
+  level: 'debutant' | 'amateur' | 'confirme' | 'expert',   // règle le degré d'aide à l'aveugle ; absent des anciennes fiches → 'amateur'
+  session: null | { … },           // dégustation à plusieurs, voir plus bas
+
+  // ── Mode Aveugle uniquement (valeurs par défaut inertes en mode Mémoire) ──
+  step: 0..3,                      // 0 = choix du type ; un ancien brouillon à 4 reprend à 3
+  wineType: 'rouge' | 'blanc' | 'rose' | 'petillant' | 'orange' | 'clairet' | 'autre' | null,  // hypothèse
+  perception: { robe: [], aromaIntensity: 1..5, aromaFamilies: [], notes: '' },   // robe et arômes stockés en libellés
+  structure: { v: 2, wineType, data: { … } } | {},                                 // clés selon le type, voir wineData.js
+  hypotheses: {
+    grapes: [], confidence: 1..5, country: '', region: '',
+    appellation: '', vintage: '', producer: '', climate: null, soil: null,
+    styleGuess: null,              // style supposé (clé de STYLE_LABELS) — raisonnement guidé du Débutant ; absent des anciennes fiches
+    vintageRange: null | { label, min, max },   // millésime donné en tranche (Débutant) ; exclusif avec vintage
+    deduced: [],                   // v3 : champs déduits par l'app de l'origine choisie ('country', 'climate')
+    pistesAsked: false,            // v3 : le Confirmé a demandé une piste au moteur (compté dans l'aide)
+  },
+  comparison: {
+    matches: { type, grapes, country, region, appellation, vintage, producer },   // 'exact' | 'close' | 'miss', clé absente si non comparable
+    insights: [],                                                                  // 0 à 2 phrases
+  },
+  // perception.aromaNotes: []      arômes précis (Confirmé, Expert) ; absent des anciennes fiches
+  cluesUsed: 0,                    // indices demandés pendant une dégustation à plusieurs
+  reasoningUsed: false,            // ancien bouton « Aide-moi à raisonner » (Amateur, v2) ; seulement lu sur les anciennes fiches
+
+  // ── Commun aux deux modes ──
+  style: { category: null, feel: [], overallImpression: '', rating: 1..5 | null, favorite: false, pairings: [], context: '' },
+  //   v3 : rating demandé avant la révélation (« Tu as aimé ? ») ; le reste sur la page « Ton souvenir »
+  //   feel : Ressenti (léger, frais, gourmand, puissant, élégant, complexe, rustique, surprenant)
+  //   category : ancien « Style » (v2), plus saisi, seulement affiché
+  reality: {
+    type: null, cuvee: '', producer: '', vignerons: '', vintage: '',
+    grapes: [], appellation: '', region: '', country: '', abv: '',
+    price: '', purchasePlace: '',
+  },
+  thumb: 'data:image/jpeg;base64,…' | null,   // vignette de la première photo
+}
+```
+
+Notes :
+
+- `style.overallImpression` = « Ton impression, en une phrase ». `style.context` = « Occasion ». `style.category` n'est plus saisi (v3) ; il reste affiché sur les anciennes fiches.
+- Aucune donnée de la base de connaissances n'est stockée sur une fiche : tout est recalculé à l'affichage.
+- `wineType` (hypothèse) et `reality.type` (vérité) sont deux champs distincts ; leur comparaison donne `matches.type`.
+- `price` et `abv` sont des chaînes saisies librement (virgule acceptée) ; `formatPrice()` gère l'affichage.
+- Une fiche à l'aveugle "bouteille inconnue" a une `reality` vide et `comparison.matches` vide.
+
+### Dégustation à plusieurs (`session`)
+
+```js
+// Fiche de l'hôte (mode 'memory') — permet de rouvrir l'invitation
+{ role: 'host', id, hostName, code: 'ABCD', token: '<jeton du lien>', hostNote: '', aiProfile: '' }
+
+// Fiche de l'invité (mode 'blind')
+{ role: 'guest', id, hostName,
+  mcq: { grape: [4 cépages], region: [4 régions] | country: [4 pays] },   // en clair
+  k: { c: 'frais', s: 'rouge-epice', i: 'R', p: 'pays'?, x: [1, 3] },      // codes des indices, en clair
+  a: null | { q: [indices de l'assistant], f: { d: 'piste Débutant', a: 'piste Amateur' } },  // en clair, filtré
+  hostNote: '', aiProfile: '',                                             // remplis à la révélation
+  s: '<sel>', i: '<vecteur>', c: '<bouteille chiffrée>' }                  // base64url
+```
+
+`id` est commun à l'hôte et à tous ses invités. Après révélation, la bouteille déchiffrée est copiée dans `reality` ; les champs chiffrés restent sur la fiche sans être relus.
+
+Le jeton du lien est le JSON `{ v: 1, id, host, mcq, k, a?, s, i, c }`, compressé (`deflate-raw`) puis encodé en base64url avec le préfixe `~` ; sans compression disponible, simple base64url. La partie chiffrée `c` contient les champs renseignés de la bouteille, plus `note` (mot de l'hôte) et `ai` (texte de l'assistant) s'ils existent.
+
+### Structure par type (`structure.data`)
+
+| Type | Clés |
+|---|---|
+| rouge | `taninIntensity`, `taninTexture[]`, `fruitMaturity`, `body`, `acidity`, `heat`, `finish`, `perceivedSweetness` |
+| blanc | `perceivedSweetness`, `acidity`, `texture`, `minerality`, `mineralityType[]`, `boise`, `heat`, `finish`, `perlant` |
+| rose | `vivacity`, `body`, `perceivedSweetness`, `lightStructure`, `heat`, `finish` |
+| petillant | `effervescence`, `bubbleQuality`, `perceivedDosage`, `sparklingRegister`, `vivacity`, `body` |
+| orange | `phenolicIntensity`, `phenolicType[]`, `bitterness`, `bitternessType[]`, `oxidativeRegister`, `residualAcidity`, `finish` |
+| clairet, autre | `body`, `finish`, `paletteFree` |
+
+Les valeurs sont les `value` des listes de `wineData.js` ; l'affichage passe par `labelOf()`. `perceivedSweetness` a des valeurs propres à chaque type (`SWEETNESS_WHITE`, `SWEETNESS_RED`, `PERCEIVED_SWEETNESS` pour le rosé) ; les clés ajoutées le 2026-12-03 (`heat`, `perlant`, `effervescence`, sucrosité du blanc et du rouge) sont absentes des fiches plus anciennes : « non noté ».
+
+`perception.robe` reste une liste (format historique) mais ne contient plus qu'une robe.
+
+---
+
+## `photos`
+
+```js
+{ id: 'uuid', recordId: 'uuid', order: 0, type: 'image/jpeg', data: ArrayBuffer }
+```
+
+Supprimer une fiche supprime ses photos dans la même transaction.
+
+---
+
+## Fichier de sauvegarde
+
+Produit par `utils/backup.js` — `mywine-sauvegarde-YYYY-MM-DD.json` :
+
+```js
+{
+  app: 'mywine',
+  version: 3,
+  exportedAt: 'ISO',
+  records: [ … ],                                              // tels quels, brouillons compris
+  photos: [{ id, recordId, order, type, dataUrl: 'data:image/jpeg;base64,…' }],
+}
+```
+
+L'import **fusionne par identifiant** : une fiche du fichier remplace la fiche locale de même `id`, les autres fiches locales sont conservées.
+
+Clés `localStorage` (préférences de l'appareil, hors sauvegarde) : `mywine.lastExport` (rappel de sauvegarde), `mywine.level` (dernier niveau choisi), `mywine.name` (prénom de l'hôte), `mywine.apiKey` (clé d'API Claude de l'utilisateur), `mywine.apiKeyBorrowed` (`1` si la clé a été prêtée par un ami) et `mywine.aiModel` (modèle choisi).
+
+La sauvegarde contient le code de révélation des invitations créées par l'hôte.
+
+---
+
+## Faire évoluer le modèle
+
+- Ajouter un champ : l'ajouter dans `newRecord()` / `emptyReality()` / `emptyStyle()` et le lire avec une valeur par défaut. Pas besoin de changer la version de la base.
+- Ajouter un magasin ou un index : incrémenter la version dans `openDB('mywine', N)` et compléter `upgrade()` sans toucher aux magasins existants.
+- Changer le format de sauvegarde : incrémenter `version` et garder l'import des anciennes versions.
