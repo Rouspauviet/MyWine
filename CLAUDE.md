@@ -15,7 +15,7 @@ Trois usages : **déguster à l'aveugle** avec un formulaire adapté à son nive
 | Pourquoi c'est ainsi (décisions, avec leur statut) | [docs/60_Decisions/README.md](docs/60_Decisions/README.md) |
 | Rédiger la base comme un œnologue | skill `oenologue` (`.claude/skills/oenologue/SKILL.md`) |
 
-**Branches** : `main` = version en ligne. Travailler sur la branche indiquée par la session ; une étape testée est proposée à la fusion dans `main`. Archives : `archive/v3-derniers-tests`, `archive/v2.5`.
+**Branches** : `main` = version en ligne ; `dev` = branche de travail (ou celle qu'indique la session), fusionnée dans `main` sur demande. Archives : `archive/v3-derniers-tests`, `archive/v2.5`.
 
 ## Règles non négociables
 
@@ -37,7 +37,7 @@ Trois usages : **déguster à l'aveugle** avec un formulaire adapté à son nive
 
 ### Publication
 11. **Une seule adresse, stable : https://rouspauviet.github.io/MyWine.** Le chemin de publication (`/MyWine/`, `base` de Vite), le nom et la portée du service worker, les routes (`#/journal`, `#/entry/:id`…), les clés du stockage local (`mywine.apiKey`, `mywine.aiModel`…) et le format des liens partagés (invitations, prêt de l'assistant) ne changent jamais. Les fiches et sauvegardes existantes restent lisibles par chaque nouvelle version (valeurs par défaut à la lecture).
-12. **Un push sur `main` est une mise en ligne chez les testeurs : on teste avant, et on demande toujours.** Testé = `npm run check:knowledge` réussi (base, cas de dégustation, étiquettes) et les écrans touchés vérifiés en vue mobile.
+12. **Un push sur `main` est une mise en ligne chez les testeurs : on teste avant, et on demande toujours.** Testé = `npm run check:knowledge` et `npm run test:ecrans` réussis, et les écrans touchés vérifiés en vue mobile.
 
 ### Conventions
 JavaScript sans TypeScript (`.jsx`) · toute valeur visuelle (couleurs, tailles, durées) en token dans `web/src/styles/tokens.css` · une source de vérité par sujet · ce qui est généré (`knowledge/INDEX.md`) ne s'écrit jamais à la main.
@@ -58,6 +58,7 @@ npm install
 npm run dev              # http://localhost:5173 (accessible aussi depuis le téléphone sur le même Wi-Fi)
 npm run build            # vérifie la base de connaissances puis génère web/dist
 npm run check:knowledge  # vérifie la base, rejoue les cas, régénère knowledge/INDEX.md (-- --avertissements, -- --couverture)
+npm run test:ecrans      # après build : parcourt les écrans clés en taille iPhone, hors ligne compris
 ```
 
 ## How we work

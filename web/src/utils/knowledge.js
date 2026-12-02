@@ -334,23 +334,28 @@ const GRAPE_NAMES = [...new Set([
   ...Object.values(APPELLATION_PROFILES).flatMap(p => Object.values(p.grapes).flat()),
   ...Object.values(REGION_GRAPES).flatMap(r => Object.values(r).flatMap(e => e.grapes)),
 ])]
-// Les autres noms d'un cépage écrits dans la base (Vermentinu, Primitivo, Garnacha…) se lisent aussi sur l'étiquette
-const GRAPE_ALIASES = {
-  ...Object.fromEntries(KB.cepages.flatMap(g => (g.synonymes ?? []).map(s => [flat(s), g.nom]))),
-  'shiraz': 'Syrah', 'sauvignon': 'Sauvignon Blanc', 'chenin': 'Chenin Blanc', 'cot': 'Malbec', 'rolle': 'Vermentino', 'meunier': 'Pinot Meunier', 'melon': 'Melon de Bourgogne', 'grenache noir': 'Grenache',
-}
+// Les autres noms d'un cépage (Vermentinu, Primitivo, Garnacha…) se lisent aussi sur l'étiquette, et la fiche
+// garde le nom tel qu'il y est écrit : l'utilisateur retrouve sa bouteille ; le moteur, lui, sait que
+// Primitivo et Zinfandel sont le même raisin. [clé, nom de la base, nom écrit]
+const GRAPE_ALIASES = [
+  ...KB.cepages.flatMap(g => (g.synonymes ?? []).map(s => [flat(s), g.nom, s])),
+  ['shiraz', 'Syrah', 'Shiraz'], ['rolle', 'Vermentino', 'Rolle'], ['cot', 'Malbec', 'Côt'],
+  ['sauvignon', 'Sauvignon Blanc', 'Sauvignon Blanc'], ['chenin', 'Chenin Blanc', 'Chenin Blanc'], ['meunier', 'Pinot Meunier', 'Pinot Meunier'],
+  ['melon', 'Melon de Bourgogne', 'Melon de Bourgogne'], ['grenache noir', 'Grenache', 'Grenache'],
+]
 const GRAPE_KEYS = [
-  ...GRAPE_NAMES.map(name => ({ key: flat(name), name })),
-  ...Object.entries(GRAPE_ALIASES).map(([key, name]) => ({ key, name })),
+  ...GRAPE_NAMES.map(name => ({ key: flat(name), name, written: name })),
+  ...GRAPE_ALIASES.map(([key, name, written]) => ({ key, name, written })),
 ].filter(({ key }) => key.length >= 4).sort((x, y) => y.key.length - x.key.length)
 
+// [{ name : nom de la base, written : nom écrit sur l'étiquette }], un par cépage
 function detectGrapes(all) {
   let rest = ' ' + all + ' '
   const found = []
-  for (const { key, name } of GRAPE_KEYS) {
+  for (const { key, name, written } of GRAPE_KEYS) {
     if (!rest.includes(' ' + key + ' ')) continue
     rest = rest.replaceAll(' ' + key + ' ', ' ')
-    if (!found.includes(name)) found.push(name)
+    if (!found.some(g => g.name === name)) found.push({ name, written })
   }
   return found
 }
@@ -392,9 +397,9 @@ export function parseLabelText(text) {
   const type = detectType(all)
   if (type) found.type = type
   const grapes = detectGrapes(all)
-  if (grapes.length) found.grapes = grapes
+  if (grapes.length) found.grapes = grapes.map(g => g.written)
   if (!found.type && grapes.length) {
-    const fromGrapes = typeFromGrapes(grapes)
+    const fromGrapes = typeFromGrapes(grapes.map(g => g.name))
     if (fromGrapes) found.type = fromGrapes
   }
   return found

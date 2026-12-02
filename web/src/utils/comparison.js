@@ -1,12 +1,14 @@
 // Logique de comparaison hypothèses ↔ réalité — MyWine
 import { normalize } from './text'
 import { isOutsideAppellation } from './knowledge'
+import { grapeKey } from '../data/wineKnowledge'
 
 // Compare deux listes de cépages
 function matchGrapes(hypoList, realList) {
   if (!hypoList?.length || !realList?.length) return null
-  const hypoNorm = hypoList.map(normalize)
-  const realNorm = realList.map(normalize)
+  // un même raisin sous deux noms (Grenache / Garnacha, Syrah / Shiraz) compte comme juste
+  const hypoNorm = hypoList.map(grapeKey)
+  const realNorm = realList.map(grapeKey)
 
   if (hypoNorm.some(h => realNorm.includes(h))) return 'exact'
   if (hypoNorm.some(h => realNorm.some(r => r.includes(h) || h.includes(r)))) return 'close'

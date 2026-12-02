@@ -1,0 +1,129 @@
+// Tests d'écrans : parcourt les écrans clés en taille iPhone sur la version construite (npm run build),
+// et vérifie qu'ils s'affichent sans erreur et font ce qu'on attend. Usage : npm run test:ecrans
+// Les fiches de test sont créées dans un navigateur neuf, jamais chez un utilisateur.
+// Il faut Playwright et Chromium : npm i -D playwright && npx playwright install chromium
+import { createRequire } from 'node:module'
+import { spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
+
+let chromium
+try { ({ chromium } = createRequire(import.meta.url)('playwright')) } catch {
+  console.log('Playwright est introuvable : npm i -D playwright && npx playwright install chromium')
+  process.exit(1)
+}
+if (!existsSync(new URL('../dist/index.html', import.meta.url))) {
+  console.log('Pas de version construite : lance d\'abord npm run build')
+  process.exit(1)
+}
+
+const PORT = 4179
+const BASE = `http://localhost:${PORT}/`
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { cwd: new URL('..', import.meta.url), stdio: 'ignore' })
+const results = []
+const check = (name, ok, detail = '') => { results.push({ name, ok }); console.log(`${ok ? '✓' : '✗'} ${name}${!ok && detail ? ' — ' + detail : ''}`) }
+
+// Une dégustation à l'aveugle déjà révélée et quelques souvenirs, de types différents
+const now = new Date().toISOString()
+const record = (id, type, appellation, extra = {}) => ({
+  id, mode: 'memory', status: 'done', createdAt: now, updatedAt: now, tastedAt: now.slice(0, 10), level: 'amateur', session: null, step: 5, wineType: type,
+  perception: { robe: [], aromaIntensity: 3, aromaFamilies: [], aromaNotes: [], notes: '' }, structure: {},
+  hypotheses: { grapes: [], confidence: 3, country: '', region: '', appellation: '', vintage: '', vintageRange: null, producer: '', climate: null, soil: null, styleGuess: null },
+  comparison: {}, cluesUsed: 0, reasoningUsed: false,
+  style: { category: null, feel: [], overallImpression: '', rating: null, favorite: false, pairings: [], context: '' },
+  reality: { type, cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: [], appellation, region: '', country: 'France', abv: '', price: '', purchasePlace: '' },
+  thumb: null, ...extra,
+})
+const FIXTURES = [
+  record('test-aveugle', 'rouge', 'Saint-Joseph', {
+    mode: 'blind', hypotheses: { grapes: ['Grenache'], confidence: 3, country: 'France', region: 'Rhône', appellation: 'Cornas', vintage: '', vintageRange: null, producer: '', climate: null, soil: null, styleGuess: null },
+    comparison: { matches: { type: 'exact', grapes: 'exact', region: 'exact' }, insights: [] },
+    reality: { type: 'rouge', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Garnacha'], appellation: 'Saint-Joseph', region: 'Rhône', country: 'France', abv: '', price: '', purchasePlace: '' },
+  }),
+  record('test-blanc', 'blanc', 'Condrieu'),
+  record('test-rose', 'rose', 'Tavel'),
+]
+
+async function main() {
+  // le serveur répond ?
+  for (let i = 0; i < 50; i++) { try { if ((await fetch(BASE)).ok) break } catch { /* pas encore */ } await new Promise(r => setTimeout(r, 200)) }
+  const browser = await chromium.launch()
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage()
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  // une adresse qui ne diffère que par le # ne recharge pas la page : on recharge pour relire la base
+  const go = async (route) => { await page.goto(BASE + '#' + route); await page.reload(); await page.waitForTimeout(700) }
+  const text = () => page.innerText('body')
+
+  // Accueil et journal vide
+  await go('/')
+  check('Accueil : titre et logogramme', /MyWine/.test(await text()) && await page.locator('.logogram').count() > 0)
+  await go('/journal')
+  check('Journal vide : message', /Aucun vin pour l'instant/.test(await text()))
+
+  // Les fiches de test
+  await page.evaluate(async (records) => {
+    await new Promise((ok, ko) => {
+      const q = indexedDB.open('mywine', 1)
+      q.onsuccess = () => { const tx = q.result.transaction('records', 'readwrite'); records.forEach(r => tx.objectStore('records').put(r)); tx.oncomplete = ok; tx.onerror = ko }
+      q.onerror = ko
+    })
+  }, FIXTURES)
+  await go('/journal')
+  check('Journal : une trace de verre par vin sans photo', await page.locator('.record-thumb .logogram').count() === FIXTURES.length)
+
+  // Mémoire : l'appellation se retrouve quelle que soit l'écriture
+  await go('/memory/new')
+  const appInput = page.locator('input[placeholder*="Pommard"]')
+  await appInput.fill('cotes du rhone'); await page.waitForTimeout(300)
+  check('Mémoire : « cotes du rhone » trouve Côtes du Rhône', /Côtes du Rhône/.test(await text()))
+  await appInput.fill('Vin de Fr'); await page.waitForTimeout(300)
+  check('Mémoire : Vin de France hors appellation', /hors appellation/.test(await text()))
+
+  // Dégustation à l'aveugle : une seule robe à la fois
+  await go('/')
+  await page.getByText('Dégustation à l\'aveugle').first().click(); await page.waitForTimeout(700)
+  await page.getByText('Commencer la dégustation').click(); await page.waitForTimeout(600)
+  await page.getByRole('button', { name: /^Rouge$/ }).first().click(); await page.waitForTimeout(200)
+  await page.getByRole('button', { name: /^Continuer$/ }).first().click(); await page.waitForTimeout(600)
+  const swatches = page.locator('.swatch')
+  if (await swatches.count() >= 2) {
+    await swatches.nth(0).click(); await swatches.nth(1).click(); await page.waitForTimeout(200)
+    check('Dégustation : une seule robe choisie à la fois', await page.locator('.swatch.active').count() === 1)
+  } else check('Dégustation : nuancier de robe affiché', false, 'pas de nuancier trouvé')
+
+  // Révélation : le rond se trace puis se ferme ; Grenache / Garnacha compte comme juste
+  await page.evaluate(() => window.history.replaceState({ usr: { reveal: true }, key: 'test', idx: 0 }, '', '#/comparison/test-aveugle'))
+  await page.reload(); await page.waitForTimeout(800)
+  check('Révélation : logogramme ouvert au départ', await page.locator('.logogram.closed').count() === 0 && await page.locator('.logogram').count() === 1)
+  for (let i = 0; i < 10; i++) {
+    const button = page.locator('.btn-primary').first()
+    if (/apprend/.test(await button.innerText())) break
+    await button.click(); await page.waitForTimeout(150)
+  }
+  check('Révélation : le cercle se ferme quand la bouteille apparaît', await page.locator('.logogram.closed').count() === 1)
+  await page.locator('.btn-primary').first().click(); await page.waitForTimeout(600)
+  check('Comparaison : Grenache face à Garnacha compte juste', /Garnacha[\s\S]{0,40}|Juste/.test(await text()) && !(await text()).includes('Cépage(s)\nGrenache\nÀ REVOIR'))
+
+  // Écrans chargés à la demande
+  for (const [route, expected] of [['/grape/Garnacha', /Grenache/], ['/quiz', /Quel cépage/], ['/palate', /Mon palais/], ['/settings', /Réglages|Assistant/], ['/group', /plusieurs/i]]) {
+    await go(route)
+    check(`Écran ${route}`, expected.test(await text()))
+  }
+
+  check('Aucune erreur dans la page', errors.length === 0, errors.join(' | '))
+
+  // Hors ligne : l'app installée s'ouvre, écrans chargés à la demande compris (service worker)
+  const offline = await browser.newContext({ viewport: { width: 390, height: 844 } })
+  const off = await offline.newPage()
+  await off.goto(BASE + '#/'); await off.waitForTimeout(2500); await off.reload(); await off.waitForTimeout(1500)
+  await offline.setOffline(true)
+  await off.goto(BASE + '#/quiz'); await off.waitForTimeout(1500)
+  check('Hors ligne : l\'entraînement s\'ouvre', /Quel cépage/.test(await off.innerText('body')))
+  await browser.close()
+}
+
+try { await main() } catch (e) { check('Déroulement des tests', false, e.message) }
+server.kill()
+const failed = results.filter(r => !r.ok).length
+console.log(`\nÉcrans : ${results.length - failed}/${results.length} vérifications réussies`)
+process.exit(failed ? 1 : 0)

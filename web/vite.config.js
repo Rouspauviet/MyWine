@@ -76,10 +76,22 @@ function knowledgeFiles() {
   }
 }
 
+// Liste des fichiers de cette version (`precache.json`) : le service worker les met tous en cache — les écrans
+// chargés à la demande marchent donc hors ligne — et efface ceux des versions précédentes.
+function precacheList() {
+  return {
+    name: 'mywine-precache',
+    generateBundle(_, bundle) {
+      const files = Object.keys(bundle).filter(f => f.startsWith('assets/')).sort()
+      this.emitFile({ type: 'asset', fileName: 'precache.json', source: JSON.stringify({ files }) })
+    },
+  }
+}
+
 // base relative : l'app fonctionne quel que soit le sous-dossier d'hébergement (GitHub Pages, Netlify…)
 export default defineConfig({
   base: './',
-  plugins: [react(), ocrFiles(), knowledgeFiles()],
+  plugins: [react(), ocrFiles(), knowledgeFiles(), precacheList()],
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   server: { port: 5173, host: true },
 })

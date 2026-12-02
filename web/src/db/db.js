@@ -70,7 +70,19 @@ export async function getRecord(id) {
 export async function saveRecord(record) {
   const toSave = { ...record, updatedAt: new Date().toISOString() }
   await (await dbPromise).put('records', toSave)
+  if (toSave.status === 'done') keepData()
   return toSave
+}
+
+// Dès qu'une fiche entre au journal, on demande au navigateur de ne pas purger les données de l'app
+// (Safari peut effacer un site non installé après quelques jours sans visite). Une fois par session.
+let keepAsked = false
+function keepData() {
+  if (keepAsked || !navigator.storage?.persist) return
+  keepAsked = true
+  navigator.storage.persisted()
+    .then(already => already || navigator.storage.persist())
+    .catch(() => {})
 }
 
 export async function deleteRecord(id) {

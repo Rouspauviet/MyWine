@@ -16,7 +16,14 @@ self.addEventListener('message', (event) => {
   if (event.data?.type !== 'precache') return
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE)
-    await Promise.all(event.data.urls.map(url => cache.add(url).catch(() => {})))
+    await Promise.all([...new Set(event.data.urls)].map(url => cache.add(url).catch(() => {})))
+    // Ménage : les fichiers à nom haché d'anciennes versions ne servent plus (seulement si la liste est connue)
+    if (Array.isArray(event.data.keep)) {
+      const keep = new Set(event.data.keep)
+      for (const request of await cache.keys()) {
+        if (new URL(request.url).pathname.includes('/assets/') && !keep.has(request.url)) await cache.delete(request)
+      }
+    }
   })())
 })
 
@@ -30,7 +37,8 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.includes('/assets/')) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE)
-      const cached = await cache.match(request)
+      // nom haché = contenu immuable : on ignore « Vary » (un import de module envoie Origin, pas l'ajout au cache)
+      const cached = await cache.match(request, { ignoreVary: true })
       if (cached) return cached
       const response = await fetch(request)
       if (response.ok) cache.put(request, response.clone())

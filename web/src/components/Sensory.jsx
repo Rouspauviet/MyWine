@@ -12,6 +12,8 @@ const toggleIn = (list, value) => {
 
 // ─── Robe ────────────────────────────────────────────────────────────────────
 
+// Une seule robe : un vin n'a qu'une couleur. Gardée en liste (format des fiches existantes) ; toucher la robe
+// choisie la retire. Une ancienne fiche à plusieurs robes reste lisible, et le prochain choix n'en garde qu'une.
 export function RobePicker({ options, value, onChange }) {
   const selected = Array.isArray(value) ? value : []
   return (
@@ -19,7 +21,7 @@ export function RobePicker({ options, value, onChange }) {
       {options.map(name => {
         const active = selected.includes(name)
         return (
-          <button type="button" key={name} className={`swatch ${active ? 'active' : ''}`} aria-pressed={active} onClick={() => onChange(toggleIn(selected, name))}>
+          <button type="button" key={name} className={`swatch ${active ? 'active' : ''}`} aria-pressed={active} onClick={() => onChange(active && selected.length === 1 ? [] : [name])}>
             <span className="swatch-color" style={{ background: `var(${robeToken(name) ?? '--surface-alt'})` }} />
             <span className="swatch-name">{name}</span>
           </button>

@@ -197,7 +197,11 @@ Tester sans dépenser : remplacer `window.fetch` pour les URL `api.anthropic.com
 
 ## Hors ligne
 
-`sw.js` : fichiers `assets/` (noms hachés) en cache d'abord ; page et fichiers racine en réseau d'abord avec repli sur le cache. À la première visite, la page envoie au service worker la liste des fichiers déjà chargés pour qu'ils soient mis en cache tout de suite.
+`sw.js` : fichiers `assets/` (noms hachés) en cache d'abord ; page et fichiers racine en réseau d'abord avec repli sur le cache. À chaque ouverture, la page envoie au service worker les fichiers déjà chargés et la liste complète de la version (`precache.json`, écrite au build) : tout est mis en cache, écrans chargés à la demande compris, et les fichiers des versions précédentes sont effacés. Les fichiers hachés sont lus en ignorant « Vary » (un import de module envoie Origin).
+
+Écrans chargés à la demande (`React.lazy` dans `App.jsx`) : réglages, à plusieurs, entraînement, Mon palais, fiches cépage. La base de connaissances est un fichier à part (`wineKnowledge-*.js`), retéléchargé seulement quand elle change.
+
+Dès qu'une fiche entre au journal, l'app demande au navigateur de ne pas purger ses données (`navigator.storage.persist`, dans `db.js`).
 
 Le service worker n'est enregistré qu'en production et exige HTTPS (ou `localhost`).
 

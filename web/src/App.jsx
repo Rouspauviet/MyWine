@@ -1,4 +1,5 @@
 // Routes de l'application — HashRouter : fonctionne sur n'importe quel hébergement statique
+import { lazy, Suspense } from 'react'
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Home from './screens/Home'
 import Sleep from './screens/Sleep'
@@ -9,20 +10,24 @@ import Souvenir from './screens/Souvenir'
 import RecordEdit from './screens/RecordEdit'
 import Journal from './screens/Journal'
 import Entry from './screens/Entry'
-import Settings from './screens/Settings'
-import HostNew from './screens/HostNew'
-import HostSession from './screens/HostSession'
-import Join from './screens/Join'
-import Group from './screens/Group'
-import JoinScan from './screens/JoinScan'
-import Palate from './screens/Palate'
-import Grape from './screens/Grape'
-import Quiz from './screens/Quiz'
-import AssistantJoin from './screens/AssistantJoin'
+
+// Écrans plus rares (réglages, à plusieurs, entraînement, palais, fiches cépage) : chargés à la première visite,
+// pour un démarrage plus léger ; le service worker les garde ensuite pour le hors-ligne.
+const Settings = lazy(() => import('./screens/Settings'))
+const HostNew = lazy(() => import('./screens/HostNew'))
+const HostSession = lazy(() => import('./screens/HostSession'))
+const Join = lazy(() => import('./screens/Join'))
+const Group = lazy(() => import('./screens/Group'))
+const JoinScan = lazy(() => import('./screens/JoinScan'))
+const Palate = lazy(() => import('./screens/Palate'))
+const Grape = lazy(() => import('./screens/Grape'))
+const Quiz = lazy(() => import('./screens/Quiz'))
+const AssistantJoin = lazy(() => import('./screens/AssistantJoin'))
 
 export default function App() {
   return (
     <HashRouter>
+      <Suspense fallback={<div className="loading">Chargement…</div>}>
       <Routes>
         <Route path="/" element={<Home />} />
         {/* Mode Aveugle */}
@@ -52,6 +57,7 @@ export default function App() {
         <Route path="/assistant/:token" element={<AssistantJoin />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </HashRouter>
   )
 }

@@ -62,12 +62,12 @@
     Sciaccarellu
   attendu: { appellation: Vin de France, cepages: [Sciaccarellu], type: rouge }
 
-- nom: Écriture corse du Vermentino
+- nom: Écriture corse du Vermentino, gardée telle quelle
   texte: |
     Corse Calvi
     Vermentinu
     2022
-  attendu: { appellation: Vin de Corse Calvi, cepages: [Vermentino], type: blanc }
+  attendu: { appellation: Vin de Corse Calvi, cepages: [Vermentinu], type: blanc }
 
 - nom: Écriture longue italienne
   texte: |
@@ -87,7 +87,7 @@
   texte: |
     Primitivo
     Puglia IGT
-  attendu: { appellation: Puglia, cepages: [Zinfandel], type: rouge }
+  attendu: { appellation: Puglia, cepages: [Primitivo], type: rouge }
 
 - nom: Producteur qui porte le nom d'une autre appellation
   texte: |
@@ -114,7 +114,7 @@
   texte: |
     Garnacha
     Campo de Borja
-  attendu: { appellation: Campo de Borja, cepages: [Grenache], type: rouge }
+  attendu: { appellation: Campo de Borja, cepages: [Garnacha], type: rouge }
 
 - nom: Castilla y León n'est pas Castilla
   texte: |
