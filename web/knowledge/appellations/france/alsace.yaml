@@ -24,6 +24,47 @@
         texture: { Souple: souvent, Onctueuse: parfois }
         boise: { Absent: souvent }
         mineralite: { Présente: parfois }
+      par_cepage:                  # vins de cépage : ce que chaque cépage donne ici (à relire)
+        Riesling:
+          robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+          aromes: { Agrumes: souvent, Minéral: souvent, Floral: parfois }
+          aromes_precis: { Citron vert: souvent, Pierre mouillée: parfois, Pétrole: parfois }
+          acidite: { Vive: souvent, Tranchante: parfois }
+          texture: { Souple: souvent, Légère et sèche: parfois }
+          sucrosite: { Sec: souvent, Demi-sec: parfois }
+        Gewurztraminer:
+          robe: { Jaune doré: souvent }
+          aromes: { Floral: souvent, Fruits tropicaux: souvent, Épices: souvent }
+          aromes_precis: { Litchi: souvent, Rose: souvent, Gingembre: parfois }
+          acidite: { Souple: souvent, Plate: parfois }
+          texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+          sucrosite: { Demi-sec: souvent, Sec: parfois, Moelleux: parfois }
+        Pinot Gris:
+          robe: { Jaune doré: souvent }
+          aromes: { Fruits à chair blanche: souvent, Minéral: parfois, Miel/Cire: parfois }
+          aromes_precis: { Poire: souvent, Fumé: parfois, Miel: parfois }
+          acidite: { Fraîche: souvent }
+          texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+          sucrosite: { Demi-sec: souvent, Sec: parfois, Moelleux: parfois }
+        Muscat:
+          aromes: { Fruits à chair blanche: souvent, Floral: souvent }
+          aromes_precis: { Raisin frais: souvent, Fleur d'oranger: parfois }
+          acidite: { Fraîche: souvent }
+          texture: { Souple: souvent, Légère et sèche: parfois }
+          sucrosite: { Sec: souvent }
+        Pinot Blanc:
+          aromes: { Fruits à chair blanche: souvent, Floral: parfois }
+          aromes_precis: { Pomme: souvent, Poire: parfois }
+          acidite: { Fraîche: souvent }
+          texture: { Souple: souvent }
+          sucrosite: { Sec: souvent }
+        Sylvaner:
+          aromes: { Agrumes: souvent, Végétal: parfois }
+          aromes_precis: { Citron: souvent }
+          acidite: { Fraîche: souvent, Vive: parfois }
+          texture: { Légère et sèche: souvent }
+          sucrosite: { Sec: souvent }
+
     rouge:
       frequence: peu courante
       cepages: { Pinot Noir: majoritaire }
@@ -59,6 +100,33 @@
         boise: { Absent: souvent }
         mineralite: { Présente: souvent, Marquée: parfois }
         longueur: { Longue: souvent }
+      par_cepage:                  # vins de cépage : ce que chaque cépage donne ici (à relire)
+        Riesling:
+          aromes: { Agrumes: souvent, Minéral: souvent }
+          aromes_precis: { Citron vert: souvent, Pierre mouillée: souvent, Pétrole: parfois }
+          acidite: { Vive: souvent, Tranchante: parfois }
+          texture: { Souple: souvent, Onctueuse: parfois }
+          mineralite: { Marquée: souvent }
+          sucrosite: { Sec: souvent, Demi-sec: parfois }
+        Gewurztraminer:
+          aromes: { Floral: souvent, Fruits tropicaux: souvent, Épices: souvent }
+          aromes_precis: { Litchi: souvent, Rose: souvent, Gingembre: parfois }
+          acidite: { Souple: souvent, Fraîche: parfois }
+          texture: { Grasse et ronde: souvent, Onctueuse: parfois }
+          sucrosite: { Demi-sec: souvent, Moelleux: parfois, Sec: parfois }
+        Pinot Gris:
+          aromes: { Fruits à chair blanche: souvent, Minéral: souvent, Miel/Cire: parfois }
+          aromes_precis: { Poire: souvent, Fumé: souvent, Miel: parfois }
+          acidite: { Fraîche: souvent }
+          texture: { Grasse et ronde: souvent, Onctueuse: parfois }
+          sucrosite: { Demi-sec: souvent, Moelleux: parfois, Sec: parfois }
+        Muscat:
+          aromes: { Fruits à chair blanche: souvent, Floral: souvent }
+          aromes_precis: { Raisin frais: souvent, Fleur d'oranger: parfois }
+          acidite: { Fraîche: souvent }
+          texture: { Souple: souvent, Onctueuse: parfois }
+          sucrosite: { Sec: souvent, Demi-sec: parfois }
+
 
 - id: fr-aoc-cremant-d-alsace
   statut: à relire

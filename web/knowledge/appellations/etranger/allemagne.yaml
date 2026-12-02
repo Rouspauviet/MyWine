@@ -109,6 +109,16 @@
         texture: { Légère et sèche: souvent, Souple: parfois }
         mineralite: { Présente: souvent }
         boise: { Absent: souvent }
+      par_cepage:                  # vins de cépage : ce que chaque cépage donne ici (à relire)
+        Riesling:
+          aromes: { Agrumes: souvent, Minéral: souvent }
+          acidite: { Vive: souvent, Tranchante: parfois }
+          texture: { Légère et sèche: souvent, Souple: parfois }
+        Sylvaner:
+          aromes: { Agrumes: souvent, Végétal: parfois }
+          acidite: { Fraîche: souvent }
+          texture: { Légère et sèche: souvent }
+
 
 - id: de-qw-nahe
   statut: à relire

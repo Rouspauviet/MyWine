@@ -24,6 +24,20 @@
         acidite: { Vive: souvent }
         texture: { Légère et sèche: souvent }
         boise: { Absent: souvent }
+      par_cepage:                  # vins de cépage : ce que chaque cépage donne ici (à relire)
+        Jacquère:
+          aromes: { Agrumes: souvent, Floral: parfois, Minéral: parfois }
+          acidite: { Vive: souvent }
+          texture: { Légère et sèche: souvent }
+        Altesse:
+          aromes: { Fruits à chair blanche: souvent, Miel/Cire: parfois }
+          acidite: { Fraîche: souvent, Vive: parfois }
+          texture: { Souple: souvent, Onctueuse: parfois }
+        Chasselas:
+          aromes: { Floral: souvent, Fruits à chair blanche: parfois }
+          acidite: { Souple: souvent, Fraîche: parfois }
+          texture: { Légère et sèche: souvent, Souple: parfois }
+
     rouge:
       frequence: peu courante
       cepages: { Mondeuse: fréquent, Gamay: fréquent, Pinot Noir: fréquent }
@@ -34,6 +48,19 @@
         tanins: { Présents: souvent }
         acidite: { Fraîche: souvent }
         corps: { Léger: parfois, Moyen: souvent }
+      par_cepage:                  # vins de cépage : ce que chaque cépage donne ici (à relire)
+        Mondeuse:
+          aromes: { Fruits noirs: souvent, Épices: souvent }
+          aromes_precis: { Poivre: souvent }
+          tanins: { Présents: souvent }
+          acidite: { Fraîche: souvent }
+          corps: { Moyen: souvent }
+        Gamay:
+          aromes: { Fruits rouges: souvent }
+          tanins: { Discrets: souvent }
+          acidite: { Fraîche: souvent }
+          corps: { Léger: souvent }
+
 
 - id: fr-aoc-roussette-de-savoie
   statut: à relire

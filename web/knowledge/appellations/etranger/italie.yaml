@@ -777,6 +777,20 @@
         acidite: { Vive: souvent, Fraîche: parfois }
         texture: { Souple: souvent, Légère et sèche: parfois }
         boise: { Absent: souvent }
+      par_cepage:                  # vins de cépage : ce que chaque cépage donne ici (à relire)
+        Pinot Gris:
+          aromes: { Fruits à chair blanche: souvent }
+          acidite: { Fraîche: souvent }
+          texture: { Souple: souvent, Légère et sèche: parfois }
+        Gewurztraminer:
+          aromes: { Floral: souvent, Fruits tropicaux: souvent, Épices: parfois }
+          acidite: { Fraîche: souvent, Souple: parfois }
+          texture: { Onctueuse: souvent }
+        Sauvignon Blanc:
+          aromes: { Agrumes: souvent, Végétal: souvent }
+          acidite: { Vive: souvent }
+          texture: { Légère et sèche: souvent, Souple: parfois }
+
     rouge:
       frequence: peu courante
       cepages: { Lagrein: fréquent, Schiava: fréquent, Pinot Noir: fréquent }
@@ -826,6 +840,17 @@
         aromes_precis: { Poire: souvent, Pêche: parfois, Amande: parfois }
         acidite: { Fraîche: souvent }
         texture: { Souple: souvent, Onctueuse: parfois }
+      par_cepage:                  # vins de cépage : ce que chaque cépage donne ici (à relire)
+        Friulano:
+          aromes: { Fruits à chair blanche: souvent, Miel/Cire: parfois }
+          aromes_precis: { Amande: souvent }
+          acidite: { Fraîche: souvent }
+          texture: { Souple: souvent, Onctueuse: parfois }
+        Sauvignon Blanc:
+          aromes: { Agrumes: souvent, Végétal: souvent }
+          acidite: { Vive: souvent }
+          texture: { Souple: souvent }
+
     orange:
       frequence: rare
       cepages: { Ribolla Gialla: majoritaire }

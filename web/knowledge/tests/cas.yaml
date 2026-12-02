@@ -206,6 +206,11 @@
   notes: { type: blanc, robe: Jaune doré, acidite: Souple, texture: Onctueuse, aromes: [Floral, Fruits tropicaux], aromes_precis: [Rose, Litchi] }
   attendu: { cepage: Gewurztraminer }
 
+- nom: "Alsace choisie, vin gras et peu acide (vins de cépage) → Gewurztraminer"
+  notes: { type: blanc, robe: Jaune doré, acidite: Souple, texture: Grasse et ronde, aromes: [Floral, Fruits tropicaux] }
+  choisi: { region: Alsace }
+  attendu: { cepage: Gewurztraminer, dans_les: 1 }
+
 - nom: "Riesling d'Alsace"
   notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Légère et sèche, boise: Absent, mineralite: Présente, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Pierre mouillée] }
   choisi: { region: Alsace }
