@@ -13,7 +13,6 @@
 - **Languedoc** — Villages et crus (Pézenas, Terrasses du Larzac, Minervois La Livinière…) peu distincts entre eux ; signatures dérivées d'un socle commun.
 - **Loire** — Parts régionales : Melon « fréquent » et Sauvignon « majoritaire » à égalité avec le Chenin — à pondérer selon les volumes réels.
 - **Rhône** — Villages du sud (Cairanne, Vinsobres, Vacqueyras, Rasteau, Lirac, Beaumes-de-Venise) : signatures proches, peu distinctives — à affiner.
-- **Rhône** — Côte-Rôtie (grande appellation du Rhône nord, Syrah et Viognier) absente de la base : à écrire (climat tempéré, comme le reste du Rhône nord).
 
 ## Appellations · etranger/italie.yaml
 

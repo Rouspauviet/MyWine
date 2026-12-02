@@ -11,6 +11,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste, granit]
+  climat: tempere   # Rhône nord : continental, plus frais que le sud méditerranéen
   inao: https://www.inao.gouv.fr/produit/cote-rotie-20021
   volume_hl: 12333
   a_propos: >-
