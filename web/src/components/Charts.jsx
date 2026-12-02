@@ -1,44 +1,58 @@
 // Graphiques de MyWine — écrits en HTML/CSS simple, sans bibliothèque.
-//   ProfileChart : ta perception face au profil typique du cépage (une glissière par axe)
+//   ProfileChart : ta perception face à la répartition typique (une vague par axe)
 //   StackBar     : une barre empilée (juste / proche / à revoir, ou répartition par type)
 //   BarList      : classement en barres horizontales (cépages, régions…)
 import { Check } from 'lucide-react'
 import { SCALE_MAX } from '../utils/profile'
+import { curve } from '../utils/distribution'
 
 
-// Une glissière : un repère "Typique" (anneau) et un repère "Toi" (plein). `you` peut être null.
-// `you` et `typical` vont de 1 à 5 ; `gap` dit si la perception rejoint le profil (0) ou s'en écarte
-function AxisTrack({ label, ends, you, typical, gap }) {
+// Une glissière : la vague de la référence (où se situent la plupart de ces vins) et le repère « Toi ».
+// `you` va de 1 à 5 (null si non noté) ; `place` dit où il tombe dans la vague — des tendances, jamais une faute.
+const VERDICT = {
+  coeur: () => 'au cœur, comme la plupart',
+  bord: (side) => (side > 0 ? 'un peu plus que la plupart' : 'un peu moins que la plupart'),
+  rare: (side) => (side > 0 ? 'nettement plus que d\'habitude' : 'nettement moins que d\'habitude'),
+}
+function wavePath(dist, axis) {
+  const points = curve(dist, axis, 1, SCALE_MAX, 80).map(([x, d]) => `${(((x - 1) / (SCALE_MAX - 1)) * 100).toFixed(2)} ${(10 - 9.4 * d).toFixed(2)}`)
+  return { line: 'M' + points.join(' L'), area: 'M0 10 L' + points.join(' L') + ' L100 10Z' }
+}
+function AxisTrack({ label, ends, you, dist, axis, place }) {
   const at = (value) => `${((value - 1) / (SCALE_MAX - 1)) * 100}%`
-  const verdict = you === null ? `typique : ${typical} sur ${SCALE_MAX}` : gap === 0 ? 'comme le profil typique' : gap > 0 ? 'plus que le profil typique' : 'moins que le profil typique'
+  const wave = wavePath(dist, axis)
+  const verdict = place ? VERDICT[place.zone](place.side) : null
   return (
-    <div className="track-row" role="img" aria-label={`${label} : ${verdict}`}>
-      <span className="track-label">{label}</span>
-      <div className="track">
+    <div className="track-row" role="img" aria-label={`${label} : ${verdict ?? 'répartition typique'}`}>
+      <span className="track-label">{label}{verdict && <span className={`track-verdict ${place.zone}`}> · {verdict}</span>}</span>
+      <div className="track wave">
+        <svg className="track-wave" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+          <path className="wave-area" d={wave.area} />
+          <path className="wave-line" d={wave.line} vectorEffect="non-scaling-stroke" />
+        </svg>
         <span className="track-line" />
         {Array.from({ length: SCALE_MAX }, (_, i) => <span key={i} className="track-stop" style={{ left: at(i + 1) }} />)}
-        <span className="track-mark typical" style={{ left: at(typical) }} />
-        {you !== null && <span className={`track-mark you ${gap === 0 ? 'same' : ''}`} style={{ left: at(you) }} />}
+        {you !== null && <span className={`track-mark you ${place?.zone === 'coeur' ? 'same' : ''}`} style={{ left: at(you) }} />}
       </div>
       <div className="track-ends"><span>{ends[0]}</span><span>{ends[1]}</span></div>
     </div>
   )
 }
 
-// Sans perception (fiche cépage, entraînement), seuls les repères typiques sont montrés
+// Sans perception (fiche cépage, entraînement), seule la vague est montrée
 export function ProfileChart({ profile, solo = false }) {
   return (
     <div className="profile">
       {!solo && (
         <div className="legend">
           <span><span className="legend-mark you" /> Toi</span>
-          <span><span className="legend-mark typical" /> Typique du cépage {profile.grape}</span>
+          <span><span className="legend-mark wave" /> Où se situent la plupart des {profile.reference.name}</span>
         </div>
       )}
-      {profile.axes.map(({ key, ...axis }) => <AxisTrack key={key} {...axis} />)}
+      {profile.axes.map(({ key, ...axis }) => <AxisTrack key={key} axis={key} {...axis} />)}
       {profile.aromas?.length > 0 && (
         <div className="profile-aromas">
-          <span className="track-label">Arômes typiques</span>
+          <span className="track-label">Arômes typiques{profile.grape ? ` du ${profile.grape}` : ''}</span>
           <div className="chips">
             {profile.aromas.map(a => (
               <span key={a.name} className={`chip static ${a.found ? 'found' : ''}`}>

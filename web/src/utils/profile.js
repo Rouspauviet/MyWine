@@ -2,7 +2,7 @@
 // Sert au profil comparé, à la carte des saveurs et aux penchants de "Mon palais".
 // Tout est ramené sur une échelle de 1 à 5. Ce sont des tendances : un écart n'est jamais une faute.
 import { findGrape } from '../data/vues'
-import { fineProfile } from '../data/vues'
+import { grapeDistribution, referenceFor, placeIn } from './distribution'
 
 export const SCALE_MAX = 5
 
@@ -13,11 +13,12 @@ export const PROFILE_AXES = [
 ]
 
 // La saisie ramenée sur l'échelle de 1 à 5. Une saisie à trois niveaux se place à 1,5 · 3 · 4,5 :
-// "ample" couvre ainsi les cépages notés 4 comme ceux notés 5.
+// "ample" couvre ainsi les cépages notés 4 comme ceux notés 5. Mêmes positions que les signatures
+// (utils/distribution.js : POSITIONS), pour que la perception se pose au bon endroit de la vague.
 const TANNIN = { t1: 1, t2: 2, t3: 3, t4: 4, t5: 5 }
 const THREE = { low: 1.5, mid: 3, high: 4.5 }
 const BODY_RED = { leger: THREE.low, moyen: THREE.mid, ample: THREE.high }
-const ACIDITY_RED = { faible: THREE.low, moyenne: THREE.mid, fraiche: THREE.high }
+const ACIDITY_RED = { faible: 1, moyenne: 2.5, fraiche: 4, vive: 5 }
 const ACIDITY_WHITE = { plate: 1, souple: 2, fraiche: 3, vive: 4, tranchante: 5 }
 const BODY_WHITE = { legere: 1.5, souple: 3, onctueuse: 4, grasse: 5 }
 
@@ -33,9 +34,6 @@ export function perceivedOf(record) {
   return { tannin: null, body: null, acidity: null }
 }
 
-// Bande d'une valeur : 0 faible (≤ 2), 1 moyen, 2 fort (≥ 4). Deux valeurs de la même bande "collent".
-export const bandOf = (value) => (value <= 2 ? 0 : value >= 4 ? 2 : 1)
-
 // Le cépage principal de la bouteille, s'il est dans la base et si son profil s'applique à ce vin.
 // Les profils décrivent des vins tranquilles : on ne les applique ni à un pétillant ni à un rosé.
 export function mainGrapeOf(record) {
@@ -46,30 +44,37 @@ export function mainGrapeOf(record) {
   return applies ? grape : null
 }
 
-// Les axes d'un cépage seul (fiche cépage, entraînement) : [{ key, label, ends, you: null, typical }]
+// Les axes d'une répartition : [{ key, label, ends, you, dist, place }]
+//   dist  : la vague (utils/distribution.js) · you : la perception (null si non notée)
+//   place : { zone: 'coeur' | 'bord' | 'rare', side } — où la perception tombe dans la vague
+const axesOf = (dist, perceived = {}) => PROFILE_AXES.filter(axis => dist.axes.includes(axis.key)).map(axis => {
+  const you = perceived[axis.key] ?? null
+  return { ...axis, you, dist, place: you === null ? null : placeIn(dist, axis.key, you) }
+})
+
+// Les axes d'un cépage seul (fiche cépage, entraînement)
 export function typicalAxes(grape) {
-  const fine = fineProfile(grape)
-  if (!fine) return []
-  return PROFILE_AXES.filter(axis => fine[axis.key]).map(axis => ({ ...axis, you: null, typical: fine[axis.key], gap: 0 }))
+  const dist = grape ? grapeDistribution(grape.name ?? grape) : null
+  return dist ? axesOf(dist) : []
 }
 
-// Renvoie null si la comparaison n'a pas de sens (cépage inconnu, autre type de vin, rien de noté).
-//   axes   : [{ key, label, ends, you, typical, gap }] — `you` vaut null si l'axe n'a pas été noté ;
-//            `gap` : -2 à 2, écart de bande entre la perception et le profil typique
+// Renvoie null si la comparaison n'a pas de sens (rien de connu sur ce vin, autre type, rien de noté).
+// La référence est la plus précise connue : l'appellation de la bouteille si sa signature est décrite,
+// sinon le cépage principal (décision 2026-12-04-profil-continu).
+//   reference : { name, kind: 'appellation' | 'cepage' } · axes : voir axesOf
 //   aromas : [{ name, found }] arômes typiques du cépage · extra : ce que le dégustateur a senti en plus
 export function buildProfile(record) {
+  if (record.mode !== 'blind' || !['rouge', 'blanc'].includes(record.wineType) || record.reality?.type !== record.wineType) return null
   const grape = mainGrapeOf(record)
-  if (!grape || record.mode !== 'blind' || record.wineType !== grape.color) return null
-  const perceived = perceivedOf(record)
-  const axes = typicalAxes(grape).map(axis => {
-    const you = perceived[axis.key]
-    return { ...axis, you, gap: you === null ? 0 : bandOf(you) - bandOf(axis.typical) }
-  })
+  const dist = referenceFor(record.reality, grape?.name, record.wineType)
+  if (!dist) return null
+  const axes = axesOf(dist, perceivedOf(record))
   const smelled = record.perception?.aromaFamilies ?? []
-  const aromas = grape.aromas.map(name => ({ name, found: smelled.includes(name) }))
-  const extra = smelled.filter(name => !grape.aromas.includes(name))
+  const aromas = grape ? grape.aromas.map(name => ({ name, found: smelled.includes(name) })) : []
+  const extra = grape ? smelled.filter(name => !grape.aromas.includes(name)) : []
   const noted = axes.some(axis => axis.you !== null) || smelled.length > 0
-  return noted ? { grape: grape.name, axes, aromas, extra } : null
+  const reference = { name: dist.name, kind: dist.source === 'appellation' ? 'appellation' : 'cepage' }
+  return noted ? { grape: grape?.name ?? null, reference, axes, aromas, extra } : null
 }
 
 // ─── Carte des saveurs ───────────────────────────────────────────────────────

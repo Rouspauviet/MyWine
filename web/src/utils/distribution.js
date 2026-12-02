@@ -1,0 +1,161 @@
+// Répartitions continues (décision 2026-12-04-profil-continu) : un cépage ou une appellation n'est plus un
+// point sur une échelle de 1 à 5, mais une « vague » — un mélange de gaussiennes tiré des signatures de la base.
+//   - une composante par appellation où le cépage est majoritaire ou fréquent : centre = moyenne des réponses
+//     de sa signature (pondérées par toujours / souvent / parfois), largeur = leur dispersion + un plancher ;
+//   - poids = part du cépage × fréquence de l'appellation ;
+//   - sans appellation décrite : la fiche du cépage, avec une largeur par défaut.
+// Rien n'est ajouté à la base : tout est calculé ici, une fois par cépage ou appellation. Le moteur n'en dépend pas.
+import { KB, colorEntry, grapeNamed, appellationNamed } from '../data/knowledgeBase'
+import { SHARES, COMMONNESS, FREQUENCIES } from '../data/vocabulary'
+import { TANNIN_INTENSITY, BODY_3, ACIDITY_RED, ACIDITY_5, TEXTURE_WHITE } from '../data/wineData'
+
+export const FLOOR = 0.5        // écart-type minimal : le flou de la perception (un cran d'écart reste « en bordure »)
+export const FICHE_SPREAD = 0.6 // écart-type d'une fiche cépage seule
+
+// Les réponses du formulaire ramenées sur l'échelle de 1 à 5 — les mêmes positions que la perception (profile.js)
+const at = (options, values) => Object.fromEntries(options.map((o, i) => [o.label, values[i]]))
+export const POSITIONS = {
+  rouge: {
+    tannin: { cle: 'tanins', values: at(TANNIN_INTENSITY, [1, 2, 3, 4, 5]) },
+    body: { cle: 'corps', values: at(BODY_3, [1.5, 3, 4.5]) },
+    acidity: { cle: 'acidite', values: at(ACIDITY_RED, [1, 2.5, 4, 5]) },
+  },
+  blanc: {
+    body: { cle: 'texture', values: at(TEXTURE_WHITE, [1.5, 3, 4, 5]) },
+    acidity: { cle: 'acidite', values: at(ACIDITY_5, [1, 2, 3, 4, 5]) },
+  },
+}
+const AXES = { rouge: ['tannin', 'body', 'acidity'], blanc: ['body', 'acidity'] }
+// Ce qui décrit ce que le vin est (rarement / jamais disent ce qu'il n'est pas : ils n'entrent pas dans la vague)
+const PRESENT = ['toujours', 'souvent', 'parfois']
+
+// Une signature → { axe: { m, v } } pour les axes qu'elle renseigne
+function fromSignature(signature, color) {
+  const out = {}
+  for (const axis of AXES[color]) {
+    const { cle, values } = POSITIONS[color][axis]
+    const answers = Object.entries(signature?.[cle] ?? {})
+      .filter(([label, word]) => values[label] != null && PRESENT.includes(word))
+      .map(([label, word]) => [values[label], FREQUENCIES[word]])
+    const total = answers.reduce((s, [, w]) => s + w, 0)
+    if (!total) continue
+    const m = answers.reduce((s, [x, w]) => s + x * w, 0) / total
+    const v = answers.reduce((s, [x, w]) => s + w * (x - m) ** 2, 0) / total
+    out[axis] = { m, v: v + FLOOR ** 2 }
+  }
+  return out
+}
+
+// La fiche du cépage (notes de 1 à 5)
+function fromFiche(grape) {
+  const fiche = { tannin: grape.tanins, body: grape.corps, acidity: grape.acidite }
+  return Object.fromEntries(AXES[grape.couleur].filter(a => fiche[a] != null).map(a => [a, { m: fiche[a], v: FICHE_SPREAD ** 2 }]))
+}
+
+// Moments d'un mélange sur un axe, et covariance entre deux axes (au sein d'une composante, les axes sont
+// pris indépendants : la covariance vient de l'écart entre appellations — loi de la variance totale)
+function summarize(comps, axes) {
+  const W = comps.reduce((s, c) => s + c.w, 0)
+  const moments = {}
+  for (const a of axes) {
+    const m = comps.reduce((s, c) => s + c.w * c[a].m, 0) / W
+    moments[a] = { m, v: comps.reduce((s, c) => s + c.w * (c[a].v + (c[a].m - m) ** 2), 0) / W }
+  }
+  return moments
+}
+
+const build = (comps, color, source, name) => ({ name, color, source, comps, ...summarize(comps, AXES[color]), axes: AXES[color] })
+
+// La vague d'un cépage : { name, color, source: 'appellations' | 'fiche', comps, tannin?, body, acidity }
+const GRAPE_CACHE = new Map()
+export function grapeDistribution(name) {
+  const grape = grapeNamed(name)
+  if (!grape || !AXES[grape.couleur]) return null
+  if (GRAPE_CACHE.has(grape.nom)) return GRAPE_CACHE.get(grape.nom)
+  const color = grape.couleur
+  const fiche = fromFiche(grape)
+  const comps = []
+  for (const app of KB.appellations) {
+    const entry = colorEntry(app.couleurs?.[color])
+    const share = entry?.grapes.find(g => grapeNamed(g.name)?.nom === grape.nom)?.share
+    if (!entry?.signature || !['majoritaire', 'fréquent'].includes(share)) continue
+    const known = fromSignature(entry.signature, color)
+    if (!Object.keys(known).length) continue
+    // un axe que la signature ne dit pas : la fiche le complète
+    const comp = Object.fromEntries(AXES[color].map(a => [a, known[a] ?? fiche[a]]))
+    if (AXES[color].some(a => !comp[a])) continue
+    comps.push({ ...comp, w: SHARES[share] * (COMMONNESS[entry.frequence ?? app.frequence] ?? COMMONNESS['peu courante']), from: app.nom })
+  }
+  const complete = AXES[color].every(a => fiche[a])
+  const result = comps.length ? build(comps, color, 'appellations', grape.nom)
+    : complete ? build([{ ...fiche, w: 1, from: grape.nom }], color, 'fiche', grape.nom) : null
+  GRAPE_CACHE.set(grape.nom, result)
+  return result
+}
+
+// La vague d'une appellation pour une couleur, si sa signature renseigne tous les axes (sinon null)
+const APP_CACHE = new Map()
+export function appellationDistribution(name, color) {
+  const app = appellationNamed(name)
+  if (!app || !AXES[color]) return null
+  const key = app.nom + '|' + color
+  if (APP_CACHE.has(key)) return APP_CACHE.get(key)
+  const known = fromSignature(colorEntry(app.couleurs?.[color])?.signature, color)
+  const result = AXES[color].every(a => known[a]) ? build([{ ...known, w: 1, from: app.nom }], color, 'appellation', app.nom) : null
+  APP_CACHE.set(key, result)
+  return result
+}
+
+// La référence la plus précise pour une bouteille révélée : son appellation, sinon son cépage principal
+export function referenceFor(reality, grapeName, color) {
+  const app = reality?.appellation ? appellationDistribution(reality.appellation, color) : null
+  if (app) return app
+  const grape = grapeName ? grapeDistribution(grapeName) : null
+  return grape && grape.color === color ? grape : null
+}
+
+// Densité d'un axe en une valeur (mélange de gaussiennes)
+export function density(dist, axis, x) {
+  let s = 0, W = 0
+  for (const c of dist.comps) {
+    W += c.w
+    s += c.w * Math.exp(-((x - c[axis].m) ** 2) / (2 * c[axis].v)) / Math.sqrt(2 * Math.PI * c[axis].v)
+  }
+  return s / W
+}
+
+// La courbe d'un axe, de `from` à `to` : [[x, densité relative de 0 à 1]]
+export function curve(dist, axis, from = 1, to = 5, steps = 80) {
+  const pts = Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps).map(x => [x, density(dist, axis, x)])
+  const max = Math.max(...pts.map(p => p[1])) || 1
+  return pts.map(([x, d]) => [x, d / max])
+}
+
+// Où tombe une perception dans la vague : 'coeur' (au cœur), 'bord' (en bordure) ou 'rare' ;
+// `side` dit de quel côté (+1 : plus que la plupart, -1 : moins). Jamais « faux » : des tendances.
+export function placeIn(dist, axis, x) {
+  const max = Math.max(...Array.from({ length: 101 }, (_, i) => density(dist, axis, 0.5 + i / 20)))
+  const here = density(dist, axis, x) / max
+  const side = Math.sign(x - dist[axis].m)
+  return { zone: here >= 0.6 ? 'coeur' : here >= 0.1 ? 'bord' : 'rare', side }
+}
+
+// La tache d'une répartition sur la carte des saveurs : centre et covariance sur (matière, fraîcheur).
+// Matière d'un rouge = moyenne des tanins et du corps, comme la perception (profile.js : flavorPoint).
+export function splatOf(dist) {
+  const matter = (c) => dist.color === 'rouge'
+    ? { m: (c.tannin.m + c.body.m) / 2, v: (c.tannin.v + c.body.v) / 4 }
+    : c.body
+  const comps = dist.comps.map(c => ({ x: matter(c), y: c.acidity, w: c.w }))
+  const W = comps.reduce((s, c) => s + c.w, 0)
+  const mx = comps.reduce((s, c) => s + c.w * c.x.m, 0) / W
+  const my = comps.reduce((s, c) => s + c.w * c.y.m, 0) / W
+  const vx = comps.reduce((s, c) => s + c.w * (c.x.v + (c.x.m - mx) ** 2), 0) / W
+  const vy = comps.reduce((s, c) => s + c.w * (c.y.v + (c.y.m - my) ** 2), 0) / W
+  const cov = comps.reduce((s, c) => s + c.w * (c.x.m - mx) * (c.y.m - my), 0) / W
+  // axes de l'ellipse (valeurs propres) et son angle
+  const tr = vx + vy, det = vx * vy - cov * cov, r = Math.sqrt(Math.max(tr * tr / 4 - det, 0))
+  const l1 = tr / 2 + r, l2 = Math.max(tr / 2 - r, 1e-4)
+  const angle = Math.abs(cov) > 1e-9 ? Math.atan2(l1 - vx, cov) * 180 / Math.PI : (vx >= vy ? 0 : 90)
+  return { x: mx, y: my, sx: Math.sqrt(l1), sy: Math.sqrt(l2), angle }
+}

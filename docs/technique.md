@@ -72,7 +72,7 @@ src/
     ink.js                 ← dessin à l'encre partagé (logogramme, gouttes de robe)
     ocr.js                 ← lecture de la photo d'étiquette sur l'appareil (Tesseract)
     reasoning.js           ← raisonnement guidé (notes en mots, climat, âge) bâti sur le moteur
-    profile.js, palate.js, shareCard.js, aiShare.js ← v3 : profil comparé, Mon palais, image de résultat, prêt de l'assistant
+    profile.js, distribution.js, palate.js, shareCard.js, aiShare.js ← v3 : profil comparé, Mon palais, image de résultat, prêt de l'assistant
   components/
     Layout.jsx             ← Screen, Header, Body, Footer, Card, InfoRow, ConfirmModal, useAsync
     Inputs.jsx             ← Field, TextField, ChipGroup, TagInput, SuggestInput, Slider, RatingStars, Switch
@@ -162,13 +162,14 @@ Aucune bibliothèque de graphiques : tout est en SVG ou en HTML/CSS écrits dans
 | Fichier | Rôle |
 |---|---|
 | `components/RevealSequence.jsx` | Mise en scène de la révélation. Jouée quand la Comparaison est ouverte avec `state: { reveal: true }` (posé par `Reveal.jsx`), puis l'état est retiré |
-| `utils/profile.js` | `buildProfile(record)` : perception face au profil typique du cépage principal (`axes`, `aromas`, `extra`) ; `null` si la comparaison n'a pas de sens |
-| `components/Charts.jsx` | `ProfileChart` (glissières), `StackBar` (barre empilée), `BarList` (classement) |
+| `utils/profile.js` | `buildProfile(record)` : perception face à la vague de la référence la plus précise — l'appellation révélée, sinon le cépage principal (`reference`, `axes`, `aromas`, `extra`) ; `null` si la comparaison n'a pas de sens |
+| `utils/distribution.js` | Répartitions continues (décision 2026-12-04-profil-continu) : `grapeDistribution`, `appellationDistribution`, `referenceFor`, `curve`, `placeIn` (au cœur / en bordure / rare), `splatOf` (tache de la carte). Tirées des signatures, jamais utilisées par le moteur |
+| `components/Charts.jsx` | `ProfileChart` (une vague par axe), `StackBar` (barre empilée), `BarList` (classement) |
 | `data/franceMap.js`, `components/FranceMap.jsx` | Contour de France simplifié et position des quatorze régions, calculés à partir de coordonnées approximatives. Deux usages : `real` / `guess` (Comparaison) ou `counts` (Mon palais) |
 | `utils/palate.js`, `screens/Palate.jsx` | `buildPalate(records)` : ce que je bois, aime, reconnais, et mes penchants. Rien n'est stocké |
 | `data/sensory.js`, `components/Sensory.jsx` | `RobePicker`, `AromaWheel`, `Gauge`. Chaque robe et chaque famille aromatique renvoie à un token `--robe-*` ou `--aroma-*`. Un champ de `STRUCTURE_FIELDS` marqué `scale: true` passe par la jauge |
 | `data/vues.js` (profils) | Profils fins (1 à 5), arômes précis, régions et pays de chaque cépage ; `AROMA_DETAILS` : arômes précis par famille |
-| `utils/profile.js` | Aussi : `perceivedOf(record)` (la saisie ramenée de 1 à 5), `bandOf`, `typicalAxes(grape)`, `flavorPoint(profil, couleur)` |
+| `utils/profile.js` | Aussi : `perceivedOf(record)` (la saisie ramenée de 1 à 5), `typicalAxes(grape)`, `flavorPoint(profil, couleur)` |
 | `components/FlavorMap.jsx` | Carte des saveurs. Props : `you` (perception), `real` (cépage de la bouteille), `near` (cépages à souligner), `counts` (journal), `onPick`. Les noms sont écartés automatiquement quand ils se chevauchent |
 | `screens/Grape.jsx` (`/grape/:name`), `screens/Quiz.jsx` (`/quiz`) | Fiche cépage et entraînement. `grapePath(nom)` donne le lien vers une fiche |
 | `utils/shareCard.js` | `buildShareImage()` : image 1080 × 1350 dessinée sur un canvas, couleurs lues dans les tokens |

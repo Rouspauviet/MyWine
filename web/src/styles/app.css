@@ -542,6 +542,7 @@ button.banner { text-align: left; width: 100%; }
 .legend > span { display: inline-flex; align-items: center; gap: var(--s-2); }
 .legend-mark { width: var(--s-3); height: var(--s-3); border-radius: var(--r-full); flex-shrink: 0; box-sizing: border-box; }
 .legend-mark.you, .legend-mark.real { background: var(--primary); }
+.legend-mark.wave { border-radius: var(--r-full) var(--r-full) 0 0; background: var(--primary-subtle); border-bottom: var(--stroke) solid var(--primary); }
 .legend-mark.typical { border: var(--stroke) solid var(--text-secondary); background: var(--surface); }
 .legend-mark.guess { border: var(--stroke) solid var(--close); background: var(--close-subtle); }
 .chart-title { font-size: var(--f-sm); font-weight: var(--w-semibold); color: var(--text); }
@@ -558,6 +559,13 @@ button.banner { text-align: left; width: 100%; }
 .track-mark.typical { width: calc(var(--mark) + var(--s-2)); height: calc(var(--mark) + var(--s-2)); border: var(--stroke) solid var(--text-secondary); background: var(--surface); }
 .track-mark.you { width: var(--mark); height: var(--mark); background: var(--primary); box-shadow: var(--shadow-sm); }
 .track-mark.you.same { width: var(--s-3); height: var(--s-3); background: var(--match); }
+.track.wave { height: var(--s-12); }
+.track.wave .track-line, .track.wave .track-stop, .track.wave .track-mark { top: 75%; }
+.track-wave { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 75%; overflow: visible; }
+.wave-area { fill: var(--primary); fill-opacity: 0.16; }
+.wave-line { fill: none; stroke: var(--primary); stroke-width: var(--stroke); stroke-opacity: 0.7; }
+.track-verdict { font-weight: var(--w-regular); color: var(--text-secondary); }
+.track-verdict.coeur { color: var(--match); }
 .track-ends { display: flex; justify-content: space-between; font-size: var(--f-xs); color: var(--text-secondary); }
 .profile-aromas { display: flex; flex-direction: column; gap: var(--s-2); }
 .chip.static { cursor: default; color: var(--text-secondary); }
@@ -640,13 +648,19 @@ button.banner { text-align: left; width: 100%; }
 .flavor-end { font-size: var(--f-xs); fill: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; }
 .flavor-dot { fill: var(--border-strong); }
 .flavor-name { font-size: var(--f-xs); fill: var(--text-secondary); paint-order: stroke; stroke: var(--surface-sunken); stroke-width: 3; stroke-linejoin: round; }
-.flavor-grape.idle .flavor-name { fill: var(--text-disabled); }
+.splat-core { stop-color: var(--primary-mid); stop-opacity: 0.2; }
+.splat-edge { stop-color: var(--primary-mid); stop-opacity: 0; }
+.splat-core.real { stop-color: var(--primary); stop-opacity: 0.45; }
+.splat-mid.real { stop-color: var(--primary); stop-opacity: 0.2; }
+.splat-edge.real { stop-color: var(--primary); stop-opacity: 0; }
+.splat-outline { fill: none; stroke: var(--primary); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.flavor-splat.idle { opacity: 0.5; }
 .flavor-grape.near .flavor-dot { fill: var(--close); }
-.flavor-grape.near .flavor-name { fill: var(--close); font-weight: var(--w-semibold); }
+.flavor-name.near { fill: var(--close); font-weight: var(--w-semibold); }
 .flavor-grape.visited .flavor-dot { fill: var(--primary-mid); fill-opacity: 0.75; }
-.flavor-grape.visited .flavor-name { fill: var(--text); font-weight: var(--w-semibold); }
+.flavor-name.visited { fill: var(--text); font-weight: var(--w-semibold); }
 .flavor-grape.real .flavor-dot { fill: var(--primary); }
-.flavor-grape.real .flavor-name { fill: var(--primary); font-weight: var(--w-bold); }
+.flavor-name.real { fill: var(--primary); font-weight: var(--w-bold); }
 .flavor-you circle { fill: var(--match); stroke: var(--surface); stroke-width: var(--stroke); }
 .flavor-you text { font-size: var(--f-xs); font-weight: var(--w-bold); fill: var(--match); paint-order: stroke; stroke: var(--surface-sunken); stroke-width: 3; }
 .legend-mark.you-map { background: var(--match); }

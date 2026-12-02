@@ -389,6 +389,26 @@ function recordOf(file, name, notes, keep = null) {
   }
   return record
 }
+// Répartitions continues (décision 2026-12-04-profil-continu) : chaque cépage rouge ou blanc décrit a une vague,
+// centrée entre 1 et 5 ; une fiche cépage qui s'écarte nettement de ses propres appellations est signalée
+if (!errors.length) {
+  const { grapeDistribution, FLOOR } = await import('../src/utils/distribution.js')
+  for (const c of cepages) {
+    if (!['rouge', 'blanc'].includes(c?.couleur) || c.corps == null || c.acidite == null) continue
+    const d = grapeDistribution(c.nom)
+    if (!d) { err('cepages.yaml', c.nom, 'aucune répartition calculable (profil ou appellations)'); continue }
+    for (const a of d.axes) {
+      if (!(d[a].m >= 1 && d[a].m <= 5)) err('cepages.yaml', c.nom, `répartition ${a} : centre ${d[a].m} hors de 1 à 5`)
+      if (d[a].v < FLOOR ** 2 - 1e-9) err('cepages.yaml', c.nom, `répartition ${a} : plus étroite que le plancher`)
+    }
+    if (d.source !== 'appellations') continue
+    const fiche = { tannin: c.tanins, body: c.corps, acidity: c.acidite }
+    const gaps = d.axes.filter(a => fiche[a] != null && Math.abs(fiche[a] - d[a].m) > 0.75)
+      .map(a => `${{ tannin: 'tanins', body: 'corps', acidity: 'acidité' }[a]} ${fiche[a]} sur la fiche, ${d[a].m.toFixed(1)} d'après ses appellations`)
+    if (gaps.length) warn('cepages.yaml', c.nom, `fiche et appellations divergent (${gaps.join(' ; ')}) — à relire`)
+  }
+}
+
 const refStats = { total: references.length, usage: {}, levels: {} }
 if (references.length && !errors.length) {
   const engine = await import('../src/utils/engine.js')

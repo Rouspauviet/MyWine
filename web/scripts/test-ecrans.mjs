@@ -40,6 +40,12 @@ const FIXTURES = [
     reality: { type: 'rouge', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Garnacha'], appellation: 'Saint-Joseph', region: 'Rhône', country: 'France', abv: '', price: '', purchasePlace: '' },
   }),
   record('test-blanc', 'blanc', 'Condrieu'),
+  // un blanc à l'aveugle : le profil se compare à l'appellation (décision 2026-12-04-profil-continu)
+  record('test-aveugle-blanc', 'blanc', 'Savennières', {
+    mode: 'blind', structure: { v: 2, data: { texture: 'souple', acidity: 'vive' } },
+    comparison: { matches: { type: 'exact', grapes: 'miss', region: 'exact' }, insights: [] },
+    reality: { type: 'blanc', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Chenin'], appellation: 'Savennières', region: 'Loire', country: 'France', abv: '', price: '', purchasePlace: '' },
+  }),
   record('test-rose', 'rose', 'Tavel'),
 ]
 
@@ -107,6 +113,20 @@ async function main() {
   check('Révélation : le cercle se ferme quand la bouteille apparaît', await page.locator('.logogram.closed').count() === 1)
   await page.locator('.btn-primary').first().click(); await page.waitForTimeout(600)
   check('Comparaison : Grenache face à Garnacha compte juste', /Garnacha[\s\S]{0,40}|Juste/.test(await text()) && !(await text()).includes('Cépage(s)\nGrenache\nÀ REVOIR'))
+
+  // Profil en vagues et carte des saveurs : la référence est l'appellation, les noms restent dans le cadre
+  const mapFits = async () => page.evaluate(() => [...document.querySelectorAll('svg.flavor')].every(svg => {
+    const frame = svg.getBoundingClientRect()
+    const boxes = [...svg.querySelectorAll('.flavor-name')].map(t => t.getBoundingClientRect())
+    const inside = boxes.every(b => b.left >= frame.left - 1 && b.right <= frame.right + 1 && b.top >= frame.top - 1 && b.bottom <= frame.bottom + 1)
+    const apart = boxes.every((a, i) => boxes.slice(i + 1).every(b => a.right <= b.left || b.right <= a.left || a.bottom <= b.top + 2 || b.bottom <= a.top + 2))
+    return boxes.length > 0 && inside && apart
+  }))
+  await go('/comparison/test-aveugle-blanc')
+  check('Profil : une vague par axe, comparée à l\'appellation', await page.locator('.track-wave').count() === 2 && /plupart des Savennières/.test(await text()))
+  check('Carte des saveurs (révélation) : noms dans le cadre, sans chevauchement', await page.locator('svg.flavor').count() > 0 && await mapFits())
+  await go('/grape/Chenin Blanc')
+  check('Carte des saveurs (cépage et voisins) : noms dans le cadre, sans chevauchement', await mapFits())
 
   // Écrans chargés à la demande
   for (const [route, expected] of [['/grape/Garnacha', /Grenache/], ['/quiz', /Quel cépage/], ['/palate', /Mon palais/], ['/settings', /Réglages|Assistant/], ['/group', /plusieurs/i]]) {

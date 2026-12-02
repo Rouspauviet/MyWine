@@ -103,3 +103,20 @@ Reste pour les œnologues humains : les noms officiels de La Clape et Pic Saint-
 - Nouveaux champs du formulaire (décision 2026-12-03-formulaire-sucre-chaleur-aromes) : sucrosité (blanc, rouge), chaleur de l'alcool (rouge, blanc, rosé), effervescence (pétillant), petit perlant (blanc). Le moteur les déduit tant qu'aucune signature ne les écrit : sucre d'après le drapeau « doux » de l'appellation (et, pour une région, s'il y existe des vins doux de cette couleur), chaleur d'après le climat de la région ou du pays et le corps du cépage. À affiner par des signatures écrites là où c'est faux (ex. Riesling allemand demi-sec : fait pour la Moselle seulement).
 - Signatures ajoutées : effervescence (Champagne mousseux, Moscato d'Asti perlant, Lambrusco pétillant et rouge violacé, Prosecco), petit perlant (Muscadet Sèvre et Maine, Vinho Verde), sucrosité (Moselle, Vouvray).
 - Arômes : 34 arômes cités par les fiches cépage ajoutés à la roue (pétrole, olive noire, garrigue, fleur d'oranger…), et une famille Pâtisserie (beurre, brioche, noisette, levure) pour les blancs élevés sur lies ; quelques écritures alignées (Cire → Cire d'abeille, Graphite → Mine de crayon, Cacao → Chocolat…).
+
+## Fiches cépage face à leurs appellations — 2026-12-04
+
+La vérification compare désormais chaque fiche cépage (notes de 1 à 5) à ce que disent les signatures des
+appellations où il domine (décision 2026-12-04-profil-continu). 39 cépages s'écartent de plus de 0,75 point sur
+un axe : liste complète avec `npm run check:knowledge -- --avertissements`. Aucune fiche n'a été modifiée.
+- **Écart systématique** : les fiches emploient volontiers les extrêmes (tanins 5 du Cabernet Sauvignon, du Nebbiolo,
+  du Tannat ; acidité 5 du Sauvignon, du Chenin, du Riesling), alors que les signatures disent « souvent marqués,
+  parfois très marqués » — dont la moyenne tombe vers 4. Question pour l'œnologue : la fiche décrit-elle le cépage
+  à son extrême (ce qui le distingue) ou le vin courant ? L'affichage suit désormais les appellations.
+- **Probables erreurs de fiche** : Gewurztraminer acidité 2 (3,5 d'après l'Alsace) ; Chasselas acidité 2 (3,2) ;
+  Mondeuse corps 3 (2,2) ; Cinsault corps 2 (3,9 — peut-être tiré par des assemblages où il n'est pas seul).
+- **Mélange de styles** : Muscat (corps 4,7 tiré par les vins doux naturels), Furmint (Tokaji), Muscadelle,
+  Clairette et Bourboulenc (appellations du Sud amples) — le cépage sec et ses vins doux ou d'assemblage ne se
+  ressemblent pas ; à la révélation, l'app compare de toute façon à l'appellation quand elle la connaît.
+- **Signatures peut-être trop basses** : Pinot Gris corps 2,4 d'après ses appellations (Pinot Grigio italiens
+  légers) alors que l'Alsace le fait ample ; Falanghina corps 1,5.
