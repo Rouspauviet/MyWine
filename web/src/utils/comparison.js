@@ -1,5 +1,6 @@
 // Logique de comparaison hypothèses ↔ réalité — MyWine
 import { normalize } from './text'
+import { isOutsideAppellation } from './knowledge'
 
 // Compare deux listes de cépages
 function matchGrapes(hypoList, realList) {
@@ -113,7 +114,8 @@ export function computeComparison(record, reality) {
   set('grapes', matchGrapes(h.grapes, reality.grapes))
   set('country', matchField(h.country, reality.country))
   set('region', matchField(h.region, reality.region))
-  set('appellation', matchField(h.appellation, reality.appellation))
+  // Un Vin de France n'a pas d'appellation à deviner : on compare le lieu et les cépages, pas « Cornas » contre lui
+  if (!isOutsideAppellation(reality.appellation)) set('appellation', matchField(h.appellation, reality.appellation))
   set('vintage', h.vintage ? matchVintage(h.vintage, reality.vintage) : matchVintageRange(h.vintageRange, reality.vintage))
   set('producer', matchField(h.producer, reality.producer))
 

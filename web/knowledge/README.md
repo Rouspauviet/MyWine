@@ -68,7 +68,8 @@ Pour un champ à échelle, écrire seulement `boise: souvent` veut dire « bois�
 ```yaml
 - id: fr-aoc-pessac-leognan
   nom: Pessac-Léognan
-  type: AOC                        # AOC | AOP | IGP ; à l'étranger : DOCG, DOC, IGT, DOCa, DOQ, DO, Qualitätswein, DAC, AVA, WO, GI
+  type: AOC                        # AOC | AOP | IGP ; à l'étranger : DOCG, DOC, IGT, DOCa, DOQ, DO, Qualitätswein, DAC, AVA, WO, GI ;
+                                   # VSIG : « Vin de France », hors appellation, sans région ni couleurs
                                    # id : pays-type-nom (fr-aoc-pauillac, it-docg-barolo) ; region : la région viticole du pays
   region: Bordeaux
   pays: France

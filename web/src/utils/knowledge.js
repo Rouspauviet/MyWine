@@ -35,6 +35,10 @@ export function findAppellation(name) {
   return APPELLATIONS.find(a => a.keys.includes(key)) ?? null
 }
 
+// « Vin de France » : hors appellation, souvent par choix du vigneron (décision 2026-12-03-vin-de-france).
+// Rien n'y est typique : ni couleur, ni cépages, ni région déduits ; seul le lieu saisi à la main compte.
+export const isOutsideAppellation = (name) => findAppellation(name)?.kind === 'VSIG'
+
 // Ce qu'une appellation implique, pour remplir une fiche.
 // `wineType` : le type déjà choisi (ou null). Renvoie { appellation, region, country, type, grapes, sweet, types }
 //   type   : proposé seulement si l'appellation n'en produit qu'un (Pauillac → rouge), sinon null
@@ -359,7 +363,11 @@ export function parseLabelText(text) {
   if (!lines.length) return {}
   const all = flat(lines.join(' '))
   const found = {}
-  const app = detectAppellation(lines)
+  // « Vin de France » écrit sur l'étiquette : la bouteille n'a pas d'appellation, et un nom de lieu
+  // dans la cuvée (« Cornas », « Côte Rôtie ») n'en est pas une. Seule une vraie mention légale
+  // (« Appellation … Contrôlée ») l'emporterait. Le producteur ne donne pas non plus son appellation.
+  const outside = /\bvin de (?:france|table)\b/.test(all) && !/appell?ation (?:d origine )?.+? (?:controll?ee|protegee)/.test(all)
+  const app = outside ? findAppellation('Vin de France') : detectAppellation(lines)
   if (app) found.appellation = app.name
   const vintage = detectVintage(lines.join(' '))
   if (vintage) found.vintage = vintage
@@ -369,7 +377,7 @@ export function parseLabelText(text) {
   const producer = known?.nom ?? detectProducer(lines)
   if (producer) found.producer = producer
   // Un producteur connu qui ne fait qu'une appellation la donne, si l'étiquette ne l'a pas laissé lire
-  if (!found.appellation && known?.appellations?.length === 1) found.appellation = known.appellations[0]
+  if (!found.appellation && !outside && known?.appellations?.length === 1) found.appellation = known.appellations[0]
   const type = detectType(all)
   if (type) found.type = type
   const grapes = detectGrapes(all)

@@ -1,6 +1,19 @@
 # Base de connaissances MyWine — appellations.yaml
 # Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
 
+- id: fr-vsig-vin-de-france
+  statut: à relire
+  nom: Vin de France
+  type: VSIG
+  pays: France
+  alias: [Vin de table de France]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Hors appellation, et souvent par choix du vigneron : un cépage, un assemblage ou une façon
+    de faire que le cahier des charges de sa région n'autorise pas. Rien n'y est typique, c'est le
+    vigneron qui parle ; seul le lieu où il travaille donne une piste.
+
 - id: fr-aoc-bordeaux
   statut: à relire
   nom: Bordeaux

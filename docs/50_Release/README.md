@@ -82,6 +82,7 @@ Version dans `web/package.json`, affichée en bas des paramètres.
 | Version | Date | Contenu |
 |---|---|---|
 | 4.1.0 | 2026-12-03 | Base de connaissances pour toute la France (14 régions, 304 appellations, 63 cépages, 109 cas de test) : des pistes plus justes partout, plus seulement à Bordeaux ; propositions chiffrées pour les œnologues ; fin de parcours : boutons « Mon journal » et « Accueil » |
+| 4.2.0 | 2026-12-03 | Pays étrangers : 18 pays décrits, ~70 appellations (Barolo, Rioja, Douro, Mosel, Napa…), 23 cépages ; choisir un pays oriente cépages et pistes. « Vin de France » reconnu comme hors appellation : pas d'appellation devinée sur l'étiquette, pas comptée à la révélation |
 | 4.0.0 | 2026-12-03 | **Fusion de la v3 dans `main`.** Expérience visuelle, dégustation en 3 étapes avec « Tu as aimé ? » et « Ton souvenir », région d'abord, écran Hypothèses qui raisonne selon le niveau, plusieurs cépages à tous les niveaux, base de connaissances éditable par des œnologues (moteur de pistes, Bordeaux en référence), photo souvenir avec lecture d'étiquette en bonus (dos facultatif) |
 | 2.0.0 | 2026-11-13 | Réécriture en webapp : parcours Aveugle et Mémoire, photos, prix, fiche modifiable, sauvegarde complète |
 | 3.0.0 | 2026-11-14 | **Branche `v3-visuel`, publiée en 4.0.0.** Révélation mise en scène, profil comparé, carte de France, écran "Mon palais", saisie sensorielle (nuancier, roue des arômes, jauges), résultat partagé en image ; carte des saveurs, fiche cépage, base de cépages sur cinq crans, arômes précis, repère du Débutant, entraînement |

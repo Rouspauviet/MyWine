@@ -196,7 +196,7 @@ for (const p of pays) {
 const APP_KEYS = ['id', 'nom', 'type', 'region', 'pays', 'alias', 'alias_faibles', 'couleurs', 'doux', 'frequence', 'sols', 'a_propos']
 // Mentions officielles : France (AOC, AOP, IGP), Italie (DOCG, DOC, IGT), Espagne (DOCa, DOQ, DO), Portugal (DOC),
 // Allemagne et Autriche (Qualitätswein, DAC), États-Unis (AVA), Afrique du Sud (WO), Australie et autres (GI)
-const APP_TYPES = ['AOC', 'AOP', 'IGP', 'DOCG', 'DOC', 'IGT', 'DOCa', 'DOQ', 'DO', 'Qualitätswein', 'DAC', 'AVA', 'WO', 'GI']
+const APP_TYPES = ['AOC', 'AOP', 'IGP', 'DOCG', 'DOC', 'IGT', 'DOCa', 'DOQ', 'DO', 'Qualitätswein', 'DAC', 'AVA', 'WO', 'GI', 'VSIG']
 const SOIL_KEYS = sols.map(x => x.cle)
 const APP_COLORS = ['rouge', 'blanc', 'rose', 'petillant']
 unique('appellations.yaml', appellations, 'id', 'identifiant')
@@ -208,7 +208,9 @@ for (const a of appellations) {
   if (!/^[a-z]{2}-[a-z]+-[a-z0-9-]+$/.test(a?.id ?? '')) err(f, name, 'id au format pays-type-nom en minuscules, ex. fr-aoc-pauillac, it-docg-barolo (sans accents ni espaces)')
   if (!isText(a?.nom)) err(f, name, 'nom manquant')
   if (!APP_TYPES.includes(a?.type)) err(f, name, `type doit être l'un de : ${APP_TYPES.join(', ')}`)
-  if (!isText(a?.region)) err(f, name, 'region manquante')
+  // Vin de France (VSIG) : hors appellation, il n'a pas de région à lui
+  if (a?.type === 'VSIG') { if (a?.couleurs) err(f, name, 'un Vin de France n\'a pas de couleurs ni de signature : rien n\'y est typique') }
+  else if (!isText(a?.region)) err(f, name, 'region manquante')
   else if (norm(a?.pays) === norm('France') && !regionNames.has(norm(a.region))) warn(f, name, `région « ${a.region} » absente de regions.yaml : pas de climat ni de petit cours pour elle`)
   if (a?.pays && !countryNames.has(norm(a.pays))) err(f, name, `pays « ${a.pays} » inconnu de pays.yaml`)
   if (!isList(a?.alias ?? [])) err(f, name, 'alias doit être une liste, ex. [Haut Medoc]')
@@ -218,7 +220,7 @@ for (const a of appellations) {
   checkCommonness(f, name, a?.frequence)
   for (const soil of a?.sols ?? []) if (!SOIL_KEYS.includes(soil)) err(f, name, `sol « ${soil} » inconnu de sols.yaml (possibles : ${SOIL_KEYS.join(', ')})`)
   if (a?.a_propos != null && !isText(a.a_propos)) err(f, name, 'a_propos : un texte')
-  if (a?.type !== 'IGP' && !a?.couleurs) warn(f, name, 'couleurs manquantes : l\'app ne pourra pas déduire la couleur de cette appellation')
+  if (a?.type !== 'IGP' && a?.type !== 'VSIG' && !a?.couleurs) warn(f, name, 'couleurs manquantes : l\'app ne pourra pas déduire la couleur de cette appellation')
   if (a?.doux != null && typeof a.doux !== 'boolean') err(f, name, 'doux : true ou false')
 }
 

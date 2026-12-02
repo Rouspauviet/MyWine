@@ -19,7 +19,7 @@ export function AppellationInput({ value, onChange, onPickAppellation, placehold
       onChange={onChange}
       getSuggestions={searchAppellations}
       onPick={onPickAppellation}
-      renderSuggestion={a => <>{a.exact && <Check size={14} />} {a.name} <small>· {a.exact ? `appellation reconnue (${a.region})` : a.region}</small></>}
+      renderSuggestion={a => <>{a.exact && <Check size={14} />} {a.name} <small>· {a.type === 'VSIG' ? 'hors appellation : précise la région à la main' : a.exact ? `appellation reconnue (${a.region})` : a.region}</small></>}
       placeholder={placeholder}
     />
   )
