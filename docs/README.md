@@ -56,6 +56,7 @@ Ce tableau est **la seule source** de l'état du projet : `CLAUDE.md`, la Roadma
 | « Vin de France » hors appellation | ✅ En ligne | [décision](60_Decisions/2026-12-03-vin-de-france.md) |
 | Données publiques : pas de reconnaissance par l'image ; propositions chiffrées (Wine Enthusiast) pour contrôler la base | ✅ | [décision](60_Decisions/2026-12-03-donnees-publiques-reconnaissance-et-base.md) |
 | Audit : base en un fichier par région/pays, sommaire généré, moteur 10× plus rapide, un seul index des noms, tests de lecture d'étiquette, docs résumées, icônes allégées | ✅ Branche de travail, à mettre en ligne | [décision](60_Decisions/2026-12-03-base-en-fichiers-et-sommaire.md) |
+| Logogramme : icône, accueil, révélation (le rond se trace puis se ferme), traces de verre dans le journal | ✅ Branche de travail, à mettre en ligne | [décision](60_Decisions/2026-12-03-logogramme.md) |
 | Prochaines étapes | Retours des testeurs ; relecture œnologique ; robe rouge pour les pétillants (Lambrusco) | [Roadmap](70_Backlog/Roadmap.md) |
 
 ---

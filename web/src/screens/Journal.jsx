@@ -1,7 +1,8 @@
 // Journal — toutes les fiches (Aveugle + Mémoire), recherche et filtres
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Search, X, Heart, Wine, ChartNoAxesColumn } from 'lucide-react'
+import { Search, X, Heart, ChartNoAxesColumn } from 'lucide-react'
+import Logogram from '../components/Logogram'
 import { Screen, Header, Body, useAsync } from '../components/Layout'
 import { ChipGroup } from '../components/Inputs'
 import * as db from '../db/db'
@@ -66,6 +67,7 @@ export default function Journal() {
         <div className="loading">Chargement…</div>
       ) : records.length === 0 ? (
         <div className="empty">
+          <Logogram size="var(--logo-empty)" faded ink />
           <p className="empty-title">Aucun vin pour l'instant</p>
           <p className="empty-text">Lance ta première dégustation ou mémorise un vin depuis l'accueil.</p>
           <button className="btn btn-primary" onClick={() => navigate('/', { replace: true })}>Retour à l'accueil</button>
@@ -84,7 +86,8 @@ export default function Journal() {
               return (
                 <button key={record.id} className="record-card" onClick={() => navigate(`/entry/${record.id}`)}>
                   <span className="record-thumb">
-                    {record.thumb ? <img src={record.thumb} alt="" /> : <Wine size={24} />}
+                    {/* sans photo : sa propre trace de verre, fermée — la dégustation est devenue un souvenir */}
+                    {record.thumb ? <img src={record.thumb} alt="" /> : <Logogram seed={record.id} color={`var(--wine-${record.reality?.type || record.wineType || 'autre'})`} closed drop={false} splash={1} lining={false} />}
                   </span>
                   <span className="record-main">
                     <span className="record-top">

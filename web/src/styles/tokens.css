@@ -122,6 +122,9 @@
   --app-max: 520px;   /* largeur max de l'app sur grand écran */
   --tap: 44px;        /* cible tactile minimale */
   --thumb: 64px;      /* vignette du journal */
+  --logo-home: 72px;  /* logogramme de l'accueil */
+  --logo-reveal: 112px; /* logogramme de la révélation */
+  --logo-empty: 120px;  /* logogramme du journal vide */
   --photo: 132px;     /* photo dans un formulaire */
   --swatch: 40px;     /* pastille du nuancier */
   --wheel-max: 340px; /* roue des arômes */
@@ -133,6 +136,9 @@
   --stroke: 2px;      /* trait des graphiques */
   --reveal-photo: 180px;
   --t-reveal: 420ms;  /* ouverture d'une carte de révélation */
+  --t-trace: 900ms;   /* le logogramme se trace (révélation) */
+  --t-drop: 700ms;    /* la goutte tombe et le cercle se ferme */
+  --o-faded: 0.18;    /* trace très pâle (journal vide) */
 }
 
 /* App installée sur l'écran d'accueil : la bande floutée d'iOS déborde sous la barre d'état */

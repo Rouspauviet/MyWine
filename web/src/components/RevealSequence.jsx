@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Eye, ArrowRight, Wine } from 'lucide-react'
 import { Screen, Body, Footer } from './Layout'
+import Logogram from './Logogram'
 import { matchBadge } from '../utils/comparison'
 import { recordTitle, recordSubtitle } from '../utils/text'
 
@@ -28,6 +29,9 @@ export default function RevealSequence({ record, fields, photo, onDone }) {
     <Screen>
       <Body>
         <div className="hero compact">
+          {/* le rond se trace au fil des réponses ; la bouteille dévoilée, la goutte tombe et le cercle se ferme */}
+          <Logogram size="var(--logo-reveal)" ink seed={record.id} progress={steps.length ? 0.08 + 0.92 * Math.min(shown, steps.length) / steps.length : 1} closed={bottleShown}
+            title={bottleShown ? 'La question a sa réponse' : 'Une question en train de se tracer'} />
           <h1 className="hero-title">Le moment de vérité</h1>
           <p className="hero-text">Une réponse à la fois.</p>
         </div>

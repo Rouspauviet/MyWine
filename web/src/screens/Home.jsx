@@ -2,6 +2,7 @@
 import { useNavigate } from 'react-router-dom'
 import { Eye, Bookmark, BookOpen, Settings, Play, Users, ChartNoAxesColumn } from 'lucide-react'
 import { Screen, Body, Footer, useAsync } from '../components/Layout'
+import Logogram from '../components/Logogram'
 import * as db from '../db/db'
 import { WINE_TYPES } from '../data/wineData'
 import { labelOf, formatDate } from '../utils/text'
@@ -32,6 +33,7 @@ export default function Home() {
 
       <Body className="centered">
         <div className="hero">
+          <Logogram size="var(--logo-home)" ink />
           <h1 className="hero-app">MyWine</h1>
           <p className="hero-text">Goûte, mémorise, progresse.</p>
           {count > 0 && (

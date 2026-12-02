@@ -655,3 +655,16 @@ button.banner { text-align: left; width: 100%; }
 .level-card.right .level-label { color: var(--match); }
 .level-card.wrong { background: var(--miss-subtle); border-color: var(--border-strong); }
 .level-card:disabled { cursor: default; }
+
+/* ─── Logogramme (décision 2026-12-03-logogramme) ─── */
+.logogram { display: block; flex-shrink: 0; overflow: visible; }
+.logogram.faded { opacity: var(--o-faded); }
+.logogram-trace { transition: stroke-dashoffset var(--t-trace) ease-out; }
+.logogram-join { opacity: 0; transition: opacity var(--t-drop) ease-in calc(var(--t-drop) / 2); }
+.logogram.closed .logogram-join { opacity: 1; }
+.logogram-drop { transform-box: fill-box; transform-origin: center; transition: transform var(--t-drop) ease-in, opacity var(--t-drop) ease-in; }
+.logogram.closed .logogram-drop { transform: translate(-12%, 70%) scale(0.4); opacity: 0; }
+.record-thumb .logogram { width: 80%; height: 80%; }
+@media (prefers-reduced-motion: reduce) {
+  .logogram-trace, .logogram-join, .logogram-drop { transition: none; }
+}
