@@ -1,6 +1,6 @@
 # Carte des saveurs : chaque cépage placé d'après sa propre identité
 
-**Statut : proposée le 2026-12-02 — sur `dev`, à valider avant mise en ligne.** Complète la carte v2.
+**Statut : validée le 2026-12-02 — en ligne en v4.9.0.** Complète la carte v2.
 
 ## Contexte
 
