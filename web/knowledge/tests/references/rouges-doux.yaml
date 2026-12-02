@@ -10,7 +10,7 @@
 - vin: "Banyuls traditionnel, oxydatif"
   appellation: Banyuls
   cepages: [Grenache]
-  notes: { type: rouge, robe: Tuilé, aromes: [Fruits noirs, Boisé, Épices], aromes_precis: [Pruneau, Café, Chocolat], tanins: Discrets, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Ample, acidite: Moyenne, alcool: Brûlante, longueur: Longue, sucrosite: Doux }
+  notes: { type: rouge, robe: Tuilé, aromes: [Oxydatif, Fruits noirs, Boisé], aromes_precis: [Rancio, Pruneau, Café], tanins: Discrets, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Ample, acidite: Moyenne, alcool: Brûlante, longueur: Longue, sucrosite: Doux }
 
 - vin: Maury
   appellation: Maury
@@ -30,7 +30,7 @@
 - vin: Porto Tawny 20 ans
   appellation: Porto
   cepages: [Touriga Nacional, Tinta Roriz]
-  notes: { type: rouge, robe: Tuilé, aromes: [Fruits noirs, Boisé, Épices], aromes_precis: [Pruneau, Café, Vanille], tanins: Discrets, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Ample, acidite: Fraîche, alcool: Brûlante, longueur: Longue, sucrosite: Doux }
+  notes: { type: rouge, robe: Tuilé, aromes: [Oxydatif, Fruits noirs, Boisé], aromes_precis: [Noix, Pruneau, Café], tanins: Discrets, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Ample, acidite: Fraîche, alcool: Brûlante, longueur: Longue, sucrosite: Doux }
 
 - vin: Porto Vintage
   appellation: Porto

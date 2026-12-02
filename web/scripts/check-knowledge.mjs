@@ -161,6 +161,7 @@ unique('aromes.yaml', aromes, 'famille', 'famille')
 for (const a of aromes) {
   if (!FAMILIES.has(a?.famille)) err('aromes.yaml', a?.famille ?? '?', `famille inconnue de la roue des arômes (possibles : ${[...FAMILIES].join(', ')})`)
   if (!isList(a?.precis) || !a.precis.length) err('aromes.yaml', a?.famille ?? '?', 'precis doit être une liste d\'arômes, ex. [Cassis, Mûre]')
+  for (const k of ['seulement_rouge', 'seulement_blanc']) for (const p of a?.[k] ?? []) if (!(a?.precis ?? []).includes(p)) err('aromes.yaml', a?.famille ?? '?', `${k} : « ${p} » n'est pas dans precis`)
 }
 
 // Arômes précis qu'on peut cocher dans le formulaire (aromes.yaml) : une fiche cépage ne cite que ceux-là,

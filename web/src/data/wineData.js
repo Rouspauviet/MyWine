@@ -71,8 +71,8 @@ export const ROBE_OPTIONS_BY_TYPE = {
 // ─── Familles aromatiques par type ───────────────────────────────────────────
 
 export const AROMA_FAMILIES_BY_TYPE = {
-  rouge:     ['Fruits noirs', 'Fruits rouges', 'Floral', 'Épices', 'Terreux', 'Animal', 'Végétal', 'Boisé', 'Balsamique'],
-  blanc:     ['Agrumes', 'Fruits à chair blanche', 'Fruits tropicaux', 'Floral', 'Minéral', 'Végétal', 'Miel/Cire', 'Pâtisserie', 'Épices', 'Boisé', 'Oxydatif'],
+  rouge:     ['Fruits noirs', 'Fruits rouges', 'Floral', 'Épices', 'Terreux', 'Animal', 'Végétal', 'Boisé', 'Balsamique', 'Oxydatif'],
+  blanc:     ['Agrumes', 'Fruits à chair blanche', 'Fruits tropicaux', 'Floral', 'Minéral', 'Végétal', 'Miel/Cire', 'Pâtisserie', 'Épices', 'Terreux', 'Boisé', 'Oxydatif'],
   rose:      ['Fruits rouges légers', 'Fruits blancs', 'Floral', 'Agrumes', 'Épices', 'Bonbon/Confiture'],
   petillant: ['Agrumes', 'Pomme/Poire', 'Ananas', 'Fraise', 'Floral', 'Brioche', 'Levure', 'Beurre', 'Noisette', 'Toast'],
   orange:    ['Abricot sec', 'Coing', 'Figue', 'Mandarine confite', 'Noix', 'Thé', 'Épices douces', 'Miso/Fermenté', 'Fleurs séchées'],

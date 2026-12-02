@@ -1,5 +1,6 @@
 # Base de connaissances MyWine — aromes.yaml
 # Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+# seulement_rouge / seulement_blanc : arômes précis proposés pour une seule couleur (l'olive noire n'a rien à faire sur un blanc)
 
 - famille: Fruits noirs
   precis: [Cassis, Mûre, Myrtille, Prune, Cerise noire, Pruneau]
@@ -15,15 +16,18 @@
 
 - famille: Terreux
   precis: [Sous-bois, Champignon, Humus, Truffe]
+  seulement_rouge: [Humus]
 
 - famille: Animal
   precis: [Cuir, Gibier, Fumé]
 
 - famille: Végétal
   precis: [Poivron, Herbe coupée, Buis, Menthe, Garrigue, Herbes sèches, Olive noire, Fenouil, Tomate séchée, Bourgeon de cassis]
+  seulement_rouge: [Olive noire, Tomate séchée]
 
 - famille: Boisé
   precis: [Vanille, Grillé, Cèdre, Café, Tabac, Chocolat, Mine de crayon]
+  seulement_rouge: [Cèdre, Mine de crayon]
 
 - famille: Balsamique
   precis: [Résine, Eucalyptus, Goudron]
@@ -44,7 +48,8 @@
   precis: [Miel, Cire d'abeille, Amande]
 
 - famille: Oxydatif
-  precis: [Noix, Pomme blette, Curry]
+  precis: [Noix, Rancio, Pomme blette, Curry]
+  seulement_blanc: [Pomme blette, Curry]
 
 - famille: Pâtisserie
   precis: [Beurre, Brioche, Noisette, Levure]

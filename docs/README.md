@@ -42,7 +42,7 @@ MyWine/
 
 | Branche | Rôle | En ligne |
 |---|---|---|
-| `main` | Version publiée (v4.5) — chaque push est une mise en ligne chez les testeurs (règles 11 et 12) | https://rouspauviet.github.io/MyWine/ |
+| `main` | Version publiée (v4.6) — chaque push est une mise en ligne chez les testeurs (règles 11 et 12) | https://rouspauviet.github.io/MyWine/ |
 | `dev` | Branche de travail (ou celle qu'indique la session) ; fusionnée dans `main` sur demande | — |
 | `archive/…` | `archive/v3-derniers-tests` : la v3 telle qu'aux derniers tests sur iPhone · `archive/v2.5` : la version en ligne avant la v4 | Ne pas modifier |
 
@@ -64,7 +64,7 @@ Ce tableau est **la seule source** de l'état du projet : `CLAUDE.md`, la Roadma
 | Audit : base en un fichier par région/pays, sommaire généré, moteur 10× plus rapide, un seul index des noms, tests de lecture d'étiquette, docs résumées, icônes allégées | ✅ En ligne (v4.4) | [décision](decisions/2026-12-03-base-en-fichiers-et-sommaire.md) |
 | Logogramme : icône, accueil, révélation (le rond se trace puis se ferme), traces de verre dans le journal | ✅ En ligne (v4.4) | [décision](decisions/2026-12-03-logogramme.md) |
 | Formulaire complété (sucre, chaleur, bulles, 34 arômes), robe unique, hors ligne fiable, nom de cépage tel qu'écrit, « nouvelle version prête » | ✅ En ligne (v4.5) | [décision](decisions/2026-12-03-formulaire-sucre-chaleur-aromes.md) |
-| Vins de référence (~500, mode projet) : couverture du formulaire, justesse du moteur par niveau ; robes en gouttes de vin ; code et docs réorganisés | ✅ Branche `dev`, à mettre en ligne (v4.6) | [décision](decisions/2026-12-03-vins-de-reference.md) |
+| Vins de référence (~500, mode projet) : couverture du formulaire, justesse du moteur par niveau ; robes en gouttes de vin ; code et docs réorganisés | ✅ En ligne (v4.6) | [décision](decisions/2026-12-03-vins-de-reference.md) |
 | Prochaines étapes | Retours des testeurs ; relecture œnologique ; régler le moteur sur les vins de référence (chantier « modèle probabiliste ») | [Roadmap](roadmap.md) |
 
 ---

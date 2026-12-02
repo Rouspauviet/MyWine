@@ -52,6 +52,15 @@ Le rosé avait déjà sa sucrosité. Acidité du rouge : ajout de **Vive** (Nebb
   chaud ») ; pour un vin doux, le miel et la robe or ne sont plus lus comme des signes d'âge. Les régions
   et appellations de vins doux viennent des pistes du moteur, pas d'un texte écrit dans le code (règle 10).
 
+### Complément (même jour) : trous trouvés par les vins de référence
+
+- **Fumé** ajouté aux arômes minéraux (Pinot Gris, Etna, Pouilly-Fumé).
+- **Oxydatif** ajouté à la roue du rouge (noix, rancio : Porto Tawny, Banyuls traditionnel) — 10 parts.
+- **Terreux** ajouté à la roue du blanc (sous-bois, champignon, truffe : vieux blancs) — 12 parts, testé lisible sur iPhone.
+- Arômes propres à une couleur (`seulement_rouge` / `seulement_blanc` dans `aromes.yaml`) : l'olive noire, la tomate
+  séchée, le cèdre, la mine de crayon et l'humus ne sont plus proposés pour un blanc ; la pomme blette et le curry
+  pas pour un rouge.
+
 ### Bandeau « nouvelle version prête »
 
 Quand le téléphone a reçu une mise à jour en arrière-plan, l'**accueil** affiche « Une nouvelle version est

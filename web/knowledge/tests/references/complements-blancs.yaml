@@ -5,7 +5,7 @@
 - vin: Chablis de 15 ans
   appellation: Chablis Premier Cru
   cepages: [Chardonnay]
-  notes: { type: blanc, robe: Or, aromes: [Miel/Cire, Minéral, Pâtisserie], aromes_precis: [Miel, Noisette], sucrosite: Sec, acidite: Vive, texture: Onctueuse, mineralite: Marquée, mineralite_type: [Craie], boise: Absent, alcool: Équilibrée, longueur: Longue }
+  notes: { type: blanc, robe: Or, aromes: [Miel/Cire, Terreux, Pâtisserie], aromes_precis: [Miel, Champignon, Noisette], sucrosite: Sec, acidite: Vive, texture: Onctueuse, mineralite: Marquée, mineralite_type: [Craie], boise: Absent, alcool: Équilibrée, longueur: Longue }
 
 - vin: Pinot Grigio plat et chaud
   appellation: Pinot Grigio delle Venezie

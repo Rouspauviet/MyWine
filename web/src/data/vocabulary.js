@@ -6,7 +6,7 @@
 // Ce fichier est du code, pas du contenu : il est tiré du formulaire (data/formulaire.js) et il est lu
 // par la vérification de la base pour refuser les mots inconnus.
 import { ROBE_OPTIONS_BY_TYPE, AROMA_FAMILIES_BY_TYPE } from './wineData'
-import { AROMA_DETAILS } from './vues'
+import { aromasOf } from './vues'
 import { STRUCTURE } from './formulaire'
 
 // Les types de vin qu'une signature peut décrire (les « couleurs » de la base)
@@ -23,7 +23,7 @@ function field(cle, where, options, { ordered = false, multi = false, unlisted =
 const robe = (type) => field('robe', ['perception', 'robe'], asOptions(ROBE_OPTIONS_BY_TYPE[type] ?? []), { ordered: type !== 'petillant' })
 // Les listes d'arômes de la base sont forcément incomplètes : un arôme non cité ne pèse presque rien
 const aromes = (type) => field('aromes', ['perception', 'aromaFamilies'], asOptions(AROMA_FAMILIES_BY_TYPE[type] ?? []), { multi: true, unlisted: 0.3 })
-const preciseFor = (type) => asOptions([...new Set((AROMA_FAMILIES_BY_TYPE[type] ?? []).flatMap(f => AROMA_DETAILS[f] ?? []))])
+const preciseFor = (type) => asOptions([...new Set((AROMA_FAMILIES_BY_TYPE[type] ?? []).flatMap(f => aromasOf(f, type)))])
 const aromesPrecis = (type) => field('aromes_precis', ['perception', 'aromaNotes'], preciseFor(type), { multi: true, unlisted: 0.35 })
 const s = (key) => ['structure', key]
 

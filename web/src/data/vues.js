@@ -85,6 +85,13 @@ export function fineProfile(grape) {
 
 // Arômes précis proposés sous chaque famille de la roue (rouges et blancs)
 export const AROMA_DETAILS = Object.fromEntries(KB.aromes.map(a => [a.famille, a.precis]))
+// Les arômes précis d'une famille pour une couleur de vin (seulement_rouge / seulement_blanc dans aromes.yaml)
+export function aromasOf(family, type) {
+  const entry = KB.aromes.find(a => a.famille === family)
+  if (!entry) return []
+  const other = type === 'blanc' ? entry.seulement_rouge : type === 'rouge' ? entry.seulement_blanc : null
+  return (entry.precis ?? []).filter(p => !(other ?? []).includes(p))
+}
 
 
 // ─── appellationList ──────────────────────────────────────────────

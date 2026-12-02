@@ -15,7 +15,7 @@ import { buildClues, focusFor } from '../utils/session'
 import { reason } from '../utils/reasoning'
 import StepHypotheses from '../components/Hypotheses'
 import { RobePicker, AromaWheel, Gauge } from '../components/Sensory'
-import { AROMA_DETAILS } from '../data/vues'
+import { aromasOf } from '../data/vues'
 import { recordTitle } from '../utils/text'
 import { Lightbulb, Sparkles } from 'lucide-react'
 
@@ -219,12 +219,12 @@ function StepPerception({ wineType, level, value, onChange }) {
   const beginner = level === 'debutant'
   // Arômes précis : proposés au Confirmé et à l'Expert, sous les familles qu'ils ont touchées
   const precise = level === 'confirme' || level === 'expert'
-  const details = precise ? (value.aromaFamilies ?? []).flatMap(family => AROMA_DETAILS[family] ?? []) : []
+  const details = precise ? (value.aromaFamilies ?? []).flatMap(family => aromasOf(family, wineType)) : []
   // Retirer une famille retire aussi ses arômes précis
   const setFamilies = (families) => onChange(prev => ({
     ...prev,
     aromaFamilies: families,
-    aromaNotes: (prev.aromaNotes ?? []).filter(note => families.some(family => (AROMA_DETAILS[family] ?? []).includes(note))),
+    aromaNotes: (prev.aromaNotes ?? []).filter(note => families.some(family => aromasOf(family, wineType).includes(note))),
   }))
 
   return (
