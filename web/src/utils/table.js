@@ -11,6 +11,7 @@ import { normalize } from './text'
 const PREFIX = '#/table/'
 const NAME_MAX = 20
 const TEXT_MAX = 40
+const TOKEN_MAX = 2000
 export const GUEST_NAME_KEY = 'mywine.guestName'
 
 // ─── Chez l'invité ─────────────────────────────────────────────────────────────
@@ -37,8 +38,11 @@ export async function readResult(text, sessionId) {
   const value = String(text ?? '').trim()
   const at = value.indexOf(PREFIX)
   if (at < 0) return { error: 'Ce QR code n\'est pas un résultat MyWine.' }
+  const token = value.slice(at + PREFIX.length).split(/[\s?&]/)[0]
+  // un résultat tient dans un QR code : un jeton bien plus long n'en est pas un (et ne sera pas décompressé)
+  if (token.length > TOKEN_MAX) return { error: 'Ce résultat est illisible.' }
   let data
-  try { data = await decodeToken(value.slice(at + PREFIX.length).split(/[\s?&]/)[0]) } catch { data = null }
+  try { data = await decodeToken(token) } catch { data = null }
   if (!data || data.v !== 1 || typeof data !== 'object') return { error: 'Ce résultat est illisible.' }
   if (data.s !== sessionId) return { error: 'Ce résultat vient d\'une autre dégustation.' }
   const type = oneOf(data.t, WINE_TYPES.map(t => t.value))
