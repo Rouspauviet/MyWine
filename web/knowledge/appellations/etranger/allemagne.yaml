@@ -1,0 +1,132 @@
+# Base de connaissances MyWine — appellations : Allemagne
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: de-qw-mosel
+  statut: à relire
+  nom: Mosel
+  type: Qualitätswein
+  region: Moselle
+  pays: Allemagne
+  alias: [Moselle, Mosel-Saar-Ruwer]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste]
+  a_propos: >-
+    Les Rieslings des pentes d'ardoise de la Moselle : légers, très vifs, souvent une pointe de
+    sucre, pêche et pierre.
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pêche: parfois, Pierre mouillée: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        mineralite: { Marquée: souvent }
+        boise: { Absent: souvent }
+
+- id: de-qw-rheingau
+  statut: à relire
+  nom: Rheingau
+  type: Qualitätswein
+  region: Rheingau
+  pays: Allemagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Rhin face au sud : des Rieslings plus amples et plus secs qu'en Moselle.
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pêche: parfois, Pierre mouillée: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Souple: souvent }
+        mineralite: { Présente: souvent }
+        boise: { Absent: souvent }
+
+- id: de-qw-pfalz
+  statut: à relire
+  nom: Pfalz
+  type: Qualitätswein
+  region: Palatinat
+  pays: Allemagne
+  alias: [Palatinat]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Palatinat, chaud et sec : Rieslings mûrs et secs, et de bons Pinots Noirs (Spätburgunder).
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire, Pinot Gris: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: parfois }
+        aromes_precis: { Citron: souvent, Pêche: parfois, Pierre mouillée: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        mineralite: { Présente: souvent }
+        boise: { Absent: souvent }
+    rouge:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: de-qw-rheinhessen
+  statut: à relire
+  nom: Rheinhessen
+  type: Qualitätswein
+  region: Hesse rhénane
+  pays: Allemagne
+  alias: [Hesse rhénane]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    La plus grande région allemande : du Riesling, du Sylvaner, du Müller-Thurgau, souvent simples
+    et fruités.
+  couleurs:
+    blanc:
+      cepages: { Riesling: fréquent, Sylvaner: fréquent, Müller-Thurgau: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pêche: parfois, Pierre mouillée: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        mineralite: { Présente: souvent }
+        boise: { Absent: souvent }
+
+- id: de-qw-nahe
+  statut: à relire
+  nom: Nahe
+  type: Qualitätswein
+  region: Nahe
+  pays: Allemagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Une petite vallée aux sols variés : des Rieslings entre Moselle et Rheingau.
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pêche: parfois, Pierre mouillée: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        mineralite: { Présente: souvent }
+        boise: { Absent: souvent }

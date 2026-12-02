@@ -26,7 +26,8 @@ Pas de store global : chaque écran charge ce dont il a besoin depuis IndexedDB 
 ```
 index.html                 ← métadonnées PWA / iOS
 vite.config.js             ← plugins : base de connaissances (YAML → modules), fichiers de lecture d'étiquette (ocr/)
-knowledge/                 ← BASE DE CONNAISSANCES (contenu vin, YAML) — guide : knowledge/README.md
+knowledge/                 ← BASE DE CONNAISSANCES (contenu vin, YAML) — sommaire généré : knowledge/INDEX.md, guide : knowledge/README.md
+  appellations/{france,etranger}/*.yaml  ← un fichier par région / par pays, importés comme une seule liste (scripts/knowledge-dir.mjs)
   cepages · regions · pays · appellations · styles · aromes · climats · assemblages · sols
   millesimes · producteurs · autres-cepages · cas (cas de test) .yaml ; A_RELIRE.md (doutes)
 scripts/
@@ -130,7 +131,7 @@ Le niveau (`record.level`) est lu par `Tasting.jsx` : `STRUCTURE_FIELDS` marque 
 
 Décisions : [moteur de connaissances](../60_Decisions/2026-12-01-moteur-de-connaissances.md), [base éditable](../60_Decisions/2026-12-01-base-de-connaissances-editable.md), [modèle probabiliste](../60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md). Guide pour écrire le contenu : [`web/knowledge/README.md`](../../web/knowledge/README.md).
 
-**Règle** : aucun contenu vin dans le code. Tout est dans `web/knowledge/*.yaml` ; `data/knowledgeBase.js` les importe (le plugin Vite les transforme en modules à la construction) et les modules de `data/` en présentent des vues.
+**Règle** : aucun contenu vin dans le code. Tout est dans `web/knowledge/` ; `data/knowledgeBase.js` les importe (les appellations via `appellations/*.yaml`, un dossier lu comme une liste) (le plugin Vite les transforme en modules à la construction) et les modules de `data/` en présentent des vues.
 
 **Le moteur** (`utils/engine.js`) :
 

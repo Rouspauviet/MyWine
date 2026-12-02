@@ -1,25 +1,21 @@
 # CLAUDE.md — MyWine
 
 Webapp (PWA) de dégustation de vin — un journal par appareil, données 100% locales, pensée pour iPhone.
+Trois usages : **déguster à l'aveugle** avec un formulaire adapté à son niveau, **faire deviner une bouteille à ses invités**, **garder un souvenir des bouteilles bues**.
 
-Trois usages : **déguster à l'aveugle** en remplissant un formulaire adapté à son niveau, **faire deviner une bouteille à ses invités**, et **garder un souvenir des bouteilles bues** (étiquette, prix, impression).
+## Où trouver quoi (ne lire que ce dont la tâche a besoin)
 
-→ **Lire en premier** : [docs/README.md](docs/README.md) — carte du dépôt, branches, où en est-on, sources de vérité, ordre de lecture
-
-**Branches** : `main` = version en ligne (v4, ex-v3 fusionnée le 2026-12-03) ; on repart de `main`. Travailler sur la branche indiquée par la session ; une étape testée est proposée à la fusion dans `main`. L'ancienne v3 des derniers tests est gardée sur la branche `archive/v3-derniers-tests`, la v2.5 sur `archive/v2.5`.
-
-| Doc essentiel | Lien |
+| Besoin | Lire |
 |---|---|
-| Vue d'ensemble projet | [docs/00_Project/Overview.md](docs/00_Project/Overview.md) |
-| Parcours Aveugle | [docs/10_Product_UX/Flows/Blind.md](docs/10_Product_UX/Flows/Blind.md) |
-| Parcours Mémoire | [docs/10_Product_UX/Flows/Memory.md](docs/10_Product_UX/Flows/Memory.md) |
-| Parcours À plusieurs + niveaux | [docs/10_Product_UX/Flows/Group.md](docs/10_Product_UX/Flows/Group.md) |
-| Grammaires de dégustation | [docs/10_Product_UX/Tasting_Grammars.md](docs/10_Product_UX/Tasting_Grammars.md) |
-| Design System v2 | [docs/20_Design_UI/Design_System_v2.md](docs/20_Design_UI/Design_System_v2.md) |
-| Engineering | [docs/30_Engineering/README.md](docs/30_Engineering/README.md) |
-| Décisions | [docs/60_Decisions/](docs/60_Decisions/) |
-| Assistant IA | [docs/30_Engineering/README.md](docs/30_Engineering/README.md#assistant-ia-optionnel) |
-| Base de connaissances (contenu vin, éditable par des œnologues) | [web/knowledge/README.md](web/knowledge/README.md) |
+| Carte du dépôt, branches, **état du projet** (seule source), sources de vérité | [docs/README.md](docs/README.md) |
+| Contenu vin : **sommaire d'abord**, puis le fichier de la région ou du pays | [web/knowledge/INDEX.md](web/knowledge/INDEX.md) → `web/knowledge/appellations/{france,etranger}/*.yaml` ; format : [README](web/knowledge/README.md) |
+| Architecture du code, moteur, pièges web/iOS | [docs/30_Engineering/README.md](docs/30_Engineering/README.md) |
+| Parcours (Aveugle, Mémoire, À plusieurs) | [docs/10_Product_UX/Flows/](docs/10_Product_UX/Flows/) |
+| Visuel | [docs/20_Design_UI/Design_System_v2.md](docs/20_Design_UI/Design_System_v2.md) |
+| Pourquoi c'est ainsi (décisions, avec leur statut) | [docs/60_Decisions/README.md](docs/60_Decisions/README.md) |
+| Rédiger la base comme un œnologue | skill `oenologue` (`.claude/skills/oenologue/SKILL.md`) |
+
+**Branches** : `main` = version en ligne. Travailler sur la branche indiquée par la session ; une étape testée est proposée à la fusion dans `main`. Archives : `archive/v3-derniers-tests`, `archive/v2.5`.
 
 ## Règles non négociables
 
@@ -52,33 +48,8 @@ cd web
 npm install
 npm run dev              # http://localhost:5173 (accessible aussi depuis le téléphone sur le même Wi-Fi)
 npm run build            # vérifie la base de connaissances puis génère web/dist
-npm run check:knowledge  # vérifie la base, rejoue les cas de test (-- --avertissements, -- --couverture)
+npm run check:knowledge  # vérifie la base, rejoue les cas, régénère knowledge/INDEX.md (-- --avertissements, -- --couverture)
 ```
-
-## État actuel (2026-12-03)
-
-| Étape | État |
-|---|---|
-| App native Expo + OCR (phases 4 → 5.x) | 🗄️ Abandonnée et supprimée — décision [`2026-11-13`](docs/60_Decisions/2026-11-13-pivot-webapp.md) |
-| Webapp v2 — parcours Aveugle + Mémoire, journal, photos, prix, sauvegarde | ✅ En ligne : https://rouspauviet.github.io/MyWine/ |
-| Niveaux (Débutant / Amateur / Confirmé / Expert) + dégustation à plusieurs sans serveur | ✅ À valider en conditions réelles |
-| Guidage par niveau — décisions [`2026-11-14`](docs/60_Decisions/2026-11-14-guidage-par-niveau.md), [`2026-12-01`](docs/60_Decisions/2026-12-01-hypotheses-qui-raisonnent.md) | ✅ En ligne (v4) : région d'abord, écran Hypothèses qui raisonne, pistes du moteur par niveau ; reste la Comparaison par niveau |
-| Fiche "Pour comprendre", leurres plausibles, indices, mot de l'hôte | ✅ |
-| Partage de l'assistant avec un ami (lien chiffré + code de 8 lettres) | ✅ À valider entre deux iPhone |
-| Assistant IA optionnel (lecture d'étiquette, profil attendu) | ✅ Testé contre la vraie API sur une étiquette simple ; étiquettes difficiles à valider |
-| v4 en ligne sur `main` ; testeurs extérieurs (dont un avec sa propre clé d'API) sur l'adresse stable — règle 13 | ⏳ **En cours** : retours des testeurs traités sur la branche de travail, puis mis en ligne sur demande |
-| Parcours « clé d'API » de la v4 | ✅ Testé avec une fausse API (lecture d'étiquette, 2 photos, invitation préparée, clé refusée) ; reste un essai réel sur iPhone |
-| Fin de parcours : boutons « Mon journal » / « Accueil » | ✅ Sur la branche de travail, pas encore sur `main` |
-| Données publiques — décision [`2026-12-03`](docs/60_Decisions/2026-12-03-donnees-publiques-reconnaissance-et-base.md) | ✅ Reconnaissance par l'image écartée (WineSensed, Open Food Facts) ; propositions chiffrées pour la base tirées de ~20 000 notes Wine Enthusiast (`web/knowledge/propositions/`), lues par le skill `oenologue` |
-| Test sur iPhone à plusieurs (QR code, code de révélation, partage) | ⏳ Avec les testeurs |
-| Expérience visuelle v3 — décision [`2026-11-14`](docs/60_Decisions/2026-11-14-experience-visuelle.md) | ✅ En ligne (v4) : révélation mise en scène, profil comparé, cartes (France, saveurs), "Mon palais", fiche cépage, saisie sensorielle, entraînement, résultat en image. À valider sur iPhone avec d'autres utilisateurs |
-| Moteur de connaissances — décisions [`2026-12-01`](docs/60_Decisions/2026-12-01-moteur-de-connaissances.md), [`2026-12-02`](docs/60_Decisions/2026-12-02-modele-de-connaissances-probabiliste.md) | ✅ En ligne (v4) : base YAML éditable par des œnologues, signatures et fréquences, moteur de pistes, photo souvenir avec lecture d'étiquette en bonus. **Toute la France décrite** (14 régions, 304 appellations, 63 cépages, 109 cas) par le skill `oenologue` — tout « à relire » par des œnologues (`web/knowledge/A_RELIRE.md`) |
-| Pays étrangers — décision [`2026-12-03`](docs/60_Decisions/2026-12-03-pays-etrangers.md) | ✅ En ligne (v4.3) : 18 pays décrits, le moteur raisonne sur un pays choisi ; relu, Italie (61 appellations) et Espagne (36) complétées, sol volcanique ; à relire |
-| Corse détaillée | ✅ En ligne (v4.3) : une signature par dénomination, Coteaux du Cap Corse, écritures corses (Vermentinu…), Biancu Gentile et Carcaghjolu Neru, 16 cas ; à relire |
-| « Vin de France » — décision [`2026-12-03`](docs/60_Decisions/2026-12-03-vin-de-france.md) | ✅ En ligne (v4.2) : catégorie hors appellation sans profil, lue sur l'étiquette sans deviner d'appellation, non comparée à la révélation |
-| Mode sombre, suite des statistiques | Backlog — voir [Roadmap](docs/70_Backlog/Roadmap.md) |
-
-L'ancien code (`mobile/`, pipeline OCR) et tout l'historique d'avant le pivot sont conservés dans le dépôt privé `MyWine-archive`. Ce dépôt-ci repart d'un historique vierge.
 
 ## How we work
 

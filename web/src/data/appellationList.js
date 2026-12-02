@@ -1,4 +1,4 @@
-// Liste des appellations, sous la forme qu'attendaient les écrans — vue de web/knowledge/appellations.yaml
+// Liste des appellations, sous la forme qu'attendaient les écrans — vue de web/knowledge/appellations/
 import { KB } from './knowledgeBase'
 
 export const APPELLATION_LIST = KB.appellations.map(a => ({

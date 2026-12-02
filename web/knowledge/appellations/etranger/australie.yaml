@@ -1,0 +1,194 @@
+# Base de connaissances MyWine — appellations : Australie
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: au-gi-barossa-valley
+  statut: à relire
+  nom: Barossa Valley
+  type: GI
+  region: Australie-Méridionale
+  pays: Australie
+  alias: [Barossa]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    La Shiraz australienne dans toute sa puissance : mûre, épicée, chocolat et réglisse, de très
+    vieilles vignes.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: fréquent, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Boisé: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Poivre: parfois, Vanille: parfois, Eucalyptus: parfois, Café: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: toujours }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+
+- id: au-gi-mclaren-vale
+  statut: à relire
+  nom: McLaren Vale
+  type: GI
+  region: Australie-Méridionale
+  pays: Australie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Près de la mer, au sud d'Adélaïde : Shiraz et Grenache mûrs mais plus frais que Barossa.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: fréquent }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Boisé: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Poivre: parfois, Vanille: parfois, Eucalyptus: parfois, Café: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: toujours }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+
+- id: au-gi-coonawarra
+  statut: à relire
+  nom: Coonawarra
+  type: GI
+  region: Australie-Méridionale
+  pays: Australie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: >-
+    Une bande de terra rossa sur calcaire : le Cabernet Sauvignon australien, cassis et menthe.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Syrah: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Menthe: souvent, Eucalyptus: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+
+- id: au-gi-margaret-river
+  statut: à relire
+  nom: Margaret River
+  type: GI
+  region: Australie-Occidentale
+  pays: Australie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    À l'ouest, au bord de l'océan Indien : Cabernets élégants et Chardonnays fins.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Vanille: souvent, Menthe: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+    blanc:
+      cepages: { Chardonnay: majoritaire, Sémillon: fréquent, Sauvignon Blanc: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Boisé: souvent, Fruits à chair blanche: souvent }
+        aromes_precis: { Ananas: parfois, Vanille: souvent, Pêche: parfois }
+        acidite: { Fraîche: parfois, Souple: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        boise: { Présent: souvent }
+
+- id: au-gi-clare-valley
+  statut: à relire
+  nom: Clare Valley
+  type: GI
+  region: Australie-Méridionale
+  pays: Australie
+  alias: [Eden Valley]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Riesling australien : sec, citron vert, très vif, qui prend des notes de pétrole et de pain
+    grillé.
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Zeste: souvent, Grillé: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: toujours }
+        mineralite: { Présente: souvent }
+        boise: { Absent: souvent }
+
+- id: au-gi-hunter-valley
+  statut: à relire
+  nom: Hunter Valley
+  type: GI
+  region: Nouvelle-Galles du Sud
+  pays: Australie
+  alias: [Hunter]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Au nord de Sydney : un Sémillon léger et vif qui devient miellé et grillé avec l'âge, et des
+    Shiraz souples.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Chardonnay: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Miel/Cire: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent }
+    rouge:
+      cepages: { Syrah: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: souvent, Épices: parfois, Animal: parfois }
+        aromes_precis: { Cerise: souvent, Cuir: parfois, Sous-bois: parfois }
+        corps: { Moyen: souvent }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+
+- id: au-gi-yarra-valley
+  statut: à relire
+  nom: Yarra Valley
+  type: GI
+  region: Victoria
+  pays: Australie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Près de Melbourne, au frais : Pinot Noir et Chardonnay fins, et des bulles.
+  couleurs:
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Boisé: parfois }
+        aromes_precis: { Ananas: parfois, Vanille: souvent, Pêche: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        boise: { Présent: souvent }

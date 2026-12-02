@@ -1,0 +1,85 @@
+# Base de connaissances MyWine — appellations : Nouvelle-Zélande
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: nz-gi-marlborough
+  statut: à relire
+  nom: Marlborough
+  type: GI
+  region: Île du Sud
+  pays: Nouvelle-Zélande
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le Sauvignon néo-zélandais qui a conquis le monde : fruit de la passion, pamplemousse, herbe
+    coupée, très vif.
+  couleurs:
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits tropicaux: souvent, Végétal: souvent, Agrumes: souvent }
+        aromes_precis: { Fruit de la passion: souvent, Pamplemousse: souvent, Herbe coupée: souvent, Poivron: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+    rouge:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: nz-gi-central-otago
+  statut: à relire
+  nom: Central Otago
+  type: GI
+  region: Île du Sud
+  pays: Nouvelle-Zélande
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le vignoble le plus austral du monde : un Pinot Noir intense, cerise noire et épices.
+  couleurs:
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: nz-gi-hawkes-bay
+  statut: à relire
+  nom: Hawke's Bay
+  type: GI
+  region: Île du Nord
+  pays: Nouvelle-Zélande
+  alias: [Hawkes Bay]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Sur l'île du Nord, plus chaude : des assemblages bordelais et des Syrahs poivrées.
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent, Syrah: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Vanille: souvent, Menthe: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: parfois }

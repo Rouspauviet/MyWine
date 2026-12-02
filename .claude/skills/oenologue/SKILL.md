@@ -11,9 +11,10 @@ sans IA (« D'après tes notes, pense à : Margaux — tanins soyeux : souvent �
 
 ## Avant de commencer (à chaque lancement)
 
+0. Lis `web/knowledge/INDEX.md` (sommaire généré) : ce qui existe déjà, dans quel fichier. N'ouvre ensuite que les fichiers de ton lot.
 1. Lis `web/knowledge/README.md` : format, mots permis, ce qui a de l'effet. Il fait foi.
 2. Lis le **lot de référence** : la région `Bordeaux` dans `web/knowledge/regions.yaml` et ses 33
-   appellations dans `web/knowledge/appellations.yaml`, ainsi que `web/knowledge/cas.yaml`.
+   appellations dans `web/knowledge/appellations/france/bordeaux.yaml`, et la section Bordeaux de `web/knowledge/cas.yaml`.
    Écris au même niveau de détail et dans le même style.
 3. Lance `cd web && npm run check:knowledge -- --couverture --avertissements` pour voir ce qui manque.
    **Ta propre connaissance du vin est la source principale** : fais-lui confiance et écris en œnologue.
@@ -38,7 +39,7 @@ sans IA (« D'après tes notes, pense à : Margaux — tanins soyeux : souvent �
 - Pas de `signature` de région en général : l'app combine celles des appellations. N'en écris une que
   si la région a une couleur sans appellations décrites.
 
-### Chaque appellation (`appellations.yaml`)
+### Chaque appellation (`appellations/france/<région>.yaml` ou `appellations/etranger/<pays>.yaml`)
 - `frequence` (au restaurant et chez le caviste en France), `sols` (clés de `sols.yaml`), `a_propos`
   (2 phrases : ce qui la rend reconnaissable), `doux: true` si elle est surtout connue en vins doux.
 - Pour chaque couleur : `cepages` avec parts, `frequence` si la couleur y est rare, et une **signature**.
@@ -105,7 +106,7 @@ Ajoute aussi un cas « sans rien choisir » qui doit retrouver la région.
 
 ## Économie
 
-- Une région par lot, sans relire toute la base à chaque fois : lis la région concernée, ses
-  appellations, et la référence Bordeaux.
+- Une région par lot, sans relire toute la base à chaque fois : le sommaire, le fichier de la région,
+  et la référence Bordeaux. Ajoute `knowledge/INDEX.md` (régénéré par la vérification) au commit.
 - Pour un gros lot, il est permis d'écrire les entrées avec un petit script (Python) qui remplace les
   blocs YAML, à condition de relire le résultat et de passer la vérification.

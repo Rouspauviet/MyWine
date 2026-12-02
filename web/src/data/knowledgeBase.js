@@ -5,7 +5,8 @@
 import cepages from '../../knowledge/cepages.yaml'
 import regions from '../../knowledge/regions.yaml'
 import pays from '../../knowledge/pays.yaml'
-import appellations from '../../knowledge/appellations.yaml'
+// un fichier par région française et par pays, lus comme une seule liste (scripts/knowledge-dir.mjs)
+import appellations from '../../knowledge/appellations/*.yaml'
 import styles from '../../knowledge/styles.yaml'
 import aromes from '../../knowledge/aromes.yaml'
 import climats from '../../knowledge/climats.yaml'

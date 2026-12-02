@@ -1,0 +1,1447 @@
+# Base de connaissances MyWine — appellations : Italie
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: it-docg-barolo
+  statut: à relire
+  nom: Barolo
+  type: DOCG
+  region: Piémont
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le « roi des vins » du Piémont : un Nebbiolo pâle mais très tannique, rose, cerise, goudron et
+    truffe, de longue garde.
+  couleurs:
+    rouge:
+      cepages: { Nebbiolo: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Grenat: souvent, Tuilé: parfois }
+        aromes: { Floral: souvent, Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
+        tanins: { Très marqués: souvent, Marqués: souvent }
+        tanins_texture: { Granuleux: souvent }
+        acidite: { Fraîche: toujours }
+        longueur: { Longue: souvent }
+
+- id: it-docg-barbaresco
+  statut: à relire
+  nom: Barbaresco
+  type: DOCG
+  region: Piémont
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le voisin du Barolo : le même Nebbiolo, souvent un peu plus fin et accessible plus tôt.
+  couleurs:
+    rouge:
+      cepages: { Nebbiolo: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Grenat: souvent, Tuilé: parfois }
+        aromes: { Floral: souvent, Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        tanins_texture: { Granuleux: souvent }
+        acidite: { Fraîche: toujours }
+        longueur: { Longue: souvent }
+
+- id: it-docg-barbera-d-asti
+  statut: à relire
+  nom: Barbera d'Asti
+  type: DOCG
+  region: Piémont
+  pays: Italie
+  alias: [Barbera d Asti, Barbera d'Asti Superiore, Nizza]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le rouge de tous les jours du Piémont : très peu de tanins, une acidité vive, cerise noire.
+  couleurs:
+    rouge:
+      cepages: { Barbera: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: toujours }
+        corps: { Moyen: souvent }
+
+- id: it-docg-moscato-d-asti
+  statut: à relire
+  nom: Moscato d'Asti
+  type: DOCG
+  region: Piémont
+  pays: Italie
+  alias: [Moscato d Asti, Asti]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Une bulle légère et douce de Muscat : raisin frais, fleurs, à peine 5 % d'alcool.
+  couleurs:
+    petillant:
+      cepages: { Muscat: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: parfois, Pomme/Poire: parfois }
+        dosage: { Doux: toujours }
+        registre: { Fruit frais dominant: toujours }
+        bulles: { Fines: souvent }
+        corps: { Léger: toujours }
+  doux: true
+
+- id: it-docg-chianti
+  statut: à relire
+  nom: Chianti
+  type: DOCG
+  region: Toscane
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    Le grand classique de Toscane, à base de Sangiovese : cerise acidulée, tanins fermes, une note
+    de terre et d'herbes.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: majoritaire, Merlot: minoritaire, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: parfois, Terreux: parfois, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        tanins_texture: { Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: it-docg-chianti-classico
+  statut: à relire
+  nom: Chianti Classico
+  type: DOCG
+  region: Toscane
+  pays: Italie
+  alias: [Chianti Classico Riserva, Chianti Classico Gran Selezione]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le cœur historique du Chianti, au coq noir : un Sangiovese plus profond et plus fin.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: majoritaire, Merlot: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Floral: parfois, Terreux: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        tanins_texture: { Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+        longueur: { Longue: parfois }
+
+- id: it-docg-brunello-di-montalcino
+  statut: à relire
+  nom: Brunello di Montalcino
+  type: DOCG
+  region: Toscane
+  pays: Italie
+  alias: [Brunello]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le Sangiovese le plus puissant de Toscane, 100 % et longuement élevé : cerise, cuir, de grande
+    garde.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: majoritaire }
+      signature:
+        robe: { Grenat: souvent }
+        aromes: { Fruits rouges: souvent, Végétal: parfois, Terreux: parfois, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Cuir: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        tanins_texture: { Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Ample: souvent }
+        longueur: { Longue: souvent }
+
+- id: it-docg-vino-nobile-di-montepulciano
+  statut: à relire
+  nom: Vino Nobile di Montepulciano
+  type: DOCG
+  region: Toscane
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Un Sangiovese (Prugnolo Gentile) de la ville de Montepulciano — à ne pas confondre avec le
+    cépage Montepulciano.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: parfois, Terreux: parfois, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        tanins_texture: { Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: it-doc-bolgheri
+  statut: à relire
+  nom: Bolgheri
+  type: DOC
+  region: Toscane
+  pays: Italie
+  alias: [Bolgheri Superiore, Bolgheri Rosso]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Sur la côte toscane, le berceau des « super toscans » : des assemblages à la bordelaise,
+    Cabernet et Merlot.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Vanille: souvent, Menthe: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+        acidite: { Fraîche: parfois }
+
+- id: it-doc-valpolicella
+  statut: à relire
+  nom: Valpolicella
+  type: DOC
+  region: Vénétie
+  pays: Italie
+  alias: [Valpolicella Classico, Valpolicella Superiore]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le rouge léger de Vérone, de Corvina : cerise, fraîcheur, peu de tanins. En « Ripasso », repassé
+    sur les marcs d'Amarone, plus riche.
+  couleurs:
+    rouge:
+      cepages: { Corvina: majoritaire, Rondinella: fréquent }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+
+- id: it-docg-amarone-della-valpolicella
+  statut: à relire
+  nom: Amarone della Valpolicella
+  type: DOCG
+  region: Vénétie
+  pays: Italie
+  alias: [Amarone, Amarone della Valpolicella Classico]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Fait de raisins séchés des mois avant d'être pressés : un rouge sec mais immense, cerise
+    confite, prune, chocolat, 15 à 16 % d'alcool.
+  couleurs:
+    rouge:
+      cepages: { Corvina: majoritaire, Rondinella: fréquent }
+      signature:
+        robe: { Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Prune: souvent, Cerise: souvent, Café: parfois }
+        maturite: { Fruit cuit/confit: toujours }
+        corps: { Ample: toujours }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        longueur: { Longue: souvent }
+
+- id: it-doc-soave
+  statut: à relire
+  nom: Soave
+  type: DOC
+  region: Vénétie
+  pays: Italie
+  alias: [Soave Classico, Soave Superiore]
+  alias_faibles: []
+  frequence: courante
+  sols: [volcanique, calcaire]
+  a_propos: >-
+    Le blanc de Vérone, de Garganega : amande, fleurs blanches, frais ; « Classico » sur les
+    collines volcaniques historiques.
+  couleurs:
+    blanc:
+      cepages: { Garganega: majoritaire, Verdicchio: minoritaire, Chardonnay: rare }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Minéral: parfois }
+        aromes_precis: { Amande: souvent, Fleurs blanches: souvent, Poire: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+        boise: { Absent: souvent }
+
+- id: it-doc-prosecco
+  statut: à relire
+  nom: Prosecco
+  type: DOC
+  region: Vénétie
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    La bulle italienne la plus vendue, de Glera, en cuve close : légère, poire et pomme, souvent un
+    peu sucrée.
+  couleurs:
+    petillant:
+      cepages: { Glera: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: parfois }
+        registre: { Fruit frais dominant: toujours }
+        bulles: { Moyennes: souvent, Fines: parfois }
+        dosage: { Brut: souvent, Légèrement sucré: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+
+- id: it-docg-conegliano-valdobbiadene
+  statut: à relire
+  nom: Conegliano Valdobbiadene Prosecco Superiore
+  type: DOCG
+  region: Vénétie
+  pays: Italie
+  alias: [Valdobbiadene, Prosecco Superiore, Conegliano Valdobbiadene Prosecco Superiore, Prosecco di Valdobbiadene]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le Prosecco des collines historiques : plus fin, plus parfumé.
+  couleurs:
+    petillant:
+      cepages: { Glera: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: parfois }
+        registre: { Fruit frais dominant: toujours }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent, Légèrement sucré: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+
+- id: it-docg-franciacorta
+  statut: à relire
+  nom: Franciacorta
+  type: DOCG
+  region: Lombardie
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le grand mousseux italien en méthode traditionnelle, près du lac d'Iseo : Chardonnay et Pinot
+    Noir, brioche et fruits mûrs.
+  couleurs:
+    petillant:
+      cepages: { Chardonnay: majoritaire, Pinot Noir: fréquent, Pinot Blanc: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Doré: parfois }
+        aromes: { Brioche: souvent, Pomme/Poire: souvent, Agrumes: parfois, Toast: parfois }
+        registre: { Levure/Brioche: souvent, Fruit frais dominant: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent }
+
+- id: it-doc-delle-venezie
+  statut: à relire
+  nom: Pinot Grigio delle Venezie
+  type: DOC
+  region: Vénétie
+  pays: Italie
+  alias: [Delle Venezie, Pinot Grigio]
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    Le Pinot Gris italien : léger, neutre, frais, très loin du Pinot Gris alsacien.
+  couleurs:
+    blanc:
+      cepages: { Pinot Gris: majoritaire }
+      signature:
+        robe: { Jaune pâle: toujours }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: parfois }
+        aromes_precis: { Poire: souvent, Pomme: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: toujours }
+
+- id: it-doc-montepulciano-d-abruzzo
+  statut: à relire
+  nom: Montepulciano d'Abruzzo
+  type: DOC
+  region: Abruzzes
+  pays: Italie
+  alias: [Montepulciano d Abruzzo]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Un rouge généreux et bon marché du centre de l'Italie : très coloré, prune, souple.
+  couleurs:
+    rouge:
+      cepages: { Montepulciano: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: parfois }
+
+- id: it-doc-primitivo-di-manduria
+  statut: à relire
+  nom: Primitivo di Manduria
+  type: DOC
+  region: Pouilles
+  pays: Italie
+  alias: [Primitivo]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le Primitivo (Zinfandel) du talon de la botte : très mûr, confituré, chaleureux.
+  couleurs:
+    rouge:
+      cepages: { Zinfandel: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit cuit/confit: souvent, Fruit mûr: souvent }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }
+        tanins: { Présents: souvent }
+
+- id: it-docg-taurasi
+  statut: à relire
+  nom: Taurasi
+  type: DOCG
+  region: Campanie
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    L'Aglianico de Campanie, « Barolo du sud » : sombre, très tannique, acide, de longue garde.
+  couleurs:
+    rouge:
+      cepages: { Aglianico: majoritaire }
+      signature:
+        robe: { Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Terreux: parfois, Épices: parfois }
+        tanins: { Très marqués: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Ample: souvent }
+
+- id: it-doc-etna
+  statut: à relire
+  nom: Etna
+  type: DOC
+  region: Sicile
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [volcanique]
+  a_propos: >-
+    Les vignes du volcan : un Nerello Mascalese pâle, fin et fumé, souvent comparé au Bourgogne ; et
+    des blancs de Carricante.
+  couleurs:
+    rouge:
+      cepages: { Nerello Mascalese: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: souvent }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Cerise: souvent, Fumé: souvent, Framboise: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Granuleux: parfois, Soyeux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: parfois, Moyen: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Carricante: majoritaire }
+
+- id: it-doc-sicilia
+  statut: à relire
+  nom: Sicilia
+  type: DOC
+  region: Sicile
+  pays: Italie
+  alias: [Sicile]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Les vins de toute la Sicile, surtout du Nero d'Avola : fruits noirs mûrs, chaleur, souplesse.
+  couleurs:
+    rouge:
+      cepages: { Nero d'Avola: majoritaire, Syrah: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }
+    blanc:
+      cepages: { Chardonnay: fréquent, Grillo: fréquent }
+
+- id: it-doc-lambrusco
+  statut: à relire
+  nom: Lambrusco
+  type: DOC
+  region: Émilie-Romagne
+  pays: Italie
+  alias: [Lambrusco di Sorbara, Lambrusco Grasparossa]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Un rouge pétillant d'Émilie, servi frais avec la charcuterie : violet, cerise, sec ou doux.
+  couleurs:
+    petillant:
+      cepages: { Lambrusco: majoritaire }
+      signature:
+        robe: { Rosé: souvent }
+        aromes: { Fraise: souvent }
+        bulles: { Vives et piquantes: souvent, Moyennes: parfois }
+        dosage: { Brut: parfois, Demi-sec: parfois }
+        registre: { Fruit frais dominant: toujours }
+
+- id: it-docg-vermentino-di-gallura
+  statut: à relire
+  nom: Vermentino di Gallura
+  type: DOCG
+  region: Sardaigne
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Le Vermentino du nord de la Sardaigne, sur granit : agrumes, amande, salinité.
+  couleurs:
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Floral: parfois, Minéral: parfois }
+        aromes_precis: { Citron: souvent, Amande: souvent, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+
+- id: it-doc-langhe
+  statut: à relire
+  nom: Langhe
+  type: DOC
+  region: Piémont
+  pays: Italie
+  alias: [Langhe Nebbiolo]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Les collines autour d'Alba, qui couvrent Barolo et Barbaresco : des Nebbiolo plus jeunes et plus
+    souples, et des Chardonnay.
+  couleurs:
+    rouge:
+      cepages: { Nebbiolo: majoritaire, Dolcetto: fréquent, Barbera: fréquent }
+      signature:
+        robe: { Rubis clair: souvent, Grenat: souvent, Tuilé: parfois }
+        aromes: { Floral: souvent, Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        tanins_texture: { Granuleux: souvent }
+        acidite: { Fraîche: toujours }
+        longueur: { Longue: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Chardonnay: majoritaire, Arneis: fréquent }
+
+- id: it-docg-roero
+  statut: à relire
+  nom: Roero
+  type: DOCG
+  region: Piémont
+  pays: Italie
+  alias: [Roero Arneis]
+  alias_faibles: []
+  frequence: rare
+  sols: [sable]
+  a_propos: >-
+    Sur la rive gauche du Tanaro, des sables : un Nebbiolo plus tendre que le Barolo, et surtout
+    l'Arneis, un blanc doux et floral.
+  couleurs:
+    blanc:
+      cepages: { Arneis: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois }
+        aromes_precis: { Poire: souvent, Pêche: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+        boise: { Absent: souvent }
+    rouge:
+      cepages: { Nebbiolo: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Grenat: souvent, Tuilé: parfois }
+        aromes: { Floral: souvent, Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        tanins_texture: { Granuleux: souvent }
+        acidite: { Fraîche: toujours }
+        longueur: { Longue: parfois }
+        corps: { Moyen: souvent }
+
+- id: it-docg-gavi
+  statut: à relire
+  nom: Gavi
+  type: DOCG
+  region: Piémont
+  pays: Italie
+  alias: [Cortese di Gavi, Gavi di Gavi]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le blanc du Piémont, de Cortese : léger, citron et pomme verte, une finale d'amande.
+  couleurs:
+    blanc:
+      cepages: { Cortese: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: parfois }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Amande: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: toujours }
+
+- id: it-doc-dolcetto-d-alba
+  statut: à relire
+  nom: Dolcetto d'Alba
+  type: DOC
+  region: Piémont
+  pays: Italie
+  alias: [Dolcetto d Alba]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le rouge de tous les jours des Langhe : sombre, cerise noire, réglisse, peu acide, une pointe
+    d'amertume.
+  couleurs:
+    rouge:
+      cepages: { Dolcetto: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois, Réglisse: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent }
+        corps: { Moyen: souvent }
+
+- id: it-doc-barbera-d-alba
+  statut: à relire
+  nom: Barbera d'Alba
+  type: DOC
+  region: Piémont
+  pays: Italie
+  alias: [Barbera d Alba]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    La Barbera des Langhe, souvent un peu plus ample que celle d'Asti : cerise noire, acidité vive,
+    peu de tanins.
+  couleurs:
+    rouge:
+      cepages: { Barbera: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: toujours }
+        corps: { Moyen: souvent, Ample: parfois }
+
+- id: it-docg-gattinara
+  statut: à relire
+  nom: Gattinara
+  type: DOCG
+  region: Piémont
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Nebbiolo du nord du Piémont, au pied des Alpes : plus frais, plus floral et plus léger que le
+    Barolo.
+  couleurs:
+    rouge:
+      cepages: { Nebbiolo: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Grenat: parfois }
+        aromes: { Floral: souvent, Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        tanins_texture: { Granuleux: souvent }
+        acidite: { Fraîche: toujours }
+        longueur: { Longue: parfois }
+        corps: { Moyen: souvent }
+
+- id: it-docg-valtellina-superiore
+  statut: à relire
+  nom: Valtellina Superiore
+  type: DOCG
+  region: Lombardie
+  pays: Italie
+  alias: [Valtellina, Sforzato di Valtellina]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Nebbiolo (Chiavennasca) des terrasses alpines de la Valteline : pâle, très frais, rose et
+    cerise, tanins fins.
+  couleurs:
+    rouge:
+      cepages: { Nebbiolo: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent }
+        aromes: { Floral: souvent, Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        tanins_texture: { Granuleux: souvent }
+        acidite: { Fraîche: toujours }
+        longueur: { Longue: parfois }
+        corps: { Léger: parfois, Moyen: souvent }
+
+- id: it-doc-lugana
+  statut: à relire
+  nom: Lugana
+  type: DOC
+  region: Lombardie
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile]
+  a_propos: >-
+    Au sud du lac de Garde, sur des argiles : un blanc de Turbiana (Verdicchio), citron, amande,
+    plus ample que le Soave.
+  couleurs:
+    blanc:
+      cepages: { Verdicchio: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune pâle: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Floral: parfois }
+        aromes_precis: { Citron: souvent, Amande: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Fraîche: parfois }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        mineralite: { Présente: parfois }
+        boise: { Absent: souvent }
+
+- id: it-doc-alto-adige
+  statut: à relire
+  nom: Alto Adige
+  type: DOC
+  region: Trentin-Haut-Adige
+  pays: Italie
+  alias: [Südtirol, Sudtirol, Haut-Adige]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le Tyrol du Sud, montagnard et germanophone : des blancs nets et parfumés (Pinot Grigio,
+    Gewurztraminer, Sauvignon) et des rouges de Lagrein ou de Schiava.
+  couleurs:
+    blanc:
+      cepages: { Pinot Gris: fréquent, Pinot Blanc: fréquent, Gewurztraminer: fréquent, Sauvignon Blanc: fréquent, Chardonnay: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Floral: parfois }
+        aromes_precis: { Pomme: souvent, Poire: parfois }
+        acidite: { Vive: souvent, Fraîche: parfois }
+        texture: { Souple: souvent, Légère et sèche: parfois }
+        boise: { Absent: souvent }
+    rouge:
+      frequence: peu courante
+      cepages: { Lagrein: fréquent, Schiava: fréquent, Pinot Noir: fréquent }
+
+- id: it-doc-trento
+  statut: à relire
+  nom: Trento
+  type: DOC
+  region: Trentin-Haut-Adige
+  pays: Italie
+  alias: [Trentodoc]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Les bulles de montagne du Trentin, en méthode traditionnelle (Trentodoc) : Chardonnay surtout,
+    fines et tendues.
+  couleurs:
+    petillant:
+      cepages: { Chardonnay: majoritaire, Pinot Noir: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Doré: parfois }
+        aromes: { Brioche: souvent, Pomme/Poire: souvent, Agrumes: parfois, Toast: parfois }
+        registre: { Levure/Brioche: souvent, Fruit frais dominant: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent }
+
+- id: it-doc-collio
+  statut: à relire
+  nom: Collio
+  type: DOC
+  region: Frioul
+  pays: Italie
+  alias: [Collio Goriziano]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Les collines du Frioul, à la frontière slovène : les grands blancs d'Italie (Friulano, Ribolla
+    Gialla, Pinot Grigio, Sauvignon), amples et parfumés ; berceau des vins macérés.
+  couleurs:
+    blanc:
+      cepages: { Friulano: fréquent, Pinot Gris: fréquent, Sauvignon Blanc: fréquent, Ribolla Gialla: fréquent }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois, Minéral: parfois, Agrumes: parfois }
+        aromes_precis: { Poire: souvent, Pêche: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+    orange:
+      frequence: rare
+      cepages: { Ribolla Gialla: majoritaire }
+
+- id: it-doc-valpolicella-ripasso
+  statut: à relire
+  nom: Valpolicella Ripasso
+  type: DOC
+  region: Vénétie
+  pays: Italie
+  alias: [Ripasso, Valpolicella Classico Superiore Ripasso, Valpolicella Superiore Ripasso, Valpolicella Ripasso Classico Superiore]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Une Valpolicella repassée sur les marcs de l'Amarone : plus ronde, plus mûre, un peu de fruit
+    confit, entre les deux.
+  couleurs:
+    rouge:
+      cepages: { Corvina: majoritaire, Rondinella: fréquent }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+
+- id: it-doc-bardolino
+  statut: à relire
+  nom: Bardolino
+  type: DOC
+  region: Vénétie
+  pays: Italie
+  alias: [Chiaretto, Bardolino Chiaretto]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Au bord du lac de Garde : un rouge léger et pâle de Corvina, cerise, à boire frais, et son rosé,
+    le Chiaretto.
+  couleurs:
+    rouge:
+      cepages: { Corvina: majoritaire, Rondinella: fréquent }
+      signature:
+        robe: { Rubis clair: souvent }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    rose:
+      frequence: peu courante
+      cepages: { Corvina: majoritaire }
+      signature:
+        robe: { Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        corps: { Léger: souvent }
+
+- id: it-igt-toscana
+  statut: à relire
+  nom: Toscana
+  type: IGT
+  region: Toscane
+  pays: Italie
+  alias: [Toscana IGT, Toscano]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    La mention des « Super Toscans » : des vins hors des règles du Chianti, souvent avec Cabernet ou
+    Merlot, boisés et ambitieux — et de simples rouges de table.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: fréquent, Cabernet Sauvignon: fréquent, Merlot: fréquent }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Cassis: parfois, Vanille: parfois }
+        tanins: { Marqués: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+    blanc:
+      frequence: peu courante
+      cepages: { Vermentino: fréquent, Chardonnay: fréquent, Ugni Blanc: minoritaire }
+
+- id: it-docg-morellino-di-scansano
+  statut: à relire
+  nom: Morellino di Scansano
+  type: DOCG
+  region: Toscane
+  pays: Italie
+  alias: [Morellino]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Sangiovese de la Maremme, près de la mer : plus mûr, plus rond et plus tôt prêt que le
+    Chianti.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: parfois, Terreux: parfois, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+        maturite: { Fruit mûr: souvent }
+
+- id: it-doc-rosso-di-montalcino
+  statut: à relire
+  nom: Rosso di Montalcino
+  type: DOC
+  region: Toscane
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le « petit Brunello » : le même Sangiovese de Montalcino, élevé moins longtemps, plus frais et
+    plus tôt prêt.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: parfois, Terreux: parfois, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Cuir: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        tanins_texture: { Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: it-docg-vernaccia-di-san-gimignano
+  statut: à relire
+  nom: Vernaccia di San Gimignano
+  type: DOCG
+  region: Toscane
+  pays: Italie
+  alias: [Vernaccia]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le blanc de la ville aux tours : citron, amande, une finale amère et saline.
+  couleurs:
+    blanc:
+      cepages: { Vernaccia: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: parfois, Minéral: parfois }
+        aromes_precis: { Citron: souvent, Amande: souvent }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+        boise: { Absent: souvent }
+
+- id: it-doc-verdicchio-dei-castelli-di-jesi
+  statut: à relire
+  nom: Verdicchio dei Castelli di Jesi
+  type: DOC
+  region: Marches
+  pays: Italie
+  alias: [Verdicchio, Castelli di Jesi, Verdicchio di Matelica]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le grand blanc des Marches : citron, amande, une acidité vive et une finale légèrement amère ;
+    il gagne à vieillir.
+  couleurs:
+    blanc:
+      cepages: { Verdicchio: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune pâle: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Floral: parfois }
+        aromes_precis: { Citron: souvent, Amande: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Fraîche: parfois }
+        texture: { Souple: souvent }
+        mineralite: { Présente: parfois }
+        boise: { Absent: souvent }
+
+- id: it-doc-rosso-conero
+  statut: à relire
+  nom: Rosso Conero
+  type: DOC
+  region: Marches
+  pays: Italie
+  alias: [Conero]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Montepulciano du mont Conero, au bord de l'Adriatique : sombre, prune, tanins fermes.
+  couleurs:
+    rouge:
+      cepages: { Montepulciano: majoritaire, Sangiovese: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Prune: souvent, Cerise: parfois }
+        tanins: { Marqués: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Ample: souvent }
+
+- id: it-doc-cerasuolo-d-abruzzo
+  statut: à relire
+  nom: Cerasuolo d'Abruzzo
+  type: DOC
+  region: Abruzzes
+  pays: Italie
+  alias: [Cerasuolo d Abruzzo]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Un rosé de Montepulciano couleur cerise, presque un rouge léger : fruits rouges, structure, à
+    table.
+  couleurs:
+    rose:
+      cepages: { Montepulciano: majoritaire }
+      signature:
+        robe: { Rose foncé: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        structure: { Présente: souvent }
+        sucrosite: { Sec: souvent }
+
+- id: it-docg-montefalco-sagrantino
+  statut: à relire
+  nom: Montefalco Sagrantino
+  type: DOCG
+  region: Ombrie
+  pays: Italie
+  alias: [Sagrantino di Montefalco, Sagrantino]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Sagrantino d'Ombrie : l'un des rouges les plus tanniques du monde, sombre, mûre, épices, de
+    longue garde.
+  couleurs:
+    rouge:
+      cepages: { Sagrantino: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Terreux: parfois }
+        aromes_precis: { Mûre: souvent, Prune: parfois, Cannelle: parfois }
+        tanins: { Très marqués: souvent }
+        tanins_texture: { Granuleux: souvent }
+        corps: { Ample: souvent }
+        longueur: { Longue: souvent }
+
+- id: it-doc-orvieto
+  statut: à relire
+  nom: Orvieto
+  type: DOC
+  region: Ombrie
+  pays: Italie
+  alias: [Orvieto Classico]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le blanc léger d'Ombrie (Grechetto, Procanico) : pomme, amande, simple et frais ; il existe
+    aussi en doux.
+  couleurs:
+    blanc:
+      cepages: { Grechetto: fréquent, Ugni Blanc: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: parfois }
+        aromes_precis: { Pomme: souvent, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: toujours }
+
+- id: it-doc-frascati
+  statut: à relire
+  nom: Frascati
+  type: DOC
+  region: Latium
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [volcanique]
+  a_propos: >-
+    Le blanc des collines de Rome (Malvasia, Trebbiano) : léger, pomme, amande, à boire jeune.
+  couleurs:
+    blanc:
+      cepages: { Malvasia: fréquent, Ugni Blanc: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: parfois }
+        aromes_precis: { Pomme: souvent, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: toujours }
+
+- id: it-docg-fiano-di-avellino
+  statut: à relire
+  nom: Fiano di Avellino
+  type: DOCG
+  region: Campanie
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [volcanique]
+  a_propos: >-
+    Le grand blanc de Campanie, sur des sols volcaniques : pêche, poire, cire, ample et frais, il
+    vieillit bien.
+  couleurs:
+    blanc:
+      cepages: { Fiano: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois, Miel/Cire: parfois }
+        aromes_precis: { Pêche: souvent, Poire: parfois, Cire d'abeille: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        mineralite: { Présente: parfois }
+
+- id: it-docg-greco-di-tufo
+  statut: à relire
+  nom: Greco di Tufo
+  type: DOCG
+  region: Campanie
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [volcanique]
+  a_propos: >-
+    Un blanc de Campanie sur tuf volcanique et soufre : pêche, citron, amande, une acidité ferme et
+    minérale.
+  couleurs:
+    blanc:
+      cepages: { Greco: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent }
+        aromes_precis: { Pêche: souvent, Citron: parfois, Amande: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent }
+        mineralite: { Présente: souvent }
+
+- id: it-doc-falanghina-del-sannio
+  statut: à relire
+  nom: Falanghina del Sannio
+  type: DOC
+  region: Campanie
+  pays: Italie
+  alias: [Falanghina]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Un blanc frais et floral de Campanie : citron, fleurs blanches, à boire jeune.
+  couleurs:
+    blanc:
+      cepages: { Falanghina: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Floral: souvent }
+        aromes_precis: { Citron: souvent, Fleurs blanches: souvent, Pomme: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: souvent }
+
+- id: it-doc-aglianico-del-vulture
+  statut: à relire
+  nom: Aglianico del Vulture
+  type: DOC
+  region: Basilicate
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [volcanique]
+  a_propos: >-
+    L'Aglianico des pentes d'un volcan éteint : sombre, mûre, fumé, très tannique, de garde.
+  couleurs:
+    rouge:
+      cepages: { Aglianico: majoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Terreux: parfois, Épices: parfois }
+        aromes_precis: { Mûre: souvent, Cuir: parfois, Fumé: parfois }
+        tanins: { Très marqués: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Ample: souvent }
+
+- id: it-doc-salice-salentino
+  statut: à relire
+  nom: Salice Salentino
+  type: DOC
+  region: Pouilles
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Negroamaro du Salento : prune mûre, réglisse, chaleureux et souple, une finale un peu amère.
+  couleurs:
+    rouge:
+      cepages: { Negroamaro: majoritaire, Malvasia Nera: minoritaire }
+      signature:
+        robe: { Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Prune: souvent, Réglisse: souvent }
+        maturite: { Fruit cuit/confit: souvent }
+        corps: { Ample: souvent }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: parfois }
+        acidite: { Moyenne: souvent }
+    rose:
+      frequence: rare
+      cepages: { Negroamaro: majoritaire }
+
+- id: it-docg-cerasuolo-di-vittoria
+  statut: à relire
+  nom: Cerasuolo di Vittoria
+  type: DOCG
+  region: Sicile
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le rouge de Sicile le plus frais : Nero d'Avola et Frappato, cerise, fraise, fleurs, des tanins
+    légers.
+  couleurs:
+    rouge:
+      cepages: { Nero d'Avola: majoritaire, Frappato: fréquent }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Fraise: parfois, Framboise: parfois }
+        tanins: { Discrets: souvent, Présents: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: it-doc-marsala
+  statut: à relire
+  nom: Marsala
+  type: DOC
+  region: Sicile
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Un vin muté de l'ouest de la Sicile, du sec au doux : ambré, noix, amande, caramel ; souvent un
+    vin de cuisine, parfois un grand vin.
+  couleurs:
+    blanc:
+      cepages: { Grillo: majoritaire, Catarratto: fréquent }
+      signature:
+        robe: { Ambré: souvent, Or: parfois }
+        aromes: { Oxydatif: toujours, Miel/Cire: parfois }
+        aromes_precis: { Noix: souvent, Amande: parfois }
+        longueur: { Longue: souvent }
+
+- id: it-igt-terre-siciliane
+  statut: à relire
+  nom: Terre Siciliane
+  type: IGT
+  region: Sicile
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    La mention large de la Sicile : Nero d'Avola, Syrah, Grillo, des vins mûrs et souples.
+  couleurs:
+    rouge:
+      cepages: { Nero d'Avola: majoritaire, Syrah: fréquent, Merlot: minoritaire }
+    blanc:
+      frequence: peu courante
+      cepages: { Grillo: fréquent, Chardonnay: fréquent, Catarratto: fréquent }
+
+- id: it-doc-cannonau-di-sardegna
+  statut: à relire
+  nom: Cannonau di Sardegna
+  type: DOC
+  region: Sardaigne
+  pays: Italie
+  alias: [Cannonau]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Grenache de Sardaigne : fruits rouges mûrs, épices, chaleureux, souvent moins boisé qu'en
+    Espagne.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Épices: souvent }
+        aromes_precis: { Cerise: parfois, Fraise: parfois, Réglisse: parfois }
+        maturite: { Fruit mûr: souvent }
+        corps: { Ample: souvent, Moyen: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent }
+
+- id: it-doc-friuli-colli-orientali
+  statut: à relire
+  nom: Friuli Colli Orientali
+  type: DOC
+  region: Frioul
+  pays: Italie
+  alias: [Colli Orientali del Friuli, Colli Orientali]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Les collines du Frioul oriental, voisines du Collio : des blancs amples et parfumés (Friulano,
+    Ribolla, Sauvignon), des rouges de Refosco et le doux Picolit.
+  couleurs:
+    blanc:
+      cepages: { Friulano: fréquent, Sauvignon Blanc: fréquent, Pinot Gris: fréquent, Ribolla Gialla: fréquent }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois, Minéral: parfois, Agrumes: parfois }
+        aromes_precis: { Poire: souvent, Pêche: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+    rouge:
+      frequence: peu courante
+      cepages: { Refosco: fréquent, Merlot: fréquent }
+
+- id: it-doc-maremma-toscana
+  statut: à relire
+  nom: Maremma Toscana
+  type: DOC
+  region: Toscane
+  pays: Italie
+  alias: [Maremma]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    La côte sud de la Toscane : Sangiovese mûr, Cabernet, Merlot, Syrah, et des Vermentino ; des
+    vins plus solaires que le Chianti.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: fréquent, Cabernet Sauvignon: fréquent, Merlot: fréquent, Syrah: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Cassis: parfois, Vanille: parfois }
+        tanins: { Marqués: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        maturite: { Fruit mûr: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Vermentino: majoritaire }
+
+- id: it-igt-veneto
+  statut: à relire
+  nom: Veneto
+  type: IGT
+  region: Vénétie
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    La mention large de la Vénétie : Pinot Grigio, Garganega, et des rouges de Corvina ou de Merlot,
+    parfois des « Amarone » à prix doux en raisins séchés (appassimento).
+  couleurs:
+    rouge:
+      cepages: { Corvina: fréquent, Merlot: fréquent, Cabernet Sauvignon: minoritaire }
+    blanc:
+      cepages: { Pinot Gris: fréquent, Garganega: fréquent, Chardonnay: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: parfois }
+        aromes_precis: { Pomme: souvent, Poire: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+
+- id: it-igt-salento
+  statut: à relire
+  nom: Salento
+  type: IGT
+  region: Pouilles
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le talon de la botte : Negroamaro et Primitivo mûrs et chaleureux, et des rosés de Negroamaro.
+  couleurs:
+    rouge:
+      cepages: { Negroamaro: fréquent, Zinfandel: fréquent, Malvasia Nera: minoritaire }
+    rose:
+      frequence: peu courante
+      cepages: { Negroamaro: majoritaire }
+
+- id: it-igt-puglia
+  statut: à relire
+  nom: Puglia
+  type: IGT
+  region: Pouilles
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    La mention large des Pouilles : Primitivo, Negroamaro, Nero di Troia, des rouges mûrs et
+    souples.
+  couleurs:
+    rouge:
+      cepages: { Zinfandel: fréquent, Negroamaro: fréquent, Nero di Troia: minoritaire }
+
+- id: it-igt-umbria
+  statut: à relire
+  nom: Umbria
+  type: IGT
+  region: Ombrie
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    La mention large de l'Ombrie : Sangiovese, Merlot, Cabernet, Grechetto.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: fréquent, Merlot: fréquent, Cabernet Sauvignon: fréquent, Sagrantino: minoritaire }
+    blanc:
+      frequence: peu courante
+      cepages: { Grechetto: fréquent, Chardonnay: fréquent }

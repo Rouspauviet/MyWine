@@ -1,7 +1,9 @@
 import { readFileSync, existsSync } from 'node:fs'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import YAML from 'yaml'
+import { isKnowledgeDir, knowledgeFiles as filesOf } from './scripts/knowledge-dir.mjs'
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url)))
 
@@ -47,6 +49,22 @@ function ocrFiles() {
 function knowledgeFiles() {
   return {
     name: 'mywine-knowledge',
+    // Un dossier de la base (« …/appellations/*.yaml ») devient un module : toutes ses entrées, bout à bout
+    resolveId(source, importer) {
+      if (!isKnowledgeDir(source) || !importer) return null
+      return '\0knowledge-dir:' + fileURLToPath(new URL(source.slice(0, -'*.yaml'.length), pathToFileURL(importer)))
+    },
+    load(id) {
+      if (!id.startsWith('\0knowledge-dir:')) return null
+      const dir = id.slice('\0knowledge-dir:'.length)
+      const all = filesOf(dir).flatMap(file => {
+        this.addWatchFile(file)
+        try { return YAML.parse(readFileSync(file, 'utf8')) ?? [] } catch (err) {
+          this.error(`Base de connaissances : ${file.split('/knowledge/')[1] ?? file} illisible — ${err.message}`)
+        }
+      })
+      return { code: `export default ${JSON.stringify(all)}`, map: null }
+    },
     transform(code, id) {
       if (!id.endsWith('.yaml')) return null
       try {

@@ -7,7 +7,7 @@ on:
   pull_request:
     paths: ['web/knowledge/**', 'web/scripts/check-knowledge.mjs']
   push:
-    branches: [v3-visuel]
+    branches: [main]
     paths: ['web/knowledge/**', 'web/scripts/check-knowledge.mjs']
   workflow_dispatch:
 
@@ -30,3 +30,5 @@ jobs:
       - run: npm ci
       - name: Vérifier la base (erreurs et avertissements)
         run: npm run check:knowledge -- --avertissements --couverture
+      - name: Le sommaire (knowledge/INDEX.md) est-il à jour ?
+        run: git diff --exit-code knowledge/INDEX.md || (echo "::error::knowledge/INDEX.md n'est pas à jour : lance « npm run check:knowledge » et ajoute le fichier à la modification." && exit 1)

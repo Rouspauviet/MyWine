@@ -1,0 +1,26 @@
+# Base de connaissances MyWine — appellations : Hongrie
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: hu-aop-tokaj
+  statut: à relire
+  nom: Tokaj
+  type: AOP
+  region: Tokaj
+  pays: Hongrie
+  alias: [Tokaji, Tokaji Aszú, Tokay]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le grand liquoreux de Hongrie, de Furmint botrytisé (Aszú) : abricot, orange confite, miel, et
+    une acidité éclatante ; aussi en sec.
+  couleurs:
+    blanc:
+      cepages: { Furmint: majoritaire, Hárslevelű: fréquent }
+      signature:
+        robe: { Or: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits à chair blanche: souvent, Agrumes: souvent }
+        aromes_precis: { Miel: souvent, Coing: parfois, Orange: parfois }
+        acidite: { Vive: souvent }
+        texture: { Grasse et ronde: souvent }
+        longueur: { Longue: souvent }
+  doux: true

@@ -4,9 +4,10 @@
 // Erreurs (✘) : l'app ne pourrait pas utiliser l'entrée → la construction est arrêtée.
 // Avertissements (⚠) : à regarder, mais rien n'est bloqué (ex. un cépage local pas encore décrit).
 // Les messages s'adressent aux œnologues qui écrivent la base : nom du fichier, de l'entrée, et quoi faire.
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import YAML from 'yaml'
+import { knowledgeFiles } from './knowledge-dir.mjs'
 import { AROMA_FAMILIES_BY_TYPE, COUNTRIES as COUNTRY_CHOICES } from '../src/data/wineData.js'
 // Le vocabulaire du formulaire et le moteur de pistes (lancé avec scripts/register-loader.mjs)
 const { WINE_COLORS, FREQUENCIES, SHARES, COMMONNESS, observableOf, optionOf, OBSERVABLES } = await import('../src/data/vocabulary.js')
@@ -37,6 +38,21 @@ for (const file of readdirSync(DIR).filter(f => f.endsWith('.yaml'))) {
     base[file.replace('.yaml', '')] = []
   }
 }
+// Les appellations : un fichier par région française et par pays (knowledge/appellations/)
+const APP_FILE = new Map()  // entrée → son fichier, pour les messages
+base.appellations = knowledgeFiles(DIR + 'appellations').flatMap(path => {
+  const file = path.slice(DIR.length)
+  try {
+    const doc = YAML.parse(readFileSync(path, 'utf8'), { prettyErrors: true, uniqueKeys: true })
+    if (doc != null && !Array.isArray(doc)) err(file, '(fichier)', 'le fichier doit être une liste d\'entrées commençant chacune par « - »')
+    const list = Array.isArray(doc) ? doc : []
+    list.forEach(a => APP_FILE.set(a, file))
+    return list
+  } catch (e) {
+    err(file, '(syntaxe)', `${e.message.split('\n')[0]} — vérifie l'indentation (2 espaces). Un texte qui contient « : » doit s'écrire sur la ligne suivante, après « >- » (voir README)`)
+    return []
+  }
+})
 const { cepages = [], regions = [], pays = [], appellations = [], styles = [], aromes = [], climats = [],
   assemblages = [], sols = [], millesimes = [], producteurs = [], cas = [] } = base
 
@@ -192,18 +208,22 @@ for (const p of pays) {
   for (const [color, e] of Object.entries(p?.par_couleur ?? {})) checkColorEntry('pays.yaml', name, color, e, g => { if (!grapeNames.has(norm(g))) cite(g, name) })
 }
 
-// ── appellations.yaml ──
+// ── appellations/ (un fichier par région et par pays) ──
 const APP_KEYS = ['id', 'nom', 'type', 'region', 'pays', 'alias', 'alias_faibles', 'couleurs', 'doux', 'frequence', 'sols', 'a_propos']
 // Mentions officielles : France (AOC, AOP, IGP), Italie (DOCG, DOC, IGT), Espagne (DOCa, DOQ, DO), Portugal (DOC),
 // Allemagne et Autriche (Qualitätswein, DAC), États-Unis (AVA), Afrique du Sud (WO), Australie et autres (GI)
 const APP_TYPES = ['AOC', 'AOP', 'IGP', 'DOCG', 'DOC', 'IGT', 'DOCa', 'DOQ', 'DO', 'Qualitätswein', 'DAC', 'AVA', 'WO', 'GI', 'VSIG']
 const SOIL_KEYS = sols.map(x => x.cle)
 const APP_COLORS = ['rouge', 'blanc', 'rose', 'petillant']
-unique('appellations.yaml', appellations, 'id', 'identifiant')
-unique('appellations.yaml', appellations, 'nom', 'nom d\'appellation')
+unique('appellations/', appellations, 'id', 'identifiant')
+unique('appellations/', appellations, 'nom', 'nom d\'appellation')
 for (const a of appellations) {
   const name = a?.nom ?? a?.id ?? '?'
-  const f = 'appellations.yaml'
+  const f = APP_FILE.get(a) ?? 'appellations/'
+  // Chaque appellation vit dans le fichier de sa région (France) ou de son pays : on la retrouve là où on la cherche
+  const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  const home = norm(a?.pays) === norm('France') ? `appellations/france/${a?.region ? slug(a.region) : 'vin-de-france'}.yaml` : `appellations/etranger/${slug(a?.pays)}.yaml`
+  if (APP_FILE.has(a) && f !== home) err(f, name, `à ranger dans ${home} (le fichier de sa ${norm(a?.pays) === norm('France') ? 'région' : 'pays'})`)
   allowedKeys(f, name, a, APP_KEYS)
   if (!/^[a-z]{2}-[a-z]+-[a-z0-9-]+$/.test(a?.id ?? '')) err(f, name, 'id au format pays-type-nom en minuscules, ex. fr-aoc-pauillac, it-docg-barolo (sans accents ni espaces)')
   if (!isText(a?.nom)) err(f, name, 'nom manquant')
@@ -259,7 +279,7 @@ for (const p of producteurs) {
   const name = p?.nom ?? '?'
   if (!isText(p?.nom)) err('producteurs.yaml', name, 'nom manquant')
   if (p?.region && !regionNames.has(norm(p.region))) err('producteurs.yaml', name, `région « ${p.region} » inconnue`)
-  for (const a of p?.appellations ?? []) if (!appNames.has(norm(a))) err('producteurs.yaml', name, `appellation « ${a} » inconnue de appellations.yaml`)
+  for (const a of p?.appellations ?? []) if (!appNames.has(norm(a))) err('producteurs.yaml', name, `appellation « ${a} » inconnue de la base (knowledge/appellations/)`)
 }
 
 // ── cas.yaml : rejeu des dégustations types par le moteur ──
@@ -314,6 +334,43 @@ const todo = [...undescribed.entries()].sort((x, y) => y[1].length - x[1].length
 if (todo.length) {
   warnings.push(`⚠ cepages.yaml : ${todo.length} cépages cités mais pas encore décrits (ils sont proposés sans fiche ni profil) :\n` +
     todo.map(([g, where]) => `    · ${g} — cité ${where.length} fois (${[...new Set(where)].slice(0, 3).join(', ')}${new Set(where).size > 3 ? '…' : ''})`).join('\n'))
+}
+
+// ── Sommaire (knowledge/INDEX.md) ──
+// Régénéré à chaque vérification : une carte de la base pour un œnologue ou un agent, qui évite de tout lire.
+// Rien n'est à écrire à la main dans ce fichier.
+{
+  const L = []
+  const colorsOf = (e) => Object.keys(e?.couleurs ?? e?.par_couleur ?? {}).map(c => c === 'rose' ? 'rosé' : c === 'petillant' ? 'pétillant' : c).join(', ')
+  const reviewed = (list) => list.filter(x => x?.statut === 'relu').length
+  L.push('# Sommaire de la base de connaissances', '',
+    '> Généré par `npm run check:knowledge` — ne pas modifier à la main. Format et règles : [README.md](README.md) · doutes : [A_RELIRE.md](A_RELIRE.md).', '',
+    `**${appellations.length} appellations · ${cepages.length} cépages · ${regions.length} régions · ${pays.length} pays · ${cas.length} cas de test** — relus par un œnologue : ${reviewed(appellations)} appellations, ${reviewed(cepages)} cépages, ${reviewed(regions)} régions.`, '',
+    '| Fichier | Contenu |', '|---|---|',
+    '| `appellations/france/<région>.yaml` · `appellations/etranger/<pays>.yaml` | les appellations, un fichier par région française et par pays (liste ci-dessous) |',
+    `| \`regions.yaml\` | les ${regions.length} régions françaises : cépages par couleur, petit cours |`,
+    `| \`pays.yaml\` | les ${pays.length} pays (climat, voisins) ; ${pays.filter(p => p?.par_couleur).length} décrits comme des régions |`,
+    `| \`cepages.yaml\` | ${cepages.length} fiches cépage ; \`autres-cepages.yaml\` : cépages seulement nommés |`,
+    '| `cas.yaml` | les cas de dégustation rejoués à chaque vérification (sections ci-dessous) |',
+    '| `aromes.yaml`, `styles.yaml`, `climats.yaml`, `sols.yaml`, `assemblages.yaml`, `millesimes.yaml`, `producteurs.yaml` | vocabulaire et repères partagés |',
+    '| `propositions/` | propositions chiffrées tirées de notes de dégustation publiques (contrôle, pas vérité) |', '')
+  L.push('## Appellations, par fichier', '')
+  const byFile = new Map()
+  for (const a of appellations) { const f = APP_FILE.get(a); if (!byFile.has(f)) byFile.set(f, []); byFile.get(f).push(a) }
+  for (const [file, list] of byFile) {
+    L.push(`### ${file.replace('appellations/', '')} (${list.length})`, '')
+    L.push(list.map(a => `${a.nom} *(${a.type}${colorsOf(a) ? ', ' + colorsOf(a) : ''}${a.statut === 'relu' ? ', relu' : ''})*`).join(' · '), '')
+  }
+  L.push('## Régions et pays décrits', '')
+  L.push(regions.map(r => `${r.nom} *(${colorsOf(r)})*`).join(' · '), '')
+  L.push(pays.filter(p => p?.par_couleur).map(p => `${p.nom} *(${colorsOf(p)})*`).join(' · '), '')
+  L.push('## Cépages', '')
+  for (const color of ['rouge', 'blanc']) {
+    L.push(`**${color === 'rouge' ? 'Rouges' : 'Blancs'}** : ` + cepages.filter(g => g?.couleur === color).map(g => g.nom).sort((x, y) => x.localeCompare(y, 'fr')).join(', '), '')
+  }
+  const sections = [...readFileSync(DIR + 'cas.yaml', 'utf8').split(/^# ── /m).slice(1)].map(s => [s.split(' ──')[0], (s.match(/^- nom:/gm) ?? []).length])
+  L.push('## Cas de test, par section', '', sections.map(([n, k]) => `${n} (${k})`).join(' · '), '')
+  writeFileSync(DIR + 'INDEX.md', L.join('\n'))
 }
 
 // ── Bilan ──

@@ -1,0 +1,71 @@
+# Base de connaissances MyWine — appellations : Chili
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: cl-do-maipo
+  statut: à relire
+  nom: Valle del Maipo
+  type: DO
+  region: Valle Central
+  pays: Chili
+  alias: [Maipo, Maipo Valley]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Au pied de Santiago : le Cabernet Sauvignon chilien, cassis et une note mentholée.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Carménère: fréquent, Merlot: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Menthe: souvent, Eucalyptus: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+
+- id: cl-do-colchagua
+  statut: à relire
+  nom: Valle de Colchagua
+  type: DO
+  region: Valle Central
+  pays: Chili
+  alias: [Colchagua]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Une vallée chaude du Chili central : Carménère et Cabernet mûrs, épicés, avec une note de
+    poivron.
+  couleurs:
+    rouge:
+      cepages: { Carménère: fréquent, Cabernet Sauvignon: fréquent, Syrah: minoritaire, Malbec: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Végétal: souvent, Épices: parfois }
+        aromes_precis: { Poivron: souvent, Cassis: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+
+- id: cl-do-casablanca
+  statut: à relire
+  nom: Valle de Casablanca
+  type: DO
+  region: Aconcagua
+  pays: Chili
+  alias: [Casablanca]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Une vallée rafraîchie par le Pacifique : Sauvignon Blanc vif et Chardonnay frais.
+  couleurs:
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Chardonnay: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Végétal: souvent }
+        aromes_precis: { Fruit de la passion: souvent, Pamplemousse: souvent, Herbe coupée: souvent, Poivron: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }

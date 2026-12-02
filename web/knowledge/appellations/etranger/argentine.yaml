@@ -1,0 +1,61 @@
+# Base de connaissances MyWine — appellations : Argentine
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: ar-gi-mendoza
+  statut: à relire
+  nom: Mendoza
+  type: GI
+  region: Mendoza
+  pays: Argentine
+  alias: [Luján de Cuyo, Valle de Uco]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Les vignes d'altitude au pied des Andes : le Malbec argentin, violet, prune et violette,
+    velouté.
+  couleurs:
+    rouge:
+      cepages: { Malbec: majoritaire, Cabernet Sauvignon: fréquent, Bonarda: minoritaire }
+      signature:
+        robe: { Pourpre: toujours }
+        aromes: { Fruits noirs: souvent, Floral: parfois, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Mûre: souvent, Violette: souvent }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        corps: { Ample: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Chardonnay: fréquent, Torrontés: fréquent }
+
+- id: ar-gi-salta
+  statut: à relire
+  nom: Salta
+  type: GI
+  region: Salta
+  pays: Argentine
+  alias: [Cafayate]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Les vignobles parmi les plus hauts du monde (Cafayate) : un Torrontés très parfumé, rose et
+    agrumes, et des Malbecs intenses.
+  couleurs:
+    blanc:
+      cepages: { Torrontés: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Floral: toujours, Agrumes: souvent }
+        aromes_precis: { Rose: souvent, Pêche: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+    rouge:
+      cepages: { Malbec: majoritaire }
+      signature:
+        robe: { Pourpre: toujours }
+        aromes: { Fruits noirs: souvent, Floral: parfois, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Mûre: souvent, Violette: souvent }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        corps: { Ample: souvent }

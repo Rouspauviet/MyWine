@@ -9,6 +9,8 @@ réseau. Elle raisonne comme un enquêteur : chaque piste (cépage, région, app
 **fréquence**, puis monte ou baisse selon ce que le dégustateur a noté, comparé à la **signature**
 de la piste. C'est vous qui écrivez ces fréquences et ces signatures.
 
+**Pour s'y retrouver** : [`INDEX.md`](INDEX.md), le sommaire de la base (régénéré à chaque vérification), dit quel fichier contient quoi. Les appellations sont rangées **un fichier par région française** (`appellations/france/bordeaux.yaml`…) **et par pays** (`appellations/etranger/italie.yaml`…) : ouvrez seulement celui de votre région.
+
 ## Ce qui a le plus d'effet sur l'app
 
 | Ce que vous écrivez | Ce que l'app en fait |
@@ -63,7 +65,9 @@ Pour un champ à échelle, écrire seulement `boise: souvent` veut dire « bois�
 
 ## Les fichiers
 
-### `appellations.yaml` — le plus important
+### `appellations/france/<région>.yaml` et `appellations/etranger/<pays>.yaml` — le plus important
+
+Une appellation va dans le fichier de sa région (France) ou de son pays ; la vérification refuse une appellation mal rangée. Pour une nouvelle région ou un nouveau pays, créez le fichier (nom en minuscules, sans accents, tirets : `nouvelle-zelande.yaml`).
 
 ```yaml
 - id: fr-aoc-pessac-leognan

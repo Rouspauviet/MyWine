@@ -1,0 +1,376 @@
+# Base de connaissances MyWine — appellations : Corse
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: fr-aoc-ajaccio
+  statut: à relire
+  nom: Ajaccio
+  type: AOC
+  region: Corse
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Les coteaux de granit autour d'Ajaccio : le pays du Sciaccarellu, un rouge clair, poivré, à la
+    framboise, fin et frais plus que puissant ; des rosés très pâles et des blancs floraux.
+  couleurs:
+    rouge:
+      cepages: { Sciaccarellu: majoritaire, Grenache: fréquent, Niellucciu: minoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Floral: parfois }
+        aromes_precis: { Framboise: souvent, Poivre: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: parfois }
+        corps: { Léger: souvent, Moyen: parfois }
+        acidite: { Fraîche: souvent }
+    rose:
+      cepages: { Sciaccarellu: majoritaire, Grenache: fréquent }
+      signature:
+        robe: { Rose pâle: toujours }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent, Vive: parfois }
+        corps: { Léger: souvent }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Minéral: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: souvent }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Souple: souvent }
+        mineralite: { Présente: parfois }
+
+- id: fr-aoc-patrimonio
+  statut: à relire
+  nom: Patrimonio
+  type: AOC
+  region: Corse
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile, schiste]
+  a_propos: >-
+    Au nord, autour de Saint-Florent, le seul vrai îlot calcaire de l'île : un Niellucciu presque
+    seul, cerise et réglisse, aux tanins fermes et à la belle fraîcheur, et des Vermentinu amples et
+    salins parmi les plus réputés.
+  couleurs:
+    rouge:
+      cepages: { Niellucciu: majoritaire, Grenache: rare, Sciaccarellu: rare }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Épices: parfois, Balsamique: parfois }
+        aromes_precis: { Cerise: souvent, Réglisse: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        longueur: { Longue: parfois }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: parfois, Minéral: parfois, Miel/Cire: parfois }
+        aromes_precis: { Amande: souvent, Pêche: parfois, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Onctueuse: souvent, Souple: parfois }
+        mineralite: { Présente: parfois }
+        longueur: { Longue: parfois }
+    rose:
+      cepages: { Niellucciu: majoritaire, Grenache: minoritaire, Sciaccarellu: minoritaire }
+      signature:
+        robe: { Rose saumon: souvent, Rose framboise: parfois }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: toujours }
+        corps: { Moyen: souvent }
+        structure: { Présente: parfois }
+        longueur: { Longue: parfois }
+
+- id: fr-aoc-muscat-du-cap-corse
+  statut: à relire
+  nom: Muscat du Cap Corse
+  type: AOC
+  region: Corse
+  pays: France
+  alias: [Muscat du Cap-Corse]
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste, calcaire]
+  a_propos: >-
+    Un vin doux naturel de Muscat à petits grains, au cap Corse et à Patrimonio : raisin frais,
+    fleurs, agrumes confits, plus frais et moins lourd que bien des muscats.
+  couleurs:
+    blanc:
+      cepages: { Muscat: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: parfois }
+        aromes: { Floral: toujours, Agrumes: souvent, Miel/Cire: souvent }
+        aromes_precis: { Rose: souvent, Orange: parfois, Miel: parfois }
+        texture: { Grasse et ronde: souvent }
+        acidite: { Fraîche: parfois }
+  doux: true
+
+- id: fr-aoc-vin-de-corse
+  statut: à relire
+  nom: Vin de Corse
+  type: AOC
+  region: Corse
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [granit, schiste, argile]
+  a_propos: >-
+    L'appellation de toute l'île, surtout de la plaine orientale : d'abord des rosés pâles et frais,
+    puis des rouges souples et épicés et des blancs de Vermentinu. Une note de maquis revient
+    souvent.
+  couleurs:
+    rose:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    rouge:
+      cepages: { Niellucciu: fréquent, Grenache: fréquent, Sciaccarellu: fréquent, Syrah: minoritaire, Mourvèdre: rare }
+      signature:
+        robe: { Rubis: souvent }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Fraise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Présents: souvent, Discrets: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Vermentino: majoritaire, Ugni Blanc: rare }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+
+- id: fr-aoc-vin-de-corse-calvi
+  statut: à relire
+  nom: Vin de Corse Calvi
+  type: AOC
+  region: Corse
+  pays: France
+  alias: [Corse Calvi]
+  alias_faibles: []
+  frequence: rare
+  sols: [granit, argile]
+  a_propos: >-
+    La Balagne, au nord-ouest, sous le soleil : des rouges d'assemblage mûrs et épicés, des rosés
+    fruités et des Vermentinu parfumés, floraux.
+  couleurs:
+    rouge:
+      cepages: { Niellucciu: fréquent, Grenache: fréquent, Sciaccarellu: fréquent, Syrah: minoritaire, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Moyenne: souvent }
+    rose:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Floral: souvent, Fruits à chair blanche: souvent, Agrumes: parfois }
+        aromes_precis: { Fleurs blanches: souvent, Pêche: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+
+- id: fr-aoc-vin-de-corse-figari
+  statut: à relire
+  nom: Vin de Corse Figari
+  type: AOC
+  region: Corse
+  pays: France
+  alias: [Corse Figari]
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    L'extrême sud, le vignoble le plus venté de France : des rouges plus sombres et plus fermes, où
+    l'on retrouve des cépages oubliés comme le Carcaghjolu Neru, et des rosés de caractère.
+  couleurs:
+    rouge:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent, Carcaghjolu Neru: minoritaire, Syrah: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Moyenne: souvent }
+    rose:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Rose saumon: souvent, Rose pâle: parfois }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Amande: souvent }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+
+- id: fr-aoc-vin-de-corse-porto-vecchio
+  statut: à relire
+  nom: Vin de Corse Porto-Vecchio
+  type: AOC
+  region: Corse
+  pays: France
+  alias: [Vin de Corse Porto Vecchio, Corse Porto-Vecchio, Corse Porto Vecchio]
+  alias_faibles: []
+  frequence: rare
+  sols: [granit, sable]
+  a_propos: >-
+    Sur les arènes granitiques au bord de la mer, au sud-est : des vins frais et fruités, rosés vifs
+    et rouges légers, faits pour l'été.
+  couleurs:
+    rose:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Agrumes: souvent, Fruits rouges légers: souvent }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent, Vive: parfois }
+        corps: { Léger: souvent }
+    rouge:
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Floral: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        tanins: { Présents: souvent, Discrets: parfois }
+        corps: { Moyen: souvent, Léger: parfois }
+        acidite: { Fraîche: souvent }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Floral: parfois }
+        aromes_precis: { Citron: souvent, Pamplemousse: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Légère et sèche: souvent }
+
+- id: fr-aoc-vin-de-corse-sartene
+  statut: à relire
+  nom: Vin de Corse Sartène
+  type: AOC
+  region: Corse
+  pays: France
+  alias: [Vin de Corse Sartene, Corse Sartène, Corse Sartene]
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Le sud-ouest granitique, entre maquis et montagne : un Sciaccarellu un peu plus solaire et plus
+    long qu'à Ajaccio, poivre, framboise, réglisse.
+  couleurs:
+    rouge:
+      cepages: { Sciaccarellu: majoritaire, Grenache: fréquent, Niellucciu: minoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: souvent }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Framboise: souvent, Poivre: souvent, Réglisse: parfois }
+        tanins: { Présents: souvent }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+        longueur: { Longue: parfois }
+    rose:
+      cepages: { Sciaccarellu: majoritaire, Grenache: fréquent }
+      signature:
+        robe: { Rose pâle: toujours }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent, Vive: parfois }
+        corps: { Léger: souvent }
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent }
+        aromes_precis: { Citron: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+
+- id: fr-igp-ile-de-beaute
+  statut: à relire
+  nom: Île de Beauté
+  type: IGP
+  region: Corse
+  pays: France
+  alias: [Ile de Beaute, IGP Ile de Beaute]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Les vins de pays de Corse : cépages corses et internationaux.
+  couleurs:
+    rouge:
+      cepages: { Niellucciu: fréquent, Merlot: fréquent, Pinot Noir: minoritaire }
+    blanc:
+      cepages: { Vermentino: fréquent, Chardonnay: fréquent }
+    rose:
+      cepages: { Sciaccarellu: fréquent, Grenache: fréquent }
+
+- id: fr-aoc-vin-de-corse-coteaux-du-cap-corse
+  statut: à relire
+  nom: Vin de Corse Coteaux du Cap Corse
+  type: AOC
+  region: Corse
+  pays: France
+  alias: [Coteaux du Cap Corse, Corse Coteaux du Cap Corse, Vin de Corse Coteaux du Cap-Corse]
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: >-
+    Le doigt montagneux du nord de l'île, sur schistes, battu par les vents : surtout des blancs de
+    Vermentinu très salins et tendus, iode et citron, parmi les plus minéraux de Corse.
+  couleurs:
+    blanc:
+      cepages: { Vermentino: majoritaire, Codivarta: rare }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Minéral: souvent }
+        aromes_precis: { Citron: souvent, Iode: souvent }
+        acidite: { Vive: souvent, Fraîche: parfois }
+        texture: { Légère et sèche: souvent }
+        mineralite: { Marquée: souvent }
+        mineralite_type: { Iode: souvent }
+    rouge:
+      frequence: rare
+      cepages: { Niellucciu: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Mûre: parfois, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        acidite: { Fraîche: souvent }
+    rose:
+      frequence: rare
+      cepages: { Niellucciu: fréquent, Grenache: fréquent }

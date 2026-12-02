@@ -1,0 +1,85 @@
+# Base de connaissances MyWine — appellations : Alsace
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: fr-aoc-alsace
+  statut: à relire
+  nom: Alsace
+  type: AOC
+  region: Alsace
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: très courante
+  sols: [marnes, calcaire, granit, schiste]
+  a_propos: >-
+    Des vins de cépage, rarement boisés, dans des flûtes : Riesling vif, Gewurztraminer exubérant
+    (rose, litchi), Pinot Gris ample, Sylvaner et Pinot Blanc légers.
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire, Gewurztraminer: fréquent, Pinot Gris: fréquent, Pinot Blanc: fréquent, Sylvaner: minoritaire, Muscat: minoritaire, Auxerrois: minoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois, Fruits tropicaux: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent }
+        mineralite: { Présente: parfois }
+    rouge:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent }
+        aromes: { Fruits rouges: souvent }
+        aromes_precis: { Cerise: souvent }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+
+- id: fr-aoc-alsace-grand-cru
+  statut: à relire
+  nom: Alsace Grand Cru
+  type: AOC
+  region: Alsace
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [marnes, calcaire, granit, schiste]
+  a_propos: >-
+    51 coteaux classés, pour quatre cépages nobles : Riesling, Gewurztraminer, Pinot Gris, Muscat.
+    Plus de concentration, parfois une pointe de sucre.
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire, Gewurztraminer: fréquent, Pinot Gris: fréquent, Muscat: minoritaire }
+      signature:
+        robe: { Jaune citrin: souvent, Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois, Fruits tropicaux: parfois }
+        acidite: { Fraîche: souvent, Vive: souvent }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        boise: { Absent: souvent }
+        mineralite: { Présente: souvent, Marquée: parfois }
+        longueur: { Longue: souvent }
+
+- id: fr-aoc-cremant-d-alsace
+  statut: à relire
+  nom: Crémant d'Alsace
+  type: AOC
+  region: Alsace
+  pays: France
+  alias: [Cremant d'Alsace, Cremant Alsace]
+  alias_faibles: []
+  frequence: courante
+  sols: [marnes, calcaire]
+  a_propos: >-
+    Les bulles d'Alsace, surtout de Pinot Blanc : fraîches, pomme et fleurs, très populaires en
+    France.
+  couleurs:
+    petillant:
+      cepages: { Pinot Blanc: majoritaire, Auxerrois: fréquent, Riesling: minoritaire, Pinot Gris: minoritaire, Chardonnay: minoritaire, Pinot Noir: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: parfois, Brioche: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        registre: { Fruit frais dominant: souvent }
+        vivacite: { Fraîche: souvent }

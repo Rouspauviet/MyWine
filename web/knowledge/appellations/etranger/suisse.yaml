@@ -1,0 +1,54 @@
+# Base de connaissances MyWine — appellations : Suisse
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: ch-aoc-valais
+  statut: à relire
+  nom: Valais
+  type: AOC
+  region: Valais
+  pays: Suisse
+  alias: [Fendant]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le grand vignoble alpin de Suisse : le Fendant (Chasselas), la Petite Arvine, et des rouges de
+    Pinot Noir et de Cornalin.
+  couleurs:
+    blanc:
+      cepages: { Chasselas: majoritaire, Petite Arvine: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois }
+        acidite: { Fraîche: souvent, Souple: parfois }
+        texture: { Légère et sèche: souvent }
+    rouge:
+      cepages: { Pinot Noir: majoritaire, Gamay: fréquent }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: ch-aoc-lavaux
+  statut: à relire
+  nom: Lavaux
+  type: AOC
+  region: Vaud
+  pays: Suisse
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Les terrasses du Léman, classées à l'Unesco : un Chasselas fin, floral, qui garde la fraîcheur.
+  couleurs:
+    blanc:
+      cepages: { Chasselas: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Floral: souvent, Fruits à chair blanche: souvent, Minéral: parfois }
+        acidite: { Fraîche: souvent, Souple: parfois }
+        texture: { Souple: souvent }

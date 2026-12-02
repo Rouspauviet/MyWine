@@ -12,7 +12,20 @@ import { normalize } from './text'
 
 const BASE = 0.3                 // probabilité « neutre » d'une observation : au-dessus elle renforce, en dessous elle affaiblit
 const ABSENT_SHARE = 0.04        // cépage absent de la liste d'une région : pas impossible, mais peu probable
-const key = (s) => normalize(s).replace(/[-'’\s]+/g, ' ')
+const KEYS = new Map()  // les mêmes noms reviennent sans cesse : on ne les normalise qu'une fois
+const key = (s) => { const raw = s ?? ''; let k = KEYS.get(raw); if (k === undefined) { k = normalize(raw).replace(/[-'’\s]+/g, ' '); KEYS.set(raw, k) } return k }
+
+// La base ne change pas pendant que l'app tourne : ce qui se calcule à partir d'elle (signatures
+// compilées, sources d'avis…) est gardé la première fois, pour que les pistes suivent la frappe.
+function memo(cache, object, sub, compute) {
+  if (!object || typeof object !== 'object') return compute()
+  let byObject = cache.get(object)
+  if (!byObject) { byObject = new Map(); cache.set(object, byObject) }
+  if (!byObject.has(sub)) byObject.set(sub, compute())
+  return byObject.get(sub)
+}
+const COMPILED = new WeakMap(), ENTRIES = new WeakMap(), SOURCES = new WeakMap()
+const APP_SOURCES = new Map()
 
 // ─── Observations ──────────────────────────────────────────────────────────────
 
@@ -39,6 +52,9 @@ export function observe(record) {
 // Signature écrite (YAML) → { [cle]: Map(valeur interne → probabilité) } pour une couleur donnée.
 // « boise: souvent » sans valeur précise = toutes les valeurs sauf la première (« absent »).
 export function compileSignature(color, written) {
+  return memo(COMPILED, written, color, () => compileSignatureNow(color, written))
+}
+function compileSignatureNow(color, written) {
   const compiled = {}
   for (const [cle, spec] of Object.entries(written ?? {})) {
     const field = observableOf(color, cle)
@@ -179,6 +195,9 @@ const appellationNamed = (name) => KB.appellations.find(a => key(a.nom) === key(
 // Les cépages d'une région ou d'une appellation pour une couleur : [{ name, share }]
 // Rosé et clairet se font avec des raisins rouges ; si la couleur n'est pas décrite, on prend le rouge.
 function colorEntryOf(holder, color, field) {
+  return memo(ENTRIES, holder, field + '|' + color, () => colorEntryNow(holder, color, field))
+}
+function colorEntryNow(holder, color, field) {
   const byColor = holder?.[field]
   if (!byColor) return null
   return colorEntry(byColor[color]) ?? ((color === 'rose' || color === 'clairet') ? colorEntry(byColor.rouge) : null)
@@ -189,6 +208,9 @@ const shareWeight = (share) => SHARES[share] ?? SHARES['minoritaire']
 // pour les champs qu'elle ne décrit pas, le mélange de ses cépages, pondéré par leur part.
 function sourcesFor(entry, color) {
   if (!entry) return []
+  return memo(SOURCES, entry, color, () => sourcesNow(entry, color))
+}
+function sourcesNow(entry, color) {
   const own = entry.signature ? compileSignature(color, entry.signature) : null
   const fromGrapes = entry.grapes
     .map(g => ({ grape: grapeNamed(g.name), w: shareWeight(g.share) }))
@@ -240,6 +262,11 @@ export function rankGrapes(record, { region = '', appellation = '', max = 5, amo
 // Ce que les appellations d'une région disent de cette couleur : leurs signatures, pondérées par leur
 // fréquence. La connaissance écrite au niveau des appellations profite ainsi à toute la région.
 function appellationSources(regionName, color) {
+  const k = key(regionName) + '|' + color
+  if (!APP_SOURCES.has(k)) APP_SOURCES.set(k, appellationSourcesNow(regionName, color))
+  return APP_SOURCES.get(k)
+}
+function appellationSourcesNow(regionName, color) {
   return KB.appellations
     .filter(a => inPlace(a, regionName))
     .map(a => ({ a, entry: colorEntryOf(a, color, 'couleurs') }))

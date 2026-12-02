@@ -1,0 +1,256 @@
+# Base de connaissances MyWine — appellations : Roussillon
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: fr-aoc-cotes-du-roussillon
+  statut: à relire
+  nom: Côtes du Roussillon
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: [Cotes du Roussillon]
+  alias_faibles: []
+  frequence: courante
+  sols: [schiste, argile, galets]
+  a_propos: >-
+    L'appellation régionale du Roussillon catalan : des rouges chaleureux de Grenache et Carignan,
+    fruits noirs et épices.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Carignan: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Fruits rouges: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: souvent }
+        tanins: { Présents: souvent, Marqués: parfois }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+    blanc:
+      frequence: peu courante
+      cepages: { Grenache Blanc: majoritaire, Macabeo: fréquent, Roussanne: minoritaire, Vermentino: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Onctueuse: souvent, Souple: parfois }
+    rose:
+      frequence: peu courante
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose saumon: souvent, Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+
+- id: fr-aoc-cotes-du-roussillon-villages
+  statut: à relire
+  nom: Côtes du Roussillon Villages
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: [Cotes du Roussillon Villages]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste, granit, argile]
+  a_propos: >-
+    Le nord du Roussillon, vers l'Agly : des rouges plus denses et plus profonds, souvent sur
+    schistes.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Carignan: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Fruits rouges: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: souvent }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+        longueur: { Longue: parfois }
+
+- id: fr-aoc-maury
+  statut: à relire
+  nom: Maury
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: >-
+    Un vin doux naturel de Grenache noir sur schistes noirs : fruits confits, cacao, café ; aussi en
+    rouge sec puissant.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Carignan: minoritaire, Syrah: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Tuilé: parfois, Brun: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Café: parfois, Réglisse: parfois }
+        maturite: { Fruit cuit/confit: toujours, Tertiaire dominant: parfois }
+        corps: { Ample: toujours }
+        longueur: { Longue: souvent }
+        tanins: { Présents: souvent }
+  doux: true
+
+- id: fr-aoc-banyuls
+  statut: à relire
+  nom: Banyuls
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste]
+  a_propos: >-
+    Le vin doux naturel des terrasses face à la mer : Grenache confit, fruits secs, café, parfois
+    longuement oxydé (rancio). L'accord classique du chocolat.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Carignan: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Tuilé: parfois, Brun: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Café: souvent, Cuir: parfois }
+        maturite: { Fruit cuit/confit: toujours, Tertiaire dominant: parfois }
+        corps: { Ample: toujours }
+        longueur: { Longue: souvent }
+        tanins: { Présents: souvent }
+  doux: true
+
+- id: fr-aoc-collioure
+  statut: à relire
+  nom: Collioure
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: >-
+    Les mêmes terrasses que Banyuls, mais en vin sec : des rouges denses, minéraux et épicés.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Mourvèdre: fréquent, Syrah: fréquent, Carignan: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Fruits rouges: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: souvent }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+    rose:
+      frequence: rare
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose saumon: souvent, Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Grenache Blanc: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Onctueuse: souvent, Souple: parfois }
+
+- id: fr-aoc-muscat-de-rivesaltes
+  statut: à relire
+  nom: Muscat de Rivesaltes
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile, galets, schiste]
+  a_propos: >-
+    Le muscat doux du Roussillon : raisin frais, agrumes, fleur d'oranger, servi frais.
+  couleurs:
+    blanc:
+      cepages: { Muscat: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: parfois }
+        aromes: { Floral: toujours, Agrumes: souvent, Miel/Cire: souvent }
+        aromes_precis: { Rose: souvent, Orange: souvent, Miel: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        acidite: { Fraîche: parfois, Souple: souvent }
+  doux: true
+
+- id: fr-aoc-rivesaltes
+  statut: à relire
+  nom: Rivesaltes
+  type: AOC
+  region: Roussillon
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile, galets, schiste]
+  a_propos: >-
+    Le grand vin doux naturel du Roussillon, en rouge ou en « ambré » (oxydatif) : fruits secs,
+    noix, café, parfois très vieux.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire }
+      signature:
+        robe: { Grenat: souvent, Tuilé: parfois, Brun: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Café: parfois, Réglisse: parfois }
+        maturite: { Fruit cuit/confit: toujours, Tertiaire dominant: parfois }
+        corps: { Ample: toujours }
+        longueur: { Longue: souvent }
+        tanins: { Présents: souvent }
+    blanc:
+      cepages: { Grenache Blanc: majoritaire, Macabeo: fréquent }
+      signature:
+        robe: { Ambré: souvent, Or: parfois }
+        aromes: { Oxydatif: souvent, Miel/Cire: souvent }
+        aromes_precis: { Noix: souvent, Miel: parfois }
+        texture: { Grasse et ronde: souvent }
+        longueur: { Longue: souvent }
+  doux: true
+
+- id: fr-igp-pyrenees-orientales
+  statut: à relire
+  nom: Pyrénées-Orientales
+  type: IGP
+  region: Roussillon
+  pays: France
+  alias: [Pyrenees-Orientales]
+  alias_faibles: []
+  frequence: rare
+  a_propos: Les vins de pays des Pyrénées-Orientales.
+  couleurs:
+    rouge:
+      cepages: { Grenache: fréquent, Syrah: fréquent, Merlot: minoritaire }
+    blanc:
+      cepages: { Grenache Blanc: fréquent, Muscat: fréquent }
+
+- id: fr-igp-cotes-catalanes
+  statut: à relire
+  nom: Côtes Catalanes
+  type: IGP
+  region: Roussillon
+  pays: France
+  alias: [Cotes Catalanes, IGP Côtes Catalanes, IGP Cotes Catalanes]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Les vins de pays du Roussillon, souvent de vieilles vignes de Grenache et de Carignan
+    travaillées par des vignerons inventifs.
+  couleurs:
+    rouge:
+      cepages: { Grenache: fréquent, Carignan: fréquent, Syrah: fréquent }
+    blanc:
+      cepages: { Grenache Blanc: fréquent, Macabeo: fréquent, Muscat: minoritaire }

@@ -1,0 +1,25 @@
+# Base de connaissances MyWine — appellations : Liban
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: lb-gi-bekaa
+  statut: à relire
+  nom: Bekaa
+  type: GI
+  region: Bekaa
+  pays: Liban
+  alias: [Vallée de la Bekaa]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    La haute vallée de la Bekaa, au Liban : des rouges d'assemblage chaleureux (Cabernet, Cinsault,
+    Syrah), épicés.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: fréquent, Cinsault: fréquent, Syrah: fréquent, Carignan: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Animal: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }

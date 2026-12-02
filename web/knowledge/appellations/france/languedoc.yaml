@@ -1,0 +1,980 @@
+# Base de connaissances MyWine — appellations : Languedoc
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: fr-aoc-languedoc
+  statut: à relire
+  nom: Languedoc
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [calcaire, schiste, argile, galets]
+  a_propos: >-
+    L'appellation régionale du Languedoc : des rouges du soleil, fruits noirs et garrigue, assemblés
+    de Syrah, Grenache, Mourvèdre et Carignan.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: majoritaire, Mourvèdre: fréquent, Carignan: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Grenache Blanc: fréquent, Roussanne: fréquent, Marsanne: fréquent, Vermentino: fréquent, Bourboulenc: minoritaire, Clairette: minoritaire, Viognier: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Onctueuse: souvent, Souple: parfois }
+    rose:
+      frequence: peu courante
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose saumon: souvent, Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+
+- id: fr-aoc-languedoc-la-clape
+  statut: à relire
+  nom: Languedoc La Clape
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [La Clape]
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: >-
+    Un massif calcaire au bord de la mer, près de Narbonne (appellation à part entière, « La Clape
+    », depuis 2015) : des blancs de Bourboulenc salins et des rouges frais pour la région.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Mourvèdre: fréquent, Carignan: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        longueur: { Longue: parfois, Moyenne: souvent }
+    blanc:
+      cepages: { Bourboulenc: majoritaire, Grenache Blanc: fréquent, Roussanne: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Agrumes: souvent, Minéral: souvent, Floral: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Onctueuse: souvent, Souple: parfois }
+        mineralite_type: { Iode: souvent }
+
+- id: fr-aoc-languedoc-pic-saint-loup
+  statut: à relire
+  nom: Languedoc Pic Saint-Loup
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Pic Saint-Loup, Pic Saint Loup]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Au nord de Montpellier, au pied d'un piton calcaire, au climat plus frais (appellation à part
+    entière depuis 2017) : des rouges où la Syrah domine, frais, poivrés, élégants.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: fréquent, Mourvèdre: fréquent }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Floral: parfois }
+        aromes_precis: { Mûre: souvent, Poivre: souvent, Violette: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: souvent }
+        longueur: { Longue: parfois, Moyenne: souvent }
+
+- id: fr-aoc-languedoc-pezenas
+  statut: à relire
+  nom: Languedoc Pézenas
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Languedoc Pezenas, Pezenas, Pézenas]
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste, calcaire, argile]
+  a_propos: >-
+    Autour de Pézenas, sur des sols variés : des rouges charnus et épicés.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: majoritaire, Mourvèdre: fréquent, Carignan: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent }
+        longueur: { Longue: parfois, Moyenne: souvent }
+
+- id: fr-aoc-languedoc-terrasses-du-larzac
+  statut: à relire
+  nom: Languedoc Terrasses du Larzac
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Terrasses du Larzac]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, schiste, galets]
+  a_propos: >-
+    Les contreforts du Larzac, où les nuits sont fraîches : des rouges concentrés mais frais, très
+    prisés aujourd'hui.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: majoritaire, Mourvèdre: fréquent, Carignan: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: souvent, Moyenne: souvent }
+        longueur: { Longue: souvent }
+
+- id: fr-aoc-faugeres
+  statut: à relire
+  nom: Faugères
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Faugeres]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste]
+  a_propos: >-
+    Un vignoble entièrement sur schistes : des rouges profonds, fumés, réglissés, aux tanins fins.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: majoritaire, Mourvèdre: fréquent, Carignan: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Animal: parfois, Terreux: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois, Goudron: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent }
+        longueur: { Longue: parfois, Moyenne: souvent }
+        tanins_texture: { Soyeux: parfois, Veloutés: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Grenache Blanc: fréquent, Roussanne: fréquent, Marsanne: fréquent, Vermentino: fréquent, Bourboulenc: minoritaire, Clairette: minoritaire, Viognier: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Onctueuse: souvent, Souple: parfois }
+    rose:
+      frequence: rare
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose saumon: souvent, Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+
+- id: fr-aoc-saint-chinian
+  statut: à relire
+  nom: Saint-Chinian
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Saint Chinian]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste, calcaire, argile]
+  a_propos: >-
+    Schistes au nord (rouges fumés et fins), argilo-calcaires au sud (plus charnus) : un bel
+    éventail de rouges languedociens.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: majoritaire, Mourvèdre: fréquent, Carignan: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Animal: parfois, Terreux: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois, Goudron: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent }
+        longueur: { Longue: parfois, Moyenne: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Grenache Blanc: fréquent, Roussanne: fréquent, Marsanne: fréquent, Vermentino: fréquent, Bourboulenc: minoritaire, Clairette: minoritaire, Viognier: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Onctueuse: souvent, Souple: parfois }
+    rose:
+      frequence: rare
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose saumon: souvent, Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+
+- id: fr-aoc-fitou
+  statut: à relire
+  nom: Fitou
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste, calcaire]
+  a_propos: >-
+    La plus ancienne appellation rouge du Languedoc, entre Corbières et Roussillon : un Carignan
+    sombre, puissant et épicé.
+  couleurs:
+    rouge:
+      cepages: { Carignan: majoritaire, Grenache: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Animal: parfois, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+        tanins_texture: { Granuleux: souvent, Anguleux: parfois }
+
+- id: fr-aoc-minervois
+  statut: à relire
+  nom: Minervois
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [calcaire, schiste, argile]
+  a_propos: >-
+    Un grand amphithéâtre au pied de la Montagne Noire : des rouges ronds et fruités, garrigue et
+    fruits noirs.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: majoritaire, Carignan: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent }
+        tanins_texture: { Veloutés: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Grenache Blanc: fréquent, Roussanne: fréquent, Marsanne: fréquent, Vermentino: fréquent, Bourboulenc: minoritaire, Clairette: minoritaire, Viognier: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Onctueuse: souvent, Souple: parfois }
+    rose:
+      frequence: rare
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose saumon: souvent, Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+
+- id: fr-aoc-minervois-la-liviniere
+  statut: à relire
+  nom: Minervois La Livinière
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Minervois La Liviniere, La Livinière]
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Le cru du Minervois, plus en altitude : des rouges denses et de garde, où la Syrah domine.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: fréquent, Carignan: minoritaire, Mourvèdre: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent }
+        longueur: { Longue: souvent }
+
+- id: fr-aoc-corbieres
+  statut: à relire
+  nom: Corbières
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Corbieres]
+  alias_faibles: []
+  frequence: courante
+  sols: [schiste, calcaire, argile, marnes]
+  a_propos: >-
+    La plus grande appellation du Languedoc, dans un relief sauvage : des rouges robustes où le
+    Carignan compte, garrigue et fruits noirs.
+  couleurs:
+    rouge:
+      cepages: { Carignan: majoritaire, Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Animal: parfois, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+        tanins_texture: { Granuleux: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Grenache Blanc: fréquent, Roussanne: fréquent, Marsanne: fréquent, Vermentino: fréquent, Bourboulenc: minoritaire, Clairette: minoritaire, Viognier: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Onctueuse: souvent, Souple: parfois }
+    rose:
+      frequence: peu courante
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose saumon: souvent, Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent, Léger: parfois }
+
+- id: fr-aoc-corbieres-boutenac
+  statut: à relire
+  nom: Corbières Boutenac
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Corbieres Boutenac, Boutenac]
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le cru des Corbières, autour de Boutenac : de vieux Carignans profonds et de garde.
+  couleurs:
+    rouge:
+      cepages: { Carignan: majoritaire, Grenache: fréquent, Syrah: fréquent, Mourvèdre: fréquent }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Animal: parfois, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+        tanins_texture: { Granuleux: souvent, Anguleux: parfois }
+        longueur: { Longue: souvent }
+
+- id: fr-aoc-malepere
+  statut: à relire
+  nom: Malepère
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Malepere]
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: >-
+    À l'ouest de Carcassonne, sous influence atlantique : des rouges de Merlot et de Cabernet, plus
+    bordelais que languedociens.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Malbec: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Végétal: parfois }
+        aromes_precis: { Prune: parfois, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-cabardes
+  statut: à relire
+  nom: Cabardès
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Cabardes]
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste, calcaire]
+  a_propos: >-
+    Au nord de Carcassonne, entre Atlantique et Méditerranée : le seul assemblage officiel des
+    cépages bordelais et méditerranéens.
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent, Syrah: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Végétal: parfois }
+        aromes_precis: { Cassis: parfois, Mûre: parfois }
+        tanins: { Présents: souvent }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-limoux
+  statut: à relire
+  nom: Limoux
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le Languedoc frais, près des Pyrénées : surtout des bulles, et des blancs tranquilles de
+    Chardonnay élevés en fût.
+  couleurs:
+    blanc:
+      cepages: { Chardonnay: majoritaire, Chenin Blanc: fréquent, Mauzac: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Boisé: souvent }
+        acidite: { Fraîche: souvent }
+        texture: { Onctueuse: souvent }
+        boise: { Présent: souvent }
+    rouge:
+      frequence: rare
+      cepages: { Merlot: majoritaire, Pinot Noir: fréquent, Cabernet Sauvignon: minoritaire }
+
+- id: fr-aoc-cremant-de-limoux
+  statut: à relire
+  nom: Crémant de Limoux
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Cremant de Limoux]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Les bulles de Limoux, de Chardonnay et de Chenin : fines et fraîches, proches d'un crémant du
+    nord.
+  couleurs:
+    petillant:
+      cepages: { Chardonnay: majoritaire, Chenin Blanc: fréquent, Mauzac: minoritaire, Pinot Noir: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: souvent, Brioche: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent }
+
+- id: fr-aoc-blanquette-de-limoux
+  statut: à relire
+  nom: Blanquette de Limoux
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Peut-être les plus anciennes bulles du monde : le Mauzac, pomme verte et poire, un peu rustique
+    et très frais.
+  couleurs:
+    petillant:
+      cepages: { Mauzac: majoritaire, Chardonnay: minoritaire, Chenin Blanc: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: toujours }
+        bulles: { Fines: souvent, Moyennes: parfois }
+        dosage: { Brut: souvent, Demi-sec: parfois }
+        registre: { Fruit frais dominant: souvent }
+        vivacite: { Fraîche: souvent }
+
+- id: fr-aoc-clairette-du-languedoc
+  statut: à relire
+  nom: Clairette du Languedoc
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste, calcaire]
+  a_propos: >-
+    Un blanc ancien de Clairette, de sec à doux, parfois oxydatif (rancio) : fleurs, fruits secs.
+  couleurs:
+    blanc:
+      cepages: { Clairette: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Floral: souvent, Fruits à chair blanche: souvent, Oxydatif: parfois }
+        aromes_precis: { Fleurs blanches: souvent, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Onctueuse: souvent, Souple: parfois }
+
+- id: fr-aoc-muscat-de-frontignan
+  statut: à relire
+  nom: Muscat de Frontignan
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le plus célèbre des muscats doux du Languedoc, près de Sète : raisin, rose, agrumes confits.
+  couleurs:
+    blanc:
+      cepages: { Muscat: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: parfois }
+        aromes: { Floral: toujours, Agrumes: souvent, Miel/Cire: souvent }
+        aromes_precis: { Rose: souvent, Orange: souvent, Miel: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        acidite: { Fraîche: parfois, Souple: souvent }
+  doux: true
+
+- id: fr-aoc-muscat-de-mireval
+  statut: à relire
+  nom: Muscat de Mireval
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: Un petit muscat doux voisin de Frontignan.
+  couleurs:
+    blanc:
+      cepages: { Muscat: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: parfois }
+        aromes: { Floral: toujours, Agrumes: souvent, Miel/Cire: souvent }
+        aromes_precis: { Rose: souvent, Orange: souvent, Miel: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        acidite: { Fraîche: parfois, Souple: souvent }
+  doux: true
+
+- id: fr-aoc-muscat-de-lunel
+  statut: à relire
+  nom: Muscat de Lunel
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [galets]
+  a_propos: >-
+    Un muscat doux sur des galets, entre Montpellier et Nîmes : riche et parfumé.
+  couleurs:
+    blanc:
+      cepages: { Muscat: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: parfois }
+        aromes: { Floral: toujours, Agrumes: souvent, Miel/Cire: souvent }
+        aromes_precis: { Rose: souvent, Orange: souvent, Miel: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        acidite: { Fraîche: parfois, Souple: souvent }
+  doux: true
+
+- id: fr-aoc-muscat-de-saint-jean-de-minervois
+  statut: à relire
+  nom: Muscat de Saint-Jean-de-Minervois
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Muscat Saint Jean de Minervois]
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: >-
+    Un muscat doux d'altitude, sur un plateau calcaire : plus frais et plus tendu que ses voisins.
+  couleurs:
+    blanc:
+      cepages: { Muscat: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: parfois }
+        aromes: { Floral: toujours, Agrumes: souvent, Miel/Cire: souvent }
+        aromes_precis: { Rose: souvent, Orange: souvent, Miel: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        acidite: { Fraîche: souvent }
+  doux: true
+
+- id: fr-igp-pays-d-oc
+  statut: à relire
+  nom: Pays d'Oc
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [IGP Pays d'Oc, Vin de Pays d'Oc, IGP Pays d Oc]
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    Les vins de pays de tout le Languedoc-Roussillon, souvent de cépage : Merlot, Cabernet, Syrah,
+    Chardonnay, Sauvignon, Viognier…
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent, Syrah: fréquent, Grenache: fréquent, Pinot Noir: minoritaire }
+    blanc:
+      cepages: { Chardonnay: fréquent, Sauvignon Blanc: fréquent, Viognier: fréquent, Grenache Blanc: minoritaire }
+    rose:
+      cepages: { Grenache: fréquent, Cinsault: fréquent, Syrah: fréquent }
+
+- id: fr-igp-gard
+  statut: à relire
+  nom: Gard
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [IGP Gard]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Les vins de pays du Gard : rouges et rosés du Midi.
+  couleurs:
+    rouge:
+      cepages: { Grenache: fréquent, Syrah: fréquent, Merlot: minoritaire }
+    rose:
+      cepages: { Grenache: fréquent, Cinsault: fréquent }
+
+- id: fr-igp-herault
+  statut: à relire
+  nom: Hérault
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [IGP Hérault, IGP Herault]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: Les vins de pays de l'Hérault, de tous les cépages du Midi.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Merlot: fréquent }
+    blanc:
+      cepages: { Chardonnay: fréquent, Sauvignon Blanc: fréquent }
+
+- id: fr-igp-aude
+  statut: à relire
+  nom: Aude
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [IGP Aude]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: Les vins de pays de l'Aude.
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Syrah: fréquent, Grenache: fréquent, Carignan: minoritaire }
+    blanc:
+      cepages: { Chardonnay: fréquent, Sauvignon Blanc: fréquent }
+
+- id: fr-igp-haute-vallee-de-l-aude
+  statut: à relire
+  nom: Haute Vallée de l'Aude
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Haute Vallee de l Aude]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le haut de l'Aude, frais : Chardonnay et Pinot Noir.
+  couleurs:
+    rouge:
+      cepages: { Pinot Noir: fréquent, Merlot: fréquent }
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+
+- id: fr-igp-pays-cathare
+  statut: à relire
+  nom: Pays Cathare
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: Vins de pays du pays cathare (Aude).
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Merlot: fréquent }
+
+- id: fr-igp-duche-d-uzes
+  statut: à relire
+  nom: Duché d'Uzès
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Duche d Uzes]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Autour d'Uzès : rouges du Midi et blancs de Viognier.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent }
+    blanc:
+      cepages: { Viognier: fréquent, Chardonnay: fréquent }
+
+- id: fr-igp-cevennes
+  statut: à relire
+  nom: Cévennes
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Cevennes, IGP Cévennes]
+  alias_faibles: []
+  frequence: rare
+  a_propos: Le piémont des Cévennes.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Merlot: fréquent }
+    blanc:
+      cepages: { Chardonnay: fréquent, Viognier: fréquent }
+
+- id: fr-igp-mont-baudile
+  statut: à relire
+  nom: Mont Baudile
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: Au pied du Larzac (Hérault).
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Cabernet Sauvignon: minoritaire }
+
+- id: fr-igp-cotes-de-thau
+  statut: à relire
+  nom: Côtes de Thau
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Cotes de Thau]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Autour de l'étang de Thau : blancs frais (Picpoul, Sauvignon).
+  couleurs:
+    blanc:
+      cepages: { Picpoul: fréquent, Sauvignon Blanc: fréquent, Chardonnay: minoritaire }
+
+- id: fr-igp-val-de-cesse
+  statut: à relire
+  nom: Val de Cesse
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: Vins de pays du Minervois.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Carignan: fréquent }
+
+- id: fr-igp-val-de-dagne
+  statut: à relire
+  nom: Val de Dagne
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: Vins de pays des Corbières occidentales.
+  couleurs:
+    rouge:
+      cepages: { Carignan: fréquent, Grenache: fréquent, Syrah: fréquent }
+
+- id: fr-igp-sables-de-camargue
+  statut: à relire
+  nom: Sables de Camargue
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Les sables de Camargue : surtout des rosés « gris », très pâles et légers.
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent }
+    rose:
+      cepages: { Grenache: fréquent, Cinsault: fréquent, Syrah: minoritaire }
+
+- id: fr-igp-coteaux-flaviens
+  statut: à relire
+  nom: Coteaux Flaviens
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: Vins de pays du Gard, près de Nîmes.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent }
+
+- id: fr-igp-terre-de-sommieres
+  statut: à relire
+  nom: Terre de Sommières
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Terre de Sommieres]
+  alias_faibles: []
+  frequence: rare
+  a_propos: Vins de pays autour de Sommières.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent }
+
+- id: fr-igp-saint-guilhem-le-desert
+  statut: à relire
+  nom: Saint-Guilhem-le-Désert
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Saint Guilhem le Desert]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Les vallées de l'Hérault près de Saint-Guilhem : des rouges et blancs d'altitude, parfois de
+    très grands domaines.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Cabernet Sauvignon: fréquent, Mourvèdre: minoritaire }
+    blanc:
+      cepages: { Chardonnay: fréquent, Viognier: fréquent, Roussanne: minoritaire }
+
+- id: fr-igp-haute-vallee-de-l-orb
+  statut: à relire
+  nom: Haute Vallée de l'Orb
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Haute Vallee de l Orb]
+  alias_faibles: []
+  frequence: rare
+  a_propos: Le haut de la vallée de l'Orb.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent }
+
+- id: fr-igp-vallee-du-paradis
+  statut: à relire
+  nom: Vallée du Paradis
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Vallee du Paradis]
+  alias_faibles: []
+  frequence: rare
+  a_propos: Vins de pays des Corbières.
+  couleurs:
+    rouge:
+      cepages: { Carignan: fréquent, Grenache: fréquent, Syrah: fréquent }
+
+- id: fr-igp-cotes-de-brian
+  statut: à relire
+  nom: Côtes de Brian
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [Cotes de Brian]
+  alias_faibles: []
+  frequence: rare
+  a_propos: Vins de pays du Minervois.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Carignan: fréquent }
+
+- id: fr-aoc-picpoul-de-pinet
+  statut: à relire
+  nom: Picpoul de Pinet
+  type: AOC
+  region: Languedoc
+  pays: France
+  alias: [Picpoul]
+  alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le blanc du bord de l'étang de Thau, de Picpoul : vif, citronné, salin, le compagnon des huîtres
+    de Bouzigues.
+  couleurs:
+    blanc:
+      cepages: { Picpoul: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Minéral: souvent, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Iode: souvent, Pomme: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent }
+        mineralite_type: { Iode: souvent }
+        boise: { Absent: toujours }
+
+- id: fr-igp-coteaux-de-narbonne
+  statut: à relire
+  nom: Coteaux de Narbonne
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [IGP Coteaux de Narbonne]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Les vins de pays autour de Narbonne : rouges et blancs du Midi.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Carignan: fréquent }
+    blanc:
+      cepages: { Grenache Blanc: fréquent, Vermentino: fréquent }

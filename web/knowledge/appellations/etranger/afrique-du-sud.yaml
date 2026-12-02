@@ -1,0 +1,61 @@
+# Base de connaissances MyWine — appellations : Afrique du Sud
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: za-wo-stellenbosch
+  statut: à relire
+  nom: Stellenbosch
+  type: WO
+  region: Cap occidental
+  pays: Afrique du Sud
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le cœur du vignoble sud-africain : Cabernet et assemblages bordelais, et le Pinotage local.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Pinotage: fréquent, Merlot: fréquent, Syrah: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Terreux: parfois }
+        aromes_precis: { Cassis: souvent, Vanille: souvent, Menthe: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Chenin Blanc: majoritaire, Sauvignon Blanc: fréquent, Chardonnay: fréquent }
+
+- id: za-wo-swartland
+  statut: à relire
+  nom: Swartland
+  type: WO
+  region: Cap occidental
+  pays: Afrique du Sud
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Une région chaude et sèche, devenue celle des vignerons « nature » : vieux Chenins amples et
+    Syrahs épicées.
+  couleurs:
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Miel/Cire: parfois, Fruits tropicaux: parfois }
+        aromes_precis: { Coing: souvent, Pêche: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Onctueuse: souvent }
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Cinsault: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Épices: souvent, Boisé: rarement }
+        aromes_precis: { Mûre: souvent, Poivre: souvent, Cerise: parfois }
+        maturite: { Fruit mûr: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Soyeux: parfois, Veloutés: parfois }
+        acidite: { Fraîche: souvent, Moyenne: parfois }

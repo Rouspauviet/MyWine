@@ -1,0 +1,899 @@
+# Base de connaissances MyWine — appellations : Espagne
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: es-doca-rioja
+  statut: à relire
+  nom: Rioja
+  type: DOCa
+  region: Rioja
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    Le grand rouge espagnol, de Tempranillo : cerise, et la vanille et la noix de coco des fûts
+    américains ; Crianza, Reserva, Gran Reserva selon la durée d'élevage.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: majoritaire, Grenache: fréquent, Carignan: minoritaire, Graciano: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: souvent }
+        aromes: { Fruits rouges: souvent, Boisé: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Vanille: souvent, Cuir: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Macabeo: majoritaire }
+    rose:
+      frequence: rare
+      cepages: { Grenache: fréquent, Tempranillo: fréquent }
+
+- id: es-do-ribera-del-duero
+  statut: à relire
+  nom: Ribera del Duero
+  type: DO
+  region: Castille-et-León
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le Tempranillo (Tinto Fino) des hauts plateaux de Castille : plus sombre et plus tannique que le
+    Rioja, fruits noirs et bois.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: majoritaire, Cabernet Sauvignon: minoritaire, Merlot: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Boisé: souvent }
+        aromes_precis: { Mûre: souvent, Vanille: souvent, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Ample: souvent }
+
+- id: es-do-toro
+  statut: à relire
+  nom: Toro
+  type: DO
+  region: Castille-et-León
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Tempranillo (Tinta de Toro) le plus puissant : très mûr, très coloré, chaleureux.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Boisé: souvent }
+        aromes_precis: { Mûre: souvent, Vanille: souvent, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Ample: souvent }
+        maturite: { Fruit cuit/confit: souvent }
+
+- id: es-doq-priorat
+  statut: à relire
+  nom: Priorat
+  type: DOQ
+  region: Catalogne
+  pays: Espagne
+  alias: [Priorato]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste]
+  a_propos: >-
+    Sur des schistes noirs (llicorella) : de vieux Grenache et Carignan concentrés, réglisse,
+    minéral, puissants.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Carignan: fréquent, Syrah: minoritaire, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent }
+
+- id: es-do-montsant
+  statut: à relire
+  nom: Montsant
+  type: DO
+  region: Catalogne
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Autour du Priorat, dans le même esprit mais plus accessible : Grenache et Carignan, fruits noirs
+    et épices.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Carignan: fréquent, Syrah: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent }
+        corps: { Ample: souvent }
+
+- id: es-do-rias-baixas
+  statut: à relire
+  nom: Rías Baixas
+  type: DO
+  region: Galice
+  pays: Espagne
+  alias: [Rias Baixas]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le blanc atlantique de Galice, d'Albariño : pêche, agrumes, une note saline ; le vin des fruits
+    de mer.
+  couleurs:
+    blanc:
+      cepages: { Albariño: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: parfois, Floral: parfois }
+        aromes_precis: { Pêche: souvent, Citron: souvent, Iode: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+
+- id: es-do-rueda
+  statut: à relire
+  nom: Rueda
+  type: DO
+  region: Castille-et-León
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le blanc le plus vendu d'Espagne, de Verdejo : herbe, agrumes, une finale amère d'amande.
+  couleurs:
+    blanc:
+      cepages: { Verdejo: majoritaire, Sauvignon Blanc: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pamplemousse: parfois, Herbe coupée: souvent, Amande: parfois }
+        acidite: { Vive: souvent, Fraîche: parfois }
+        texture: { Souple: souvent }
+
+- id: es-do-cava
+  statut: à relire
+  nom: Cava
+  type: DO
+  region: Catalogne
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    La méthode traditionnelle espagnole, surtout en Catalogne : Macabeo, Xarel·lo, Parellada ;
+    pomme, agrumes, une note terreuse.
+  couleurs:
+    petillant:
+      cepages: { Macabeo: majoritaire, Xarel·lo: fréquent, Parellada: fréquent, Chardonnay: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Doré: parfois }
+        aromes: { Brioche: souvent, Pomme/Poire: souvent, Agrumes: parfois, Toast: parfois }
+        registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent }
+
+- id: es-do-jerez
+  statut: à relire
+  nom: Jerez
+  type: DO
+  region: Andalousie
+  pays: Espagne
+  alias: [Xérès, Sherry, Jerez-Xérès-Sherry, Manzanilla]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le xérès : un vin muté et élevé en soleras, sous voile (fino, manzanilla : secs, amande, salins)
+    ou au contact de l'air (oloroso : noix, ambré).
+  couleurs:
+    blanc:
+      cepages: { Palomino: majoritaire, Pedro Ximénez: minoritaire }
+      signature:
+        robe: { Jaune pâle: parfois, Or: parfois, Ambré: parfois }
+        aromes: { Oxydatif: toujours, Minéral: parfois }
+        aromes_precis: { Amande: souvent, Noix: souvent, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        longueur: { Longue: souvent }
+
+- id: es-do-bierzo
+  statut: à relire
+  nom: Bierzo
+  type: DO
+  region: Castille-et-León
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: >-
+    Au nord-ouest, de Mencía : un rouge frais, floral et fruité, au style presque ligérien.
+  couleurs:
+    rouge:
+      cepages: { Mencía: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Floral: souvent }
+        aromes_precis: { Framboise: souvent, Violette: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Godello: majoritaire }
+
+- id: es-do-navarra
+  statut: à relire
+  nom: Navarra
+  type: DO
+  region: Navarre
+  pays: Espagne
+  alias: [Navarre]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Au nord de la Rioja : des rosés de Grenache réputés et des rouges souples.
+  couleurs:
+    rose:
+      cepages: { Grenache: majoritaire }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        corps: { Moyen: souvent }
+    rouge:
+      cepages: { Tempranillo: fréquent, Grenache: fréquent, Merlot: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: souvent }
+        aromes: { Fruits rouges: souvent, Boisé: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Vanille: souvent, Cuir: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+
+- id: es-do-jumilla
+  statut: à relire
+  nom: Jumilla
+  type: DO
+  region: Murcie
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Monastrell (Mourvèdre) du sud-est espagnol : très mûr, puissant, fruits noirs et épices.
+  couleurs:
+    rouge:
+      cepages: { Mourvèdre: majoritaire, Syrah: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois }
+        maturite: { Fruit cuit/confit: souvent }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent }
+
+- id: es-do-getariako-txakolina
+  statut: à relire
+  nom: Getariako Txakolina
+  type: DO
+  region: Pays basque
+  pays: Espagne
+  alias: [Txakoli, Txakolina, Chacolí]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Txakoli basque, de Hondarrabi Zuri : très vif, citron, peu d'alcool, parfois perlant, servi
+    de haut dans les bars à pintxos.
+  couleurs:
+    blanc:
+      cepages: { Hondarrabi Zuri: majoritaire }
+      signature:
+        robe: { Jaune pâle: toujours }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Herbe coupée: parfois }
+        acidite: { Tranchante: souvent, Vive: souvent }
+        texture: { Légère et sèche: toujours }
+        boise: { Absent: toujours }
+
+- id: es-do-valdeorras
+  statut: à relire
+  nom: Valdeorras
+  type: DO
+  region: Galice
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: >-
+    Les vallées d'ardoise de Galice intérieure : le Godello, blanc ample et frais, pomme et pêche.
+  couleurs:
+    blanc:
+      cepages: { Godello: majoritaire }
+      signature:
+        robe: { Jaune citrin: souvent }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Minéral: parfois }
+        aromes_precis: { Pomme: souvent, Pêche: parfois, Pierre mouillée: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Souple: souvent, Onctueuse: parfois }
+    rouge:
+      frequence: peu courante
+      cepages: { Mencía: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Floral: souvent }
+        aromes_precis: { Framboise: souvent, Violette: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: es-do-ribeira-sacra
+  statut: à relire
+  nom: Ribeira Sacra
+  type: DO
+  region: Galice
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste, granit]
+  a_propos: >-
+    Des vignes en terrasses vertigineuses au-dessus du Sil : une Mencía fraîche, florale, presque
+    ligérienne.
+  couleurs:
+    rouge:
+      cepages: { Mencía: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Floral: souvent }
+        aromes_precis: { Framboise: souvent, Violette: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: parfois, Moyen: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Godello: majoritaire }
+
+- id: es-do-campo-de-borja
+  statut: à relire
+  nom: Campo de Borja
+  type: DO
+  region: Aragon
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    « L'empire de la Garnacha » : des rouges mûrs, généreux, fruits rouges et épices, souvent à
+    petit prix.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Tempranillo: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Fraise: parfois, Réglisse: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+
+- id: es-do-calatayud
+  statut: à relire
+  nom: Calatayud
+  type: DO
+  region: Aragon
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste]
+  a_propos: >-
+    De vieilles Garnachas d'altitude sur ardoise et cailloux : mûres mais plus fraîches que dans la
+    plaine.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Fraise: parfois, Réglisse: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+
+- id: es-do-carinena
+  statut: à relire
+  nom: Cariñena
+  type: DO
+  region: Aragon
+  pays: Espagne
+  alias: [Carinena]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    La plus vieille appellation d'Aragon, qui a donné son nom au Carignan : surtout de la Garnacha
+    et du Tempranillo, mûrs et souples.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Tempranillo: fréquent, Carignan: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Fraise: parfois, Réglisse: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+
+- id: es-do-somontano
+  statut: à relire
+  nom: Somontano
+  type: DO
+  region: Aragon
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Au pied des Pyrénées : une région fraîche, ouverte aux cépages français (Cabernet, Merlot,
+    Chardonnay).
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: fréquent, Merlot: fréquent, Tempranillo: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: parfois }
+        aromes_precis: { Cassis: parfois, Mûre: parfois, Vanille: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Présents: souvent }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Chardonnay: majoritaire, Gewurztraminer: minoritaire }
+
+- id: es-do-penedes
+  statut: à relire
+  nom: Penedès
+  type: DO
+  region: Catalogne
+  pays: Espagne
+  alias: [Penedes]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le pays du Cava, au sud de Barcelone : des blancs frais de Xarel·lo et de Macabeo, et des rouges
+    de cépages variés.
+  couleurs:
+    blanc:
+      cepages: { Xarel·lo: fréquent, Macabeo: fréquent, Parellada: fréquent, Chardonnay: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: parfois, Floral: parfois }
+        aromes_precis: { Pomme: souvent, Citron: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+    rouge:
+      frequence: peu courante
+      cepages: { Tempranillo: fréquent, Cabernet Sauvignon: fréquent, Merlot: fréquent }
+
+- id: es-do-terra-alta
+  statut: à relire
+  nom: Terra Alta
+  type: DO
+  region: Catalogne
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le pays de la Garnacha blanche : des blancs amples, ronds, pêche et fleurs, sous un climat
+    chaud.
+  couleurs:
+    blanc:
+      cepages: { Grenache Blanc: majoritaire, Macabeo: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois, Miel/Cire: parfois }
+        aromes_precis: { Pêche: souvent, Poire: parfois, Fleurs blanches: parfois }
+        acidite: { Fraîche: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: parfois }
+    rouge:
+      frequence: peu courante
+      cepages: { Grenache: majoritaire, Carignan: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent }
+        corps: { Ample: souvent }
+
+- id: es-do-emporda
+  statut: à relire
+  nom: Empordà
+  type: DO
+  region: Catalogne
+  pays: Espagne
+  alias: [Emporda]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Au bord de la Méditerranée, près de la France : Garnacha et Carignan, rouges chauds et épicés,
+    et une Garnacha doux naturel.
+  couleurs:
+    rouge:
+      cepages: { Grenache: fréquent, Carignan: fréquent, Merlot: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent }
+        corps: { Ample: souvent }
+
+- id: es-do-utiel-requena
+  statut: à relire
+  nom: Utiel-Requena
+  type: DO
+  region: Valence
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le plateau de Bobal, à l'ouest de Valence : rouges colorés, mûre et cerise, plus frais qu'on ne
+    l'attend, et des rosés.
+  couleurs:
+    rouge:
+      cepages: { Bobal: majoritaire, Tempranillo: minoritaire }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois }
+        aromes_precis: { Mûre: souvent, Cerise: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+        corps: { Moyen: souvent }
+    rose:
+      frequence: peu courante
+      cepages: { Bobal: majoritaire }
+
+- id: es-do-yecla
+  statut: à relire
+  nom: Yecla
+  type: DO
+  region: Murcie
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le voisin de Jumilla : du Monastrell chaud et généreux, mûre et épices.
+  couleurs:
+    rouge:
+      cepages: { Mourvèdre: majoritaire, Syrah: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois }
+        maturite: { Fruit cuit/confit: souvent }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent }
+
+- id: es-do-alicante
+  statut: à relire
+  nom: Alicante
+  type: DO
+  region: Valence
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: Du Monastrell chaud et épicé, et le Fondillón, un vieux vin doux et oxydatif.
+  couleurs:
+    rouge:
+      cepages: { Mourvèdre: majoritaire, Grenache: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois }
+        maturite: { Fruit cuit/confit: souvent }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Muscat: majoritaire }
+
+- id: es-do-la-mancha
+  statut: à relire
+  nom: La Mancha
+  type: DO
+  region: Castille-La Manche
+  pays: Espagne
+  alias: [Mancha]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le plus grand vignoble du monde d'un seul tenant : des rouges de Tempranillo (Cencibel) souples
+    et fruités, et des blancs d'Airén, neutres.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: majoritaire, Grenache: minoritaire, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Présents: souvent, Discrets: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Airén: majoritaire, Verdejo: minoritaire }
+
+- id: es-do-valdepenas
+  statut: à relire
+  nom: Valdepeñas
+  type: DO
+  region: Castille-La Manche
+  pays: Espagne
+  alias: [Valdepenas]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Une enclave de la Manche réputée pour ses rouges de Tempranillo élevés en fût, simples et
+    souples.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Vanille: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Présents: souvent, Discrets: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent }
+
+- id: es-do-vinos-de-madrid
+  statut: à relire
+  nom: Vinos de Madrid
+  type: DO
+  region: Madrid
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Les vieilles Garnachas de la sierra de Gredos, sur granit : des rouges pâles, frais et floraux,
+    très loin des Garnachas chaudes de la plaine.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Tempranillo: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Floral: parfois, Épices: parfois }
+        aromes_precis: { Framboise: souvent, Cerise: parfois }
+        tanins: { Présents: souvent, Discrets: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: es-do-montilla-moriles
+  statut: à relire
+  nom: Montilla-Moriles
+  type: DO
+  region: Andalousie
+  pays: Espagne
+  alias: [Montilla]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le voisin du Jerez, sans mutage : des finos de Pedro Ximénez, et le PX, noir, très sucré, figue
+    et raisin sec.
+  couleurs:
+    blanc:
+      cepages: { Pedro Ximénez: majoritaire }
+      signature:
+        robe: { Jaune pâle: parfois, Ambré: parfois }
+        aromes: { Oxydatif: souvent, Miel/Cire: parfois }
+        aromes_precis: { Amande: souvent, Noix: souvent }
+        longueur: { Longue: souvent }
+
+- id: es-do-malaga
+  statut: à relire
+  nom: Málaga
+  type: DO
+  region: Andalousie
+  pays: Espagne
+  alias: [Malaga]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Des vins doux de Muscat et de Pedro Ximénez, ambrés, miel et raisin sec, et des blancs secs des
+    montagnes.
+  couleurs:
+    blanc:
+      cepages: { Muscat: majoritaire, Pedro Ximénez: fréquent }
+      signature:
+        robe: { Ambré: souvent, Or: parfois }
+        aromes: { Miel/Cire: souvent, Oxydatif: parfois, Agrumes: parfois }
+        aromes_precis: { Miel: souvent, Noix: parfois, Orange: parfois }
+        texture: { Grasse et ronde: souvent }
+        longueur: { Longue: souvent }
+  doux: true
+
+- id: es-do-lanzarote
+  statut: à relire
+  nom: Lanzarote
+  type: DO
+  region: Canaries
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [volcanique]
+  a_propos: >-
+    Des vignes plantées une à une dans des cratères de cendre noire : une Malvasía saline et
+    florale.
+  couleurs:
+    blanc:
+      cepages: { Malvasia: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Floral: parfois, Minéral: souvent }
+        aromes_precis: { Citron: souvent, Iode: parfois, Fleurs blanches: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+        mineralite: { Présente: souvent }
+
+- id: es-igp-vino-de-la-tierra-de-castilla
+  statut: à relire
+  nom: Vino de la Tierra de Castilla
+  type: IGP
+  region: Castille-La Manche
+  pays: Espagne
+  alias: [VT Castilla, Tierra de Castilla]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    La mention large du centre de l'Espagne : des rouges et des blancs de cépages variés, simples et
+    fruités.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: fréquent, Syrah: fréquent, Cabernet Sauvignon: fréquent, Grenache: fréquent }
+    blanc:
+      frequence: peu courante
+      cepages: { Airén: fréquent, Verdejo: fréquent, Sauvignon Blanc: fréquent }
+
+- id: es-do-valencia
+  statut: à relire
+  nom: Valencia
+  type: DO
+  region: Valence
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Des vins simples et mûrs de Monastrell, de Tempranillo et de Garnacha, et le Moscatel doux de
+    Valence.
+  couleurs:
+    rouge:
+      cepages: { Mourvèdre: fréquent, Tempranillo: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Présents: souvent, Discrets: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Muscat: fréquent, Macabeo: fréquent, Merseguera: minoritaire }
+
+- id: es-igp-vino-de-la-tierra-de-castilla-y-leon
+  statut: à relire
+  nom: Vino de la Tierra de Castilla y León
+  type: IGP
+  region: Castille-et-León
+  pays: Espagne
+  alias: [Castilla y León, Castilla y Leon]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    La mention large du nord-ouest du plateau (autour de Ribera, Toro, Rueda) : surtout du
+    Tempranillo, hors des appellations.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: majoritaire, Mencía: minoritaire, Grenache: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Boisé: souvent }
+        aromes_precis: { Mûre: souvent, Vanille: souvent, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Ample: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Verdejo: majoritaire }
+
+- id: es-do-ribeiro
+  statut: à relire
+  nom: Ribeiro
+  type: DO
+  region: Galice
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Un ancien vignoble de Galice intérieure : des blancs frais et parfumés d'assemblage (Treixadura,
+    Godello, Albariño).
+  couleurs:
+    blanc:
+      cepages: { Treixadura: fréquent, Godello: fréquent, Albariño: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: parfois, Floral: parfois }
+        aromes_precis: { Pêche: souvent, Citron: souvent, Iode: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+
+- id: es-do-cigales
+  statut: à relire
+  nom: Cigales
+  type: DO
+  region: Castille-et-León
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Au nord de Valladolid : longtemps la patrie des rosés (rosados) de Tempranillo, aujourd'hui
+    aussi des rouges.
+  couleurs:
+    rose:
+      cepages: { Tempranillo: majoritaire, Grenache: fréquent }
+      signature:
+        robe: { Rose foncé: souvent, Rose framboise: parfois }
+        aromes: { Fruits rouges légers: souvent }
+        corps: { Moyen: souvent }
+        sucrosite: { Sec: souvent }
+    rouge:
+      cepages: { Tempranillo: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Boisé: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Vanille: souvent, Cuir: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }

@@ -1,0 +1,142 @@
+# Base de connaissances MyWine — appellations : Portugal
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: pt-doc-porto
+  statut: à relire
+  nom: Porto
+  type: DOC
+  region: Douro
+  pays: Portugal
+  alias: [Port, Porto Tawny, Porto Ruby]
+  alias_faibles: []
+  frequence: courante
+  sols: [schiste]
+  a_propos: >-
+    Un vin muté du Douro : le sucre du raisin est gardé. Ruby et Vintage : fruits noirs confits ;
+    Tawny : élevé longtemps, noix, caramel, robe tuilée.
+  couleurs:
+    rouge:
+      cepages: { Touriga Nacional: fréquent, Tempranillo: fréquent, Touriga Franca: fréquent }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois, Tuilé: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Prune: souvent, Mûre: parfois, Café: parfois }
+        maturite: { Fruit cuit/confit: toujours }
+        corps: { Ample: toujours }
+        tanins: { Présents: souvent, Marqués: parfois }
+        longueur: { Longue: souvent }
+  doux: true
+
+- id: pt-doc-douro
+  statut: à relire
+  nom: Douro
+  type: DOC
+  region: Douro
+  pays: Portugal
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste]
+  a_propos: >-
+    Les vins secs de la vallée du Porto, sur schistes : rouges denses, floraux et fruités.
+  couleurs:
+    rouge:
+      cepages: { Touriga Nacional: fréquent, Tempranillo: fréquent, Touriga Franca: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Floral: parfois, Épices: parfois }
+        aromes_precis: { Mûre: souvent, Violette: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+
+- id: pt-doc-vinho-verde
+  statut: à relire
+  nom: Vinho Verde
+  type: DOC
+  region: Minho
+  pays: Portugal
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le « vin vert » (jeune) du nord du Portugal : très léger, citronné, parfois perlant, peu
+    alcoolisé.
+  couleurs:
+    blanc:
+      cepages: { Albariño: fréquent, Loureiro: fréquent }
+      signature:
+        robe: { Jaune pâle: toujours }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: toujours }
+        boise: { Absent: toujours }
+
+- id: pt-doc-dao
+  statut: à relire
+  nom: Dão
+  type: DOC
+  region: Dão
+  pays: Portugal
+  alias: [Dao]
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Des plateaux granitiques du centre : des rouges frais et élégants, de Touriga Nacional.
+  couleurs:
+    rouge:
+      cepages: { Touriga Nacional: majoritaire, Tempranillo: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Floral: parfois, Épices: parfois }
+        aromes_precis: { Mûre: souvent, Violette: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: souvent }
+
+- id: pt-doc-alentejo
+  statut: à relire
+  nom: Alentejo
+  type: DOC
+  region: Alentejo
+  pays: Portugal
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le sud chaud du Portugal : des rouges ronds, mûrs, généreux.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: fréquent, Trincadeira: fréquent, Syrah: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }
+        tanins_texture: { Veloutés: parfois }
+
+- id: pt-doc-madeira
+  statut: à relire
+  nom: Madère
+  type: DOC
+  region: Madère
+  pays: Portugal
+  alias: [Madeira]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Un vin muté et volontairement chauffé, presque inaltérable : noix, caramel, agrumes confits, une
+    acidité vive ; du sec (Sercial) au doux (Malvasia).
+  couleurs:
+    blanc:
+      cepages: { Tinta Negra: majoritaire, Sercial: minoritaire, Malvasia: minoritaire }
+      signature:
+        robe: { Ambré: souvent }
+        aromes: { Oxydatif: toujours, Miel/Cire: parfois }
+        aromes_precis: { Noix: souvent, Orange: parfois }
+        acidite: { Vive: souvent }
+        longueur: { Longue: souvent }

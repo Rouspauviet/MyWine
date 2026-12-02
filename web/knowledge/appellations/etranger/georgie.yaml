@@ -1,0 +1,31 @@
+# Base de connaissances MyWine — appellations : Géorgie
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: ge-aop-kakheti
+  statut: à relire
+  nom: Kakhétie
+  type: AOP
+  region: Kakhétie
+  pays: Géorgie
+  alias: [Kakheti, Mukuzani, Kindzmarauli]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le cœur viticole de la Géorgie, berceau du vin : rouges sombres de Saperavi, et blancs « ambrés
+    » de Rkatsiteli macérés en jarres de terre (qvevri).
+  couleurs:
+    rouge:
+      cepages: { Saperavi: majoritaire }
+      signature:
+        robe: { Pourpre: toujours }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Mûre: souvent, Prune: parfois }
+        tanins: { Marqués: souvent }
+        acidite: { Fraîche: souvent }
+    orange:
+      cepages: { Rkatsiteli: majoritaire }
+      signature:
+        robe: { Or cuivré: souvent, Jaune ambré: souvent }
+        aromes: { Abricot sec: souvent, Noix: souvent, Thé: parfois }
+        texture_phenolique: { Marquée: souvent, Présente: souvent }
+        amers: { Présents: souvent }

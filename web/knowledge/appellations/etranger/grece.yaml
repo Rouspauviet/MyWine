@@ -1,0 +1,49 @@
+# Base de connaissances MyWine — appellations : Grèce
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: gr-aop-santorin
+  statut: à relire
+  nom: Santorin
+  type: AOP
+  region: Cyclades
+  pays: Grèce
+  alias: [Santorini]
+  alias_faibles: []
+  frequence: rare
+  sols: [volcanique]
+  a_propos: >-
+    Des vignes en panier sur les cendres du volcan : un Assyrtiko très vif, salin, minéral.
+  couleurs:
+    blanc:
+      cepages: { Assyrtiko: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Minéral: toujours }
+        aromes_precis: { Citron: souvent, Iode: souvent, Pierre mouillée: parfois }
+        acidite: { Tranchante: souvent, Vive: souvent }
+        mineralite: { Marquée: souvent }
+        mineralite_type: { Iode: souvent }
+
+- id: gr-aop-naoussa
+  statut: à relire
+  nom: Naoussa
+  type: AOP
+  region: Macédoine
+  pays: Grèce
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Xinomavro du nord de la Grèce : pâle, tannique, acide, tomate séchée et cerise, souvent
+    comparé au Nebbiolo.
+  couleurs:
+    rouge:
+      cepages: { Xinomavro: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Grenat: souvent, Tuilé: parfois }
+        aromes: { Floral: souvent, Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois }
+        tanins: { Très marqués: souvent, Marqués: souvent }
+        tanins_texture: { Granuleux: souvent }
+        acidite: { Fraîche: toujours }
+        longueur: { Longue: souvent }

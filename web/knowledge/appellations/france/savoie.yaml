@@ -1,0 +1,195 @@
+# Base de connaissances MyWine — appellations : Savoie
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: fr-aoc-vin-de-savoie
+  statut: à relire
+  nom: Vin de Savoie
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: []
+  alias_faibles: [Savoie]
+  frequence: courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Les vins des Alpes, souvent avec le nom d'un cru (Apremont, Chignin, Abymes…) : blancs de
+    Jacquère légers et vifs, rouges poivrés de Mondeuse.
+  couleurs:
+    blanc:
+      cepages: { Jacquère: majoritaire, Altesse: fréquent, Chasselas: fréquent, Roussanne: minoritaire, Chardonnay: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Floral: parfois, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Pierre mouillée: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: souvent }
+    rouge:
+      frequence: peu courante
+      cepages: { Mondeuse: fréquent, Gamay: fréquent, Pinot Noir: fréquent }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Fruits noirs: parfois }
+        aromes_precis: { Poivre: souvent, Framboise: parfois, Violette: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: parfois, Moyen: souvent }
+
+- id: fr-aoc-roussette-de-savoie
+  statut: à relire
+  nom: Roussette de Savoie
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le blanc d'Altesse de Savoie : plus ample et plus parfumé que la Jacquère, fleurs et fruits
+    blancs.
+  couleurs:
+    blanc:
+      cepages: { Altesse: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Miel/Cire: parfois }
+        aromes_precis: { Pêche: parfois, Fleurs blanches: souvent, Miel: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent }
+
+- id: fr-aoc-seyssel
+  statut: à relire
+  nom: Seyssel
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Sur le Rhône, au nord de la Savoie : blancs d'Altesse et bulles légères.
+  couleurs:
+    blanc:
+      cepages: { Altesse: majoritaire, Molette: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Miel/Cire: parfois }
+        aromes_precis: { Pêche: parfois, Fleurs blanches: souvent, Miel: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent }
+    petillant:
+      frequence: rare
+      cepages: { Molette: fréquent, Altesse: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent }
+
+- id: fr-aoc-bugey
+  statut: à relire
+  nom: Bugey
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire, marnes]
+  a_propos: >-
+    Dans l'Ain : rouges légers et bulles, dont le Cerdon, un rosé pétillant doux de Gamay.
+  couleurs:
+    rouge:
+      cepages: { Gamay: fréquent, Pinot Noir: fréquent, Mondeuse: fréquent }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Fruits noirs: parfois }
+        aromes_precis: { Poivre: souvent, Framboise: parfois, Violette: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Floral: parfois, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Pierre mouillée: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: souvent }
+    petillant:
+      cepages: { Chardonnay: fréquent, Gamay: fréquent, Poulsard: minoritaire }
+      signature:
+        robe: { Rosé: souvent, Jaune pâle: parfois }
+        aromes: { Fraise: souvent }
+        dosage: { Demi-sec: souvent, Doux: parfois }
+        registre: { Fruit frais dominant: souvent }
+        corps: { Léger: souvent }
+
+- id: fr-aoc-roussette-du-bugey
+  statut: à relire
+  nom: Roussette du Bugey
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: L'Altesse du Bugey, florale et fraîche.
+  couleurs:
+    blanc:
+      cepages: { Altesse: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Miel/Cire: parfois }
+        aromes_precis: { Pêche: parfois, Fleurs blanches: souvent, Miel: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Onctueuse: parfois }
+        boise: { Absent: souvent }
+
+- id: fr-aoc-crepy
+  statut: à relire
+  nom: Crépy
+  type: AOC
+  region: Savoie
+  pays: France
+  alias: [Crepy]
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Sur la rive du Léman : un Chasselas léger, parfois perlant, très sec. Intégré depuis 2018 à
+    l'AOC Vin de Savoie (« Vin de Savoie Crépy »).
+  couleurs:
+    blanc:
+      cepages: { Chasselas: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois, Agrumes: parfois }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Pierre mouillée: parfois }
+        acidite: { Fraîche: souvent, Souple: parfois }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: souvent }
+
+- id: fr-igp-ain
+  statut: à relire
+  nom: Ain
+  type: IGP
+  region: Savoie
+  pays: France
+  alias: [IGP Ain]
+  alias_faibles: []
+  frequence: rare
+  a_propos: Les vins de pays de l'Ain.
+  couleurs:
+    rouge:
+      cepages: { Gamay: fréquent, Pinot Noir: fréquent }
+    blanc:
+      cepages: { Chardonnay: fréquent }

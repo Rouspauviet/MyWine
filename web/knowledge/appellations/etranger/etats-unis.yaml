@@ -1,0 +1,119 @@
+# Base de connaissances MyWine — appellations : États-Unis
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: us-ava-napa-valley
+  statut: à relire
+  nom: Napa Valley
+  type: AVA
+  region: Californie
+  pays: États-Unis
+  alias: [Napa]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le Cabernet Sauvignon californien : très mûr, cassis, vanille et moka, puissant et velouté.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Vanille: souvent, Menthe: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Chardonnay: majoritaire, Sauvignon Blanc: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Boisé: souvent, Fruits à chair blanche: souvent }
+        aromes_precis: { Ananas: parfois, Vanille: souvent, Pêche: parfois }
+        acidite: { Fraîche: parfois, Souple: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        boise: { Présent: souvent }
+
+- id: us-ava-sonoma
+  statut: à relire
+  nom: Sonoma County
+  type: AVA
+  region: Californie
+  pays: États-Unis
+  alias: [Sonoma, Russian River Valley]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Plus frais que Napa, près du Pacifique : Chardonnay, Pinot Noir (Russian River) et vieux
+    Zinfandels.
+  couleurs:
+    rouge:
+      cepages: { Pinot Noir: fréquent, Zinfandel: fréquent, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Boisé: souvent, Fruits à chair blanche: souvent }
+        aromes_precis: { Ananas: parfois, Vanille: souvent, Pêche: parfois }
+        acidite: { Fraîche: parfois, Souple: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        boise: { Présent: souvent }
+
+- id: us-ava-lodi
+  statut: à relire
+  nom: Lodi
+  type: AVA
+  region: Californie
+  pays: États-Unis
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le pays des vieux Zinfandels : rouges très mûrs, confiturés, épicés.
+  couleurs:
+    rouge:
+      cepages: { Zinfandel: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Épices: souvent, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit cuit/confit: souvent }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }
+
+- id: us-ava-willamette-valley
+  statut: à relire
+  nom: Willamette Valley
+  type: AVA
+  region: Oregon
+  pays: États-Unis
+  alias: [Oregon]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    L'Oregon, frais et pluvieux : un Pinot Noir fin, cerise et sous-bois, à mi-chemin entre
+    Bourgogne et Californie.
+  couleurs:
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Pinot Gris: fréquent, Chardonnay: fréquent }

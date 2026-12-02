@@ -1,0 +1,69 @@
+# Base de connaissances MyWine — appellations : Autriche
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: at-dac-wachau
+  statut: à relire
+  nom: Wachau
+  type: DAC
+  region: Basse-Autriche
+  pays: Autriche
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Les terrasses du Danube : de grands Grüner Veltliner et Rieslings secs, précis, minéraux.
+  couleurs:
+    blanc:
+      cepages: { Grüner Veltliner: majoritaire, Riesling: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Herbe coupée: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Légère et sèche: parfois }
+        boise: { Absent: souvent }
+        mineralite: { Présente: souvent }
+
+- id: at-dac-kamptal
+  statut: à relire
+  nom: Kamptal
+  type: DAC
+  region: Basse-Autriche
+  pays: Autriche
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: Grüner Veltliner et Riesling, frais et poivrés.
+  couleurs:
+    blanc:
+      cepages: { Grüner Veltliner: majoritaire, Riesling: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Herbe coupée: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Légère et sèche: parfois }
+        boise: { Absent: souvent }
+
+- id: at-dac-mittelburgenland
+  statut: à relire
+  nom: Mittelburgenland
+  type: DAC
+  region: Burgenland
+  pays: Autriche
+  alias: [Burgenland]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le pays du Blaufränkisch : un rouge frais, poivré, aux fruits noirs.
+  couleurs:
+    rouge:
+      cepages: { Blaufränkisch: majoritaire }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Mûre: souvent, Poivre: souvent, Cerise: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }

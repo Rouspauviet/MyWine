@@ -1,0 +1,898 @@
+# Base de connaissances MyWine — appellations : Rhône
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: fr-aoc-cote-rotie
+  statut: à relire
+  nom: Côte Rôtie
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Cote Rotie]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste, granit]
+  a_propos: >-
+    Des coteaux en terrasses vertigineux au nord du Rhône : une Syrah fine et parfumée, parfois avec
+    un peu de Viognier, violette, poivre, olive noire.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Viognier: rare }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Floral: souvent, Épices: souvent }
+        aromes_precis: { Violette: souvent, Poivre: souvent, Mûre: parfois, Fumé: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Fraîche: souvent }
+        maturite: { Fruit frais: souvent, Fruit mûr: parfois }
+        tanins_texture: { Soyeux: souvent }
+        longueur: { Longue: souvent }
+
+- id: fr-aoc-condrieu
+  statut: à relire
+  nom: Condrieu
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [granit]
+  a_propos: >-
+    Le grand Viognier : abricot, pêche, fleurs, une bouche ample et presque grasse, sans acidité
+    marquée.
+  couleurs:
+    blanc:
+      cepages: { Viognier: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: toujours, Floral: souvent, Fruits tropicaux: parfois }
+        aromes_precis: { Pêche: souvent, Acacia: souvent, Miel: parfois }
+        acidite: { Souple: souvent, Vive: rarement }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        mineralite: { Absente: souvent, Discrète: parfois }
+        boise: { Présent: parfois, Absent: parfois }
+
+- id: fr-aoc-chateau-grillet
+  statut: à relire
+  nom: Château-Grillet
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Chateau Grillet]
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Une minuscule appellation d'un seul domaine, enclavée dans Condrieu : un Viognier rare, plus
+    tendu.
+  couleurs:
+    blanc:
+      cepages: { Viognier: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: toujours, Floral: souvent, Fruits tropicaux: parfois }
+        aromes_precis: { Pêche: souvent, Acacia: souvent, Fleurs blanches: parfois }
+        acidite: { Souple: souvent, Vive: rarement }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        mineralite: { Absente: souvent, Discrète: parfois }
+        longueur: { Longue: souvent }
+
+- id: fr-aoc-saint-joseph
+  statut: à relire
+  nom: Saint-Joseph
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Saint Joseph]
+  alias_faibles: []
+  frequence: courante
+  sols: [granit]
+  a_propos: >-
+    Une longue bande de coteaux granitiques sur la rive droite : une Syrah fruitée et poivrée, plus
+    souple que l'Hermitage.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Marsanne: rare }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Floral: parfois }
+        aromes_precis: { Poivre: souvent, Mûre: souvent, Violette: parfois, Fumé: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        maturite: { Fruit frais: souvent, Fruit mûr: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Marsanne: majoritaire, Roussanne: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Miel/Cire: parfois }
+        aromes_precis: { Amande: souvent, Poire: parfois, Acacia: parfois, Miel: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+
+- id: fr-aoc-crozes-hermitage
+  statut: à relire
+  nom: Crozes-Hermitage
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Crozes Hermitage]
+  alias_faibles: []
+  frequence: courante
+  sols: [granit, galets, argile]
+  a_propos: >-
+    La plus grande appellation du Rhône nord, autour de l'Hermitage : une Syrah fruitée et poivrée,
+    plus accessible jeune.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Marsanne: rare }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Floral: parfois }
+        aromes_precis: { Poivre: souvent, Mûre: souvent, Violette: parfois, Fumé: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Fraîche: souvent }
+        maturite: { Fruit frais: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Marsanne: majoritaire, Roussanne: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Miel/Cire: parfois }
+        aromes_precis: { Amande: souvent, Poire: parfois, Acacia: parfois, Miel: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+
+- id: fr-aoc-hermitage
+  statut: à relire
+  nom: Hermitage
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [granit, galets]
+  a_propos: >-
+    La colline de l'Hermitage : une Syrah puissante et de grande garde, et un blanc de Marsanne
+    ample et miellé.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Marsanne: rare, Roussanne: rare }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Floral: parfois }
+        aromes_precis: { Poivre: souvent, Mûre: souvent, Violette: parfois, Fumé: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        acidite: { Fraîche: souvent }
+        maturite: { Fruit frais: souvent, Fruit mûr: parfois }
+        corps: { Ample: souvent }
+        longueur: { Longue: souvent }
+    blanc:
+      cepages: { Marsanne: majoritaire, Roussanne: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Miel/Cire: parfois }
+        aromes_precis: { Amande: souvent, Miel: souvent, Noix: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        longueur: { Longue: souvent }
+
+- id: fr-aoc-cornas
+  statut: à relire
+  nom: Cornas
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [granit]
+  a_propos: >-
+    Une Syrah seule, sur des granits très exposés : la plus sombre et la plus sauvage du Rhône nord.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Animal: parfois }
+        aromes_precis: { Poivre: souvent, Mûre: souvent, Violette: parfois, Fumé: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        acidite: { Fraîche: souvent }
+        maturite: { Fruit frais: souvent, Fruit mûr: parfois }
+        tanins_texture: { Granuleux: souvent }
+        corps: { Ample: souvent }
+
+- id: fr-aoc-saint-peray
+  statut: à relire
+  nom: Saint-Péray
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Saint Peray]
+  alias_faibles: []
+  frequence: rare
+  sols: [granit, calcaire]
+  a_propos: Face à Valence, des blancs de Marsanne et Roussanne, tranquilles ou en bulles.
+  couleurs:
+    blanc:
+      cepages: { Marsanne: majoritaire, Roussanne: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Miel/Cire: parfois }
+        aromes_precis: { Amande: souvent, Poire: parfois, Acacia: parfois, Miel: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Onctueuse: souvent }
+    petillant:
+      frequence: rare
+      cepages: { Marsanne: majoritaire, Roussanne: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Brioche: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-chateauneuf-du-pape
+  statut: à relire
+  nom: Châteauneuf-du-Pape
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Chateauneuf-du-Pape, Chateauneuf du Pape]
+  alias_faibles: [CDP]
+  frequence: courante
+  sols: [galets, argile, sable]
+  a_propos: >-
+    Le grand nom du Rhône sud, sur ses fameux galets roulés : un rouge chaleureux mené par le
+    Grenache, fruits mûrs, garrigue et réglisse ; jusqu'à treize cépages permis.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent, Cinsault: minoritaire, Counoise: rare }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Épices: souvent, Terreux: parfois, Animal: parfois }
+        aromes_precis: { Cerise: souvent, Réglisse: souvent, Cuir: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: souvent }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        longueur: { Longue: souvent }
+        tanins_texture: { Veloutés: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Grenache Blanc: majoritaire, Clairette: fréquent, Roussanne: fréquent, Bourboulenc: fréquent }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: souvent, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois, Vive: rarement }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+
+- id: fr-aoc-gigondas
+  statut: à relire
+  nom: Gigondas
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile, sable]
+  a_propos: >-
+    Au pied des Dentelles de Montmirail : un rouge à base de Grenache, plus ferme et plus frais que
+    la plupart des villages du sud.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Fruits rouges: parfois }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        tanins: { Marqués: souvent }
+        longueur: { Moyenne: souvent, Longue: parfois }
+    rose:
+      frequence: rare
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Souple: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-vacqueyras
+  statut: à relire
+  nom: Vacqueyras
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [galets, argile, sable]
+  a_propos: >-
+    La voisine de Gigondas : un Grenache plus rond et plus chaleureux, fruits noirs et épices.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Faible: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        longueur: { Moyenne: souvent, Longue: parfois }
+        tanins_texture: { Veloutés: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Grenache Blanc: majoritaire, Clairette: fréquent, Roussanne: fréquent, Bourboulenc: fréquent, Marsanne: minoritaire, Viognier: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: souvent, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois, Vive: rarement }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+    rose:
+      frequence: rare
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Souple: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-beaumes-de-venise
+  statut: à relire
+  nom: Beaumes-de-Venise
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Beaumes de Venise]
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le village du Muscat doux, aussi en rouge : un Grenache frais pour le sud, aux sols calcaires et
+    en altitude.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+        tanins: { Présents: souvent, Marqués: parfois }
+        longueur: { Moyenne: souvent, Longue: parfois }
+
+- id: fr-aoc-muscat-de-beaumes-de-venise
+  statut: à relire
+  nom: Muscat de Beaumes-de-Venise
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Muscat de Beaumes de Venise]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, sable]
+  a_propos: >-
+    Un vin doux naturel de Muscat : raisin frais, fleurs, agrumes confits, sucré mais vif.
+  couleurs:
+    blanc:
+      cepages: { Muscat: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: parfois }
+        aromes: { Floral: toujours, Agrumes: souvent, Miel/Cire: souvent }
+        aromes_precis: { Rose: souvent, Orange: parfois, Miel: souvent }
+        texture: { Grasse et ronde: souvent }
+        acidite: { Fraîche: souvent }
+  doux: true
+
+- id: fr-aoc-rasteau
+  statut: à relire
+  nom: Rasteau
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile, galets]
+  a_propos: >-
+    Un village chaud du sud : un Grenache puissant, très mûr, aux fruits noirs et à la réglisse.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Réglisse: souvent, Prune: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: souvent }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        longueur: { Moyenne: souvent, Longue: parfois }
+
+- id: fr-aoc-lirac
+  statut: à relire
+  nom: Lirac
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [galets, sable, calcaire]
+  a_propos: >-
+    Face à Châteauneuf, de l'autre côté du Rhône : rouges dans le même esprit, un peu plus souples,
+    et blancs et rosés.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent, Cinsault: minoritaire, Carignan: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Faible: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        longueur: { Moyenne: souvent, Longue: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Grenache Blanc: majoritaire, Clairette: fréquent, Roussanne: fréquent, Bourboulenc: fréquent, Marsanne: minoritaire, Viognier: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: souvent, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois, Vive: rarement }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+    rose:
+      frequence: peu courante
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Souple: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-tavel
+  statut: à relire
+  nom: Tavel
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [galets, sable, calcaire]
+  a_propos: >-
+    La seule appellation du Rhône consacrée au rosé : un rosé foncé et vineux, qui se boit à table,
+    presque comme un rouge léger.
+  couleurs:
+    rose:
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: minoritaire, Mourvèdre: minoritaire, Clairette: rare }
+      signature:
+        robe: { Rose foncé: souvent, Rose framboise: souvent, Rose pâle: jamais }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        structure: { Présente: souvent, Nette: parfois }
+        sucrosite: { Sec: toujours }
+        longueur: { Longue: parfois }
+
+- id: fr-aoc-cairanne
+  statut: à relire
+  nom: Cairanne
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, galets, calcaire]
+  a_propos: >-
+    Un ancien village des Côtes du Rhône, devenu cru : Grenache mûr et épicé, tanins enrobés.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Faible: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        longueur: { Moyenne: souvent, Longue: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Grenache Blanc: majoritaire, Clairette: fréquent, Roussanne: fréquent, Bourboulenc: fréquent, Marsanne: minoritaire, Viognier: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: souvent, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois, Vive: rarement }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+
+- id: fr-aoc-vinsobres
+  statut: à relire
+  nom: Vinsobres
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le cru le plus au nord du Rhône sud, en altitude : un Grenache plus frais, où la Syrah a sa
+    place.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Poivre: souvent }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+        tanins: { Présents: souvent, Marqués: parfois }
+        longueur: { Moyenne: souvent, Longue: parfois }
+
+- id: fr-aoc-cotes-du-rhone
+  statut: à relire
+  nom: Côtes du Rhône
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Cotes du Rhone]
+  alias_faibles: [CDR]
+  frequence: très courante
+  sols: [galets, argile, calcaire, sable]
+  a_propos: >-
+    La grande appellation régionale, surtout dans le sud : un rouge souple et fruité, à base de
+    Grenache, à boire jeune.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent, Cinsault: minoritaire, Carignan: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Moyenne: souvent, Faible: parfois }
+        tanins: { Présents: souvent, Discrets: parfois }
+        longueur: { Courte: parfois, Moyenne: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Grenache Blanc: majoritaire, Clairette: fréquent, Roussanne: fréquent, Bourboulenc: fréquent, Marsanne: minoritaire, Viognier: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: souvent, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois, Vive: rarement }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+    rose:
+      frequence: peu courante
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Souple: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-cotes-du-rhone-villages
+  statut: à relire
+  nom: Côtes du Rhône Villages
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Cotes du Rhone Villages, Côtes-du-Rhône Villages]
+  alias_faibles: [CDRV]
+  frequence: courante
+  sols: [argile, galets, calcaire]
+  a_propos: >-
+    Un cran au-dessus des Côtes du Rhône, souvent avec le nom du village : plus concentré, plus
+    épicé.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Faible: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        longueur: { Moyenne: souvent, Longue: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Grenache Blanc: majoritaire, Clairette: fréquent, Roussanne: fréquent, Bourboulenc: fréquent, Marsanne: minoritaire, Viognier: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: souvent, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois, Vive: rarement }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+    rose:
+      frequence: rare
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Souple: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-ventoux
+  statut: à relire
+  nom: Ventoux
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile, sable]
+  a_propos: >-
+    Au pied du mont Ventoux, plus en altitude : des rouges et rosés fruités, frais pour le sud, à
+    boire jeunes.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent, Carignan: minoritaire, Cinsault: minoritaire }
+      signature:
+        robe: { Rubis: souvent }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois, Poivre: parfois }
+        maturite: { Fruit frais: souvent }
+        corps: { Léger: parfois, Moyen: souvent }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+        tanins: { Présents: souvent }
+    rose:
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose pâle: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Souple: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Clairette: fréquent, Bourboulenc: fréquent, Grenache Blanc: fréquent, Roussanne: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: souvent, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois, Vive: rarement }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+
+- id: fr-aoc-luberon
+  statut: à relire
+  nom: Luberon
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Entre Rhône et Provence, au frais du Luberon : rosés pâles et blancs vifs, rouges souples.
+  couleurs:
+    rose:
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        tanins: { Présents: souvent }
+    blanc:
+      cepages: { Vermentino: fréquent, Grenache Blanc: fréquent, Clairette: fréquent, Roussanne: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: souvent, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+
+- id: fr-aoc-grignan-les-adhemar
+  statut: à relire
+  nom: Grignan-les-Adhémar
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Grignan les Adhemar, Coteaux du Tricastin]
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: >-
+    Au nord du Rhône sud, près de Montélimar : rouges et rosés légers, blancs de Viognier.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Syrah: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+        tanins: { Présents: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Viognier: fréquent, Grenache Blanc: fréquent, Marsanne: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: souvent, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois, Vive: rarement }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+    rose:
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Souple: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-costieres-de-nimes
+  statut: à relire
+  nom: Costières de Nîmes
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: [Costieres de Nimes]
+  alias_faibles: []
+  frequence: courante
+  sols: [galets]
+  a_propos: >-
+    Au sud de Nîmes, sur des galets : rouges généreux où la Syrah compte autant que le Grenache, et
+    rosés fruités.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: majoritaire, Mourvèdre: fréquent, Carignan: minoritaire }
+      signature:
+        robe: { Pourpre: parfois, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Moyenne: souvent, Faible: parfois }
+        tanins: { Présents: souvent }
+    rose:
+      cepages: { Grenache: majoritaire, Cinsault: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Rose framboise: souvent, Rose saumon: parfois }
+        aromes: { Fruits rouges légers: souvent, Bonbon/Confiture: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Souple: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Grenache Blanc: fréquent, Roussanne: fréquent, Viognier: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Agrumes: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: souvent, Amande: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois, Vive: rarement }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+
+- id: fr-aoc-clairette-de-die
+  statut: à relire
+  nom: Clairette de Die
+  type: AOC
+  region: Rhône
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Une bulle douce et légère de la Drôme, à base de Muscat : raisin frais, rose, peu d'alcool.
+  couleurs:
+    petillant:
+      cepages: { Muscat: majoritaire, Clairette: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: parfois, Pomme/Poire: parfois }
+        dosage: { Doux: souvent, Demi-sec: souvent, Brut: rarement }
+        registre: { Fruit frais dominant: toujours }
+        bulles: { Fines: souvent, Vives et piquantes: parfois }
+        corps: { Léger: souvent }
+
+- id: fr-igp-vaucluse
+  statut: à relire
+  nom: Vaucluse
+  type: IGP
+  region: Rhône
+  pays: France
+  alias: [IGP Vaucluse]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Les vins de pays du Vaucluse : rouges et rosés de Grenache et Syrah, souples et fruités.
+  couleurs:
+    rouge:
+      cepages: { Grenache: fréquent, Syrah: fréquent, Merlot: minoritaire }
+    rose:
+      cepages: { Grenache: fréquent, Cinsault: fréquent }
+
+- id: fr-igp-ardeche
+  statut: à relire
+  nom: Ardèche
+  type: IGP
+  region: Rhône
+  pays: France
+  alias: [IGP Ardèche, IGP Ardeche]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Les vins de pays d'Ardèche : souvent de cépage (Syrah, Gamay, Viognier, Chardonnay).
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Gamay: fréquent, Merlot: minoritaire }
+    blanc:
+      cepages: { Viognier: fréquent, Chardonnay: fréquent }
+
+- id: fr-igp-drome
+  statut: à relire
+  nom: Drôme
+  type: IGP
+  region: Rhône
+  pays: France
+  alias: [IGP Drôme, IGP Drome]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Les vins de pays de la Drôme : rouges de Syrah et Grenache, blancs de Viognier.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent }
+    blanc:
+      cepages: { Viognier: fréquent, Chardonnay: minoritaire }
+
+- id: fr-igp-collines-rhodaniennes
+  statut: à relire
+  nom: Collines Rhodaniennes
+  type: IGP
+  region: Rhône
+  pays: France
+  alias: [IGP Collines Rhodaniennes]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Les vins de pays du Rhône nord, souvent de cépage : Syrah poivrée, Viognier, Roussanne, parfois
+    par de grands vignerons hors appellation.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Gamay: minoritaire }
+    blanc:
+      cepages: { Viognier: fréquent, Roussanne: fréquent, Marsanne: fréquent }

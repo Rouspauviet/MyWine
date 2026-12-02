@@ -1,5 +1,5 @@
 // Ce qu'implique une appellation : ses couleurs et ses cépages typiques — vue de
-// web/knowledge/appellations.yaml (champs couleurs et doux). La première couleur écrite est la plus
+// web/knowledge/appellations/ (champs couleurs et doux). La première couleur écrite est la plus
 // fréquente. Ce sont des tendances (règle 12) ; les IGP n'ont en général pas de couleurs décrites.
 import { KB, colorEntry } from './knowledgeBase'
 

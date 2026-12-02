@@ -1,0 +1,832 @@
+# Base de connaissances MyWine — appellations : Sud-Ouest
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: fr-aoc-bergerac
+  statut: à relire
+  nom: Bergerac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [argile, calcaire, graves]
+  a_propos: >-
+    Le voisin de Bordeaux, en Dordogne : mêmes cépages, des rouges souples et fruités et des blancs
+    vifs, souvent à petit prix.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pamplemousse: souvent, Buis: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+    rose:
+      frequence: peu courante
+      cepages: { Merlot: fréquent, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-cotes-de-bergerac
+  statut: à relire
+  nom: Côtes de Bergerac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Cotes de Bergerac]
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: Des Bergerac plus concentrés en rouge, et des blancs moelleux.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: souvent }
+        aromes: { Miel/Cire: souvent, Fruits à chair blanche: souvent }
+        aromes_precis: { Miel: souvent, Pêche: parfois, Ananas: parfois }
+        texture: { Onctueuse: souvent }
+        acidite: { Souple: souvent, Fraîche: parfois }
+
+- id: fr-aoc-pecharmant
+  statut: à relire
+  nom: Pécharmant
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Pecharmant]
+  alias_faibles: []
+  frequence: rare
+  sols: [sable, graves, argile]
+  a_propos: >-
+    Le cru rouge de Bergerac, sur une colline au sable ferrugineux : plus tannique et de garde.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Marqués: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+
+- id: fr-aoc-monbazillac
+  statut: à relire
+  nom: Monbazillac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le grand liquoreux de Bergerac, cousin du Sauternes : miel, abricot, fruits confits.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Muscadelle: fréquent, Sauvignon Blanc: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: souvent }
+        aromes: { Miel/Cire: toujours, Fruits à chair blanche: souvent, Fruits tropicaux: parfois }
+        aromes_precis: { Miel: souvent, Pêche: parfois, Ananas: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        acidite: { Souple: souvent, Fraîche: parfois }
+  doux: true
+
+- id: fr-aoc-rosette
+  statut: à relire
+  nom: Rosette
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, sable]
+  a_propos: Un petit moelleux léger de Bergerac, délicat.
+  couleurs:
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: souvent }
+        aromes: { Miel/Cire: souvent, Floral: parfois }
+        aromes_precis: { Miel: souvent, Pêche: parfois, Ananas: parfois }
+        texture: { Onctueuse: souvent }
+        acidite: { Souple: souvent, Fraîche: parfois }
+  doux: true
+
+- id: fr-aoc-saussignac
+  statut: à relire
+  nom: Saussignac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: Un liquoreux rare de Bergerac, riche et confit.
+  couleurs:
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Or: souvent }
+        aromes: { Miel/Cire: toujours, Fruits à chair blanche: souvent, Fruits tropicaux: parfois }
+        aromes_precis: { Miel: souvent, Pêche: parfois, Ananas: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        acidite: { Souple: souvent, Fraîche: parfois }
+  doux: true
+
+- id: fr-aoc-montravel
+  statut: à relire
+  nom: Montravel
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: >-
+    L'ouest de Bergerac, à la frontière de Saint-Émilion : blancs secs vifs et rouges de Merlot.
+  couleurs:
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pamplemousse: souvent, Buis: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+    rouge:
+      frequence: rare
+      cepages: { Merlot: majoritaire, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-cotes-du-marmandais
+  statut: à relire
+  nom: Côtes du Marmandais
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Cotes du Marmandais]
+  alias_faibles: [Marmandais]
+  frequence: rare
+  sols: [graves, sable, argile]
+  a_propos: >-
+    Entre Bordeaux et Gascogne : des rouges fruités où l'Abouriou local rejoint Merlot et Cabernet.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Abouriou: minoritaire, Syrah: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-duras
+  statut: à relire
+  nom: Duras
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Côtes de Duras, Cotes de Duras]
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le prolongement de l'Entre-deux-Mers : rouges souples et Sauvignons vifs.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Sémillon: majoritaire, Muscadelle: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pamplemousse: souvent, Buis: parfois }
+        acidite: { Vive: souvent, Fraîche: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+
+- id: fr-aoc-buzet
+  statut: à relire
+  nom: Buzet
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [graves, argile]
+  a_propos: >-
+    Sur la Garonne, en Lot-et-Garonne : des rouges de type bordelais, ronds et fruités.
+  couleurs:
+    rouge:
+      cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent, Malbec: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Végétal: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-cahors
+  statut: à relire
+  nom: Cahors
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile, graves]
+  a_propos: >-
+    Le « vin noir » du Lot : le Malbec (Côt), très sombre, fruits noirs, tanins fermes, de garde.
+  couleurs:
+    rouge:
+      cepages: { Malbec: majoritaire, Merlot: minoritaire, Tannat: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: toujours, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Mûre: souvent, Prune: souvent, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Granuleux: parfois }
+        corps: { Ample: souvent, Moyen: parfois }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+
+- id: fr-aoc-gaillac
+  statut: à relire
+  nom: Gaillac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile, graves]
+  a_propos: >-
+    Un des plus vieux vignobles de France, plein de cépages locaux : rouges poivrés (Duras, Fer),
+    blancs de Mauzac et de Len de l'El, et des bulles « méthode ancestrale ».
+  couleurs:
+    rouge:
+      cepages: { Duras: fréquent, Fer Servadou: fréquent, Syrah: fréquent, Gamay: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Épices: souvent }
+        aromes_precis: { Poivre: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+    blanc:
+      cepages: { Mauzac: fréquent, Len de l'El: fréquent, Sauvignon Blanc: minoritaire }
+      signature:
+        robe: { Jaune citrin: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois }
+        aromes_precis: { Pomme: souvent, Poire: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+    petillant:
+      frequence: rare
+      cepages: { Mauzac: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: toujours }
+        dosage: { Demi-sec: souvent, Brut: parfois }
+        registre: { Fruit frais dominant: souvent }
+        bulles: { Fines: souvent }
+
+- id: fr-aoc-fronton
+  statut: à relire
+  nom: Fronton
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Côtes du Frontonnais, Cotes du Frontonnais]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [graves, sable]
+  a_propos: >-
+    Le vin de Toulouse, de Négrette : un rouge souple, violette et fruits rouges, à boire jeune.
+  couleurs:
+    rouge:
+      cepages: { Négrette: majoritaire, Syrah: fréquent, Cabernet Franc: minoritaire }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits rouges: souvent, Floral: souvent, Épices: parfois }
+        aromes_precis: { Violette: souvent, Réglisse: parfois }
+        tanins: { Discrets: souvent }
+        corps: { Moyen: souvent }
+        acidite: { Moyenne: souvent }
+    rose:
+      cepages: { Négrette: majoritaire }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-marcillac
+  statut: à relire
+  nom: Marcillac
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, schiste]
+  a_propos: >-
+    Un rouge de l'Aveyron, de Fer Servadou (Mansois) : léger, cassis et poivron, très frais.
+  couleurs:
+    rouge:
+      cepages: { Fer Servadou: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Épices: parfois }
+        aromes_precis: { Cassis: parfois, Groseille: parfois, Poivron: parfois, Poivre: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+
+- id: fr-aoc-entraygues-le-fel
+  statut: à relire
+  nom: Entraygues-Le Fel
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Entraygues Le Fel]
+  alias_faibles: []
+  frequence: rare
+  sols: [granit, schiste]
+  a_propos: >-
+    Un minuscule vignoble de l'Aveyron : rouges légers et blancs de Chenin vifs.
+  couleurs:
+    rouge:
+      cepages: { Fer Servadou: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Épices: parfois }
+        aromes_precis: { Cassis: parfois, Groseille: parfois, Poivron: parfois, Poivre: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Chenin Blanc: majoritaire }
+
+- id: fr-aoc-estaing
+  statut: à relire
+  nom: Estaing
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste, argile]
+  a_propos: >-
+    Un autre minuscule vignoble de l'Aveyron : rouges légers, blancs de Chenin.
+  couleurs:
+    rouge:
+      cepages: { Fer Servadou: fréquent, Gamay: fréquent }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: souvent, Épices: parfois }
+        aromes_precis: { Cassis: parfois, Groseille: parfois, Poivron: parfois, Poivre: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Chenin Blanc: majoritaire }
+
+- id: fr-aoc-saint-sardos
+  statut: à relire
+  nom: Saint-Sardos
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Saint Sardos]
+  alias_faibles: []
+  frequence: rare
+  sols: [graves, argile]
+  a_propos: >-
+    Près de Toulouse : un rouge de Syrah et de Tannat.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Tannat: fréquent }
+      signature:
+        robe: { Grenat: souvent, Rubis: parfois }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Prune: souvent, Cassis: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-jurancon
+  statut: à relire
+  nom: Jurançon
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Jurancon]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le moelleux du Béarn, de Petit Manseng passerillé : fruits exotiques, miel, et une acidité
+    éclatante qui l'empêche d'être lourd.
+  couleurs:
+    blanc:
+      cepages: { Petit Manseng: majoritaire, Gros Manseng: fréquent, Courbu: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: toujours, Miel/Cire: souvent, Agrumes: souvent }
+        aromes_precis: { Ananas: souvent, Mangue: parfois, Fruit de la passion: parfois, Pamplemousse: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+  doux: true
+
+- id: fr-aoc-jurancon-sec
+  statut: à relire
+  nom: Jurançon Sec
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Jurancon Sec]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire]
+  a_propos: >-
+    Le Jurançon en sec, de Gros Manseng : vif, agrumes et fruits exotiques, très tendu.
+  couleurs:
+    blanc:
+      cepages: { Gros Manseng: majoritaire, Petit Manseng: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Ananas: souvent, Mangue: parfois, Fruit de la passion: parfois, Pamplemousse: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Souple: souvent }
+
+- id: fr-aoc-madiran
+  statut: à relire
+  nom: Madiran
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [argile, calcaire, graves]
+  a_propos: >-
+    Le Tannat dans toute sa puissance : un rouge très sombre et très tannique, de longue garde, le
+    vin du cassoulet et du magret.
+  couleurs:
+    rouge:
+      cepages: { Tannat: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire, Fer Servadou: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Mûre: souvent, Cassis: parfois, Réglisse: parfois }
+        tanins: { Très marqués: souvent, Marqués: souvent }
+        tanins_texture: { Granuleux: souvent, Anguleux: parfois }
+        corps: { Ample: souvent }
+        acidite: { Fraîche: souvent }
+        longueur: { Longue: souvent }
+
+- id: fr-aoc-pacherenc-du-vic-bilh
+  statut: à relire
+  nom: Pacherenc du Vic-Bilh
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Pacherenc du Vic Bilh]
+  alias_faibles: [Pacherenc]
+  frequence: rare
+  sols: [argile, graves]
+  a_propos: >-
+    Le blanc de Madiran, sec ou moelleux, de Manseng : fruits exotiques et vivacité.
+  couleurs:
+    blanc:
+      cepages: { Petit Manseng: fréquent, Gros Manseng: fréquent, Courbu: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Ananas: souvent, Mangue: parfois, Fruit de la passion: parfois, Pamplemousse: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Onctueuse: souvent }
+
+- id: fr-aoc-irouleguy
+  statut: à relire
+  nom: Irouléguy
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Irouleguy]
+  alias_faibles: []
+  frequence: rare
+  sols: [schiste, argile]
+  a_propos: >-
+    Le vignoble basque, en terrasses : rouges de Tannat et Cabernet Franc, plus frais et moins
+    tanniques que Madiran.
+  couleurs:
+    rouge:
+      cepages: { Tannat: majoritaire, Cabernet Franc: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Mûre: souvent, Cassis: parfois, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Granuleux: souvent, Anguleux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: souvent }
+    rose:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Gros Manseng: fréquent, Petit Manseng: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Agrumes: souvent, Miel/Cire: parfois }
+        aromes_precis: { Ananas: souvent, Mangue: parfois, Fruit de la passion: parfois, Pamplemousse: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Onctueuse: souvent }
+
+- id: fr-aoc-tursan
+  statut: à relire
+  nom: Tursan
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, sable]
+  a_propos: >-
+    Dans les Landes : rouges de Tannat, et un blanc original de Baroque.
+  couleurs:
+    rouge:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Mûre: souvent, Cassis: parfois, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Granuleux: souvent, Anguleux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Baroque: majoritaire }
+    rose:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: fr-aoc-bearn
+  statut: à relire
+  nom: Béarn
+  type: AOC
+  region: Sud-Ouest
+  pays: France
+  alias: [Bearn]
+  alias_faibles: []
+  frequence: rare
+  sols: [argile, graves]
+  a_propos: Les rouges et rosés du Béarn, de Tannat et de Cabernet.
+  couleurs:
+    rouge:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Mûre: souvent, Cassis: parfois, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Granuleux: souvent, Anguleux: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: souvent }
+    rose:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: fr-igp-gers
+  statut: à relire
+  nom: Gers
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Gers, Côtes de Gascogne, Cotes de Gascogne]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Les vins de pays du Gers (Côtes de Gascogne) : surtout des blancs vifs et fruités de Colombard
+    et d'Ugni Blanc, parfois de Manseng.
+  couleurs:
+    rouge:
+      cepages: { Tannat: fréquent, Merlot: fréquent }
+    blanc:
+      cepages: { Colombard: fréquent, Ugni Blanc: fréquent, Gros Manseng: fréquent, Sauvignon Blanc: fréquent }
+
+- id: fr-igp-landes
+  statut: à relire
+  nom: Landes
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Landes]
+  alias_faibles: []
+  frequence: rare
+  a_propos: Les vins de pays des Landes.
+  couleurs:
+    rouge:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+    blanc:
+      cepages: { Colombard: fréquent, Gros Manseng: fréquent }
+
+- id: fr-igp-pyrenees-atlantiques
+  statut: à relire
+  nom: Pyrénées-Atlantiques
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [Pyrenees-Atlantiques]
+  alias_faibles: [IGP Atlantique]
+  frequence: rare
+  a_propos: Les vins de pays des Pyrénées-Atlantiques.
+  couleurs:
+    rouge:
+      cepages: { Tannat: fréquent, Cabernet Franc: fréquent }
+    blanc:
+      cepages: { Gros Manseng: fréquent, Petit Manseng: fréquent }
+
+- id: fr-igp-lot
+  statut: à relire
+  nom: Lot
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Lot]
+  alias_faibles: []
+  frequence: rare
+  a_propos: Les vins de pays du Lot, autour de Cahors.
+  couleurs:
+    rouge:
+      cepages: { Malbec: fréquent, Merlot: fréquent }
+    blanc:
+      cepages: { Chardonnay: fréquent, Sauvignon Blanc: fréquent }
+
+- id: fr-igp-lot-et-garonne
+  statut: à relire
+  nom: Lot-et-Garonne
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Lot et Garonne]
+  alias_faibles: []
+  frequence: rare
+  a_propos: Les vins de pays du Lot-et-Garonne.
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent }
+
+- id: fr-igp-dordogne
+  statut: à relire
+  nom: Dordogne
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Dordogne]
+  alias_faibles: [Périgord, Perigord]
+  frequence: rare
+  a_propos: Les vins de pays de Dordogne.
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent }
+    blanc:
+      cepages: { Sauvignon Blanc: fréquent, Sémillon: fréquent }
+
+- id: fr-igp-comte-tolosan
+  statut: à relire
+  nom: Comté Tolosan
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [Comte Tolosan]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le grand vin de pays de tout le Sud-Ouest : rouges, rosés et blancs de cépages variés.
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent, Tannat: fréquent, Malbec: minoritaire }
+    blanc:
+      cepages: { Colombard: fréquent, Sauvignon Blanc: fréquent, Gros Manseng: fréquent }
+    rose:
+      cepages: { Merlot: fréquent, Cabernet Franc: fréquent }
+
+- id: fr-igp-coteaux-du-quercy
+  statut: à relire
+  nom: Coteaux du Quercy
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Au sud de Cahors : rouges de Cabernet Franc et de Malbec.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Franc: fréquent, Malbec: fréquent, Merlot: fréquent }
+
+- id: fr-igp-coteaux-de-glanes
+  statut: à relire
+  nom: Coteaux de Glanes
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: Un minuscule vin de pays du Lot.
+  couleurs:
+    rouge:
+      cepages: { Gamay: fréquent, Merlot: fréquent }
+
+- id: fr-igp-cotes-de-gascogne
+  statut: à relire
+  nom: Côtes de Gascogne
+  type: IGP
+  region: Sud-Ouest
+  pays: France
+  alias: [IGP Côtes de Gascogne, Cotes de Gascogne]
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    Les blancs de Gascogne, vifs, fruités et bon marché : Colombard, Ugni Blanc, Gros Manseng,
+    Sauvignon ; pamplemousse et fruits exotiques.
+  couleurs:
+    rouge:
+      cepages: { Tannat: fréquent, Merlot: fréquent, Cabernet Sauvignon: fréquent }
+    blanc:
+      cepages: { Colombard: majoritaire, Ugni Blanc: fréquent, Gros Manseng: fréquent, Sauvignon Blanc: fréquent }

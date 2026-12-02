@@ -1,0 +1,19 @@
+# Base de connaissances MyWine — appellations : Île-de-France
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: fr-igp-vin-de-pays-ile-de-france
+  statut: à relire
+  nom: Vin de Pays de l'Île de France
+  type: IGP
+  region: Île-de-France
+  pays: France
+  alias: [Vin de Pays de l Ile de France]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    La renaissance récente des vignes d'Île-de-France : quelques domaines, vins légers.
+  couleurs:
+    rouge:
+      cepages: { Pinot Noir: fréquent, Gamay: fréquent }
+    blanc:
+      cepages: { Chardonnay: fréquent }

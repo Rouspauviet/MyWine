@@ -1,0 +1,420 @@
+# Base de connaissances MyWine — appellations : Provence
+# Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
+
+- id: fr-aoc-cotes-de-provence
+  statut: à relire
+  nom: Côtes de Provence
+  type: AOC
+  region: Provence
+  pays: France
+  alias: [Cotes de Provence]
+  alias_faibles: []
+  frequence: très courante
+  sols: [calcaire, schiste, granit]
+  a_propos: >-
+    La capitale du rosé : très pâle, sec, léger, agrumes et petits fruits rouges ; aussi des rouges
+    et des blancs.
+  couleurs:
+    rose:
+      cepages: { Grenache: majoritaire, Cinsault: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire, Tibouren: rare }
+      signature:
+        robe: { Rose pâle: toujours, Rose saumon: souvent, Rose foncé: jamais }
+        aromes: { Fruits rouges légers: souvent, Agrumes: souvent, Fruits blancs: parfois, Bonbon/Confiture: rarement }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+        structure: { Aucune: souvent, Légère présence: parfois }
+    rouge:
+      frequence: peu courante
+      cepages: { Grenache: fréquent, Syrah: fréquent, Mourvèdre: fréquent, Cinsault: minoritaire, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois, Fruits rouges: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Moyenne: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Vermentino: majoritaire, Ugni Blanc: fréquent, Clairette: fréquent, Sémillon: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+
+- id: fr-aoc-coteaux-d-aix-en-provence
+  statut: à relire
+  nom: Coteaux d'Aix-en-Provence
+  type: AOC
+  region: Provence
+  pays: France
+  alias: [Coteaux d Aix en Provence]
+  alias_faibles: []
+  frequence: courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Autour d'Aix : des rosés pâles et fruités, et des rouges où le Cabernet rejoint le Grenache et
+    la Syrah.
+  couleurs:
+    rose:
+      cepages: { Grenache: majoritaire, Cinsault: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire, Tibouren: rare }
+      signature:
+        robe: { Rose pâle: toujours, Rose saumon: souvent, Rose foncé: jamais }
+        aromes: { Fruits rouges légers: souvent, Agrumes: souvent, Fruits blancs: parfois, Bonbon/Confiture: rarement }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+        structure: { Aucune: souvent, Légère présence: parfois }
+    rouge:
+      frequence: peu courante
+      cepages: { Grenache: fréquent, Syrah: fréquent, Cabernet Sauvignon: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois, Fruits rouges: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Moyenne: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Vermentino: fréquent, Grenache Blanc: fréquent, Sauvignon Blanc: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+
+- id: fr-aoc-palette
+  statut: à relire
+  nom: Palette
+  type: AOC
+  region: Provence
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: >-
+    Une minuscule appellation près d'Aix, sur des éboulis calcaires : blancs, rosés et rouges de
+    garde, rares.
+  couleurs:
+    rouge:
+      cepages: { Mourvèdre: fréquent, Grenache: fréquent, Cinsault: fréquent }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois, Fruits rouges: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Moyenne: souvent }
+        longueur: { Longue: souvent }
+    blanc:
+      cepages: { Clairette: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+    rose:
+      cepages: { Grenache: majoritaire, Cinsault: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire, Tibouren: rare }
+      signature:
+        robe: { Rose pâle: toujours, Rose saumon: souvent, Rose foncé: jamais }
+        aromes: { Fruits rouges légers: souvent, Agrumes: souvent, Fruits blancs: parfois, Bonbon/Confiture: rarement }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+        structure: { Aucune: souvent, Légère présence: parfois }
+
+- id: fr-aoc-cassis
+  statut: à relire
+  nom: Cassis
+  type: AOC
+  region: Provence
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: >-
+    Le blanc des calanques, près de Marseille : frais, floral, une note saline ; idéal avec la
+    bouillabaisse.
+  couleurs:
+    blanc:
+      cepages: { Marsanne: fréquent, Clairette: fréquent, Ugni Blanc: fréquent }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Minéral: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+        mineralite_type: { Iode: souvent }
+    rose:
+      frequence: rare
+      cepages: { Grenache: majoritaire, Cinsault: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire, Tibouren: rare }
+      signature:
+        robe: { Rose pâle: toujours, Rose saumon: souvent, Rose foncé: jamais }
+        aromes: { Fruits rouges légers: souvent, Agrumes: souvent, Fruits blancs: parfois, Bonbon/Confiture: rarement }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+        structure: { Aucune: souvent, Légère présence: parfois }
+
+- id: fr-aoc-bandol
+  statut: à relire
+  nom: Bandol
+  type: AOC
+  region: Provence
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire, argile]
+  a_propos: >-
+    Le grand rouge de Provence, de Mourvèdre, sur des restanques face à la mer : sombre, tannique,
+    garrigue et cuir, de longue garde. Un rosé plus vineux que la moyenne.
+  couleurs:
+    rouge:
+      cepages: { Mourvèdre: majoritaire, Grenache: fréquent, Cinsault: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Animal: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Cuir: souvent, Réglisse: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        tanins_texture: { Granuleux: souvent }
+        corps: { Ample: souvent }
+        longueur: { Longue: souvent }
+    rose:
+      cepages: { Mourvèdre: fréquent, Grenache: fréquent, Cinsault: fréquent }
+      signature:
+        robe: { Rose pâle: toujours, Rose saumon: souvent, Rose foncé: jamais }
+        aromes: { Fruits rouges légers: souvent, Agrumes: souvent, Fruits blancs: parfois, Bonbon/Confiture: rarement }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+        structure: { Légère présence: souvent, Présente: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Clairette: fréquent, Ugni Blanc: fréquent, Bourboulenc: fréquent }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+
+- id: fr-aoc-les-baux-de-provence
+  statut: à relire
+  nom: Les Baux-de-Provence
+  type: AOC
+  region: Provence
+  pays: France
+  alias: [Baux de Provence, Les Baux, Baux-de-Provence, Les Baux de Provence]
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: >-
+    Au pied des Alpilles, souvent en bio : des rouges de Grenache, Syrah et Cabernet, fruités et
+    épicés.
+  couleurs:
+    rouge:
+      cepages: { Grenache: fréquent, Syrah: fréquent, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois, Fruits rouges: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Moyenne: souvent }
+    rose:
+      cepages: { Grenache: majoritaire, Cinsault: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire, Tibouren: rare }
+      signature:
+        robe: { Rose pâle: toujours, Rose saumon: souvent, Rose foncé: jamais }
+        aromes: { Fruits rouges légers: souvent, Agrumes: souvent, Fruits blancs: parfois, Bonbon/Confiture: rarement }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+        structure: { Aucune: souvent, Légère présence: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Vermentino: fréquent, Grenache Blanc: fréquent, Clairette: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+
+- id: fr-aoc-coteaux-varois-en-provence
+  statut: à relire
+  nom: Coteaux Varois en Provence
+  type: AOC
+  region: Provence
+  pays: France
+  alias: [Coteaux Varois]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [calcaire]
+  a_propos: >-
+    Le cœur frais et vallonné du Var : des rosés pâles et vifs.
+  couleurs:
+    rose:
+      cepages: { Grenache: majoritaire, Cinsault: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire, Tibouren: rare }
+      signature:
+        robe: { Rose pâle: toujours, Rose saumon: souvent, Rose foncé: jamais }
+        aromes: { Fruits rouges légers: souvent, Agrumes: souvent, Fruits blancs: parfois, Bonbon/Confiture: rarement }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+        structure: { Aucune: souvent, Légère présence: parfois }
+    rouge:
+      frequence: peu courante
+      cepages: { Grenache: fréquent, Syrah: fréquent, Mourvèdre: minoritaire }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois, Fruits rouges: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Moyenne: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Vermentino: majoritaire, Clairette: minoritaire }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+
+- id: fr-aoc-coteaux-de-pierrevert
+  statut: à relire
+  nom: Coteaux de Pierrevert
+  type: AOC
+  region: Provence
+  pays: France
+  alias: [Pierrevert]
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire, argile]
+  a_propos: Le vignoble le plus haut et le plus frais de Provence, en Haute-Provence.
+  couleurs:
+    rouge:
+      cepages: { Grenache: fréquent, Syrah: fréquent }
+      signature:
+        robe: { Grenat: souvent, Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois, Fruits rouges: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Poivre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent, Marqués: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+    rose:
+      cepages: { Grenache: majoritaire, Cinsault: majoritaire, Syrah: fréquent, Mourvèdre: minoritaire, Tibouren: rare }
+      signature:
+        robe: { Rose pâle: toujours, Rose saumon: souvent, Rose foncé: jamais }
+        aromes: { Fruits rouges légers: souvent, Agrumes: souvent, Fruits blancs: parfois, Bonbon/Confiture: rarement }
+        sucrosite: { Sec: toujours }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+        structure: { Aucune: souvent, Légère présence: parfois }
+    blanc:
+      frequence: rare
+      cepages: { Vermentino: fréquent, Grenache Blanc: fréquent }
+      signature:
+        robe: { Jaune doré: souvent, Jaune pâle: parfois }
+        aromes: { Agrumes: souvent, Floral: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+
+- id: fr-igp-mediterranee
+  statut: à relire
+  nom: Méditerranée
+  type: IGP
+  region: Provence
+  pays: France
+  alias: [IGP Méditerranée, IGP Mediterranee]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Les vins de pays de tout le sud-est : surtout des rosés pâles.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Merlot: minoritaire }
+    rose:
+      cepages: { Grenache: fréquent, Cinsault: fréquent, Syrah: fréquent }
+
+- id: fr-igp-var
+  statut: à relire
+  nom: Var
+  type: IGP
+  region: Provence
+  pays: France
+  alias: [IGP Var]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Les vins de pays du Var : rosés et rouges.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent }
+    rose:
+      cepages: { Grenache: fréquent, Cinsault: fréquent }
+
+- id: fr-igp-bouches-du-rhone
+  statut: à relire
+  nom: Bouches-du-Rhône
+  type: IGP
+  region: Provence
+  pays: France
+  alias: [Bouches du Rhone]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: Les vins de pays des Bouches-du-Rhône.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Cabernet Sauvignon: fréquent, Grenache: fréquent }
+    rose:
+      cepages: { Grenache: fréquent, Cinsault: fréquent }
+
+- id: fr-igp-alpilles
+  statut: à relire
+  nom: Alpilles
+  type: IGP
+  region: Provence
+  pays: France
+  alias: [IGP Alpilles]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Autour des Alpilles : rouges et rosés, parfois de grands domaines.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Cabernet Sauvignon: fréquent, Grenache: fréquent }
+    rose:
+      cepages: { Grenache: fréquent, Cinsault: fréquent }
+
+- id: fr-igp-coteaux-du-verdon
+  statut: à relire
+  nom: Coteaux du Verdon
+  type: IGP
+  region: Provence
+  pays: France
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: Le haut Var, autour du Verdon.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent }
+    rose:
+      cepages: { Grenache: fréquent, Cinsault: fréquent }
