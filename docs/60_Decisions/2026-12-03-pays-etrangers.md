@@ -24,4 +24,5 @@ n'était pas reconnue.
 ## Conséquences
 
 - Première version : 18 pays décrits, ~70 appellations étrangères, 23 cépages ajoutés ; tout « à relire ».
-- Beaucoup d'appellations restent à ajouter (Italie et Espagne surtout) ; le skill `oenologue` peut les écrire pays par pays.
+- Relecture faite le même jour (Soave, Etna, Santorin, Swartland, Hunter, Madère…) et Italie/Espagne complétées : ~130 appellations étrangères, nouveau sol « volcanique ».
+- Le formulaire « pétillant » n'a pas de robe rouge (Lambrusco) : question UX ouverte, notée dans `A_RELIRE.md`.

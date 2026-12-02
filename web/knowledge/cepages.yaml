@@ -118,7 +118,7 @@
 
 - nom: Grenache
   statut: à relire
-  synonymes: [Garnacha, Grenache Noir, Cannonau]
+  synonymes: [Garnacha, Grenache Noir, Cannonau, Garnacha Tinta]
   couleur: rouge
   frequence: très courante
   style: rouge-rond
@@ -230,7 +230,7 @@
 
 - nom: Nebbiolo
   statut: à relire
-  synonymes: []
+  synonymes: [Chiavennasca, Spanna]
   couleur: rouge
   frequence: rare
   style: rouge-structure
@@ -468,7 +468,7 @@
 
 - nom: Muscat
   statut: à relire
-  synonymes: [Muscat Blanc, Muscat à Petits Grains, Moscato, Moscatel]
+  synonymes: [Muscat Blanc, Muscat à Petits Grains, Moscato, Moscatel, Moscatel de Alejandría]
   couleur: blanc
   frequence: courante
   style: blanc-aromatique
@@ -589,7 +589,7 @@
 
 - nom: Grenache Blanc
   statut: à relire
-  synonymes: []
+  synonymes: [Garnacha Blanca]
   couleur: blanc
   frequence: courante
   style: blanc-ample
@@ -712,7 +712,7 @@
 
 - nom: Pinot Blanc
   statut: à relire
-  synonymes: []
+  synonymes: [Pinot Bianco]
   couleur: blanc
   frequence: courante
   style: blanc-vif
@@ -810,7 +810,7 @@
 
 - nom: Ugni Blanc
   statut: à relire
-  synonymes: [Trebbiano]
+  synonymes: [Trebbiano, Trebbiano Toscano, Procanico]
   couleur: blanc
   frequence: courante
   style: blanc-vif
@@ -1508,3 +1508,281 @@
   etranger: [Argentine]
   a_propos: >-
     Le blanc argentin : un nez de Muscat (rose, agrumes) mais une bouche sèche.
+
+- nom: Dolcetto
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-rond
+  robe: profond
+  tanins: 3
+  corps: 3
+  acidite: 3
+  familles: [Fruits noirs, Fruits rouges]
+  aromes: [Cerise, Prune, Réglisse]
+  confusions: [Barbera, Merlot]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le rouge de tous les jours des Langhe : sombre, cerise noire et réglisse, peu acide, une pointe
+    d'amertume en finale. À boire jeune.
+
+- nom: Sagrantino
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-structure
+  robe: profond
+  tanins: 5
+  corps: 5
+  acidite: 4
+  familles: [Fruits noirs, Épices, Terreux]
+  aromes: [Mûre, Prune, Cannelle]
+  confusions: [Tannat, Aglianico]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le rouge d'Ombrie (Montefalco), l'un des plus tanniques du monde : très sombre, mûre, épices, de
+    longue garde.
+
+- nom: Negroamaro
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-rond
+  robe: profond
+  tanins: 3
+  corps: 4
+  acidite: 3
+  familles: [Fruits noirs, Épices, Terreux]
+  aromes: [Prune, Réglisse, Cerise]
+  confusions: [Zinfandel, Nero d'Avola]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le rouge du talon de la botte (Salento) : prune mûre, réglisse, une note terreuse et amère,
+    chaleureux et souple.
+
+- nom: Lagrein
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-rond
+  robe: profond
+  tanins: 3
+  corps: 4
+  acidite: 4
+  familles: [Fruits noirs, Floral]
+  aromes: [Mûre, Prune, Violette]
+  confusions: [Syrah, Dolcetto]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le rouge du Haut-Adige : très coloré, mûre et violette, frais, aux tanins souples.
+
+- nom: Graciano
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-structure
+  robe: profond
+  tanins: 4
+  corps: 3
+  acidite: 5
+  familles: [Fruits noirs, Floral, Épices]
+  aromes: [Mûre, Violette, Poivre]
+  confusions: [Tempranillo, Syrah]
+  regions: []
+  etranger: [Espagne]
+  a_propos: >-
+    Un cépage d'appoint de la Rioja, très coloré et acide, mûre et violette : il donne de la
+    fraîcheur et de la garde au Tempranillo.
+
+- nom: Bobal
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-rond
+  robe: profond
+  tanins: 3
+  corps: 3
+  acidite: 4
+  familles: [Fruits noirs, Fruits rouges]
+  aromes: [Mûre, Cerise]
+  confusions: [Grenache, Tempranillo]
+  regions: []
+  etranger: [Espagne]
+  a_propos: >-
+    Le rouge d'Utiel-Requena, près de Valence : très coloré, mûre et cerise, une acidité fraîche
+    pour un pays chaud. Il fait aussi des rosés.
+
+- nom: Arneis
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-ample
+  corps: 3
+  acidite: 2
+  familles: [Fruits à chair blanche, Floral]
+  aromes: [Poire, Pêche, Amande]
+  confusions: [Viognier, Chardonnay]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le blanc du Roero, en Piémont : poire, pêche, fleurs, une bouche douce et peu acide.
+
+- nom: Cortese
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 2
+  acidite: 4
+  familles: [Agrumes, Fruits à chair blanche]
+  aromes: [Citron, Pomme, Amande]
+  confusions: [Ugni Blanc, Albariño]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le blanc de Gavi : léger, citron et pomme verte, une finale d'amande, très frais.
+
+- nom: Verdicchio
+  statut: à relire
+  synonymes: [Trebbiano di Soave, Trebbiano di Lugana, Turbiana]
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 3
+  acidite: 4
+  familles: [Agrumes, Fruits à chair blanche, Floral]
+  aromes: [Citron, Pomme, Amande]
+  confusions: [Garganega, Chenin Blanc]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le blanc des Marches, aussi appelé Trebbiano di Soave ou Turbiana (Lugana) : citron, amande, une
+    acidité vive et une finale légèrement amère ; il vieillit bien.
+
+- nom: Fiano
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-ample
+  corps: 4
+  acidite: 3
+  familles: [Fruits à chair blanche, Floral, Miel/Cire]
+  aromes: [Pêche, Poire, Cire d'abeille]
+  confusions: [Viognier, Chardonnay]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le grand blanc de Campanie (Avellino) : pêche, poire, fleurs, une texture ample et cireuse qui
+    se fume et se patine avec l'âge.
+
+- nom: Greco
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 3
+  acidite: 4
+  familles: [Agrumes, Fruits à chair blanche, Minéral]
+  aromes: [Pêche, Citron, Amande]
+  confusions: [Fiano, Albariño]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le blanc de Tufo, en Campanie : pêche, citron, amande, une acidité ferme et une note minérale.
+
+- nom: Falanghina
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 3
+  acidite: 3
+  familles: [Agrumes, Floral]
+  aromes: [Citron, Fleurs blanches, Pomme]
+  confusions: [Vermentino, Fiano]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le blanc frais et floral de Campanie : citron, fleurs blanches, à boire jeune.
+
+- nom: Godello
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-ample
+  corps: 3
+  acidite: 4
+  familles: [Fruits à chair blanche, Agrumes, Minéral]
+  aromes: [Pomme, Pêche, Pierre mouillée]
+  confusions: [Chardonnay, Albariño]
+  regions: []
+  etranger: [Espagne]
+  a_propos: >-
+    Le blanc de Valdeorras et du Bierzo : pomme, pêche, une texture ample mais fraîche, souvent
+    comparé au Chardonnay de Bourgogne.
+
+- nom: Pedro Ximénez
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-ample
+  corps: 5
+  acidite: 2
+  familles: [Oxydatif, Miel/Cire]
+  aromes: [Noix, Miel]
+  confusions: [Muscat, Palomino]
+  regions: []
+  etranger: [Espagne]
+  a_propos: >-
+    Le raisin d'Andalousie (Montilla, Jerez), souvent séché au soleil : un vin muté noir et très
+    sucré, figue, raisin sec, café ; ou des finos secs à Montilla.
+
+- nom: Airén
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 2
+  acidite: 3
+  familles: [Fruits à chair blanche, Agrumes]
+  aromes: [Pomme, Citron]
+  confusions: [Ugni Blanc, Macabeo]
+  regions: []
+  etranger: [Espagne]
+  a_propos: >-
+    Le blanc de la Manche, longtemps le plus planté au monde : neutre, léger, pomme et citron,
+    souvent distillé.
+
+- nom: Hondarrabi Zuri
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 2
+  acidite: 5
+  familles: [Agrumes, Végétal]
+  aromes: [Citron, Pomme, Herbe coupée]
+  confusions: [Sauvignon Blanc, Albariño]
+  regions: []
+  etranger: [Espagne]
+  a_propos: >-
+    Le blanc du Txakoli basque : très vif, citron et pomme verte, peu d'alcool, parfois perlant.

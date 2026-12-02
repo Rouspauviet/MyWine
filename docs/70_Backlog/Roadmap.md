@@ -56,7 +56,8 @@
 | ✅ | Base rédigée pour toute la France (skill `oenologue`) |
 | P0 | Relecture de la base par les œnologues, en partant de `web/knowledge/A_RELIRE.md` |
 | ✅ | Pays étrangers, première version : 18 pays, ~70 appellations (décision 2026-12-03-pays-etrangers) |
-| P1 | Compléter l'étranger : plus d'appellations italiennes, espagnoles, allemandes ; relecture |
+| ✅ | Relecture de l'étranger et Italie/Espagne complétées (+62 appellations, 16 cépages) |
+| P2 | Compléter l'étranger : Allemagne, Autriche, Portugal, Nouveau Monde ; robe rouge pour les pétillants (Lambrusco) |
 | P1 | Ajuster les seuils du moteur (valeurs des fréquences, « piste forte ») sur des dégustations réelles |
 | P2 | Aperçu de l'app par proposition de modification de la base, pour les œnologues |
 | P2 | Écran caché « Base de connaissances » pour relire le contenu tel qu'il est affiché |

@@ -74,3 +74,16 @@ Reste pour les œnologues humains : les noms officiels de La Clape et Pic Saint-
 - Cépages cités sans fiche (rares) : Rondinella, Touriga Franca, Trincadeira, Loureiro, Sercial, Malvasia, Xarel·lo, Parellada, Pedro Ximénez, Müller-Thurgau, Dornfelder, Zweigelt, Petite Arvine, Hárslevelű, Agiorgitiko, Bonarda, Grillo.
 - Porto et Madère : le formulaire n'a pas de champ « sucre » pour les rouges ; décrits par le fruit confit et le corps (comme les vins doux naturels).
 - Géorgie : un vin orange (qvevri) décrit avec le vocabulaire « orange » du formulaire.
+
+## Italie et Espagne — 2026-12-03
+
+- Relecture des pays étrangers (2026-12-03) : Soave (le « Trebbiano di Soave » est le Verdicchio, pas l'Ugni Blanc) ; Etna et Santorin sur sol volcanique (nouveau sol) ; rouges de Swartland et Hunter Valley réécrits (plus frais, moins boisés, ils copiaient Barossa) ; Madère : la Tinta Negra majoritaire ; Rioja : Graciano ; Bierzo : blancs de Godello.
+- Lambrusco : un rouge pétillant, mais le formulaire « pétillant » n'a pas de robe rouge (Blanc cristallin, Jaune pâle, Rosé, Doré) : décrit « Rosé » faute de mieux. À trancher (UX).
+- Mosel, Rheingau, Nahe : beaucoup de Rieslings y sont demi-secs (Kabinett, Spätlese) ; le formulaire blanc n'a pas de champ sucre, donc rien ne le dit.
+- Jerez : « Manzanilla » reste un alias du Jerez (c'est en fait sa propre DO, Manzanilla-Sanlúcar de Barrameda) ; Montilla-Moriles, voisin très proche, sort souvent derrière le Jerez — normal.
+- Marsala : du sec au doux ; pas marqué « doux ». Orvieto existe aussi en doux (abboccato, amabile).
+- Italie : 32 appellations ajoutées (Piémont, Lombardie, Trentin-Haut-Adige, Frioul, Vénétie, Toscane, Marches, Abruzzes, Ombrie, Latium, Campanie, Basilicate, Pouilles, Sicile, Sardaigne). Restent : Sangiovese di Romagna, Teroldego, Nero di Troia, Brachetto, Recioto, Vin Santo…
+- Espagne : 20 appellations ajoutées (Pays basque, Galice, Aragon, Catalogne, Valence, Murcie, Castille-La Manche, Madrid, Andalousie, Canaries). Restent : Rías Baixas sous-zones, Cigales, Bullas, Binissalem, Tenerife, Ribera del Guadiana…
+- Alias à surveiller pour la lecture d'étiquette (noms de villes) : Alicante, Málaga, Marsala, Trento, Orvieto, Frascati — le moteur ne les prend que sur une ligne courte ou après « Denominación de Origen » / « DOC ».
+- Cépages cités sans fiche : Carricante, Schiava, Friulano, Ribolla Gialla, Rondinella, Grechetto, Malvasia Nera, Frappato, Catarratto, Vernaccia, Tinta Negra.
+- Compléments : Friuli Colli Orientali, Maremma Toscana, Veneto, Salento, Puglia, Umbria (IGT), Valencia, Vino de la Tierra de Castilla y León, Ribeiro, Cigales ; écritures longues d'étiquette ajoutées en alias (Valpolicella Classico Superiore Ripasso, Barbera d'Asti Superiore, Bolgheri Superiore…). Cépages cités sans fiche en plus : Refosco, Nero di Troia, Merseguera, Treixadura.

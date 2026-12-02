@@ -554,3 +554,190 @@
   notes: { type: blanc, robe: Jaune doré, acidite: Fraîche, texture: Onctueuse, aromes: [Fruits à chair blanche, Miel/Cire], aromes_precis: [Coing] }
   choisi: { pays: Afrique du Sud }
   attendu: { cepage: Chenin Blanc }
+
+# ── Italie et Espagne ──
+
+- nom: "Gavi"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, boise: Absent, aromes: [Agrumes, Fruits à chair blanche], aromes_precis: [Citron, Amande] }
+  choisi: { pays: Italie }
+  attendu: { appellation: Gavi, dans_les: 3 }
+
+- nom: "Roero Arneis"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Fraîche, texture: Souple, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Poire, Pêche] }
+  choisi: { region: Piémont }
+  attendu: { appellation: Roero, dans_les: 2 }
+
+- nom: "Dolcetto d'Alba"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, acidite: Moyenne, corps: Moyen, aromes: [Fruits noirs], aromes_precis: [Cerise, Réglisse] }
+  choisi: { region: Piémont }
+  attendu: { appellation: Dolcetto d'Alba, dans_les: 3 }
+
+- nom: "Langhe Nebbiolo"
+  notes: { type: rouge, robe: Rubis clair, tanins: Marqués, acidite: Fraîche, corps: Moyen, aromes: [Floral, Fruits rouges], aromes_precis: [Rose, Cerise] }
+  choisi: { pays: Italie }
+  attendu: { cepage: Nebbiolo }
+
+- nom: "Valpolicella Ripasso"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, corps: Moyen, maturite: Fruit mûr, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune] }
+  choisi: { region: Vénétie }
+  attendu: { appellation: Valpolicella Ripasso, dans_les: 3 }
+
+- nom: "Bardolino"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges], aromes_precis: [Cerise, Framboise] }
+  choisi: { pays: Italie }
+  attendu: { appellation: Bardolino, dans_les: 3 }
+
+- nom: "Lugana"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Souple, aromes: [Agrumes, Fruits à chair blanche], aromes_precis: [Citron, Amande] }
+  choisi: { region: Lombardie }
+  attendu: { appellation: Lugana }
+
+- nom: "Verdicchio"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Vive, texture: Souple, aromes: [Agrumes, Fruits à chair blanche, Floral], aromes_precis: [Citron, Amande] }
+  choisi: { pays: Italie }
+  attendu: { appellation: Verdicchio dei Castelli di Jesi, dans_les: 3 }
+
+- nom: "Alto Adige blanc"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Souple, aromes: [Fruits à chair blanche, Agrumes, Floral], aromes_precis: [Pomme, Poire] }
+  choisi: { pays: Italie }
+  attendu: { appellation: Alto Adige, dans_les: 4 }
+
+- nom: "Super Toscan"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, corps: Ample, aromes: [Fruits noirs, Boisé], aromes_precis: [Cassis, Vanille] }
+  choisi: { region: Toscane }
+  attendu: { appellation: Bolgheri, dans_les: 3 }
+
+- nom: "Morellino"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Moyen, maturite: Fruit mûr, aromes: [Fruits rouges], aromes_precis: [Cerise] }
+  choisi: { region: Toscane }
+  attendu: { appellation: Morellino di Scansano, dans_les: 5 }
+
+- nom: "Vernaccia"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Fraîche, texture: Souple, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Amande] }
+  choisi: { region: Toscane }
+  attendu: { appellation: Vernaccia di San Gimignano }
+
+- nom: "Cerasuolo d'Abruzzo"
+  notes: { type: rose, robe: Rose foncé, corps: Moyen, structure: Présente, sucrosite: Sec, aromes: [Fruits rouges légers] }
+  choisi: { pays: Italie }
+  attendu: { appellation: Cerasuolo d'Abruzzo, dans_les: 3 }
+
+- nom: "Sagrantino"
+  notes: { type: rouge, robe: Pourpre, tanins: Très marqués, tanins_texture: [Granuleux], corps: Ample, longueur: Longue, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Cannelle] }
+  choisi: { pays: Italie }
+  attendu: { appellation: Montefalco Sagrantino, dans_les: 3 }
+
+- nom: "Fiano di Avellino"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Fraîche, texture: Onctueuse, aromes: [Fruits à chair blanche, Floral, Miel/Cire], aromes_precis: [Pêche, Cire d'abeille] }
+  choisi: { region: Campanie }
+  attendu: { appellation: Fiano di Avellino }
+
+- nom: "Greco di Tufo"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, mineralite: Présente, aromes: [Agrumes, Fruits à chair blanche, Minéral], aromes_precis: [Pêche, Citron] }
+  choisi: { region: Campanie }
+  attendu: { appellation: Greco di Tufo, dans_les: 2 }
+
+- nom: "Aglianico del Vulture"
+  notes: { type: rouge, robe: Grenat, tanins: Très marqués, acidite: Fraîche, corps: Ample, aromes: [Fruits noirs, Terreux], aromes_precis: [Mûre, Fumé] }
+  choisi: { pays: Italie }
+  attendu: { cepage: Aglianico, dans_les: 3 }
+
+- nom: "Salice Salentino"
+  notes: { type: rouge, robe: Grenat, tanins: Présents, corps: Ample, maturite: Fruit cuit/confit, acidite: Moyenne, aromes: [Fruits noirs, Terreux], aromes_precis: [Prune, Réglisse] }
+  choisi: { pays: Italie }
+  attendu: { appellation: Salice Salentino, dans_les: 3 }
+
+- nom: "Cerasuolo di Vittoria"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Floral], aromes_precis: [Cerise, Fraise] }
+  choisi: { region: Sicile }
+  attendu: { appellation: Cerasuolo di Vittoria, dans_les: 2 }
+
+- nom: "Marsala"
+  notes: { type: blanc, robe: Ambré, longueur: Longue, aromes: [Oxydatif], aromes_precis: [Noix, Amande] }
+  choisi: { pays: Italie }
+  attendu: { appellation: Marsala }
+
+- nom: "Cannonau"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, corps: Ample, maturite: Fruit mûr, acidite: Moyenne, aromes: [Fruits rouges, Épices], aromes_precis: [Fraise, Réglisse] }
+  choisi: { pays: Italie }
+  attendu: { cepage: Grenache, appellation: Cannonau di Sardegna, dans_les: 3 }
+
+- nom: "Txakoli"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Tranchante, texture: Légère et sèche, boise: Absent, aromes: [Agrumes, Végétal], aromes_precis: [Citron, Herbe coupée] }
+  choisi: { pays: Espagne }
+  attendu: { appellation: Getariako Txakolina, dans_les: 3 }
+
+- nom: "Godello de Valdeorras"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Fraîche, texture: Onctueuse, aromes: [Fruits à chair blanche, Agrumes, Minéral], aromes_precis: [Pomme, Pêche] }
+  choisi: { pays: Espagne }
+  attendu: { cepage: Godello, dans_les: 3 }
+
+- nom: "Ribeira Sacra"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette] }
+  choisi: { pays: Espagne }
+  attendu: { cepage: Mencía, dans_les: 2 }
+
+- nom: "Garnacha de Campo de Borja"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, corps: Ample, maturite: Fruit mûr, acidite: Moyenne, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Réglisse] }
+  choisi: { pays: Espagne }
+  attendu: { cepage: Grenache, appellation: Campo de Borja, dans_les: 4 }
+
+- nom: "Garnacha de Gredos"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise] }
+  choisi: { region: Madrid }
+  attendu: { appellation: Vinos de Madrid }
+
+- nom: "Penedès blanc"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Fraîche, texture: Légère et sèche, aromes: [Fruits à chair blanche, Agrumes], aromes_precis: [Pomme] }
+  choisi: { region: Catalogne }
+  attendu: { appellation: Penedès, dans_les: 2 }
+
+- nom: "Garnacha blanca de Terra Alta"
+  notes: { type: blanc, robe: Jaune doré, texture: Grasse et ronde, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Pêche, Fleurs blanches] }
+  choisi: { pays: Espagne }
+  attendu: { appellation: Terra Alta, cepage: Grenache Blanc, dans_les: 3 }
+
+- nom: "Bobal"
+  notes: { type: rouge, robe: Pourpre, tanins: Présents, acidite: Moyenne, corps: Moyen, aromes: [Fruits noirs, Fruits rouges], aromes_precis: [Mûre, Cerise] }
+  choisi: { region: Valence }
+  attendu: { appellation: Utiel-Requena, dans_les: 2 }
+
+- nom: "Monastrell de Yecla"
+  notes: { type: rouge, robe: Pourpre, tanins: Marqués, corps: Ample, maturite: Fruit cuit/confit, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Réglisse] }
+  choisi: { pays: Espagne }
+  attendu: { cepage: Mourvèdre, dans_les: 2 }
+
+- nom: "La Mancha rouge"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, corps: Moyen, acidite: Moyenne, maturite: Fruit mûr, aromes: [Fruits rouges], aromes_precis: [Cerise] }
+  choisi: { region: Castille-La Manche }
+  attendu: { appellation: La Mancha, cepage: Tempranillo, dans_les: 3 }
+
+- nom: "Montilla-Moriles"
+  notes: { type: blanc, robe: Jaune pâle, longueur: Longue, aromes: [Oxydatif], aromes_precis: [Amande, Noix] }
+  choisi: { region: Andalousie }
+  attendu: { appellation: Jerez, dans_les: 3 }
+
+- nom: "Málaga doux"
+  notes: { type: blanc, robe: Ambré, texture: Grasse et ronde, longueur: Longue, aromes: [Miel/Cire, Agrumes], aromes_precis: [Miel, Orange] }
+  choisi: { region: Andalousie }
+  attendu: { appellation: Málaga }
+
+- nom: "Malvasía de Lanzarote"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Fraîche, mineralite: Présente, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Iode] }
+  choisi: { pays: Espagne }
+  attendu: { appellation: Lanzarote, dans_les: 3 }
+
+- nom: "Shiraz de Hunter Valley"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Terreux], aromes_precis: [Cerise, Cuir] }
+  choisi: { pays: Australie }
+  attendu: { appellation: Hunter Valley, dans_les: 2 }
+
+- nom: "Friuli blanc"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Fraîche, texture: Onctueuse, aromes: [Fruits à chair blanche, Floral, Minéral], aromes_precis: [Poire, Amande] }
+  choisi: { region: Frioul }
+  attendu: { appellation: Collio, dans_les: 2 }
+
+- nom: "Rosado de Cigales"
+  notes: { type: rose, robe: Rose foncé, corps: Moyen, sucrosite: Sec, aromes: [Fruits rouges légers] }
+  choisi: { pays: Espagne }
+  attendu: { appellation: Cigales, dans_les: 3 }

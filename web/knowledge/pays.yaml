@@ -15,17 +15,18 @@
     tanniques, faits pour la table.
   par_couleur:
     rouge:
-      cepages: { Sangiovese: majoritaire, Montepulciano: fréquent, Nebbiolo: fréquent, Barbera: fréquent, Corvina: fréquent, Zinfandel: fréquent, Nero d'Avola: fréquent, Aglianico: minoritaire, Nerello Mascalese: minoritaire, Merlot: minoritaire }
+      cepages: { Sangiovese: majoritaire, Montepulciano: fréquent, Nebbiolo: fréquent, Barbera: fréquent, Corvina: fréquent, Zinfandel: fréquent, Nero d'Avola: fréquent, Aglianico: minoritaire, Nerello Mascalese: minoritaire, Merlot: minoritaire, Dolcetto: minoritaire, Negroamaro: minoritaire, Sagrantino: rare, Lagrein: rare }
       petit_cours: >-
         Les rouges italiens gardent presque toujours une acidité fraîche et des tanins fermes :
         cerise, herbes, terre. Au nord, le Nebbiolo (Barolo), pâle mais très tannique ; en Toscane,
         le Sangiovese (Chianti) ; au sud, des rouges plus mûrs et plus ronds (Primitivo, Nero
         d'Avola).
     blanc:
-      cepages: { Pinot Gris: fréquent, Garganega: fréquent, Ugni Blanc: fréquent, Vermentino: minoritaire, Chardonnay: minoritaire }
+      cepages: { Pinot Gris: fréquent, Ugni Blanc: fréquent, Garganega: fréquent, Verdicchio: minoritaire, Vermentino: minoritaire, Chardonnay: minoritaire, Cortese: minoritaire, Fiano: minoritaire, Greco: rare, Arneis: rare, Falanghina: rare }
       petit_cours: >-
-        Des blancs souvent légers et neutres (Pinot Grigio, Soave), à l'amande et aux fleurs
-        blanches.
+        Des blancs souvent frais et discrets (Pinot Grigio, Soave, Gavi), à la pomme, à l'amande et
+        aux fleurs blanches, avec une pointe d'amertume en finale. Plus amples au sud (Fiano, Greco
+        de Campanie).
     petillant:
       cepages: { Glera: majoritaire, Muscat: fréquent, Lambrusco: fréquent, Chardonnay: fréquent }
       petit_cours: >-
@@ -34,7 +35,9 @@
     rose:
       frequence: peu courante
       cepages: { Montepulciano: fréquent, Sangiovese: fréquent }
-      petit_cours: Quelques rosés (Cerasuolo d'Abruzzo), plus soutenus qu'en Provence.
+      petit_cours: >-
+        Quelques rosés soutenus, presque des rouges légers (Cerasuolo d'Abruzzo), et le Chiaretto
+        pâle du lac de Garde.
 
 - nom: Espagne
   statut: à relire
@@ -46,16 +49,17 @@
     le Jerez.
   par_couleur:
     rouge:
-      cepages: { Tempranillo: majoritaire, Grenache: fréquent, Mourvèdre: fréquent, Carignan: minoritaire, Mencía: minoritaire, Cabernet Sauvignon: minoritaire }
+      cepages: { Tempranillo: majoritaire, Grenache: fréquent, Mourvèdre: fréquent, Carignan: minoritaire, Mencía: minoritaire, Cabernet Sauvignon: minoritaire, Graciano: rare, Bobal: minoritaire }
       petit_cours: >-
         Le rouge espagnol, c'est souvent le Tempranillo : cerise, cuir, et la vanille ou la noix de
         coco d'un long élevage en fût (Rioja, Ribera del Duero). La Garnacha et le Monastrell
         donnent des rouges plus chauds (Priorat, Jumilla).
     blanc:
-      cepages: { Verdejo: fréquent, Albariño: fréquent, Macabeo: fréquent, Palomino: minoritaire }
+      cepages: { Airén: fréquent, Verdejo: fréquent, Macabeo: fréquent, Albariño: fréquent, Godello: minoritaire, Grenache Blanc: minoritaire, Palomino: minoritaire, Pedro Ximénez: rare, Hondarrabi Zuri: rare }
       petit_cours: >-
-        Le Verdejo de Rueda (herbe, agrumes), l'Albariño de Galice (pêche, salinité), et le Jerez,
-        un blanc muté et oxydatif.
+        Le Verdejo de Rueda (herbe, agrumes), l'Albariño et le Godello de Galice (pêche, salinité),
+        le Txakoli basque très vif ; et le Jerez, un blanc muté et oxydatif. L'Airén de la Manche,
+        neutre, est le blanc le plus planté.
     petillant:
       cepages: { Macabeo: majoritaire, Xarel·lo: fréquent, Parellada: fréquent }
       petit_cours: >-
@@ -214,7 +218,8 @@
         boise: { Présent: souvent }
         texture: { Grasse et ronde: souvent }
       petit_cours: >-
-        Le Chardonnay californien : beurre, vanille, fruits tropicaux, très boisé.
+        Le Chardonnay californien : beurre, vanille, fruits tropicaux, souvent boisé ; plus tendu en
+        Oregon et dans les zones fraîches.
     rose:
       frequence: peu courante
       cepages: { Zinfandel: fréquent, Grenache: fréquent }

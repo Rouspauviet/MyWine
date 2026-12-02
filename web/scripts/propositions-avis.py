@@ -161,7 +161,7 @@ for r in rows:
     if r['description'] in seen: continue
     seen.add(r['description'])
     a = find_app(r['region_1']); c = color(r.get('variety'), r['region_1'])
-    if a and c in LEX: notes.append((a['nom'], a['region'], c, r['description']))
+    if a and a.get('region') and c in LEX: notes.append((a['nom'], a['region'], c, r['description']))
 
 def profile(texts, c):
     hits = collections.Counter()
