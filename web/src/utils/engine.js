@@ -6,7 +6,7 @@
 // d'indices : on enchaîne cépage ↔ région ↔ appellation.
 // Anti-révélation : il ne lit que les notes et les choix du joueur, jamais la vraie bouteille.
 // Tout ce qu'il dit est une tendance (règle 9).
-import { KB, colorEntry, sharesOf, appellationNamed, grapeNamed, placeNamed } from '../data/knowledgeBase'
+import { KB, colorEntry, sharesOf, appellationNamed, grapeNamed, placeNamed, sugarOf, sweetShare, signatureFor } from '../data/knowledgeBase'
 import { OBSERVABLES, FREQUENCIES, SHARES, COMMONNESS, optionOf, observableOf } from '../data/vocabulary'
 import { nameKey } from './text'
 
@@ -250,6 +250,7 @@ const HEAT_BY_CLIMATE = {
 }
 const climateOfPlace = (holder, field) => {
   if (field === 'par_couleur') return holder.climat
+  if (holder.climat) return holder.climat   // une appellation au climat propre (Rhône nord, Muscadet…)
   if (key(holder.pays) !== key('France')) return KB.pays.find(p => key(p.nom) === key(holder.pays))?.climat
   return KB.regions.find(r => key(r.nom) === key(holder.region))?.climat
 }
@@ -258,9 +259,9 @@ function impliedFor(holder, color, field) {
   const implied = {}
   const heat = HEAT_BY_CLIMATE[climateOfPlace(holder, field)]
   if (heat) implied.alcool = heat
-  if (field === 'couleurs') implied.sucrosite = SUGAR[color][holder.doux ? 'doux' : 'sec']
+  if (field === 'couleurs') implied.sucrosite = SUGAR[color][{ doux: 'doux', sec_et_doux: 'mixte', sec: 'sec' }[sugarOf(holder, color)]]
   // une région ou un pays : fait-il aussi des vins doux de cette couleur (Sauternes à Bordeaux, Banyuls en Roussillon) ?
-  else implied.sucrosite = SUGAR[color][KB.appellations.some(a => a.doux && a.couleurs?.[color] && inPlace(a, holder.nom)) ? 'mixte' : 'sec']
+  else implied.sucrosite = SUGAR[color][KB.appellations.some(a => sugarOf(a, color) !== 'sec' && inPlace(a, holder.nom)) ? 'mixte' : 'sec']
   return Object.keys(implied).length ? implied : null
 }
 const IMPLIED_WEIGHT = 1.5      // autant qu'un cépage majoritaire et demi : la déduction compte, sans écraser les cépages
@@ -317,7 +318,7 @@ function gradedSugar(g, color) {
       if (!['majoritaire', 'fréquent'].includes(share)) continue
       const w = shareWeight(share) * commonness(entry.frequence ?? a.frequence, 'peu courante')
       all += w
-      if (a.doux) sweet += w
+      sweet += w * sweetShare(a, color)
     }
     const f = all ? sweet / all : 0
     const s = Math.min(1, 2 * f)
@@ -328,12 +329,15 @@ function gradedSugar(g, color) {
   return GRADED.get(k)
 }
 
-// Les sources d'avis d'un cépage pour ces notes : sa signature, plus ce que la base sait de lui en vin doux
-function grapeSources(g, color) {
+// Les sources d'avis d'un cépage pour ces notes : sa signature, plus ce que la base sait de lui en vin doux,
+// et, dans une appellation qui décrit ses vins de cépage (Alsace Riesling…), cette description d'abord
+function grapeSources(g, color, context = null) {
   const signature = grapeSignature(g, color)
   if (!signature) return []
-  if (PARAMS.sweet === 'non' || !['blanc', 'rouge'].includes(color) || g.couleur !== color) return [{ signature, weight: 1 }]
-  return [{ signature: { ...gradedSugar(g, color), ...signature }, weight: 1 }]   // un sucre écrit dans la fiche l'emporte
+  const own = context?.parCepage ? signatureFor({ parCepage: context.parCepage }, g.nom) : null
+  const here = own ? [{ signature: compileSignature(color, own), weight: 100 }] : []
+  if (PARAMS.sweet === 'non' || !['blanc', 'rouge'].includes(color) || g.couleur !== color) return [...here, { signature, weight: 1 }]
+  return [...here, { signature: { ...gradedSugar(g, color), ...signature }, weight: 1 }]   // un sucre écrit dans la fiche l'emporte
 }
 
 // ─── Pistes ────────────────────────────────────────────────────────────────────
@@ -351,7 +355,7 @@ export function rankGrapes(record, { region = '', appellation = '', max = 5, amo
     ? among.map(n => grapeNamed(n) ?? { nom: n })
     : KB.cepages.filter(g => g.couleur === color || g.signatures?.[color] || (context && shareIn(context, g.nom) != null))
   const items = pool.map(g => {
-    const sources = g.couleur ? grapeSources(g, color) : []
+    const sources = g.couleur ? grapeSources(g, color, context) : []
     const verdict = sources.length ? judge(obs, sources) : { log: 0, fits: [], gaps: [], evidence: 0 }
     const share = context ? (shareIn(context, g.nom) ?? ABSENT_SHARE) : 1
     return { name: g.nom, score: Math.log(commonness(g.frequence)) + Math.log(share) + verdict.log, ...verdict, inContext: context ? shareIn(context, g.nom) != null : null }
@@ -371,7 +375,7 @@ function appellationSourcesNow(regionName, color) {
     .filter(a => inPlace(a, regionName))
     .map(a => ({ a, entry: colorEntryOf(a, color, 'couleurs') }))
     // une appellation parle par sa signature ; une appellation de vins doux, aussi par son sucre
-    .filter(x => x.entry?.signature || (x.a.doux && x.entry?.implied?.sucrosite))
+    .filter(x => x.entry?.signature || (sugarOf(x.a, color) !== 'sec' && x.entry?.implied?.sucrosite))
     .map(x => ({ signature: compileSignature(color, { sucrosite: x.entry.implied?.sucrosite, ...(x.entry.signature ?? {}) }), weight: 2 * commonness(x.entry.frequence ?? x.a.frequence, 'peu courante') }))
 }
 
@@ -407,6 +411,9 @@ export function rankAppellations(record, { region = '', grape = '', max = 3 } = 
     const entry = colorEntryOf(a, color, 'couleurs')
     let sources = sourcesFor(entry, color)
     if (!sources.length) sources = sourcesFor(colorEntryOf(regionData, color, 'par_couleur'), color)
+    // un cépage choisi dans une appellation de vins de cépage : sa description propre passe devant
+    const own = grape && entry.parCepage ? signatureFor({ parCepage: entry.parCepage }, grape) : null
+    if (own) sources = [{ signature: compileSignature(color, own), weight: 1000 }, ...sources]
     const verdict = judge(obs, sources)
     const grapeShare = grape ? (shareIn(entry, grape) ?? ABSENT_SHARE) : 1
     const fallback = a.type === 'IGP' ? 'peu courante' : 'courante'

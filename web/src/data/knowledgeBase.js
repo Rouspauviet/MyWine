@@ -39,7 +39,7 @@ export const toLevel = {
 //   { cepages: …l'une des deux…, signature: {…} }   → avec une signature
 export function colorEntry(entry) {
   if (!entry) return null
-  const isWrapped = !Array.isArray(entry) && typeof entry === 'object' && ('cepages' in entry || 'signature' in entry || 'petit_cours' in entry || 'frequence' in entry)
+  const isWrapped = !Array.isArray(entry) && typeof entry === 'object' && ['cepages', 'signature', 'petit_cours', 'frequence', 'sucre', 'par_cepage'].some(k => k in entry)
   const raw = isWrapped ? entry.cepages : entry
   return {
     grapes: sharesOf(raw),
@@ -47,8 +47,31 @@ export function colorEntry(entry) {
     note: isWrapped ? (entry.petit_cours ?? '') : '',
     // fréquence de cette couleur ici (l'Alsace en rouge : rare), sinon celle de la région ou de l'appellation
     frequence: isWrapped ? (entry.frequence ?? null) : null,
+    // sucre de cette couleur, d'après l'INAO : sec · doux · sec_et_doux (décision coherence-de-la-base)
+    sucre: isWrapped ? (entry.sucre ?? null) : null,
+    // vins de cépage (Alsace…) : la signature propre à chaque cépage dans cette appellation
+    parCepage: isWrapped ? (entry.par_cepage ?? null) : null,
   }
 }
+
+// Le sucre d'une appellation pour une couleur : 'sec' · 'doux' · 'sec_et_doux'. Le sucre écrit pour la couleur
+// (fondé sur les produits officiels de l'INAO) l'emporte ; sinon l'ancien drapeau `doux` de l'appellation.
+export function sugarOf(app, color) {
+  const written = colorEntry(app?.couleurs?.[color])?.sucre
+  if (written) return written
+  return app?.couleurs?.[color] && app?.doux ? 'doux' : 'sec'
+}
+// La signature d'une entrée par couleur pour un cépage : celle écrite pour ce cépage (vins de cépage, ex.
+// Alsace Riesling) l'emporte, champ par champ, sur la signature générale de l'appellation
+export function signatureFor(entry, grapeName) {
+  if (!entry) return null
+  const target = grapeName ? (grapeNamed(grapeName)?.nom ?? grapeName) : null
+  const own = target && entry.parCepage ? Object.entries(entry.parCepage).find(([g]) => (grapeNamed(g)?.nom ?? g) === target)?.[1] : null
+  return own ? { ...(entry.signature ?? {}), ...own } : entry.signature
+}
+
+// Part de vins doux d'une appellation pour une couleur : 1 doux, 0,5 les deux, 0 sec
+export const sweetShare = (app, color) => ({ doux: 1, sec_et_doux: 0.5, sec: 0 })[sugarOf(app, color)] ?? 0
 
 // Parts des cépages : [{ name, share }] — une liste devient majoritaire, fréquent, puis minoritaire
 const ORDER_SHARES = ['majoritaire', 'fréquent', 'minoritaire']

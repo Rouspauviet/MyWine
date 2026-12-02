@@ -38,7 +38,7 @@ export function findAppellation(name) {
 export const isOutsideAppellation = (name) => findAppellation(name)?.kind === 'VSIG'
 
 // Ce qu'une appellation implique, pour remplir une fiche.
-// `wineType` : le type déjà choisi (ou null). Renvoie { appellation, region, country, type, grapes, sweet, types }
+// `wineType` : le type déjà choisi (ou null). Renvoie { appellation, region, country, type, grapes, types }
 //   type   : proposé seulement si l'appellation n'en produit qu'un (Pauillac → rouge), sinon null
 //   grapes : les cépages typiques pour ce type (ou pour le seul type possible), sinon []
 export function inferFromAppellation(name, wineType = null) {
@@ -55,7 +55,6 @@ export function inferFromAppellation(name, wineType = null) {
     type,
     types,
     grapes: target ? [...(profile.grapes[target] ?? [])] : [],
-    sweet: !!profile?.sweet,
   }
 }
 

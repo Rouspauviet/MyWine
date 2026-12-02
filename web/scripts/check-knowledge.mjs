@@ -127,6 +127,13 @@ function checkColorEntry(file, entry, color, e, onGrape) {
   if (wrapped) {
     checkSignature(file, `${entry} › ${color}`, color, e.signature)
     checkCommonness(file, `${entry} › ${color}`, e.frequence)
+    // sucre de cette couleur, d'après les produits officiels (INAO) : sec, doux, ou les deux
+    if (e.sucre != null && !['sec', 'doux', 'sec_et_doux'].includes(e.sucre)) err(file, `${entry} › ${color}`, 'sucre : sec, doux ou sec_et_doux')
+    // vins de cépage : une signature par cépage, pour des cépages de cette couleur
+    for (const [g, sig] of Object.entries(e.par_cepage ?? {})) {
+      if (!names.some(n => norm(n) === norm(g))) err(file, `${entry} › ${color}`, `par_cepage : « ${g} » n'est pas dans les cépages de cette couleur`)
+      checkSignature(file, `${entry} › ${color} › ${g}`, color, sig)
+    }
   }
   return wrapped ? e : null
 }
@@ -169,7 +176,7 @@ for (const a of aromes) {
 const PRECISE = new Set(aromes.flatMap(a => a?.precis ?? []))
 
 // ── cepages.yaml ──
-const GRAPE_KEYS = ['nom', 'synonymes', 'couleur', 'style', 'robe', 'tanins', 'corps', 'acidite', 'familles', 'aromes', 'confusions', 'regions', 'etranger', 'a_propos', 'frequence', 'signature', 'signatures']
+const GRAPE_KEYS = ['nom', 'synonymes', 'couleur', 'style', 'robe', 'tanins', 'corps', 'acidite', 'familles', 'aromes', 'confusions', 'regions', 'etranger', 'a_propos', 'frequence', 'signature', 'signatures', 'ecart_assume', 'doute', 'sources']
 for (const c of cepages) {
   const name = c?.nom ?? '?'
   const f = 'cepages.yaml'
@@ -203,7 +210,7 @@ const REGION_COLORS = ['rouge', 'blanc', 'rose', 'petillant']
 for (const r of regions) {
   const name = r?.nom ?? '?'
   const f = 'regions.yaml'
-  allowedKeys(f, name, r, ['nom', 'climat', 'voisines', 'a_propos', 'par_couleur', 'frequence'])
+  allowedKeys(f, name, r, ['nom', 'climat', 'voisines', 'a_propos', 'par_couleur', 'frequence', 'doute', 'sources'])
   if (!CLIMATES.includes(r?.climat)) err(f, name, `climat doit être ${CLIMATES.join(', ')}`)
   for (const v of r?.voisines ?? []) if (!regionNames.has(norm(v))) err(f, name, `voisine « ${v} » inconnue de regions.yaml`)
   if (!isText(r?.a_propos)) warn(f, name, 'a_propos manquant (une phrase sur la région)')
@@ -220,11 +227,12 @@ for (const p of pays) {
   if (!CLIMATES.includes(p?.climat)) err('pays.yaml', name, `climat doit être ${CLIMATES.join(', ')}`)
   for (const v of p?.voisins ?? []) if (!countryNames.has(norm(v))) warn('pays.yaml', name, `voisin « ${v} » inconnu de pays.yaml`)
   checkCommonness('pays.yaml', name, p?.frequence)
+  allowedKeys('pays.yaml', name, p, Object.keys(p ?? {}).filter(k => k !== 'doute' && k !== 'sources').concat(['doute', 'sources']))
   for (const [color, e] of Object.entries(p?.par_couleur ?? {})) checkColorEntry('pays.yaml', name, color, e, g => { if (!grapeNames.has(norm(g))) cite(g, name) })
 }
 
 // ── appellations/ (un fichier par région et par pays) ──
-const APP_KEYS = ['id', 'nom', 'type', 'region', 'pays', 'alias', 'alias_faibles', 'couleurs', 'doux', 'frequence', 'sols', 'a_propos']
+const APP_KEYS = ['id', 'nom', 'type', 'region', 'pays', 'alias', 'alias_faibles', 'couleurs', 'doux', 'frequence', 'sols', 'a_propos', 'climat', 'doute', 'sources', 'inao']
 // Mentions officielles : France (AOC, AOP, IGP), Italie (DOCG, DOC, IGT), Espagne (DOCa, DOQ, DO), Portugal (DOC),
 // Allemagne et Autriche (Qualitätswein, DAC), États-Unis (AVA), Afrique du Sud (WO), Australie et autres (GI)
 const APP_TYPES = ['AOC', 'AOP', 'IGP', 'DOCG', 'DOC', 'IGT', 'DOCa', 'DOQ', 'DO', 'Qualitätswein', 'DAC', 'AVA', 'WO', 'GI', 'VSIG']
@@ -257,6 +265,9 @@ for (const a of appellations) {
   if (a?.a_propos != null && !isText(a.a_propos)) err(f, name, 'a_propos : un texte')
   if (a?.type !== 'IGP' && a?.type !== 'VSIG' && !a?.couleurs) warn(f, name, 'couleurs manquantes : l\'app ne pourra pas déduire la couleur de cette appellation')
   if (a?.doux != null && typeof a.doux !== 'boolean') err(f, name, 'doux : true ou false')
+  // climat propre, quand il diffère de celui de la région (Rhône nord continental…)
+  if (a?.climat != null && !CLIMATES.includes(a.climat)) err(f, name, `climat doit être ${CLIMATES.join(', ')}`)
+  if (a?.doute != null && !isText(a.doute) && !isList(a.doute)) err(f, name, 'doute : une phrase, ou une liste de phrases')
 }
 
 // ── autres-cepages.yaml : de simples noms ──

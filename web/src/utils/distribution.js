@@ -5,7 +5,7 @@
 //   - poids = part du cépage × fréquence de l'appellation ;
 //   - sans appellation décrite : la fiche du cépage, avec une largeur par défaut.
 // Rien n'est ajouté à la base : tout est calculé ici, une fois par cépage ou appellation. Le moteur n'en dépend pas.
-import { KB, colorEntry, grapeNamed, appellationNamed } from '../data/knowledgeBase'
+import { KB, colorEntry, grapeNamed, appellationNamed, sugarOf, signatureFor } from '../data/knowledgeBase'
 import { SHARES, COMMONNESS, FREQUENCIES } from '../data/vocabulary'
 import { TANNIN_INTENSITY, BODY_3, ACIDITY_RED, ACIDITY_5, TEXTURE_WHITE, VIVACITY } from '../data/wineData'
 
@@ -89,11 +89,11 @@ export function grapeDistribution(name, type = null) {
   const fiche = color === grape.couleur ? fromFiche(grape) : {}
   const comps = []
   for (const app of KB.appellations) {
-    if (app.doux) continue
+    if (sugarOf(app, color) === 'doux') continue   // un liquoreux n'est pas un blanc sec ample
     const entry = colorEntry(app.couleurs?.[color])
     const share = entry?.grapes.find(g => grapeNamed(g.name)?.nom === grape.nom)?.share
     if (!entry?.signature || !['majoritaire', 'fréquent'].includes(share)) continue
-    const known = fromSignature(entry.signature, color)
+    const known = fromSignature(signatureFor(entry, grape.nom), color)
     if (!Object.keys(known).length) continue
     // un axe que la signature ne dit pas : la fiche le complète
     const comp = Object.fromEntries(AXES[color].map(a => [a, known[a] ?? fiche[a]]))
@@ -125,14 +125,15 @@ export function grapesOf(type) {
   return TYPE_CACHE.get(type)
 }
 
-// La vague d'une appellation pour une couleur, si sa signature renseigne tous les axes (sinon null)
+// La vague d'une appellation pour une couleur (et pour un cépage, si l'appellation décrit ses vins de cépage),
+// si sa signature renseigne tous les axes (sinon null)
 const APP_CACHE = new Map()
-function appellationDistribution(name, color) {
+function appellationDistribution(name, color, grapeName = null) {
   const app = appellationNamed(name)
   if (!app || !AXES[color]) return null
-  const key = app.nom + '|' + color
+  const key = app.nom + '|' + color + '|' + (grapeName ?? '')
   if (APP_CACHE.has(key)) return APP_CACHE.get(key)
-  const known = fromSignature(colorEntry(app.couleurs?.[color])?.signature, color)
+  const known = fromSignature(signatureFor(colorEntry(app.couleurs?.[color]), grapeName), color)
   const result = AXES[color].every(a => known[a]) ? build([{ ...known, w: 1, from: app.nom }], color, 'appellation', app.nom) : null
   APP_CACHE.set(key, result)
   return result
@@ -140,7 +141,7 @@ function appellationDistribution(name, color) {
 
 // La référence la plus précise pour une bouteille révélée : son appellation, sinon son cépage principal
 export function referenceFor(reality, grapeName, color) {
-  const app = reality?.appellation ? appellationDistribution(reality.appellation, color) : null
+  const app = reality?.appellation ? appellationDistribution(reality.appellation, color, grapeName) : null
   if (app) return app
   const grape = grapeName ? grapeIdentity(grapeName) : null
   return grape && grape.color === color ? grape : null

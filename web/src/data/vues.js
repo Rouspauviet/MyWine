@@ -139,16 +139,15 @@ export const REGION_NAMES = [...new Set(LIST.map(a => a.region).filter(Boolean))
 
 // ─── appellationProfiles ──────────────────────────────────────────────
 // Ce qu'implique une appellation : ses couleurs et ses cépages typiques — vue de
-// web/knowledge/appellations/ (champs couleurs et doux). La première couleur écrite est la plus
+// web/knowledge/appellations/ (champ couleurs). Le sucre se lit avec sugarOf (knowledgeBase.js). La première couleur écrite est la plus
 // fréquente. Ce sont des tendances (règle 9) ; les IGP n'ont en général pas de couleurs décrites.
 
-// { [id sans préfixe]: { types: ['rouge', 'blanc'…], grapes: { rouge: [...], … }, sweet } }
+// { [id sans préfixe]: { types: ['rouge', 'blanc'…], grapes: { rouge: [...], … } } }
 export const APPELLATION_PROFILES = Object.fromEntries(KB.appellations.filter(a => a.couleurs).map(a => [
   a.id.replace(/^[a-z]{2}-[a-z]+-/, ''),
   {
     types: Object.keys(a.couleurs),
     grapes: Object.fromEntries(Object.entries(a.couleurs).map(([color, e]) => [color, colorEntry(e).grapes.map(g => g.name)])),
-    sweet: !!a.doux,
   },
 ]))
 
