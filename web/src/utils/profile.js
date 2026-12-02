@@ -36,7 +36,12 @@ export function mainGrapeOf(record) {
 //   dist  : la vague (utils/distribution.js) · you : la perception (null si non notée)
 //   place : { zone: 'coeur' | 'bord' | 'rare', side } — où la perception tombe dans la vague
 //   gap   : -1, 0 ou 1 — hors du cœur, plus ou moins que la plupart (les penchants de « Mon palais » en font la moyenne)
-const axesOf = (dist, perceived = {}) => PROFILE_AXES.filter(axis => dist.axes.includes(axis.key)).map(axis => {
+// Rosés et bulles : la fraîcheur se dit « vivacité », et le corps des bulles va jusqu'au « vineux »
+const AXIS_WORDS = {
+  rose: { acidity: { label: 'Vivacité', ends: ['Plate', 'Très vive'] } },
+  petillant: { acidity: { label: 'Vivacité', ends: ['Souple', 'Très vive'] }, body: { label: 'Corps', ends: ['Léger', 'Vineux'] } },
+}
+const axesOf = (dist, perceived = {}) => PROFILE_AXES.filter(axis => dist.axes.includes(axis.key)).map(a => ({ ...a, ...(AXIS_WORDS[dist.color]?.[a.key] ?? {}) })).map(axis => {
   const you = perceived[axis.key] ?? null
   const place = you === null ? null : placeIn(dist, axis.key, you)
   return { ...axis, you, dist, place, gap: !place || place.zone === 'coeur' ? 0 : place.side }
@@ -54,16 +59,21 @@ export function typicalAxes(grape) {
 //   reference : { name, kind: 'appellation' | 'cepage' } · axes : voir axesOf
 //   aromas : [{ name, found }] arômes typiques du cépage · extra : ce que le dégustateur a senti en plus
 export function buildProfile(record) {
-  if (record.mode !== 'blind' || !['rouge', 'blanc'].includes(record.wineType) || record.reality?.type !== record.wineType) return null
-  const grape = mainGrapeOf(record)
-  const dist = referenceFor(record.reality, grape?.name, record.wineType)
+  // rouges, blancs, et depuis la décision profil-roses-bulles, rosés et bulles (corps, vivacité)
+  if (record.mode !== 'blind' || !['rouge', 'blanc', 'rose', 'petillant'].includes(record.wineType) || record.reality?.type !== record.wineType) return null
+  const grape = mainGrapeOf(record)   // arômes typiques : seulement un rouge ou un blanc du cépage de sa couleur
+  const first = (record.reality?.grapes ?? []).find(Boolean)
+  const dist = referenceFor(record.reality, grape?.name ?? first, record.wineType)
   if (!dist) return null
   const axes = axesOf(dist, perceivedOf(record))
   const smelled = record.perception?.aromaFamilies ?? []
   const aromas = grape ? grape.aromas.map(name => ({ name, found: smelled.includes(name) })) : []
   const extra = grape ? smelled.filter(name => !grape.aromas.includes(name)) : []
   const noted = axes.some(axis => axis.you !== null) || smelled.length > 0
-  const reference = { name: dist.name, kind: dist.source === 'appellation' ? 'appellation' : 'cepage' }
+  const kind = dist.source === 'appellation' ? 'appellation' : 'cepage'
+  // un cépage décrit dans un autre type de vin : « des rosés de Grenache », « des bulles de Pinot Noir »
+  const name = kind === 'cepage' ? ({ rose: 'rosés de ', petillant: 'bulles de ' }[record.wineType] ?? '') + dist.name : dist.name
+  const reference = { name, kind }
   return noted ? { grape: grape?.name ?? null, reference, axes, aromas, extra } : null
 }
 

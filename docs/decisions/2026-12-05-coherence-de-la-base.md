@@ -1,6 +1,6 @@
 # Cohérence de la base : ce qui se contredit, et comment trancher
 
-**Statut : à trancher (17 points) — rien n'est appliqué tant que ce n'est pas tranché.**
+**Statut : tranché le 2026-12-02 et appliqué sur `dev`** — avec la règle de l'utilisateur : n'écrire un fait que quand une source le dit (INAO, Douanes), pas de généralité. Point 16 corrigé en route : les communes complètent l'AOC Mâcon (INAO), pas Mâcon-Villages. Point 5 (alcool et sucre des cahiers des charges) en attente des PDF.
 
 ## Contexte
 

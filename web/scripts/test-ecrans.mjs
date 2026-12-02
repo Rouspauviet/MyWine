@@ -48,6 +48,12 @@ const FIXTURES = [
     reality: { type: 'blanc', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Chenin'], appellation: 'Savennières', region: 'Loire', country: 'France', abv: '', price: '', purchasePlace: '' },
   }),
   record('test-rose', 'rose', 'Tavel', { reality: { type: 'rose', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Grenache'], appellation: 'Tavel', region: 'Rhône', country: 'France', abv: '', price: '', purchasePlace: '' } }),
+  // un rosé à l'aveugle : profil comparé en vagues (corps, vivacité) — décision profil-roses-bulles
+  record('test-aveugle-rose', 'rose', 'Tavel', {
+    mode: 'blind', structure: { v: 2, data: { body: 'moyen', vivacity: 'fraiche' } },
+    comparison: { matches: { type: 'exact', grapes: 'exact', region: 'exact' }, insights: [] },
+    reality: { type: 'rose', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2023', grapes: ['Grenache'], appellation: 'Tavel', region: 'Rhône', country: 'France', abv: '', price: '', purchasePlace: '' },
+  }),
   // deux autres blancs à l'aveugle, perçus au cœur : avec le premier, trois dégustations et aucun penchant net
   ...['2', '3'].map(n => record(`test-aveugle-blanc-${n}`, 'blanc', 'Savennières', {
     mode: 'blind', structure: { v: 2, data: { texture: 'onctueuse', acidity: 'vive' } },
@@ -140,6 +146,9 @@ async function main() {
   check('Carte des saveurs : un rosé a sa carte, raisins noirs et blancs', await page.locator('svg.flavor.type-rose .zone-real').count() === 1)
   await go('/grape/Chenin Blanc')
   check('Carte des saveurs (cépage et voisins) : noms dans le cadre, sans chevauchement', await mapFits())
+
+  await go('/comparison/test-aveugle-rose')
+  check('Profil d\'un rosé : vagues de corps et de vivacité', await page.locator('.track-wave').count() === 2 && /Vivacité/.test(await text()) && /rosés de Grenache|Tavel/.test(await text()))
 
   // Mon palais : trois blancs à l'aveugle presque typiques → pas de faux penchant (régression v4.7, écart introuvable)
   await go('/palate')

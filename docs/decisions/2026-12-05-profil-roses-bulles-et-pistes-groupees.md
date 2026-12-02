@@ -1,6 +1,6 @@
 # Profil comparé des rosés et des bulles ; pistes d'origine regroupées
 
-**Statut : proposée — maquettes présentées, à valider avant toute modification de l'app.**
+**Statut : validée le 2026-12-02 — sur `dev` (profil des rosés et bulles, pistes d'origine regroupées ; test d'écran ajouté).**
 
 ## Contexte
 

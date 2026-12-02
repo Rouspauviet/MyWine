@@ -415,6 +415,12 @@ input, textarea { font: inherit; color: inherit; }
 .pistes-title { display: flex; align-items: center; gap: var(--s-2); font-size: var(--f-sm); font-weight: var(--w-semibold); color: var(--primary); }
 .piste { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); text-align: left; padding: var(--s-2) var(--s-3); background: var(--surface); border: 1px solid var(--primary-border); border-radius: var(--r-md); }
 .piste.active { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.piste-group { display: flex; flex-direction: column; gap: var(--s-1); width: 100%; text-align: left; padding: var(--s-2) var(--s-3); border: var(--stroke) solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.piste-bar { display: flex; gap: 2px; height: var(--s-2); }
+.piste-bar-part { border-radius: var(--r-full); background: var(--primary); }
+.piste-bar-part.p1 { opacity: 0.7; }
+.piste-bar-part.p2 { opacity: 0.45; }
+.piste-bar-rest { border-radius: var(--r-full); background: var(--surface-sunken); }
 .piste-name { font-weight: var(--w-semibold); color: var(--text); }
 .piste-name small { font-weight: normal; color: var(--text-secondary); }
 .piste-why { font-size: var(--f-sm); color: var(--text-secondary); line-height: 1.4; }

@@ -124,8 +124,8 @@ function appellationDistribution(name, color, grapeName = null) {
 export function referenceFor(reality, grapeName, color) {
   const app = reality?.appellation ? appellationDistribution(reality.appellation, color, grapeName) : null
   if (app) return app
-  const grape = grapeName ? grapeIdentity(grapeName) : null
-  return grape && grape.color === color ? grape : null
+  // sinon le cépage dans ce type de vin (sa fiche, ou sa signature en rosé ou en bulles)
+  return grapeName ? grapeIdentity(grapeName, color) : null
 }
 
 // Densité d'un axe en une valeur (mélange de gaussiennes)

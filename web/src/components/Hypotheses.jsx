@@ -159,6 +159,38 @@ function Pistes({ title, items, onPick, picked }) {
   )
 }
 
+// Pistes d'origine regroupées (décision 2026-12-05-profil-roses-bulles-et-pistes-groupees) : les origines les plus
+// probables ensemble, jusqu'à environ deux chances sur trois, au lieu d'une liste qui suggère un ordre souvent fictif.
+// Une origine nettement devant reste seule. Toucher le groupe déplie la liste pour choisir.
+const GROUP_UP_TO = 0.65
+function OriginPistes({ items, onPick, picked }) {
+  const [open, setOpen] = useState(false)
+  if (!items.length) return null
+  const group = []
+  let total = 0
+  for (const item of items) {
+    if (total >= GROUP_UP_TO || group.length === 3) break
+    group.push(item); total += item.share
+    if (group.length === 1 && item.share >= 0.5) break
+  }
+  const names = group.map(g => g.name)
+  const words = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} ou ${names[names.length - 1]}`
+  return (
+    <div className="pistes">
+      <p className="pistes-title"><Compass size={14} /> D'après tes notes :</p>
+      <button type="button" className="piste-group" onClick={() => setOpen(o => !o)} aria-expanded={open}>
+        <span className="piste-name">Plutôt {words}</span>
+        <span className="piste-bar" aria-hidden="true">
+          {group.map((g, i) => <span key={g.name} className={`piste-bar-part p${i}`} style={{ flexGrow: g.share }} />)}
+          <span className="piste-bar-rest" style={{ flexGrow: Math.max(0, 1 - total) }} />
+        </span>
+        <span className="piste-why">{names.length > 1 ? 'Ensemble, à' : 'À'} peu près {Math.max(1, Math.round(total * 10))} chances sur 10 d'après tes notes{open ? '' : ' · toucher pour choisir'}</span>
+      </button>
+      {open && <Pistes title="Choisir :" items={items} onPick={onPick} picked={picked} />}
+    </div>
+  )
+}
+
 // « Souvent assemblé avec… » une fois un cépage choisi — l'assemblage de la région choisie d'abord, et où on le trouve
 function Blends({ grape, color, region = '' }) {
   const blends = grape ? blendsWith(grape, color, region) : []
@@ -233,7 +265,7 @@ function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange, re
   return (
     <>
       {!originOf(value) && evidenceOf(rec) >= 2 && !mcq?.country && (
-        <Pistes title="D'après tes notes, pense à :" items={rankRegions(rec, { grape: value.grapes?.[0], max: 2, among: choices.options })}
+        <OriginPistes items={rankRegions(rec, { grape: value.grapes?.[0], max: 3, among: choices.options })}
           onPick={name => onChange(prev => withOrigin(prev, name))} />
       )}
       <OriginChips choices={choices} value={value} onChange={onChange}
@@ -304,7 +336,7 @@ function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange, rec
         ? <OriginChips choices={choices} value={value} onChange={onChange} label={mcq?.country ? 'De quel pays vient-il ?' : 'De quelle région vient-il ?'} />
         : <OriginSearch value={value} onChange={onChange} hint={PLACE_HINT} />}
       <Deduced value={value} onChange={onChange} />
-      <Pistes title="D'après tes notes, pense à :" items={originPistes} onPick={name => onChange(prev => withOrigin(prev, name))} />
+      <OriginPistes items={originPistes} onPick={name => onChange(prev => withOrigin(prev, name))} />
       {grows && (
         <p className="insight-line"><MapPin size={14} /> Le {grows.grape} pousse surtout {listInWords([
           ...grows.regions.map(r => `en ${r}`),
@@ -358,13 +390,13 @@ function AskPiste({ rec, value, onChange }) {
       </button>
     )
   }
-  const regions = rankRegions(rec, { grape: value.grapes?.[0], max: 2 })
+  const regions = rankRegions(rec, { grape: value.grapes?.[0], max: 3 })
   const grapes = rankGrapes(rec, { region: placeOf(value), max: 2 })
   const apps = placeOf(value) ? rankAppellations(rec, { region: placeOf(value), grape: value.grapes?.[0], max: 2 }) : []
   if (!regions.length && !grapes.length) return <p className="muted left">Note d'abord la robe, le nez et la bouche : l'app part de tes notes.</p>
   return (
     <>
-      <Pistes title="Région, d'après tes notes :" items={regions} />
+      <OriginPistes items={regions} />
       <Pistes title="Cépage :" items={grapes} />
       <Pistes title={`Appellation en ${value.region} :`} items={apps} />
     </>
