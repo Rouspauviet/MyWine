@@ -62,6 +62,7 @@ Version dans `web/package.json`, affichée en bas de l'accueil. Versions de côt
 
 | Version | Date | Contenu |
 |---|---|---|
+| 4.7.1 | 2026-12-02 | 11 fiches cépage recalées sur le vin courant (Chenin, Sauvignon, Syrah, Malbec, Tannat, Gamay…) ; outil de mesure du moteur (mode projet) |
 | 4.7.0 | 2026-12-02 | Profil comparé en vagues (où se situent la plupart de ces vins), comparé à l'appellation révélée ; carte des saveurs en taches floues, axes élargis, noms gardés dans le cadre ; « acidité vive » d'un rouge enfin placée |
 | 4.6.0 | 2026-12-03 | Robes en gouttes de vin ; roue des arômes : Oxydatif pour le rouge, Terreux pour le blanc, « fumé », arômes propres à chaque couleur ; formulaire décrit en un seul endroit ; code et docs réorganisés ; 477 vins de référence (mode projet) |
 | 4.5.0 | 2026-12-03 | Formulaire : sucrosité (blanc, rouge), chaleur de l'alcool, effervescence et perlant, robes rouges pour les pétillants, 34 arômes ajoutés à la roue ; le moteur et « Aide-moi à raisonner » s'en servent. Une seule robe à la fois. Nom de cépage gardé tel qu'écrit sur l'étiquette. Hors ligne fiable, écrans rares chargés à la demande, « nouvelle version prête » à l'accueil |

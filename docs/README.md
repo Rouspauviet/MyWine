@@ -42,7 +42,7 @@ MyWine/
 
 | Branche | Rôle | En ligne |
 |---|---|---|
-| `main` | Version publiée (v4.7) — chaque push est une mise en ligne chez les testeurs (règles 11 et 12) | https://rouspauviet.github.io/MyWine/ |
+| `main` | Version publiée (v4.7.1) — chaque push est une mise en ligne chez les testeurs (règles 11 et 12) | https://rouspauviet.github.io/MyWine/ |
 | `dev` | Branche de travail (ou celle qu'indique la session) ; fusionnée dans `main` sur demande | — |
 | `archive/…` | `archive/v3-derniers-tests` : la v3 telle qu'aux derniers tests sur iPhone · `archive/v2.5` : la version en ligne avant la v4 | Ne pas modifier |
 
@@ -66,7 +66,7 @@ Ce tableau est **la seule source** de l'état du projet : `CLAUDE.md`, la Roadma
 | Formulaire complété (sucre, chaleur, bulles, 34 arômes), robe unique, hors ligne fiable, nom de cépage tel qu'écrit, « nouvelle version prête » | ✅ En ligne (v4.5) | [décision](decisions/2026-12-03-formulaire-sucre-chaleur-aromes.md) |
 | Vins de référence (~500, mode projet) : couverture du formulaire, justesse du moteur par niveau ; robes en gouttes de vin ; code et docs réorganisés | ✅ En ligne (v4.6) | [décision](decisions/2026-12-03-vins-de-reference.md) |
 | Profil en vagues et carte des saveurs en taches floues ; à la révélation, comparaison à l'appellation | ✅ En ligne (v4.7) | [décision](decisions/2026-12-04-profil-continu.md) |
-| Moteur mesuré (`npm run mesure:moteur`) : BASE, température, cloche, vagues, largeurs — aucun gain établi, moteur inchangé ; 11 fiches cépage recalées | ✅ sur `dev` | [décision](decisions/2026-12-04-moteur-mesure-et-vagues.md) |
+| Moteur mesuré (`npm run mesure:moteur`) : BASE, température, cloche, vagues, largeurs — aucun gain établi, moteur inchangé ; 11 fiches cépage recalées | ✅ En ligne (v4.7.1) | [décision](decisions/2026-12-04-moteur-mesure-et-vagues.md) |
 | Prochaines étapes | Retours des testeurs ; relecture œnologique (dont 35 écarts fiche / appellations) ; données de dégustation indépendantes pour remesurer le moteur ; libellé « piste forte » | [Roadmap](roadmap.md) | [Roadmap](roadmap.md) |
 
 ---
