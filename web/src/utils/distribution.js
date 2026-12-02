@@ -98,7 +98,7 @@ export function grapeDistribution(name, type = null) {
     // un axe que la signature ne dit pas : la fiche le complète
     const comp = Object.fromEntries(AXES[color].map(a => [a, known[a] ?? fiche[a]]))
     if (AXES[color].some(a => !comp[a])) continue
-    comps.push({ ...comp, w: SHARES[share] * (COMMONNESS[entry.frequence ?? app.frequence] ?? COMMONNESS['peu courante']), from: app.nom })
+    comps.push({ ...comp, w: SHARES[share] * (COMMONNESS[entry.frequence ?? app.frequence] ?? COMMONNESS['peu courante']), from: app.nom, share })
   }
   const complete = AXES[color].every(a => fiche[a])
   const result = comps.length ? build(comps, color, 'appellations', grape.nom)
@@ -190,4 +190,43 @@ export function splatOf(dist) {
   const l1 = tr / 2 + r, l2 = Math.max(tr / 2 - r, 1e-4)
   const angle = Math.abs(cov) > 1e-9 ? Math.atan2(l1 - vx, cov) * 180 / Math.PI : (vx >= vy ? 0 : 90)
   return { x: mx, y: my, sx: Math.sqrt(l1), sy: Math.sqrt(l2), angle }
+}
+
+// ─── La tache d'un cépage sur la carte des saveurs (carte v3) ──────────────────────────────────────────
+// Le centre vient de l'identité propre du cépage : sa fiche dans sa couleur (tanins, corps, acidité), ou sa
+// signature écrite pour ce type de vin (`signatures.petillant`, `signatures.rose`). Les appellations ne servent
+// qu'à dessiner sa forme : la dispersion entre celles où il domine (Syrah du nord fraîche, du sud plus ronde).
+// Pourquoi : une appellation d'assemblage décrit le vin entier — Grenache, Syrah et Mourvèdre y deviennent un
+// même point, alors que leurs fiches les distinguent nettement (sources œnologiques concordantes).
+const MAP_FLOOR = 0.45   // largeur minimale d'une tache : le flou de la perception
+const MAP_SHRINK = 0.5   // part de la dispersion entre appellations gardée (le reste tient aux assemblages)
+const MAP_OWN = 0.7      // poids de l'identité propre (fiche ou signature) dans le centre ; le reste : ses appellations
+const matterOf = (type, c) => (type === 'rouge' ? (c.tannin && c.body ? { m: (c.tannin.m + c.body.m) / 2 } : null) : c.body)
+export function grapeSplat(name, type) {
+  const grape = grapeNamed(name)
+  const dist = grapeDistribution(name, type)
+  if (!grape || !dist) return null
+  const own = type === grape.couleur ? fromFiche(grape) : fromSignature(grape.signatures?.[type], type)
+  const ownX = matterOf(type, own), ownY = own.acidity
+  // les appellations où il domine : leur dispersion autour de leur propre moyenne
+  const major = dist.comps.filter(c => c.share === 'majoritaire' && matterOf(type, c) && c.acidity)
+  const W = major.reduce((s, c) => s + c.w, 0)
+  let vx = 0, vy = 0, cov = 0
+  if (W) {
+    const mx = major.reduce((s, c) => s + c.w * matterOf(type, c).m, 0) / W
+    const my = major.reduce((s, c) => s + c.w * c.acidity.m, 0) / W
+    vx = major.reduce((s, c) => s + c.w * (matterOf(type, c).m - mx) ** 2, 0) / W
+    vy = major.reduce((s, c) => s + c.w * (c.acidity.m - my) ** 2, 0) / W
+    cov = major.reduce((s, c) => s + c.w * (matterOf(type, c).m - mx) * (c.acidity.m - my), 0) / W
+  }
+  vx = MAP_FLOOR ** 2 + MAP_SHRINK * vx; vy = MAP_FLOOR ** 2 + MAP_SHRINK * vy; cov = MAP_SHRINK * cov
+  const fallback = splatOf(dist)
+  // centre : l'identité du cépage d'abord, nuancée par ses appellations (les notes entières des fiches, seules,
+  // alignent les cépages sur une grille et superposent ceux qui ont les mêmes notes)
+  const blend = (own, apps) => (own == null ? apps : dist.source === 'appellations' ? MAP_OWN * own + (1 - MAP_OWN) * apps : own)
+  const x = blend(ownX?.m, fallback.x), y = blend(ownY?.m, fallback.y)
+  const tr = vx + vy, det = vx * vy - cov * cov, r = Math.sqrt(Math.max(tr * tr / 4 - det, 0))
+  const l1 = tr / 2 + r, l2 = Math.max(tr / 2 - r, 1e-4)
+  const angle = Math.abs(cov) > 1e-9 ? Math.atan2(l1 - vx, cov) * 180 / Math.PI : (vx >= vy ? 0 : 90)
+  return { x, y, sx: Math.sqrt(l1), sy: Math.sqrt(l2), angle, source: ownX && ownY ? (type === grape.couleur ? 'fiche' : 'signature') : 'appellations' }
 }

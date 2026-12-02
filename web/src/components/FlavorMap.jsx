@@ -8,7 +8,7 @@
 // Ne montre que la base de connaissances : rien ici ne peut révéler la bouteille d'une dégustation (règle 5).
 import { useId, useMemo } from 'react'
 import { FLAVOR_AXES } from '../utils/profile'
-import { grapesOf, splatOf } from '../utils/distribution'
+import { grapesOf, grapeSplat } from '../utils/distribution'
 import { grapeNamed } from '../data/knowledgeBase'
 
 const WIDTH = 320
@@ -27,7 +27,7 @@ const SPOTS = [[0, -8, 'middle'], [0, 15, 'middle'], [7, 4, 'start'], [-7, 4, 'e
 const FRAMES = new Map()
 function frameOf(type) {
   if (!FRAMES.has(type)) {
-    const grapes = grapesOf(type).map(dist => ({ dist, ...splatOf(dist), skin: grapeNamed(dist.name)?.couleur ?? 'blanc' }))
+    const grapes = grapesOf(type).map(dist => ({ dist, ...grapeSplat(dist.name, type), skin: grapeNamed(dist.name)?.couleur ?? 'blanc' }))
     if (!grapes.length) { FRAMES.set(type, null); return null }
     const xs = grapes.map(g => g.x), ys = grapes.map(g => g.y)
     const x0 = Math.max(0.5, Math.min(...xs) - MARGIN), x1 = Math.min(5.5, Math.max(...xs) + MARGIN)
@@ -83,7 +83,7 @@ export default function FlavorMap({ color, you, real, guess, near = [], onPick }
     const items = [
       by.get(realName) && { ...by.get(realName), kind: 'real', big: true, force: true },
       guessName !== realName && by.get(guessName) && { ...by.get(guessName), kind: 'guess', big: true, force: true },
-      ...nearNames.filter(n => n !== realName && n !== guessName && by.get(n)).map(n => ({ ...by.get(n), kind: 'near' })),
+      ...nearNames.filter(n => n !== realName && n !== guessName && by.get(n)).map(n => ({ ...by.get(n), kind: 'near', force: true })),
       ...frame.grapes.slice(0, LANDMARKS).filter(g => ![realName, guessName, ...nearNames].includes(g.name)).map(g => ({ ...g, kind: 'landmark' })),
     ].filter(Boolean)
     return placeLabels(items, youAt ? [[youAt[0] - 9, youAt[1] - 9, youAt[0] + 9, youAt[1] + 24]] : [])

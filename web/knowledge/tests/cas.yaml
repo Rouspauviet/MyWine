@@ -737,10 +737,12 @@
   choisi: { region: Frioul }
   attendu: { appellation: Collio, dans_les: 2 }
 
+# Sur ces quatre notes, Cigales est à égalité (12 %) avec les rosados de Garnacha de Navarra et de La Mancha :
+# indiscernables sans arômes ni vivacité. Élargi à 4 pistes le 2026-12-02 (signatures rosé des cépages).
 - nom: "Rosado de Cigales"
   notes: { type: rose, robe: Rose foncé, corps: Moyen, sucrosite: Sec, aromes: [Fruits rouges légers] }
   choisi: { pays: Espagne }
-  attendu: { appellation: Cigales, dans_les: 3 }
+  attendu: { appellation: Cigales, dans_les: 4 }
 
 # ── Corse ──
 

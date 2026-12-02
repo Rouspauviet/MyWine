@@ -394,10 +394,10 @@ function recordOf(file, name, notes, keep = null) {
 if (!errors.length) {
   const { grapeDistribution, FLOOR } = await import('../src/utils/distribution.js')
   // carte des saveurs v2 : chaque cépage d'une carte a une position finie (les vins doux n'y entrent pas)
-  const { grapesOf, splatOf } = await import('../src/utils/distribution.js')
+  const { grapesOf, grapeSplat } = await import('../src/utils/distribution.js')
   for (const type of ['rouge', 'blanc', 'rose', 'petillant']) {
     for (const d of grapesOf(type)) {
-      const s = splatOf(d)
+      const s = grapeSplat(d.name, type)
       if (![s.x, s.y, s.sx, s.sy].every(Number.isFinite)) err('carte des saveurs', `${d.name} (${type})`, 'position incalculable')
     }
   }

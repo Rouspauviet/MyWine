@@ -1,6 +1,6 @@
 # Carte des saveurs v2 : peu de taches, toutes nommées, à la couleur du vin
 
-**Statut : validée le 2026-12-02 — en ligne en v4.8.0.**
+**Statut : validée le 2026-12-02 — en ligne en v4.8.0.** Placement des cépages revu : [carte-placee-par-cepage](2026-12-05-carte-placee-par-cepage.md).
 
 ## Contexte
 

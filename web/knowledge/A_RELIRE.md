@@ -148,3 +148,13 @@ signatures pétillantes qui ne les avaient pas (21 appellations). Repères : Cr�
 Gaillac légers ; Champagne moyen, parfois ample (blancs de noirs vineux) ou léger (blancs de blancs) ; Vouvray et
 Franciacorta parfois amples ; Saint-Péray (Marsanne, Roussanne) et vins doux (Clairette de Die, Moscato) souples.
 À confirmer : Lambrusco (corps moyen), Bugey-Cerdon (vivacité fraîche malgré le sucre).
+
+## Cépages par type de vin, et vérification des fiches — 2026-12-05
+
+- Fiches confrontées à des sources spécialisées (décision 2026-12-05-carte-placee-par-cepage, sources citées) :
+  21 cépages principaux concordants. Corrigé : **Sémillon** acidité 2 → 3 (moyenne ; haute dans les liquoreux).
+  À confirmer : acidité du Meunier (les sources divergent : un peu plus ou un peu moins acide que le Pinot Noir).
+- `signatures` par type écrites (corps, vivacité) : bulles — Chardonnay, Pinot Noir, Pinot Meunier ; rosé — Grenache,
+  Cinsault, Syrah, Mourvèdre, Cabernet Franc, Gamay, Pinot Noir. Elles placent ces cépages sur les cartes des bulles
+  et des rosés, et le moteur les lit pour ces types.
+- Cas « Rosado de Cigales » élargi à 4 pistes : à égalité avec les rosados de Garnacha de Navarra et La Mancha.
