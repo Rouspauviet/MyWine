@@ -1,0 +1,138 @@
+# Vins de référence — vins doux et mutés blancs
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: Sauternes
+  appellation: Sauternes
+  cepages: [Sémillon, Sauvignon Blanc]
+  notes: { type: blanc, robe: Or, aromes: [Miel/Cire, Fruits tropicaux, Agrumes], aromes_precis: [Miel, Abricot, Citron confit], sucrosite: Liquoreux, acidite: Fraîche, texture: Grasse et ronde, mineralite: Absente, boise: Présent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Sauternes de 25 ans
+  appellation: Sauternes
+  cepages: [Sémillon]
+  notes: { type: blanc, robe: Ambré, aromes: [Miel/Cire, Oxydatif, Épices], aromes_precis: [Miel, Noix, Cannelle], sucrosite: Liquoreux, acidite: Fraîche, texture: Grasse et ronde, mineralite: Absente, boise: Discret, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Barsac
+  appellation: Barsac
+  cepages: [Sémillon, Sauvignon Blanc]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Miel/Cire, Agrumes, Fruits à chair blanche], aromes_precis: [Miel, Orange, Pêche], sucrosite: Liquoreux, acidite: Vive, texture: Onctueuse, mineralite: Absente, boise: Discret, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Loupiac
+  appellation: Loupiac
+  cepages: [Sémillon]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Miel/Cire, Fruits à chair blanche], aromes_precis: [Miel, Abricot], sucrosite: Moelleux, acidite: Fraîche, texture: Onctueuse, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Cadillac
+  appellation: Cadillac
+  cepages: [Sémillon]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Miel/Cire, Agrumes], aromes_precis: [Miel, Citron confit], sucrosite: Moelleux, acidite: Fraîche, texture: Onctueuse, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Monbazillac
+  appellation: Monbazillac
+  cepages: [Sémillon, Muscadelle]
+  notes: { type: blanc, robe: Or, aromes: [Miel/Cire, Fruits tropicaux], aromes_precis: [Miel, Abricot, Mangue], sucrosite: Liquoreux, acidite: Fraîche, texture: Grasse et ronde, mineralite: Absente, boise: Absent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Jurançon moelleux
+  appellation: Jurançon
+  cepages: [Petit Manseng, Gros Manseng]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits tropicaux, Agrumes, Épices], aromes_precis: [Ananas, Mangue, Cannelle], sucrosite: Moelleux, acidite: Vive, texture: Onctueuse, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Pacherenc du Vic-Bilh doux
+  appellation: Pacherenc du Vic-Bilh
+  cepages: [Petit Manseng]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits tropicaux, Miel/Cire], aromes_precis: [Ananas, Miel], sucrosite: Moelleux, acidite: Vive, texture: Onctueuse, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Coteaux du Layon
+  appellation: Coteaux du Layon
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Miel/Cire, Agrumes], aromes_precis: [Coing, Miel, Citron confit], sucrosite: Moelleux, acidite: Vive, texture: Onctueuse, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Bonnezeaux
+  appellation: Bonnezeaux
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Or, aromes: [Miel/Cire, Fruits à chair blanche], aromes_precis: [Miel, Coing, Abricot], sucrosite: Liquoreux, acidite: Vive, texture: Grasse et ronde, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Quarts de Chaume
+  appellation: Quarts de Chaume
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Or, aromes: [Miel/Cire, Fruits tropicaux], aromes_precis: [Miel, Ananas, Coing], sucrosite: Liquoreux, acidite: Vive, texture: Grasse et ronde, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Coteaux de l'Aubance
+  appellation: Coteaux de l'Aubance
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Miel/Cire], aromes_precis: [Coing, Poire, Miel], sucrosite: Moelleux, acidite: Vive, texture: Onctueuse, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Vouvray moelleux
+  appellation: Vouvray
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Miel/Cire, Floral], aromes_precis: [Coing, Miel, Acacia], sucrosite: Moelleux, acidite: Vive, texture: Onctueuse, mineralite: Présente, mineralite_type: [Craie], boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Alsace Gewurztraminer vendanges tardives
+  appellation: Alsace Grand Cru
+  cepages: [Gewurztraminer]
+  notes: { type: blanc, robe: Or, aromes: [Floral, Fruits tropicaux, Miel/Cire], aromes_precis: [Rose, Litchi, Miel], sucrosite: Liquoreux, acidite: Souple, texture: Grasse et ronde, mineralite: Absente, boise: Absent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Alsace Riesling vendanges tardives
+  appellation: Alsace Grand Cru
+  cepages: [Riesling]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Agrumes, Miel/Cire, Minéral], aromes_precis: [Citron confit, Miel, Pétrole], sucrosite: Moelleux, acidite: Vive, texture: Onctueuse, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Muscat de Beaumes-de-Venise
+  appellation: Muscat de Beaumes-de-Venise
+  cepages: [Muscat]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Floral, Fruits à chair blanche, Agrumes], aromes_precis: [Raisin frais, Fleur d'oranger, Abricot], sucrosite: Liquoreux, acidite: Souple, texture: Grasse et ronde, mineralite: Absente, boise: Absent, alcool: Brûlante, longueur: Moyenne }
+
+- vin: Muscat de Rivesaltes
+  appellation: Muscat de Rivesaltes
+  cepages: [Muscat]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Floral, Agrumes], aromes_precis: [Raisin frais, Fleur d'oranger, Orange], sucrosite: Liquoreux, acidite: Souple, texture: Grasse et ronde, mineralite: Absente, boise: Absent, alcool: Brûlante, longueur: Moyenne }
+
+- vin: Muscat de Frontignan
+  appellation: Muscat de Frontignan
+  cepages: [Muscat]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Floral, Fruits à chair blanche, Miel/Cire], aromes_precis: [Raisin frais, Abricot, Miel], sucrosite: Liquoreux, acidite: Souple, texture: Grasse et ronde, mineralite: Absente, boise: Absent, alcool: Brûlante, longueur: Moyenne }
+
+- vin: Muscat du Cap Corse
+  appellation: Muscat du Cap Corse
+  cepages: [Muscat]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Floral, Agrumes, Miel/Cire], aromes_precis: [Rose, Orange, Miel], sucrosite: Moelleux, acidite: Fraîche, texture: Onctueuse, mineralite: Absente, boise: Absent, alcool: Chaleureuse, longueur: Moyenne }
+
+- vin: Rivesaltes ambré
+  appellation: Rivesaltes
+  cepages: [Grenache Blanc, Macabeo]
+  notes: { type: blanc, robe: Ambré, aromes: [Oxydatif, Miel/Cire, Épices], aromes_precis: [Noix, Miel, Cannelle], sucrosite: Liquoreux, acidite: Souple, texture: Grasse et ronde, mineralite: Absente, boise: Présent, alcool: Brûlante, longueur: Longue }
+
+- vin: Macvin du Jura
+  appellation: Macvin du Jura
+  cepages: [Savagnin, Chardonnay]
+  notes: { type: blanc, robe: Ambré, aromes: [Oxydatif, Miel/Cire], aromes_precis: [Noix, Miel], sucrosite: Moelleux, acidite: Fraîche, texture: Onctueuse, mineralite: Absente, boise: Discret, alcool: Brûlante, longueur: Longue }
+
+- vin: Tokaji Aszú
+  appellation: Tokaj
+  cepages: [Furmint, Hárslevelű]
+  notes: { type: blanc, robe: Ambré, aromes: [Miel/Cire, Agrumes, Fruits à chair blanche], aromes_precis: [Miel, Orange, Abricot], sucrosite: Liquoreux, acidite: Tranchante, texture: Grasse et ronde, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Mosel Riesling Auslese
+  appellation: Mosel
+  cepages: [Riesling]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Agrumes, Fruits à chair blanche, Fruits tropicaux], aromes_precis: [Citron confit, Pêche, Ananas], sucrosite: Moelleux, acidite: Tranchante, texture: Onctueuse, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Légère, longueur: Longue }
+
+- vin: Madère Malvasia
+  appellation: Madère
+  cepages: [Malvasia]
+  notes: { type: blanc, robe: Ambré, aromes: [Oxydatif, Miel/Cire], aromes_precis: [Noix, Miel, Café], sucrosite: Liquoreux, acidite: Vive, texture: Onctueuse, mineralite: Absente, boise: Absent, alcool: Brûlante, longueur: Longue }
+
+- vin: Málaga Moscatel
+  appellation: Málaga
+  cepages: [Moscatel]
+  notes: { type: blanc, robe: Ambré, aromes: [Miel/Cire, Floral, Oxydatif], aromes_precis: [Miel, Raisin frais, Noix], sucrosite: Liquoreux, acidite: Souple, texture: Grasse et ronde, mineralite: Absente, boise: Absent, alcool: Brûlante, longueur: Longue }
+
+- vin: Pedro Ximénez (Montilla)
+  appellation: Montilla-Moriles
+  cepages: [Pedro Ximénez]
+  notes: { type: blanc, robe: Ambré, aromes: [Oxydatif, Miel/Cire, Boisé], aromes_precis: [Noix, Café, Miel], sucrosite: Liquoreux, acidite: Plate, texture: Grasse et ronde, mineralite: Absente, boise: Absent, alcool: Brûlante, longueur: Longue }
+
+- vin: Marsala Superiore dolce
+  appellation: Marsala
+  cepages: [Grillo]
+  notes: { type: blanc, robe: Ambré, aromes: [Oxydatif, Miel/Cire], aromes_precis: [Noix, Amande, Miel], sucrosite: Moelleux, acidite: Souple, texture: Onctueuse, mineralite: Absente, boise: Discret, alcool: Brûlante, longueur: Longue }

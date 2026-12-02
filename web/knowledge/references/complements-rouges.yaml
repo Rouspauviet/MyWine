@@ -1,0 +1,153 @@
+# Vins de référence — rouges : vieux vins, millésimes, styles marginaux
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: Vieux Bordeaux de 40 ans
+  appellation: Pauillac
+  cepages: [Cabernet Sauvignon, Merlot]
+  notes: { type: rouge, robe: Brun, aromes: [Terreux, Animal, Boisé], aromes_precis: [Sous-bois, Cuir, Tabac], tanins: Discrets, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Vieux Rioja Gran Reserva de 30 ans
+  appellation: Rioja
+  cepages: [Tempranillo]
+  notes: { type: rouge, robe: Brun, aromes: [Boisé, Terreux, Animal], aromes_precis: [Vanille, Champignon, Cuir], tanins: Discrets, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Léger, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: "Lambrusco-like : rouge tranquille demi-sec du Languedoc"
+  appellation: Pays d'Oc
+  cepages: [Merlot, Grenache]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges], aromes_precis: [Cerise, Fraise], tanins: Discrets, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Faible, alcool: Chaleureuse, longueur: Courte, sucrosite: Légèrement sucré }
+
+- vin: "Amarone très mûr, une pointe de sucre"
+  appellation: Amarone della Valpolicella
+  cepages: [Corvina]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Pruneau, Cerise noire, Cannelle], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Fraîche, alcool: Brûlante, longueur: Longue, sucrosite: Légèrement sucré }
+
+- vin: "Zinfandel de Californie, sucre résiduel"
+  appellation: Lodi
+  cepages: [Zinfandel]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Pruneau, Vanille], tanins: Discrets, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Faible, alcool: Brûlante, longueur: Moyenne, sucrosite: Légèrement sucré }
+
+- vin: Côtes du Rhône Villages Plan de Dieu
+  appellation: Côtes du Rhône Villages
+  cepages: [Grenache, Syrah]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Pruneau, Poivre], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Faible, alcool: Brûlante, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Crozes-Hermitage de 10 ans
+  appellation: Crozes-Hermitage
+  cepages: [Syrah]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Animal, Terreux], aromes_precis: [Olive noire, Cuir, Sous-bois], tanins: Présents, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: "Saint-Émilion Grand Cru, Cabernet Franc"
+  appellation: Saint-Émilion Grand Cru
+  cepages: [Cabernet Franc, Merlot]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits rouges, Végétal, Floral], aromes_precis: [Framboise, Violette, Mine de crayon], tanins: Marqués, tanins_texture: [Soyeux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Pomerol de 20 ans
+  appellation: Pomerol
+  cepages: [Merlot]
+  notes: { type: rouge, robe: Tuilé, aromes: [Terreux, Fruits noirs, Boisé], aromes_precis: [Truffe, Pruneau, Chocolat], tanins: Présents, tanins_texture: [Veloutés], maturite: Tertiaire dominant, corps: Ample, acidite: Moyenne, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: "Morgon de 8 ans, « pinote »"
+  appellation: Morgon
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits rouges, Terreux], aromes_precis: [Cerise, Sous-bois], tanins: Discrets, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Chinon d'une année chaude
+  appellation: Chinon
+  cepages: [Cabernet Franc]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Cassis, Réglisse], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: "Bourgogne Hautes-Côtes, millésime frais"
+  appellation: Bourgogne
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Végétal], aromes_precis: [Groseille, Herbe coupée], tanins: Discrets, tanins_texture: [Anguleux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Faugères de schiste
+  appellation: Faugères
+  cepages: [Syrah, Mourvèdre]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Balsamique, Épices], aromes_precis: [Mûre, Résine, Poivre], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Corbières de Carignan centenaire
+  appellation: Corbières
+  cepages: [Carignan]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Garrigue, Olive noire], tanins: Marqués, tanins_texture: [Anguleux], maturite: Fruit mûr, corps: Moyen, acidite: Vive, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Cahors de 15 ans
+  appellation: Cahors
+  cepages: [Malbec]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Terreux, Animal], aromes_precis: [Pruneau, Truffe, Cuir], tanins: Marqués, tanins_texture: [Poudre de cacao], maturite: Tertiaire dominant, corps: Ample, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: "Bergerac Côtes, Merlot"
+  appellation: Côtes de Bergerac
+  cepages: [Merlot, Cabernet Sauvignon]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Prune, Vanille], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Saint-Pourçain rouge
+  appellation: Saint-Pourçain
+  cepages: [Gamay, Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Groseille, Cerise], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Côtes du Marmandais
+  appellation: Côtes du Marmandais
+  cepages: [Merlot, Abouriou]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Poivre], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Courte, sucrosite: Sec }
+
+- vin: "Ventoux de Syrah, frais"
+  appellation: Ventoux
+  cepages: [Syrah, Grenache]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices], aromes_precis: [Myrtille, Poivre], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Courte, sucrosite: Sec }
+
+- vin: Chianti Rufina de 10 ans
+  appellation: Chianti
+  cepages: [Sangiovese]
+  notes: { type: rouge, robe: Tuilé, aromes: [Fruits rouges, Terreux, Végétal], aromes_precis: [Cerise, Cuir, Tomate séchée], tanins: Présents, tanins_texture: [Granuleux], maturite: Tertiaire dominant, corps: Moyen, acidite: Vive, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Valtellina Superiore
+  appellation: Valtellina Superiore
+  cepages: [Nebbiolo]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Floral, Fruits rouges], aromes_precis: [Rose, Cerise], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Gattinara
+  appellation: Gattinara
+  cepages: [Nebbiolo]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Floral, Fruits rouges, Épices], aromes_precis: [Rose, Framboise, Réglisse], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Moyen, acidite: Vive, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Ribeira Sacra Mencía
+  appellation: Ribeira Sacra
+  cepages: [Mencía]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Floral, Épices], aromes_precis: [Framboise, Violette, Poivre], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Yecla Monastrell
+  appellation: Yecla
+  cepages: [Monastrell]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Réglisse], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Faible, alcool: Chaleureuse, longueur: Courte, sucrosite: Sec }
+
+- vin: Somontano Cabernet
+  appellation: Somontano
+  cepages: [Cabernet Sauvignon, Merlot]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Cassis, Vanille], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Rosso Conero
+  appellation: Rosso Conero
+  cepages: [Montepulciano]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices], aromes_precis: [Prune, Cerise], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Aglianico del Vulture
+  appellation: Aglianico del Vulture
+  cepages: [Aglianico]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Animal, Terreux], aromes_precis: [Mûre, Fumé, Cuir], tanins: Très marqués, tanins_texture: [Anguleux], maturite: Fruit mûr, corps: Ample, acidite: Vive, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Cerasuolo di Vittoria
+  appellation: Cerasuolo di Vittoria
+  cepages: [Nero d'Avola, Frappato]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Floral], aromes_precis: [Cerise, Fraise], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Barbera d'Alba
+  appellation: Barbera d'Alba
+  cepages: [Barbera]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Boisé], aromes_precis: [Cerise noire, Vanille], tanins: Discrets, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Ample, acidite: Vive, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Alto Adige Lagrein
+  appellation: Alto Adige
+  cepages: [Lagrein]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Floral], aromes_precis: [Mûre, Violette], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }

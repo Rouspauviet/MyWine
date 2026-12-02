@@ -1,0 +1,48 @@
+# Vins de référence — vins orange
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: Kakhétie Rkatsiteli en qvevri
+  appellation: Kakhétie
+  cepages: [Rkatsiteli]
+  notes: { type: orange, robe: Jaune ambré, aromes: [Abricot sec, Noix, Thé], texture_phenolique: Marquée, type_phenolique: [Tanin sec, Thé noir], amers: Présents, type_amers: [Noix, Thé], oxydatif: Présent, acidite_residuelle: Perceptible, longueur: Longue }
+
+- vin: "Kakhétie, long macéré"
+  appellation: Kakhétie
+  cepages: [Rkatsiteli]
+  notes: { type: orange, robe: Brun orangé, aromes: [Abricot sec, Figue, Épices douces], texture_phenolique: Très marquée, type_phenolique: [Tanin sec], amers: Intenses, type_amers: [Noix], oxydatif: Dominant, acidite_residuelle: Discrète, longueur: Longue }
+
+- vin: Collio Ribolla Gialla macérée
+  appellation: Collio
+  cepages: [Ribolla Gialla]
+  notes: { type: orange, robe: Or cuivré, aromes: [Coing, Mandarine confite, Fleurs séchées], texture_phenolique: Présente, type_phenolique: [Peau d'orange], amers: Fins, type_amers: [Zeste d'agrume], oxydatif: Discret, acidite_residuelle: Encore vive, longueur: Longue }
+
+- vin: "Collio, orange ample"
+  appellation: Collio
+  cepages: [Ribolla Gialla]
+  notes: { type: orange, robe: Tuilé orangé, aromes: [Abricot sec, Thé, Miso/Fermenté], texture_phenolique: Marquée, type_phenolique: [Enrobant, Thé noir], amers: Présents, type_amers: [Thé], oxydatif: Présent, acidite_residuelle: Perceptible, longueur: Longue }
+
+- vin: Vin orange de Gewurztraminer (Alsace)
+  appellation: Vin de France
+  cepages: [Gewurztraminer]
+  notes: { type: orange, robe: Or cuivré, aromes: [Fleurs séchées, Épices douces, Mandarine confite], texture_phenolique: Présente, type_phenolique: [Enrobant], amers: Fins, type_amers: [Zeste d'agrume], oxydatif: Absent, acidite_residuelle: Discrète, longueur: Moyenne }
+
+- vin: Vin orange de Muscat (Roussillon)
+  appellation: Vin de France
+  cepages: [Muscat]
+  notes: { type: orange, robe: Jaune ambré, aromes: [Fleurs séchées, Abricot sec], texture_phenolique: Discrète, type_phenolique: [Peau d'orange], amers: Fins, type_amers: [Zeste d'agrume], oxydatif: Absent, acidite_residuelle: Discrète, longueur: Courte }
+
+- vin: Vin orange de Chenin (Loire)
+  appellation: Vin de France
+  cepages: [Chenin Blanc]
+  notes: { type: orange, robe: Ocre, aromes: [Coing, Noix, Thé], texture_phenolique: Présente, type_phenolique: [Thé noir], amers: Présents, type_amers: [Amande sèche], oxydatif: Discret, acidite_residuelle: Encore vive, longueur: Longue }
+
+- vin: "Vin orange léger, à peine macéré"
+  appellation: Vin de France
+  cepages: [Sauvignon Blanc]
+  notes: { type: orange, robe: Jaune ambré, aromes: [Mandarine confite, Thé], texture_phenolique: Absente, amers: Absents, oxydatif: Absent, acidite_residuelle: Encore vive, longueur: Courte }
+
+- vin: Vin orange oxydatif
+  appellation: Vin de France
+  cepages: [Savagnin]
+  notes: { type: orange, robe: Brun orangé, aromes: [Noix, Miso/Fermenté, Figue], texture_phenolique: Marquée, type_phenolique: [Tanin sec], amers: Intenses, type_amers: [Noix, Amande sèche], oxydatif: Dominant, acidite_residuelle: Absente, longueur: Longue }

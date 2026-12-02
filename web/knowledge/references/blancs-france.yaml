@@ -1,0 +1,343 @@
+# Vins de référence — blancs secs de France
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: Muscadet Sèvre et Maine sur lie
+  appellation: Muscadet Sèvre et Maine
+  cepages: [Melon de Bourgogne]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Minéral, Pâtisserie], aromes_precis: [Citron, Iode, Levure], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Présente, mineralite_type: [Iode], boise: Absent, alcool: Légère, longueur: Moyenne, perlant: Petit perlant }
+
+- vin: Muscadet
+  appellation: Muscadet
+  cepages: [Melon de Bourgogne]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Pierre mouillée], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Discrète, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Gros Plant
+  appellation: Gros Plant du Pays Nantais
+  cepages: [Folle Blanche]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes], aromes_precis: [Citron vert, Pomme verte], sucrosite: Sec, acidite: Tranchante, texture: Légère et sèche, mineralite: Discrète, mineralite_type: [Iode], boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Sancerre blanc
+  appellation: Sancerre
+  cepages: [Sauvignon Blanc]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal, Minéral], aromes_precis: [Pamplemousse, Buis, Silex], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Marquée, mineralite_type: [Silex], boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Pouilly-Fumé
+  appellation: Pouilly-Fumé
+  cepages: [Sauvignon Blanc]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Minéral, Végétal], aromes_precis: [Pamplemousse, Silex, Bourgeon de cassis], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Marquée, mineralite_type: [Silex, Fumé], boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Menetou-Salon blanc
+  appellation: Menetou-Salon
+  cepages: [Sauvignon Blanc]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal], aromes_precis: [Pamplemousse, Buis], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Présente, mineralite_type: [Craie], boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Quincy
+  appellation: Quincy
+  cepages: [Sauvignon Blanc]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal], aromes_precis: [Citron, Herbe coupée], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Discrète, boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Touraine Sauvignon
+  appellation: Touraine
+  cepages: [Sauvignon Blanc]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal, Fruits tropicaux], aromes_precis: [Pamplemousse, Buis, Fruit de la passion], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Discrète, boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Vouvray sec
+  appellation: Vouvray
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Floral, Minéral], aromes_precis: [Coing, Pomme, Acacia], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Présente, mineralite_type: [Craie], boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Vouvray demi-sec
+  appellation: Vouvray
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Miel/Cire], aromes_precis: [Coing, Miel], sucrosite: Demi-sec, acidite: Vive, texture: Onctueuse, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Montlouis sec
+  appellation: Montlouis-sur-Loire
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Agrumes], aromes_precis: [Pomme, Citron], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Présente, mineralite_type: [Silex], boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Savennières
+  appellation: Savennières
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Miel/Cire, Minéral], aromes_precis: [Coing, Cire d'abeille, Pierre mouillée], sucrosite: Sec, acidite: Tranchante, texture: Onctueuse, mineralite: Marquée, mineralite_type: [Pierre mouillée], boise: Discret, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Anjou blanc
+  appellation: Anjou
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Agrumes], aromes_precis: [Pomme, Citron], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Discret, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Saumur blanc
+  appellation: Saumur
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Fruits à chair blanche, Agrumes, Minéral], aromes_precis: [Pomme, Citron, Craie], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Présente, mineralite_type: [Craie], boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Cheverny
+  appellation: Cheverny
+  cepages: [Sauvignon Blanc, Chardonnay]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal], aromes_precis: [Citron, Buis], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Discrète, boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Petit Chablis
+  appellation: Petit Chablis
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Fruits à chair blanche], aromes_precis: [Citron, Pomme verte], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Discrète, mineralite_type: [Craie], boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Chablis
+  appellation: Chablis
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Pierre mouillée, Iode], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Marquée, mineralite_type: [Craie, Iode], boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Chablis Premier Cru
+  appellation: Chablis Premier Cru
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Agrumes, Minéral, Fruits à chair blanche], aromes_precis: [Citron, Craie, Pomme], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Marquée, mineralite_type: [Craie], boise: Discret, alcool: Équilibrée, longueur: Longue }
+
+- vin: Chablis Grand Cru
+  appellation: Chablis Grand Cru
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Minéral, Fruits à chair blanche, Miel/Cire], aromes_precis: [Craie, Pêche, Miel], sucrosite: Sec, acidite: Vive, texture: Onctueuse, mineralite: Marquée, mineralite_type: [Craie, Iode], boise: Discret, alcool: Équilibrée, longueur: Longue }
+
+- vin: Bourgogne Aligoté
+  appellation: Bourgogne Aligoté
+  cepages: [Aligoté]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes], aromes_precis: [Citron, Pomme verte], sucrosite: Sec, acidite: Tranchante, texture: Légère et sèche, mineralite: Discrète, boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Bourgogne Chardonnay
+  appellation: Bourgogne
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Agrumes], aromes_precis: [Pomme, Citron], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Discrète, boise: Discret, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Meursault
+  appellation: Meursault
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Pâtisserie, Boisé], aromes_precis: [Noisette, Beurre, Grillé], sucrosite: Sec, acidite: Fraîche, texture: Grasse et ronde, mineralite: Discrète, boise: Présent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Puligny-Montrachet
+  appellation: Puligny-Montrachet
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Floral, Minéral], aromes_precis: [Pêche, Fleurs blanches, Pierre mouillée], sucrosite: Sec, acidite: Vive, texture: Onctueuse, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Discret, alcool: Équilibrée, longueur: Longue }
+
+- vin: Chassagne-Montrachet blanc
+  appellation: Chassagne-Montrachet
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Pâtisserie, Boisé], aromes_precis: [Pêche, Noisette, Vanille], sucrosite: Sec, acidite: Fraîche, texture: Grasse et ronde, mineralite: Discrète, boise: Présent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Corton-Charlemagne
+  appellation: Corton-Charlemagne
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Agrumes, Minéral, Boisé], aromes_precis: [Citron confit, Pierre mouillée, Grillé], sucrosite: Sec, acidite: Vive, texture: Onctueuse, mineralite: Marquée, mineralite_type: [Pierre mouillée], boise: Présent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Saint-Aubin blanc
+  appellation: Saint-Aubin
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Silex], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Présente, mineralite_type: [Silex], boise: Discret, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Rully blanc
+  appellation: Rully
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Agrumes], aromes_precis: [Pomme, Citron], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Discrète, boise: Discret, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Mâcon-Villages
+  appellation: Mâcon Villages
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Poire, Acacia], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Courte }
+
+- vin: Pouilly-Fuissé
+  appellation: Pouilly-Fuissé
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Fruits tropicaux, Boisé], aromes_precis: [Pêche, Ananas, Vanille], sucrosite: Sec, acidite: Fraîche, texture: Grasse et ronde, mineralite: Discrète, boise: Présent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Saint-Véran
+  appellation: Saint-Véran
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Agrumes], aromes_precis: [Pomme, Citron], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Bourgogne blanc de 12 ans
+  appellation: Meursault
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Or, aromes: [Pâtisserie, Miel/Cire, Boisé], aromes_precis: [Noisette, Miel, Grillé], sucrosite: Sec, acidite: Fraîche, texture: Grasse et ronde, mineralite: Discrète, boise: Présent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Alsace Riesling
+  appellation: Alsace
+  cepages: [Riesling]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Minéral, Floral], aromes_precis: [Citron vert, Pierre mouillée, Fleurs blanches], sucrosite: Sec, acidite: Tranchante, texture: Légère et sèche, mineralite: Marquée, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Alsace Riesling Grand Cru évolué
+  appellation: Alsace Grand Cru
+  cepages: [Riesling]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Agrumes, Minéral], aromes_precis: [Citron confit, Pétrole], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Marquée, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Alsace Gewurztraminer
+  appellation: Alsace
+  cepages: [Gewurztraminer]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Floral, Fruits tropicaux, Épices], aromes_precis: [Rose, Litchi, Gingembre], sucrosite: Demi-sec, acidite: Souple, texture: Grasse et ronde, mineralite: Absente, boise: Absent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Alsace Pinot Gris
+  appellation: Alsace
+  cepages: [Pinot Gris]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Miel/Cire, Minéral], aromes_precis: [Poire, Miel, Fumé], sucrosite: Demi-sec, acidite: Fraîche, texture: Onctueuse, mineralite: Discrète, mineralite_type: [Fumé], boise: Absent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Alsace Pinot Blanc
+  appellation: Alsace
+  cepages: [Pinot Blanc]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Pomme, Fleurs blanches], sucrosite: Sec, acidite: Souple, texture: Souple, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Courte }
+
+- vin: Alsace Sylvaner
+  appellation: Alsace
+  cepages: [Sylvaner]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Végétal, Agrumes], aromes_precis: [Herbe coupée, Citron], sucrosite: Sec, acidite: Fraîche, texture: Légère et sèche, mineralite: Discrète, boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Alsace Muscat sec
+  appellation: Alsace
+  cepages: [Muscat]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Floral, Fruits à chair blanche], aromes_precis: [Raisin frais, Fleur d'oranger], sucrosite: Sec, acidite: Fraîche, texture: Légère et sèche, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Condrieu
+  appellation: Condrieu
+  cepages: [Viognier]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Abricot, Pêche, Violette], sucrosite: Sec, acidite: Souple, texture: Grasse et ronde, mineralite: Absente, boise: Discret, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Hermitage blanc
+  appellation: Hermitage
+  cepages: [Marsanne, Roussanne]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Miel/Cire], aromes_precis: [Amande, Miel, Poire], sucrosite: Sec, acidite: Souple, texture: Grasse et ronde, mineralite: Discrète, boise: Discret, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Saint-Joseph blanc
+  appellation: Saint-Joseph
+  cepages: [Marsanne, Roussanne]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Poire, Amande, Acacia], sucrosite: Sec, acidite: Fraîche, texture: Onctueuse, mineralite: Discrète, boise: Absent, alcool: Chaleureuse, longueur: Moyenne }
+
+- vin: Crozes-Hermitage blanc
+  appellation: Crozes-Hermitage
+  cepages: [Marsanne]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Poire, Fleurs blanches], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Châteauneuf-du-Pape blanc
+  appellation: Châteauneuf-du-Pape
+  cepages: [Grenache Blanc, Roussanne, Clairette]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Floral, Miel/Cire], aromes_precis: [Pêche, Fleurs blanches, Miel], sucrosite: Sec, acidite: Souple, texture: Grasse et ronde, mineralite: Discrète, boise: Discret, alcool: Brûlante, longueur: Longue }
+
+- vin: Côtes du Rhône blanc
+  appellation: Côtes du Rhône
+  cepages: [Grenache Blanc, Viognier]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Pêche, Fleurs blanches], sucrosite: Sec, acidite: Souple, texture: Onctueuse, mineralite: Absente, boise: Absent, alcool: Chaleureuse, longueur: Courte }
+
+- vin: Saint-Péray
+  appellation: Saint-Péray
+  cepages: [Marsanne, Roussanne]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Floral, Minéral], aromes_precis: [Poire, Fleurs blanches, Silex], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Présente, mineralite_type: [Silex], boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Entre-Deux-Mers
+  appellation: Entre-Deux-Mers
+  cepages: [Sauvignon Blanc, Sémillon]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal], aromes_precis: [Pamplemousse, Buis], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Discrète, boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Bordeaux blanc
+  appellation: Bordeaux
+  cepages: [Sauvignon Blanc, Sémillon]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal, Fruits tropicaux], aromes_precis: [Pamplemousse, Bourgeon de cassis], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Courte }
+
+- vin: Pessac-Léognan blanc
+  appellation: Pessac-Léognan
+  cepages: [Sauvignon Blanc, Sémillon]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Agrumes, Boisé, Minéral], aromes_precis: [Pamplemousse, Grillé, Silex], sucrosite: Sec, acidite: Vive, texture: Onctueuse, mineralite: Présente, mineralite_type: [Silex, Fumé], boise: Présent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Graves blanc
+  appellation: Graves
+  cepages: [Sémillon, Sauvignon Blanc]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Agrumes, Miel/Cire], aromes_precis: [Citron, Cire d'abeille], sucrosite: Sec, acidite: Fraîche, texture: Onctueuse, mineralite: Discrète, boise: Discret, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Jurançon sec
+  appellation: Jurançon Sec
+  cepages: [Gros Manseng, Petit Manseng]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Agrumes, Fruits tropicaux], aromes_precis: [Pamplemousse, Ananas, Fruit de la passion], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Côtes de Gascogne blanc
+  appellation: Côtes de Gascogne
+  cepages: [Colombard, Ugni Blanc]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Fruits tropicaux], aromes_precis: [Pamplemousse, Fruit de la passion], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Absente, boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Gaillac blanc
+  appellation: Gaillac
+  cepages: [Mauzac, Len de l'El]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Fruits à chair blanche, Végétal], aromes_precis: [Pomme verte, Poire], sucrosite: Sec, acidite: Fraîche, texture: Légère et sèche, mineralite: Absente, boise: Absent, alcool: Légère, longueur: Courte, perlant: Petit perlant }
+
+- vin: Bergerac sec
+  appellation: Bergerac
+  cepages: [Sauvignon Blanc, Sémillon]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal], aromes_precis: [Citron, Buis], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Courte }
+
+- vin: Picpoul de Pinet
+  appellation: Picpoul de Pinet
+  cepages: [Picpoul]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Iode], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Présente, mineralite_type: [Iode], boise: Absent, alcool: Équilibrée, longueur: Courte }
+
+- vin: Languedoc blanc
+  appellation: Languedoc
+  cepages: [Grenache Blanc, Roussanne, Vermentino]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Floral, Végétal], aromes_precis: [Pêche, Fleurs blanches, Garrigue], sucrosite: Sec, acidite: Souple, texture: Onctueuse, mineralite: Absente, boise: Discret, alcool: Chaleureuse, longueur: Moyenne }
+
+- vin: Pays d'Oc Chardonnay
+  appellation: Pays d'Oc
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits tropicaux, Fruits à chair blanche], aromes_precis: [Ananas, Pêche], sucrosite: Sec, acidite: Souple, texture: Onctueuse, mineralite: Absente, boise: Discret, alcool: Chaleureuse, longueur: Courte }
+
+- vin: Limoux Chardonnay
+  appellation: Limoux
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Agrumes, Boisé], aromes_precis: [Pomme, Citron, Grillé], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Présent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Cassis blanc
+  appellation: Cassis
+  cepages: [Marsanne, Clairette]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Floral, Minéral], aromes_precis: [Citron, Fleurs blanches, Iode], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Présente, mineralite_type: [Iode], boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Côtes de Provence blanc
+  appellation: Côtes de Provence
+  cepages: [Vermentino]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Floral], aromes_precis: [Citron, Fleurs blanches], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Courte }
+
+- vin: Patrimonio blanc
+  appellation: Patrimonio
+  cepages: [Vermentino]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Minéral], aromes_precis: [Amande, Pêche, Iode], sucrosite: Sec, acidite: Fraîche, texture: Onctueuse, mineralite: Présente, mineralite_type: [Iode], boise: Absent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Vin de Corse Vermentinu
+  appellation: Vin de Corse
+  cepages: [Vermentinu]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Floral], aromes_precis: [Citron, Fleurs blanches], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Coteaux du Cap Corse blanc
+  appellation: Vin de Corse Coteaux du Cap Corse
+  cepages: [Vermentinu]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Iode], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Marquée, mineralite_type: [Iode], boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Vin de Savoie Jacquère
+  appellation: Vin de Savoie
+  cepages: [Jacquère]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Floral], aromes_precis: [Citron, Fleurs blanches], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Légère, longueur: Courte, perlant: Petit perlant }
+
+- vin: Roussette de Savoie
+  appellation: Roussette de Savoie
+  cepages: [Altesse]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Pêche, Fleurs blanches], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Crépy
+  appellation: Crépy
+  cepages: [Chasselas]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Pomme, Fleurs blanches], sucrosite: Sec, acidite: Souple, texture: Légère et sèche, mineralite: Discrète, boise: Absent, alcool: Légère, longueur: Courte, perlant: Petit perlant }
+
+- vin: Côtes du Jura Chardonnay ouillé
+  appellation: Côtes du Jura
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Pâtisserie], aromes_precis: [Pomme, Noisette], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Discret, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Arbois Savagnin sous voile
+  appellation: Arbois
+  cepages: [Savagnin]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Oxydatif, Pâtisserie, Épices], aromes_precis: [Noix, Curry, Noisette], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Château-Chalon (vin jaune)
+  appellation: Château-Chalon
+  cepages: [Savagnin]
+  notes: { type: blanc, robe: Or, aromes: [Oxydatif, Épices], aromes_precis: [Noix, Curry], sucrosite: Sec, acidite: Vive, texture: Onctueuse, mineralite: Discrète, boise: Absent, alcool: Chaleureuse, longueur: Longue }

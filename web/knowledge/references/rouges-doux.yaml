@@ -1,0 +1,43 @@
+# Vins de référence — vins doux et mutés rouges
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: Banyuls rimage
+  appellation: Banyuls
+  cepages: [Grenache]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Cerise noire, Réglisse], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Moyenne, alcool: Brûlante, longueur: Longue, sucrosite: Doux }
+
+- vin: "Banyuls traditionnel, oxydatif"
+  appellation: Banyuls
+  cepages: [Grenache]
+  notes: { type: rouge, robe: Tuilé, aromes: [Fruits noirs, Boisé, Épices], aromes_precis: [Pruneau, Café, Chocolat], tanins: Discrets, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Ample, acidite: Moyenne, alcool: Brûlante, longueur: Longue, sucrosite: Doux }
+
+- vin: Maury
+  appellation: Maury
+  cepages: [Grenache]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Pruneau, Chocolat], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Moyenne, alcool: Brûlante, longueur: Longue, sucrosite: Doux }
+
+- vin: Rivesaltes grenat
+  appellation: Rivesaltes
+  cepages: [Grenache]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise noire, Mûre], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Moyenne, alcool: Brûlante, longueur: Moyenne, sucrosite: Doux }
+
+- vin: Porto Ruby
+  appellation: Porto
+  cepages: [Touriga Nacional, Touriga Franca]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Cerise noire, Réglisse], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Moyenne, alcool: Brûlante, longueur: Moyenne, sucrosite: Doux }
+
+- vin: Porto Tawny 20 ans
+  appellation: Porto
+  cepages: [Touriga Nacional, Tinta Roriz]
+  notes: { type: rouge, robe: Tuilé, aromes: [Fruits noirs, Boisé, Épices], aromes_precis: [Pruneau, Café, Vanille], tanins: Discrets, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Ample, acidite: Fraîche, alcool: Brûlante, longueur: Longue, sucrosite: Doux }
+
+- vin: Porto Vintage
+  appellation: Porto
+  cepages: [Touriga Nacional, Touriga Franca]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Floral, Épices], aromes_precis: [Mûre, Violette, Réglisse], tanins: Très marqués, tanins_texture: [Granuleux], maturite: Fruit cuit/confit, corps: Ample, acidite: Fraîche, alcool: Brûlante, longueur: Longue, sucrosite: Doux }
+
+- vin: Rasteau vin doux naturel
+  appellation: Rasteau
+  cepages: [Grenache]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Pruneau, Réglisse], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Faible, alcool: Brûlante, longueur: Moyenne, sucrosite: Doux }

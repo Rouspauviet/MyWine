@@ -1,0 +1,18 @@
+# Vins de référence — rosés : compléments
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: Rosé de Provence de cru classé
+  appellation: Côtes de Provence
+  cepages: [Grenache, Cinsault, Mourvèdre]
+  notes: { type: rose, robe: Rose pâle, aromes: [Fruits rouges légers, Agrumes, Floral], vivacite: Fraîche, corps: Moyen, sucrosite: Sec, structure: Légère présence, alcool: Équilibrée, longueur: Longue }
+
+- vin: Rosé d'Irouléguy de saignée
+  appellation: Irouléguy
+  cepages: [Tannat]
+  notes: { type: rose, robe: Rose foncé, aromes: [Fruits rouges légers, Épices], vivacite: Fraîche, corps: Ample, sucrosite: Sec, structure: Nette, alcool: Chaleureuse, longueur: Moyenne }
+
+- vin: Tavel de garde
+  appellation: Tavel
+  cepages: [Grenache, Mourvèdre]
+  notes: { type: rose, robe: Orangé, aromes: [Épices, Fruits blancs], vivacite: Souple, corps: Ample, sucrosite: Sec, structure: Nette, alcool: Chaleureuse, longueur: Longue }

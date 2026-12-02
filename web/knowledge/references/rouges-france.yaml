@@ -1,0 +1,648 @@
+# Vins de référence — rouges de France
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: "Bordeaux rouge, jeune et fruité"
+  appellation: Bordeaux
+  cepages: [Merlot, Cabernet Sauvignon]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Bordeaux Supérieur élevé en fût
+  appellation: Bordeaux Supérieur
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Prune, Vanille], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: "Médoc, cru bourgeois"
+  appellation: Médoc
+  cepages: [Cabernet Sauvignon, Merlot]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Végétal, Boisé], aromes_precis: [Cassis, Poivron, Cèdre], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Haut-Médoc
+  appellation: Haut-Médoc
+  cepages: [Cabernet Sauvignon, Merlot]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Cassis, Cèdre, Vanille], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: "Pauillac, grand cru jeune"
+  appellation: Pauillac
+  cepages: [Cabernet Sauvignon, Merlot]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Boisé, Balsamique], aromes_precis: [Cassis, Cèdre, Mine de crayon], tanins: Très marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Pauillac de 20 ans
+  appellation: Pauillac
+  cepages: [Cabernet Sauvignon, Merlot]
+  notes: { type: rouge, robe: Tuilé, aromes: [Terreux, Boisé, Fruits noirs], aromes_precis: [Cèdre, Tabac, Sous-bois], tanins: Présents, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: "Margaux, floral et soyeux"
+  appellation: Margaux
+  cepages: [Cabernet Sauvignon, Merlot]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Floral, Boisé], aromes_precis: [Cassis, Violette, Vanille], tanins: Présents, tanins_texture: [Soyeux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Saint-Julien
+  appellation: Saint-Julien
+  cepages: [Cabernet Sauvignon, Merlot]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Cassis, Cèdre], tanins: Marqués, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: "Saint-Estèphe, ferme"
+  appellation: Saint-Estèphe
+  cepages: [Cabernet Sauvignon, Merlot]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Terreux, Boisé], aromes_precis: [Cassis, Mûre, Humus], tanins: Très marqués, tanins_texture: [Anguleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Listrac-Médoc
+  appellation: Listrac-Médoc
+  cepages: [Merlot, Cabernet Sauvignon]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Prune, Cèdre], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Moulis-en-Médoc
+  appellation: Moulis-en-Médoc
+  cepages: [Merlot, Cabernet Sauvignon]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Prune, Cassis, Vanille], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Pessac-Léognan rouge
+  appellation: Pessac-Léognan
+  cepages: [Cabernet Sauvignon, Merlot]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Animal, Boisé], aromes_precis: [Cassis, Fumé, Grillé], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Graves rouge
+  appellation: Graves
+  cepages: [Merlot, Cabernet Sauvignon]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Fruits noirs, Animal], aromes_precis: [Cerise, Fumé], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: "Saint-Émilion Grand Cru, Merlot mûr"
+  appellation: Saint-Émilion Grand Cru
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Prune, Vanille, Chocolat], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Moyenne, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Saint-Émilion
+  appellation: Saint-Émilion
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Saint-Émilion Grand Cru évolué
+  appellation: Saint-Émilion Grand Cru
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: rouge, robe: Tuilé, aromes: [Terreux, Fruits noirs, Boisé], aromes_precis: [Truffe, Pruneau, Tabac], tanins: Présents, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Moyen, acidite: Moyenne, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Pomerol
+  appellation: Pomerol
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Terreux, Boisé], aromes_precis: [Prune, Truffe, Chocolat], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Ample, acidite: Moyenne, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Lalande-de-Pomerol
+  appellation: Lalande-de-Pomerol
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Prune, Vanille], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Fronsac
+  appellation: Fronsac
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Prune, Réglisse], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Côtes de Bourg
+  appellation: Côtes de Bourg
+  cepages: [Merlot, Malbec]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs], aromes_precis: [Mûre, Prune], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Blaye Côtes de Bordeaux
+  appellation: Blaye Côtes de Bordeaux
+  cepages: [Merlot, Cabernet Sauvignon]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Courte, sucrosite: Sec }
+
+- vin: Castillon Côtes de Bordeaux
+  appellation: Castillon Côtes de Bordeaux
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Prune, Vanille], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Bourgogne Pinot Noir
+  appellation: Bourgogne
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Cerise, Framboise], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Passe-Tout-Grains
+  appellation: Bourgogne Passe-Tout-Grains
+  cepages: [Gamay, Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Fraise, Cerise], tanins: Discrets, maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Gevrey-Chambertin
+  appellation: Gevrey-Chambertin
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Fruits noirs, Épices], aromes_precis: [Cerise noire, Réglisse], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: "Chambolle-Musigny, dentelle"
+  appellation: Chambolle-Musigny
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Vosne-Romanée
+  appellation: Vosne-Romanée
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Épices, Boisé], aromes_precis: [Cerise, Cannelle, Vanille], tanins: Présents, tanins_texture: [Soyeux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Nuits-Saint-Georges
+  appellation: Nuits-Saint-Georges
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits noirs, Terreux], aromes_precis: [Cerise noire, Sous-bois], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Morey-Saint-Denis
+  appellation: Morey-Saint-Denis
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Terreux], aromes_precis: [Cerise, Sous-bois], tanins: Présents, tanins_texture: [Soyeux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Clos de Vougeot
+  appellation: Clos de Vougeot
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits noirs, Épices, Boisé], aromes_precis: [Cerise noire, Réglisse, Vanille], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: "Bourgogne de 15 ans, Gevrey"
+  appellation: Gevrey-Chambertin
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Tuilé, aromes: [Terreux, Animal, Fruits rouges], aromes_precis: [Champignon, Sous-bois, Cuir], tanins: Discrets, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Pommard
+  appellation: Pommard
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits noirs, Terreux], aromes_precis: [Cerise noire, Sous-bois], tanins: Marqués, tanins_texture: [Anguleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Volnay
+  appellation: Volnay
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Beaune rouge
+  appellation: Beaune
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges], aromes_precis: [Cerise, Framboise], tanins: Présents, tanins_texture: [Soyeux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Savigny-lès-Beaune
+  appellation: Savigny-lès-Beaune
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Cerise, Groseille], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Santenay rouge
+  appellation: Santenay
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Terreux], aromes_precis: [Cerise, Humus], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Corton
+  appellation: Corton
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits noirs, Épices, Terreux], aromes_precis: [Cerise noire, Réglisse, Sous-bois], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Mercurey
+  appellation: Mercurey
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges], aromes_precis: [Cerise, Fraise], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Givry
+  appellation: Givry
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Framboise, Cerise], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Marsannay rouge
+  appellation: Marsannay
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Cerise, Groseille], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Irancy
+  appellation: Irancy
+  cepages: [Pinot Noir, César]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Poivre], tanins: Présents, tanins_texture: [Anguleux], maturite: Fruit frais, corps: Moyen, acidite: Vive, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Mâcon rouge (Gamay)
+  appellation: Mâcon
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Fraise, Cerise], tanins: Discrets, maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Beaujolais nouveau
+  appellation: Beaujolais
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits rouges], aromes_precis: [Bonbon, Fraise], tanins: Quasi absents, maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Beaujolais Villages
+  appellation: Beaujolais Villages
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Floral], aromes_precis: [Fraise, Pivoine], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: "Morgon, Côte du Py"
+  appellation: Morgon
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Fleurie
+  appellation: Fleurie
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Pivoine, Violette], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Moulin-à-Vent
+  appellation: Moulin-à-Vent
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits noirs, Épices, Boisé], aromes_precis: [Cerise noire, Réglisse], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Brouilly
+  appellation: Brouilly
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges], aromes_precis: [Cerise, Fraise], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Côte de Brouilly
+  appellation: Côte de Brouilly
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Myrtille], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Juliénas
+  appellation: Juliénas
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Poivre], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Chiroubles
+  appellation: Chiroubles
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette], tanins: Quasi absents, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Saint-Amour
+  appellation: Saint-Amour
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Floral], aromes_precis: [Fraise, Pivoine], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Régnié
+  appellation: Régnié
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Groseille, Framboise], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Chénas
+  appellation: Chénas
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Floral, Boisé], aromes_precis: [Cerise, Pivoine], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Côte Rôtie
+  appellation: Côte Rôtie
+  cepages: [Syrah, Viognier]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Floral, Animal], aromes_precis: [Mûre, Violette, Olive noire], tanins: Marqués, tanins_texture: [Soyeux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Hermitage rouge
+  appellation: Hermitage
+  cepages: [Syrah]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices, Animal], aromes_precis: [Mûre, Poivre, Cuir], tanins: Très marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Crozes-Hermitage
+  appellation: Crozes-Hermitage
+  cepages: [Syrah]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Poivre, Violette], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Saint-Joseph rouge
+  appellation: Saint-Joseph
+  cepages: [Syrah]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices, Floral], aromes_precis: [Cassis, Poivre, Violette], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Cornas
+  appellation: Cornas
+  cepages: [Syrah]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices, Animal], aromes_precis: [Mûre, Poivre, Olive noire], tanins: Très marqués, tanins_texture: [Anguleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Côtes du Rhône rouge
+  appellation: Côtes du Rhône
+  cepages: [Grenache, Syrah]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Épices], aromes_precis: [Fraise, Poivre, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Côtes du Rhône Villages
+  appellation: Côtes du Rhône Villages
+  cepages: [Grenache, Syrah]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Réglisse, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Châteauneuf-du-Pape rouge
+  appellation: Châteauneuf-du-Pape
+  cepages: [Grenache, Syrah, Mourvèdre]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits rouges, Épices, Végétal], aromes_precis: [Cerise, Réglisse, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Faible, alcool: Brûlante, longueur: Longue, sucrosite: Sec }
+
+- vin: Châteauneuf-du-Pape évolué
+  appellation: Châteauneuf-du-Pape
+  cepages: [Grenache, Syrah, Mourvèdre]
+  notes: { type: rouge, robe: Tuilé, aromes: [Fruits rouges, Animal, Terreux], aromes_precis: [Pruneau, Cuir, Truffe], tanins: Présents, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Ample, acidite: Faible, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Gigondas
+  appellation: Gigondas
+  cepages: [Grenache, Syrah]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Réglisse, Garrigue], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Moyenne, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Vacqueyras
+  appellation: Vacqueyras
+  cepages: [Grenache, Syrah]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Prune, Poivre, Garrigue], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Rasteau
+  appellation: Rasteau
+  cepages: [Grenache, Syrah]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Pruneau, Réglisse], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Faible, alcool: Brûlante, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Cairanne
+  appellation: Cairanne
+  cepages: [Grenache, Syrah, Mourvèdre]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Lirac rouge
+  appellation: Lirac
+  cepages: [Grenache, Syrah]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits rouges, Épices], aromes_precis: [Fraise, Poivre], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Vinsobres
+  appellation: Vinsobres
+  cepages: [Grenache, Syrah]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Poivre], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Ventoux rouge
+  appellation: Ventoux
+  cepages: [Grenache, Syrah]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges], aromes_precis: [Cerise, Fraise], tanins: Discrets, tanins_texture: [Veloutés], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Équilibrée, longueur: Courte, sucrosite: Sec }
+
+- vin: Luberon rouge
+  appellation: Luberon
+  cepages: [Grenache, Syrah]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Costières de Nîmes rouge
+  appellation: Costières de Nîmes
+  cepages: [Syrah, Grenache]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Réglisse], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Chinon
+  appellation: Chinon
+  cepages: [Cabernet Franc]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Végétal], aromes_precis: [Framboise, Poivron], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Chinon de garde (argilo-calcaire)
+  appellation: Chinon
+  cepages: [Cabernet Franc]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Végétal, Terreux], aromes_precis: [Cassis, Mine de crayon, Sous-bois], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Bourgueil
+  appellation: Bourgueil
+  cepages: [Cabernet Franc]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Végétal], aromes_precis: [Cassis, Poivron], tanins: Marqués, tanins_texture: [Anguleux], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Saint-Nicolas-de-Bourgueil
+  appellation: Saint-Nicolas-de-Bourgueil
+  cepages: [Cabernet Franc]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Végétal], aromes_precis: [Framboise, Herbe coupée], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Saumur Champigny
+  appellation: Saumur Champigny
+  cepages: [Cabernet Franc]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Floral], aromes_precis: [Framboise, Violette], tanins: Présents, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Anjou rouge
+  appellation: Anjou
+  cepages: [Cabernet Franc, Cabernet Sauvignon]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Végétal], aromes_precis: [Framboise, Poivron], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Anjou Villages
+  appellation: Anjou Villages
+  cepages: [Cabernet Franc, Cabernet Sauvignon]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Végétal], aromes_precis: [Cassis, Poivron], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Sancerre rouge
+  appellation: Sancerre
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Cerise, Groseille], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Menetou-Salon rouge
+  appellation: Menetou-Salon
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Framboise, Cerise], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Touraine Gamay
+  appellation: Touraine
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits rouges], aromes_precis: [Fraise, Groseille], tanins: Quasi absents, maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Côte Roannaise
+  appellation: Côte Roannaise
+  cepages: [Gamay]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Épices], aromes_precis: [Framboise, Poivre], tanins: Discrets, maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Languedoc rouge
+  appellation: Languedoc
+  cepages: [Grenache, Syrah, Carignan]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Pic Saint-Loup
+  appellation: Languedoc Pic Saint-Loup
+  cepages: [Syrah, Grenache, Mourvèdre]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Poivre, Garrigue], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Terrasses du Larzac
+  appellation: Languedoc Terrasses du Larzac
+  cepages: [Syrah, Grenache, Carignan]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Herbes sèches, Réglisse], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: La Clape rouge
+  appellation: Languedoc La Clape
+  cepages: [Grenache, Syrah, Mourvèdre]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Prune, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Ample, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Corbières
+  appellation: Corbières
+  cepages: [Carignan, Grenache, Syrah]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Garrigue, Réglisse], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Boutenac
+  appellation: Corbières Boutenac
+  cepages: [Carignan, Grenache]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices, Balsamique], aromes_precis: [Mûre, Réglisse, Eucalyptus], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Minervois
+  appellation: Minervois
+  cepages: [Syrah, Grenache, Carignan]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Poivre], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Minervois La Livinière
+  appellation: Minervois La Livinière
+  cepages: [Syrah, Grenache]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices, Boisé], aromes_precis: [Mûre, Réglisse, Vanille], tanins: Marqués, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Ample, acidite: Moyenne, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Fitou
+  appellation: Fitou
+  cepages: [Carignan, Grenache]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Garrigue], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Faugères
+  appellation: Faugères
+  cepages: [Syrah, Grenache, Carignan]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices, Animal], aromes_precis: [Mûre, Réglisse, Fumé], tanins: Présents, tanins_texture: [Soyeux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Saint-Chinian
+  appellation: Saint-Chinian
+  cepages: [Syrah, Grenache, Carignan]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Réglisse, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Pays d'Oc Merlot
+  appellation: Pays d'Oc
+  cepages: [Merlot]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Prune, Cerise], tanins: Discrets, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Équilibrée, longueur: Courte, sucrosite: Sec }
+
+- vin: Pays d'Oc Cabernet Sauvignon
+  appellation: Pays d'Oc
+  cepages: [Cabernet Sauvignon]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs], aromes_precis: [Cassis, Mûre], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Courte, sucrosite: Sec }
+
+- vin: Cabardès
+  appellation: Cabardès
+  cepages: [Merlot, Syrah, Grenache]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Végétal], aromes_precis: [Cassis, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Malepère
+  appellation: Malepère
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Côtes du Roussillon Villages
+  appellation: Côtes du Roussillon Villages
+  cepages: [Grenache, Carignan, Syrah]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices], aromes_precis: [Pruneau, Réglisse, Garrigue], tanins: Marqués, tanins_texture: [Veloutés], maturite: Fruit cuit/confit, corps: Ample, acidite: Faible, alcool: Brûlante, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Collioure rouge
+  appellation: Collioure
+  cepages: [Grenache, Mourvèdre, Syrah]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Garrigue, Réglisse], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Moyenne, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Côtes du Roussillon rouge
+  appellation: Côtes du Roussillon
+  cepages: [Grenache, Carignan]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Poivre], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Faible, alcool: Chaleureuse, longueur: Courte, sucrosite: Sec }
+
+- vin: Bandol rouge
+  appellation: Bandol
+  cepages: [Mourvèdre, Grenache]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Animal, Végétal], aromes_precis: [Mûre, Cuir, Garrigue], tanins: Très marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Bandol de 15 ans
+  appellation: Bandol
+  cepages: [Mourvèdre, Grenache]
+  notes: { type: rouge, robe: Tuilé, aromes: [Animal, Terreux, Épices], aromes_precis: [Gibier, Truffe, Réglisse], tanins: Présents, tanins_texture: [Soyeux], maturite: Tertiaire dominant, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Côtes de Provence rouge
+  appellation: Côtes de Provence
+  cepages: [Grenache, Syrah, Cinsault]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Garrigue], tanins: Discrets, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Courte, sucrosite: Sec }
+
+- vin: Les Baux-de-Provence rouge
+  appellation: Les Baux-de-Provence
+  cepages: [Grenache, Syrah, Cabernet Sauvignon]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Végétal], aromes_precis: [Mûre, Garrigue, Olive noire], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Palette rouge
+  appellation: Palette
+  cepages: [Mourvèdre, Grenache]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Garrigue], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Cahors
+  appellation: Cahors
+  cepages: [Malbec, Merlot]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Floral], aromes_precis: [Mûre, Prune, Violette], tanins: Très marqués, tanins_texture: [Anguleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: "Cahors moderne, fruité"
+  appellation: Cahors
+  cepages: [Malbec]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Floral], aromes_precis: [Myrtille, Violette], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Madiran
+  appellation: Madiran
+  cepages: [Tannat, Cabernet Franc]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices, Boisé], aromes_precis: [Mûre, Réglisse, Vanille], tanins: Très marqués, tanins_texture: [Anguleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
+
+- vin: Madiran de 12 ans
+  appellation: Madiran
+  cepages: [Tannat]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Terreux, Épices], aromes_precis: [Pruneau, Réglisse, Truffe], tanins: Marqués, tanins_texture: [Poudre de cacao], maturite: Tertiaire dominant, corps: Ample, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Irouléguy rouge
+  appellation: Irouléguy
+  cepages: [Tannat, Cabernet Franc]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Poivre, Poivron], tanins: Marqués, tanins_texture: [Anguleux], maturite: Fruit frais, corps: Moyen, acidite: Vive, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Bergerac rouge
+  appellation: Bergerac
+  cepages: [Merlot, Cabernet Sauvignon]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Courte, sucrosite: Sec }
+
+- vin: Pécharmant
+  appellation: Pécharmant
+  cepages: [Merlot, Cabernet Sauvignon]
+  notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Boisé], aromes_precis: [Cassis, Vanille], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Marcillac
+  appellation: Marcillac
+  cepages: [Fer Servadou]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Végétal, Épices], aromes_precis: [Groseille, Poivron, Poivre], tanins: Présents, tanins_texture: [Anguleux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Fronton
+  appellation: Fronton
+  cepages: [Négrette, Syrah]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Floral, Épices], aromes_precis: [Framboise, Violette, Réglisse], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Équilibrée, longueur: Courte, sucrosite: Sec }
+
+- vin: Gaillac rouge
+  appellation: Gaillac
+  cepages: [Duras, Braucol, Syrah]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Poivre], tanins: Présents, tanins_texture: [Granuleux], maturite: Fruit frais, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Courte, sucrosite: Sec }
+
+- vin: Buzet
+  appellation: Buzet
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Fruits noirs], aromes_precis: [Cerise, Prune], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Courte, sucrosite: Sec }
+
+- vin: Côtes de Gascogne rouge
+  appellation: Côtes de Gascogne
+  cepages: [Merlot, Tannat]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges], aromes_precis: [Cerise, Fraise], tanins: Discrets, tanins_texture: [Veloutés], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Arbois Poulsard
+  appellation: Arbois
+  cepages: [Poulsard]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Épices, Terreux], aromes_precis: [Groseille, Poivre, Sous-bois], tanins: Quasi absents, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Arbois Trousseau
+  appellation: Arbois
+  cepages: [Trousseau]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Poivre], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Côtes du Jura Pinot Noir
+  appellation: Côtes du Jura
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Terreux], aromes_precis: [Cerise, Sous-bois], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Savoie Mondeuse
+  appellation: Vin de Savoie
+  cepages: [Mondeuse]
+  notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices, Floral], aromes_precis: [Myrtille, Poivre, Violette], tanins: Présents, tanins_texture: [Anguleux], maturite: Fruit frais, corps: Moyen, acidite: Vive, alcool: Légère, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Bugey Pinot Noir
+  appellation: Bugey
+  cepages: [Pinot Noir, Gamay]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Cerise, Framboise], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Alsace Pinot Noir
+  appellation: Alsace
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Cerise, Framboise], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Coteaux Champenois rouge (Bouzy)
+  appellation: Coteaux Champenois
+  cepages: [Pinot Noir]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges], aromes_precis: [Groseille, Cerise], tanins: Quasi absents, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Vive, alcool: Légère, longueur: Courte, sucrosite: Sec }
+
+- vin: Patrimonio rouge
+  appellation: Patrimonio
+  cepages: [Niellucciu]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Épices, Balsamique], aromes_precis: [Cerise, Réglisse], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
+
+- vin: Ajaccio rouge
+  appellation: Ajaccio
+  cepages: [Sciaccarellu]
+  notes: { type: rouge, robe: Rubis clair, aromes: [Fruits rouges, Épices, Floral], aromes_precis: [Framboise, Poivre], tanins: Discrets, tanins_texture: [Soyeux], maturite: Fruit frais, corps: Léger, acidite: Fraîche, alcool: Équilibrée, longueur: Moyenne, sucrosite: Sec }
+
+- vin: Vin de Corse rouge
+  appellation: Vin de Corse
+  cepages: [Niellucciu, Grenache, Sciaccarellu]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Épices], aromes_precis: [Cerise, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Courte, sucrosite: Sec }
+
+- vin: Sartène rouge
+  appellation: Vin de Corse Sartène
+  cepages: [Sciaccarellu, Grenache]
+  notes: { type: rouge, robe: Rubis, aromes: [Fruits rouges, Épices, Balsamique], aromes_precis: [Framboise, Poivre, Réglisse], tanins: Présents, tanins_texture: [Soyeux], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }

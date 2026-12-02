@@ -1,0 +1,178 @@
+# Vins de référence — pétillants
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: Champagne brut sans année
+  appellation: Champagne
+  cepages: [Chardonnay, Pinot Noir, Pinot Meunier]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Brioche, Agrumes], effervescence: Mousseux, bulles: Fines, dosage: Brut, registre: Levure/Brioche, vivacite: Fraîche, corps: Moyen }
+
+- vin: Champagne blanc de blancs
+  appellation: Champagne
+  cepages: [Chardonnay]
+  notes: { type: petillant, robe: Blanc cristallin, aromes: [Agrumes, Pomme/Poire, Toast], effervescence: Mousseux, bulles: Très fines et persistantes, dosage: Brut, registre: Fruit frais dominant, vivacite: Très vive, corps: Léger }
+
+- vin: Champagne blanc de noirs
+  appellation: Champagne
+  cepages: [Pinot Noir, Pinot Meunier]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Fraise, Brioche], effervescence: Mousseux, bulles: Fines, dosage: Brut, registre: Fruité mûr, vivacite: Fraîche, corps: Ample }
+
+- vin: Champagne millésimé
+  appellation: Champagne
+  cepages: [Chardonnay, Pinot Noir]
+  notes: { type: petillant, robe: Doré, aromes: [Brioche, Noisette, Toast], effervescence: Mousseux, bulles: Très fines et persistantes, dosage: Brut, registre: Levure/Brioche, vivacite: Fraîche, corps: Ample }
+
+- vin: Champagne brut nature
+  appellation: Champagne
+  cepages: [Chardonnay, Pinot Noir]
+  notes: { type: petillant, robe: Blanc cristallin, aromes: [Agrumes, Levure], effervescence: Mousseux, bulles: Fines, dosage: Brut nature, registre: Fruit frais dominant, vivacite: Très vive, corps: Léger }
+
+- vin: Champagne rosé
+  appellation: Champagne
+  cepages: [Pinot Noir, Chardonnay]
+  notes: { type: petillant, robe: Rosé, aromes: [Fraise, Agrumes, Brioche], effervescence: Mousseux, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, vivacite: Fraîche, corps: Moyen }
+
+- vin: Champagne demi-sec
+  appellation: Champagne
+  cepages: [Pinot Meunier, Chardonnay]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Brioche], effervescence: Mousseux, bulles: Fines, dosage: Demi-sec, registre: Fruité mûr, vivacite: Souple, corps: Moyen }
+
+- vin: "Vieux champagne, oxydatif"
+  appellation: Champagne
+  cepages: [Pinot Noir, Chardonnay]
+  notes: { type: petillant, robe: Doré, aromes: [Noisette, Toast, Beurre], effervescence: Pétillant, bulles: Fines, dosage: Brut, registre: Oxydatif, vivacite: Souple, corps: Ample }
+
+- vin: Crémant de Bourgogne
+  appellation: Crémant de Bourgogne
+  cepages: [Chardonnay, Pinot Noir]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Agrumes, Brioche], effervescence: Mousseux, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, vivacite: Fraîche, corps: Moyen }
+
+- vin: Crémant d'Alsace
+  appellation: Crémant d'Alsace
+  cepages: [Pinot Blanc, Auxerrois]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Floral], effervescence: Mousseux, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, vivacite: Fraîche, corps: Léger }
+
+- vin: Crémant de Loire
+  appellation: Crémant de Loire
+  cepages: [Chenin Blanc, Chardonnay]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Agrumes], effervescence: Mousseux, bulles: Moyennes, dosage: Brut, registre: Fruit frais dominant, vivacite: Très vive, corps: Léger }
+
+- vin: Saumur brut
+  appellation: Saumur
+  cepages: [Chenin Blanc]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Agrumes], effervescence: Mousseux, bulles: Moyennes, dosage: Brut, registre: Fruit frais dominant, vivacite: Très vive, corps: Léger }
+
+- vin: Vouvray pétillant
+  appellation: Vouvray
+  cepages: [Chenin Blanc]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Floral], effervescence: Pétillant, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, vivacite: Très vive, corps: Léger }
+
+- vin: Montlouis pétillant
+  appellation: Montlouis-sur-Loire
+  cepages: [Chenin Blanc]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Agrumes], effervescence: Pétillant, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, vivacite: Très vive, corps: Léger }
+
+- vin: Crémant de Limoux
+  appellation: Crémant de Limoux
+  cepages: [Chardonnay, Chenin Blanc]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Agrumes, Pomme/Poire, Brioche], effervescence: Mousseux, bulles: Fines, dosage: Brut, registre: Levure/Brioche, vivacite: Fraîche, corps: Moyen }
+
+- vin: Blanquette de Limoux
+  appellation: Blanquette de Limoux
+  cepages: [Mauzac]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Floral], effervescence: Mousseux, bulles: Moyennes, dosage: Brut, registre: Fruit frais dominant, vivacite: Fraîche, corps: Léger }
+
+- vin: Clairette de Die tradition
+  appellation: Clairette de Die
+  cepages: [Muscat, Clairette]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Floral, Pomme/Poire, Agrumes], effervescence: Mousseux, bulles: Moyennes, dosage: Doux, registre: Fruit frais dominant, vivacite: Souple, corps: Léger }
+
+- vin: Crémant de Bordeaux
+  appellation: Crémant de Bordeaux
+  cepages: [Sémillon, Cabernet Franc]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Agrumes], effervescence: Mousseux, bulles: Moyennes, dosage: Brut, registre: Fruit frais dominant, vivacite: Fraîche, corps: Moyen }
+
+- vin: Crémant du Jura
+  appellation: Crémant du Jura
+  cepages: [Chardonnay]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Brioche], effervescence: Mousseux, bulles: Fines, dosage: Brut, registre: Levure/Brioche, vivacite: Très vive, corps: Léger }
+
+- vin: Bugey-Cerdon
+  appellation: Bugey
+  cepages: [Gamay, Poulsard]
+  notes: { type: petillant, robe: Rosé soutenu, aromes: [Fraise, Floral], effervescence: Pétillant, bulles: Vives et piquantes, dosage: Doux, registre: Fruit frais dominant, vivacite: Souple, corps: Léger }
+
+- vin: Gaillac méthode ancestrale
+  appellation: Gaillac
+  cepages: [Mauzac]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Floral], effervescence: Pétillant, bulles: Grossières, dosage: Légèrement sucré, registre: Fruit frais dominant, vivacite: Fraîche, corps: Léger }
+
+- vin: Seyssel mousseux
+  appellation: Seyssel
+  cepages: [Altesse, Chasselas]
+  notes: { type: petillant, robe: Blanc cristallin, aromes: [Agrumes, Floral], effervescence: Mousseux, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, vivacite: Très vive, corps: Léger }
+
+- vin: Saint-Péray mousseux
+  appellation: Saint-Péray
+  cepages: [Marsanne, Roussanne]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Floral], effervescence: Mousseux, bulles: Moyennes, dosage: Brut, registre: Fruité mûr, vivacite: Fraîche, corps: Moyen }
+
+- vin: Cava brut
+  appellation: Cava
+  cepages: [Macabeo, Xarel·lo, Parellada]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Agrumes, Toast], effervescence: Mousseux, bulles: Moyennes, dosage: Brut, registre: Fruit frais dominant, vivacite: Fraîche, corps: Moyen }
+
+- vin: Cava Gran Reserva
+  appellation: Cava
+  cepages: [Xarel·lo, Macabeo]
+  notes: { type: petillant, robe: Doré, aromes: [Brioche, Noisette, Toast], effervescence: Mousseux, bulles: Fines, dosage: Brut nature, registre: Levure/Brioche, vivacite: Fraîche, corps: Moyen }
+
+- vin: Prosecco
+  appellation: Prosecco
+  cepages: [Glera]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Floral], effervescence: Mousseux, bulles: Vives et piquantes, dosage: Légèrement sucré, registre: Fruit frais dominant, vivacite: Fraîche, corps: Léger }
+
+- vin: Prosecco Superiore Valdobbiadene
+  appellation: Conegliano Valdobbiadene Prosecco Superiore
+  cepages: [Glera]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Floral, Agrumes], effervescence: Mousseux, bulles: Fines, dosage: Brut, registre: Fruit frais dominant, vivacite: Fraîche, corps: Léger }
+
+- vin: Prosecco frizzante
+  appellation: Prosecco
+  cepages: [Glera]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire], effervescence: Pétillant, bulles: Grossières, dosage: Légèrement sucré, registre: Fruit frais dominant, vivacite: Fraîche, corps: Léger }
+
+- vin: Franciacorta
+  appellation: Franciacorta
+  cepages: [Chardonnay, Pinot Noir]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Brioche, Pomme/Poire, Toast], effervescence: Mousseux, bulles: Très fines et persistantes, dosage: Brut, registre: Levure/Brioche, vivacite: Fraîche, corps: Moyen }
+
+- vin: Trento
+  appellation: Trento
+  cepages: [Chardonnay]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Agrumes, Pomme/Poire, Brioche], effervescence: Mousseux, bulles: Fines, dosage: Brut, registre: Levure/Brioche, vivacite: Très vive, corps: Léger }
+
+- vin: Moscato d'Asti
+  appellation: Moscato d'Asti
+  cepages: [Muscat]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Floral, Pomme/Poire, Agrumes], effervescence: Perlant, bulles: Fines, dosage: Doux, registre: Fruit frais dominant, vivacite: Souple, corps: Léger }
+
+- vin: Lambrusco secco
+  appellation: Lambrusco
+  cepages: [Lambrusco]
+  notes: { type: petillant, robe: Rouge violacé, aromes: [Fraise], effervescence: Pétillant, bulles: Vives et piquantes, dosage: Brut, registre: Fruit frais dominant, vivacite: Fraîche, corps: Léger }
+
+- vin: Lambrusco amabile
+  appellation: Lambrusco
+  cepages: [Lambrusco]
+  notes: { type: petillant, robe: Rouge violacé, aromes: [Fraise, Floral], effervescence: Pétillant, bulles: Vives et piquantes, dosage: Demi-sec, registre: Fruit frais dominant, vivacite: Souple, corps: Léger }
+
+- vin: Pétillant naturel de Loire
+  appellation: Vin de France
+  cepages: [Chenin Blanc]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Levure], effervescence: Perlant, bulles: Grossières, dosage: Brut nature, registre: Fruit frais dominant, vivacite: Fraîche, corps: Léger }
+
+- vin: Pét-nat rosé de Gamay
+  appellation: Vin de France
+  cepages: [Gamay]
+  notes: { type: petillant, robe: Rosé soutenu, aromes: [Fraise, Levure], effervescence: Perlant, bulles: Grossières, dosage: Brut, registre: Fruit frais dominant, vivacite: Fraîche, corps: Léger }

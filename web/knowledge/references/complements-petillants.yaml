@@ -1,0 +1,23 @@
+# Vins de référence — pétillants : compléments
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: Asti spumante
+  appellation: Moscato d'Asti
+  cepages: [Muscat]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Floral, Ananas, Pomme/Poire], effervescence: Mousseux, bulles: Moyennes, dosage: Doux, registre: Fruit frais dominant, vivacite: Souple, corps: Léger }
+
+- vin: "Mousseux de cuve close, mou"
+  appellation: Vin de France
+  cepages: [Ugni Blanc]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Ananas], effervescence: Mousseux, bulles: Grossières, dosage: Légèrement sucré, registre: Fruité mûr, vivacite: Plate, corps: Léger }
+
+- vin: Crémant de Loire rosé
+  appellation: Crémant de Loire
+  cepages: [Cabernet Franc]
+  notes: { type: petillant, robe: Rosé, aromes: [Fraise, Agrumes], effervescence: Mousseux, bulles: Moyennes, dosage: Brut, registre: Fruit frais dominant, vivacite: Fraîche, corps: Léger }
+
+- vin: Champagne extra-brut de vigneron
+  appellation: Champagne
+  cepages: [Pinot Meunier]
+  notes: { type: petillant, robe: Jaune pâle, aromes: [Pomme/Poire, Levure, Agrumes], effervescence: Mousseux, bulles: Fines, dosage: Brut nature, registre: Levure/Brioche, vivacite: Très vive, corps: Moyen }

@@ -347,6 +347,95 @@ if (labelCases.length && !errors.length) {
   }
 }
 
+// ── references/ : la base de vins de référence (mode projet, jamais chargée dans l'app) ──
+// Des vins typiques réels, décrits comme un dégustateur confirmé remplirait le formulaire. Ils mesurent deux
+// choses : la couverture (chaque option du formulaire sert-elle ?) et la justesse du moteur, niveau par niveau.
+// Écrits indépendamment des signatures de la base, pour que le moteur ne se teste pas contre lui-même.
+const REF_DIR = DIR + 'references/'
+const references = []
+for (const file of (() => { try { return readdirSync(REF_DIR).filter(f => f.endsWith('.yaml')).sort() } catch { return [] } })()) {
+  try {
+    const doc = YAML.parse(readFileSync(REF_DIR + file, 'utf8'), { prettyErrors: true, uniqueKeys: true })
+    for (const v of Array.isArray(doc) ? doc : []) references.push({ ...v, file: 'references/' + file })
+  } catch (e) { err('references/' + file, '(syntaxe)', e.message.split('\n')[0]) }
+}
+// Ce que le Débutant remplit (champs gardés à son niveau dans screens/Tasting.jsx) : à tenir à jour avec le formulaire
+const BEGINNER = {
+  rouge: ['robe', 'aromes', 'tanins', 'corps', 'alcool', 'longueur'],
+  blanc: ['robe', 'aromes', 'sucrosite', 'acidite', 'texture', 'alcool', 'longueur'],
+  rose: ['robe', 'aromes', 'vivacite', 'sucrosite'],
+  petillant: ['robe', 'aromes', 'effervescence', 'bulles', 'dosage'],
+  orange: ['robe', 'aromes', 'texture_phenolique', 'amers'],
+  clairet: ['robe', 'aromes'],
+}
+// Les notes d'un vin → une fiche de dégustation, comme si le joueur avait rempli le formulaire (null si un mot est inconnu)
+function recordOf(file, name, notes, keep = null) {
+  const color = notes?.type
+  if (!WINE_COLORS.includes(color)) { err(file, name, `notes › type : ${WINE_COLORS.join(', ')}`); return null }
+  const record = { wineType: color, perception: {}, structure: { v: 2, data: {} } }
+  for (const [cle, written] of Object.entries(notes)) {
+    if (cle === 'type' || (keep && !keep.includes(cle))) continue
+    const field = observableOf(color, cle)
+    if (!field) { err(file, name, `notes › « ${cle} » n'est pas un champ du formulaire pour un ${color}`); return null }
+    const values = (Array.isArray(written) ? written : [written]).map(v => optionOf(field, v))
+    if (values.some(v => !v)) { err(file, name, `notes › ${cle} « ${written} » : valeur inconnue (possibles : ${field.options.map(o => o.label).join(', ')})`); return null }
+    if (!field.multi && values.length > 1) { err(file, name, `notes › ${cle} : une seule valeur`); return null }
+    const stored = field.multi ? values.map(v => field.where[0] === 'perception' ? v.label : v.value) : (field.where[0] === 'perception' ? [values[0].label] : values[0].value)
+    if (field.where[0] === 'perception') record.perception[field.where[1]] = stored
+    else record.structure.data[field.where[1]] = stored
+  }
+  return record
+}
+const refStats = { total: references.length, usage: {}, levels: {} }
+if (references.length && !errors.length) {
+  const engine = await import('../src/utils/engine.js')
+  const { appellationNamed, grapeNamed } = await import('../src/data/knowledgeBase.js')
+  const hit = (level, ok) => { const l = (refStats.levels[level] ??= { n: 0, ok: 0, misses: [] }); l.n++; if (ok) l.ok++; return ok }
+  const inTop = (ranked, names) => ranked.some(r => names.some(n => norm(n) === norm(r.name)))
+  const seenNames = new Set()
+  for (const v of references) {
+    const name = v?.vin ?? '?'
+    if (seenNames.has(norm(name))) warn(v.file, name, 'même nom qu\'un autre vin : précise-le (millésime, style)')
+    seenNames.add(norm(name))
+    const app = appellationNamed(v?.appellation)
+    if (!app) { err(v.file, name, `appellation « ${v?.appellation} » inconnue de la base`); continue }
+    for (const g of v?.cepages ?? []) if (!grapeNamed(g) && !undescribed.has(g)) warn(v.file, name, `cépage « ${g} » inconnu de la base`)
+    const full = recordOf(v.file, name, v.notes)
+    if (!full) continue
+    const color = full.wineType
+    // couverture : chaque réponse de chaque champ
+    for (const [cle, written] of Object.entries(v.notes)) {
+      if (cle === 'type') continue
+      for (const w of Array.isArray(written) ? written : [written]) {
+        const label = optionOf(observableOf(color, cle), w)?.label
+        const k = `${color} › ${cle} › ${label}`
+        refStats.usage[k] = (refStats.usage[k] ?? 0) + 1
+      }
+    }
+    const foreign = norm(app.pays) !== norm('France')
+    const place = foreign ? app.pays : app.region
+    if (!place) continue
+    const placeRank = (r) => foreign ? engine.rankCountries(r, { max: 3 }) : engine.rankRegions(r, { max: 3 })
+    const miss = (level, got) => refStats.levels[level].misses.push(`${name} (${place}) → ${got.map(x => x.name).join(', ')}`)
+    // Débutant : ses seuls champs, sans rien choisir → l'origine dans les 3 premières pistes
+    const beginner = recordOf(v.file, name, v.notes, BEGINNER[color])
+    let got = placeRank(beginner)
+    if (!hit('Débutant · origine (ses champs)', inTop(got, [place]))) miss('Débutant · origine (ses champs)', got)
+    // Confirmé sans aide : toutes ses notes, sans rien choisir → l'origine
+    got = placeRank(full)
+    if (!hit('Toutes les notes · origine', inTop(got, [place]))) miss('Toutes les notes · origine', got)
+    // Amateur : l'origine choisie → le cépage principal parmi les 3 premiers (rouge et blanc)
+    if ((color === 'rouge' || color === 'blanc') && v.cepages?.length) {
+      got = engine.rankGrapes(full, { region: place, max: 3 })
+      const main = grapeNamed(v.cepages[0])?.nom ?? v.cepages[0]
+      if (!hit('Origine choisie · cépage principal', inTop(got, [main]))) miss('Origine choisie · cépage principal', got)
+    }
+    // Confirmé : l'origine choisie → l'appellation parmi les 3 premières
+    got = engine.rankAppellations(full, { region: place, max: 3 })
+    if (!hit('Origine choisie · appellation', inTop(got, [app.nom]))) miss('Origine choisie · appellation', got)
+  }
+}
+
 // ── Couverture : ce que le moteur sait déjà, région par région ──
 const coverage = regions.map(r => {
   const apps = appellations.filter(a => norm(a?.region) === norm(r?.nom) && a?.type !== 'IGP')
@@ -380,6 +469,7 @@ if (todo.length) {
     `| \`cepages.yaml\` | ${cepages.length} fiches cépage ; \`autres-cepages.yaml\` : cépages seulement nommés |`,
     '| `cas.yaml` | les cas de dégustation rejoués à chaque vérification (sections ci-dessous) |',
     `| \`cas-etiquettes.yaml\` | ${labelCases.length} textes d'étiquette et ce que la lecture doit en tirer |`,
+    `| \`references/*.yaml\` | ${references.length} vins de référence (mode projet) : couverture du formulaire, justesse du moteur par niveau |`,
     '| `aromes.yaml`, `styles.yaml`, `climats.yaml`, `sols.yaml`, `assemblages.yaml`, `millesimes.yaml`, `producteurs.yaml` | vocabulaire et repères partagés |',
     '| `propositions/` | propositions chiffrées tirées de notes de dégustation publiques (contrôle, pas vérité) |', '')
   L.push('## Appellations, par fichier', '')
@@ -416,6 +506,25 @@ if (labelResults.length) {
   console.log(`Lecture d'étiquette : ${labelResults.length - failed.length}/${labelResults.length} réussis`)
   for (const r of failed) console.log(`  ✗ ${r.name} — ${r.field} attendu « ${Array.isArray(r.wanted) ? r.wanted.join(', ') : r.wanted} », lu : ${r.got ?? 'rien'}`)
   if (failed.length) warnings.push(`⚠ cas-etiquettes.yaml : ${failed.length} lecture(s) ratée(s), voir ci-dessus`)
+}
+if (refStats.total) {
+  const pct = (l) => `${Math.round(100 * l.ok / Math.max(1, l.n))} %`
+  console.log(`Vins de référence : ${refStats.total} vins — ` + Object.entries(refStats.levels).map(([k, l]) => `${k} : ${pct(l)}`).join(' · '))
+  if (process.argv.includes('--references') || process.argv.includes('-r')) {
+    // options du formulaire qu'aucun vin n'utilise : inutiles, mal nommées, ou vins à ajouter
+    const unused = []
+    for (const [color, fields] of Object.entries(OBSERVABLES)) {
+      for (const f of fields) {
+        if (f.cle === 'aromes_precis') continue
+        for (const o of f.options) if (!refStats.usage[`${color} › ${f.cle} › ${o.label}`]) unused.push(`${color} › ${f.cle} › ${o.label}`)
+      }
+    }
+    console.log(`\nOptions du formulaire qu'aucun vin n'utilise (${unused.length}) :\n  ` + (unused.join('\n  ') || 'aucune'))
+    for (const [k, l] of Object.entries(refStats.levels)) {
+      console.log(`\n${k} — ${l.ok}/${l.n} ; ratés (${l.misses.length}) :`)
+      l.misses.slice(0, 25).forEach(m => console.log('  · ' + m))
+    }
+  }
 }
 if (showCoverage) {
   console.log('\nCouverture des appellations (AOC/AOP) : signature · fréquence · sols · texte · relues par un œnologue')

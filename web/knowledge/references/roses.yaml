@@ -1,0 +1,168 @@
+# Vins de référence — rosés
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: Côtes de Provence rosé
+  appellation: Côtes de Provence
+  cepages: [Grenache, Cinsault]
+  notes: { type: rose, robe: Rose pâle, aromes: [Fruits rouges légers, Agrumes], vivacite: Fraîche, corps: Léger, sucrosite: Sec, structure: Aucune, alcool: Équilibrée, longueur: Courte }
+
+- vin: Côtes de Provence rosé de gastronomie
+  appellation: Côtes de Provence
+  cepages: [Grenache, Mourvèdre]
+  notes: { type: rose, robe: Rose pâle, aromes: [Fruits rouges légers, Floral, Épices], vivacite: Fraîche, corps: Moyen, sucrosite: Sec, structure: Légère présence, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Coteaux d'Aix-en-Provence rosé
+  appellation: Coteaux d'Aix-en-Provence
+  cepages: [Grenache, Cinsault, Syrah]
+  notes: { type: rose, robe: Rose saumon, aromes: [Fruits rouges légers, Agrumes], vivacite: Fraîche, corps: Léger, sucrosite: Sec, structure: Aucune, alcool: Équilibrée, longueur: Courte }
+
+- vin: Coteaux Varois rosé
+  appellation: Coteaux Varois en Provence
+  cepages: [Grenache, Cinsault]
+  notes: { type: rose, robe: Rose pâle, aromes: [Fruits rouges légers, Fruits blancs], vivacite: Fraîche, corps: Léger, sucrosite: Sec, structure: Aucune, alcool: Équilibrée, longueur: Courte }
+
+- vin: Bandol rosé
+  appellation: Bandol
+  cepages: [Mourvèdre, Grenache, Cinsault]
+  notes: { type: rose, robe: Rose saumon, aromes: [Fruits rouges légers, Épices, Agrumes], vivacite: Fraîche, corps: Moyen, sucrosite: Sec, structure: Présente, alcool: Chaleureuse, longueur: Moyenne }
+
+- vin: Tavel
+  appellation: Tavel
+  cepages: [Grenache, Cinsault]
+  notes: { type: rose, robe: Rose framboise, aromes: [Fruits rouges légers, Épices], vivacite: Souple, corps: Ample, sucrosite: Sec, structure: Présente, alcool: Chaleureuse, longueur: Moyenne }
+
+- vin: Lirac rosé
+  appellation: Lirac
+  cepages: [Grenache, Cinsault]
+  notes: { type: rose, robe: Rose framboise, aromes: [Fruits rouges légers, Bonbon/Confiture], vivacite: Souple, corps: Moyen, sucrosite: Sec, structure: Légère présence, alcool: Chaleureuse, longueur: Courte }
+
+- vin: Côtes du Rhône rosé
+  appellation: Côtes du Rhône
+  cepages: [Grenache, Cinsault]
+  notes: { type: rose, robe: Rose framboise, aromes: [Fruits rouges légers, Bonbon/Confiture], vivacite: Souple, corps: Moyen, sucrosite: Sec, structure: Légère présence, alcool: Chaleureuse, longueur: Courte }
+
+- vin: Rosé d'Anjou
+  appellation: Rosé d'Anjou
+  cepages: [Grolleau, Gamay]
+  notes: { type: rose, robe: Rose saumon, aromes: [Fruits rouges légers, Bonbon/Confiture], vivacite: Fraîche, corps: Léger, sucrosite: Demi-sec, structure: Aucune, alcool: Légère, longueur: Courte }
+
+- vin: Cabernet d'Anjou
+  appellation: Cabernet d'Anjou
+  cepages: [Cabernet Franc]
+  notes: { type: rose, robe: Rose framboise, aromes: [Fruits rouges légers, Bonbon/Confiture], vivacite: Fraîche, corps: Moyen, sucrosite: Demi-sec, structure: Aucune, alcool: Légère, longueur: Courte }
+
+- vin: Rosé de Loire
+  appellation: Rosé de Loire
+  cepages: [Cabernet Franc, Grolleau]
+  notes: { type: rose, robe: Rose pâle, aromes: [Fruits rouges légers, Agrumes], vivacite: Très vive, corps: Léger, sucrosite: Sec, structure: Aucune, alcool: Légère, longueur: Courte }
+
+- vin: Sancerre rosé
+  appellation: Sancerre
+  cepages: [Pinot Noir]
+  notes: { type: rose, robe: Rose pâle, aromes: [Fruits rouges légers, Agrumes], vivacite: Très vive, corps: Léger, sucrosite: Sec, structure: Aucune, alcool: Légère, longueur: Courte }
+
+- vin: Marsannay rosé
+  appellation: Marsannay
+  cepages: [Pinot Noir]
+  notes: { type: rose, robe: Rose saumon, aromes: [Fruits rouges légers, Floral], vivacite: Fraîche, corps: Léger, sucrosite: Sec, structure: Légère présence, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Rosé des Riceys
+  appellation: Rosé des Riceys
+  cepages: [Pinot Noir]
+  notes: { type: rose, robe: Rose foncé, aromes: [Fruits rouges légers, Épices], vivacite: Fraîche, corps: Moyen, sucrosite: Sec, structure: Présente, alcool: Équilibrée, longueur: Longue }
+
+- vin: Bordeaux rosé
+  appellation: Bordeaux
+  cepages: [Merlot, Cabernet Sauvignon]
+  notes: { type: rose, robe: Rose framboise, aromes: [Fruits rouges légers, Bonbon/Confiture], vivacite: Fraîche, corps: Moyen, sucrosite: Sec, structure: Légère présence, alcool: Équilibrée, longueur: Courte }
+
+- vin: Languedoc rosé
+  appellation: Languedoc
+  cepages: [Grenache, Syrah, Cinsault]
+  notes: { type: rose, robe: Rose saumon, aromes: [Fruits rouges légers, Agrumes], vivacite: Fraîche, corps: Moyen, sucrosite: Sec, structure: Aucune, alcool: Chaleureuse, longueur: Courte }
+
+- vin: Pays d'Oc gris de Grenache
+  appellation: Pays d'Oc
+  cepages: [Grenache]
+  notes: { type: rose, robe: Rose pâle, aromes: [Fruits blancs, Agrumes], vivacite: Fraîche, corps: Léger, sucrosite: Sec, structure: Aucune, alcool: Équilibrée, longueur: Courte }
+
+- vin: Sables de Camargue gris
+  appellation: Sables de Camargue
+  cepages: [Grenache, Cinsault]
+  notes: { type: rose, robe: Rose pâle, aromes: [Fruits blancs, Agrumes], vivacite: Très vive, corps: Léger, sucrosite: Sec, structure: Aucune, alcool: Légère, longueur: Courte }
+
+- vin: Corse rosé (Sciaccarellu)
+  appellation: Ajaccio
+  cepages: [Sciaccarellu]
+  notes: { type: rose, robe: Rose pâle, aromes: [Fruits rouges légers, Épices, Agrumes], vivacite: Fraîche, corps: Léger, sucrosite: Sec, structure: Aucune, alcool: Équilibrée, longueur: Courte }
+
+- vin: Vin de Corse rosé
+  appellation: Vin de Corse
+  cepages: [Niellucciu, Grenache]
+  notes: { type: rose, robe: Rose pâle, aromes: [Fruits rouges légers, Agrumes], vivacite: Fraîche, corps: Léger, sucrosite: Sec, structure: Aucune, alcool: Équilibrée, longueur: Courte }
+
+- vin: Patrimonio rosé
+  appellation: Patrimonio
+  cepages: [Niellucciu]
+  notes: { type: rose, robe: Rose saumon, aromes: [Fruits rouges légers, Floral], vivacite: Souple, corps: Moyen, sucrosite: Sec, structure: Présente, alcool: Chaleureuse, longueur: Moyenne }
+
+- vin: Irouléguy rosé
+  appellation: Irouléguy
+  cepages: [Tannat, Cabernet Franc]
+  notes: { type: rose, robe: Rose foncé, aromes: [Fruits rouges légers, Épices], vivacite: Fraîche, corps: Moyen, sucrosite: Sec, structure: Présente, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Bergerac rosé
+  appellation: Bergerac
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: rose, robe: Rose framboise, aromes: [Fruits rouges légers, Bonbon/Confiture], vivacite: Fraîche, corps: Moyen, sucrosite: Sec, structure: Légère présence, alcool: Équilibrée, longueur: Courte }
+
+- vin: Tursan rosé
+  appellation: Tursan
+  cepages: [Cabernet Franc, Tannat]
+  notes: { type: rose, robe: Rose saumon, aromes: [Fruits rouges légers], vivacite: Fraîche, corps: Léger, sucrosite: Sec, structure: Aucune, alcool: Légère, longueur: Courte }
+
+- vin: Navarra rosado
+  appellation: Navarra
+  cepages: [Garnacha]
+  notes: { type: rose, robe: Rose framboise, aromes: [Fruits rouges légers, Bonbon/Confiture], vivacite: Souple, corps: Moyen, sucrosite: Sec, structure: Légère présence, alcool: Chaleureuse, longueur: Courte }
+
+- vin: Rioja rosado
+  appellation: Rioja
+  cepages: [Garnacha, Tempranillo]
+  notes: { type: rose, robe: Rose saumon, aromes: [Fruits rouges légers, Agrumes], vivacite: Fraîche, corps: Moyen, sucrosite: Sec, structure: Aucune, alcool: Équilibrée, longueur: Courte }
+
+- vin: Cerasuolo d'Abruzzo
+  appellation: Cerasuolo d'Abruzzo
+  cepages: [Montepulciano]
+  notes: { type: rose, robe: Rose foncé, aromes: [Fruits rouges légers, Épices], vivacite: Fraîche, corps: Moyen, sucrosite: Sec, structure: Nette, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Bardolino Chiaretto
+  appellation: Bardolino
+  cepages: [Corvina]
+  notes: { type: rose, robe: Rose pâle, aromes: [Fruits rouges légers, Agrumes], vivacite: Fraîche, corps: Léger, sucrosite: Sec, structure: Aucune, alcool: Légère, longueur: Courte }
+
+- vin: Salento rosato
+  appellation: Salento
+  cepages: [Negroamaro]
+  notes: { type: rose, robe: Rose framboise, aromes: [Fruits rouges légers, Épices], vivacite: Souple, corps: Moyen, sucrosite: Sec, structure: Présente, alcool: Chaleureuse, longueur: Courte }
+
+- vin: Cigales rosado
+  appellation: Cigales
+  cepages: [Tempranillo, Garnacha]
+  notes: { type: rose, robe: Rose foncé, aromes: [Fruits rouges légers, Bonbon/Confiture], vivacite: Fraîche, corps: Moyen, sucrosite: Sec, structure: Légère présence, alcool: Équilibrée, longueur: Courte }
+
+- vin: Rosé de Provence évolué
+  appellation: Côtes de Provence
+  cepages: [Grenache, Cinsault]
+  notes: { type: rose, robe: Orangé, aromes: [Fruits blancs, Épices], vivacite: Souple, corps: Moyen, sucrosite: Sec, structure: Légère présence, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: "Rosé de saignée du Languedoc, mou"
+  appellation: Languedoc
+  cepages: [Syrah, Grenache]
+  notes: { type: rose, robe: Rose foncé, aromes: [Bonbon/Confiture], vivacite: Plate, corps: Ample, sucrosite: Légèrement sucré, structure: Présente, alcool: Brûlante, longueur: Courte }
+
+- vin: Anjou rosé doux
+  appellation: Rosé d'Anjou
+  cepages: [Grolleau]
+  notes: { type: rose, robe: Rose framboise, aromes: [Bonbon/Confiture, Fruits rouges légers], vivacite: Souple, corps: Moyen, sucrosite: Sucré, structure: Aucune, alcool: Légère, longueur: Courte }

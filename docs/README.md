@@ -58,6 +58,7 @@ Ce tableau est **la seule source** de l'état du projet : `CLAUDE.md`, la Roadma
 | Audit : base en un fichier par région/pays, sommaire généré, moteur 10× plus rapide, un seul index des noms, tests de lecture d'étiquette, docs résumées, icônes allégées | ✅ En ligne (v4.4) | [décision](60_Decisions/2026-12-03-base-en-fichiers-et-sommaire.md) |
 | Logogramme : icône, accueil, révélation (le rond se trace puis se ferme), traces de verre dans le journal | ✅ En ligne (v4.4) | [décision](60_Decisions/2026-12-03-logogramme.md) |
 | Formulaire complété (sucre, chaleur, bulles, 34 arômes), robe unique, hors ligne fiable, nom de cépage tel qu'écrit, « nouvelle version prête » | ✅ En ligne (v4.5) | [décision](60_Decisions/2026-12-03-formulaire-sucre-chaleur-aromes.md) |
+| Vins de référence (~500, mode projet) : couverture du formulaire, justesse du moteur par niveau ; robes en gouttes de vin | ✅ Branche `dev` | [décision](60_Decisions/2026-12-03-vins-de-reference.md) |
 | Prochaines étapes | Retours des testeurs ; relecture œnologique ; robe rouge pour les pétillants (Lambrusco) | [Roadmap](70_Backlog/Roadmap.md) |
 
 ---

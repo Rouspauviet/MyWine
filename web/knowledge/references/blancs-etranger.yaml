@@ -1,0 +1,173 @@
+# Vins de référence — blancs secs du monde
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: Rías Baixas Albariño
+  appellation: Rías Baixas
+  cepages: [Albariño]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Fruits à chair blanche, Minéral], aromes_precis: [Pêche, Citron, Iode], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Présente, mineralite_type: [Iode], boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Rueda Verdejo
+  appellation: Rueda
+  cepages: [Verdejo]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal], aromes_precis: [Pamplemousse, Fenouil, Herbe coupée], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Courte }
+
+- vin: Valdeorras Godello
+  appellation: Valdeorras
+  cepages: [Godello]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Agrumes, Minéral], aromes_precis: [Pomme, Pêche, Pierre mouillée], sucrosite: Sec, acidite: Fraîche, texture: Onctueuse, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Discret, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Txakoli
+  appellation: Getariako Txakolina
+  cepages: [Hondarrabi Zuri]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal], aromes_precis: [Citron vert, Pomme verte], sucrosite: Sec, acidite: Tranchante, texture: Légère et sèche, mineralite: Présente, mineralite_type: [Iode], boise: Absent, alcool: Légère, longueur: Courte, perlant: Petit perlant }
+
+- vin: Rioja blanc de garde
+  appellation: Rioja
+  cepages: [Viura]
+  notes: { type: blanc, robe: Or, aromes: [Oxydatif, Boisé, Pâtisserie], aromes_precis: [Noix, Vanille, Noisette], sucrosite: Sec, acidite: Fraîche, texture: Onctueuse, mineralite: Absente, boise: Dominant, alcool: Équilibrée, longueur: Longue }
+
+- vin: Fino (Jerez)
+  appellation: Jerez
+  cepages: [Palomino]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Oxydatif, Minéral, Pâtisserie], aromes_precis: [Amande, Iode, Levure], sucrosite: Sec, acidite: Fraîche, texture: Légère et sèche, mineralite: Présente, mineralite_type: [Iode], boise: Absent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Oloroso (Jerez)
+  appellation: Jerez
+  cepages: [Palomino]
+  notes: { type: blanc, robe: Ambré, aromes: [Oxydatif, Boisé], aromes_precis: [Noix, Café], sucrosite: Sec, acidite: Fraîche, texture: Onctueuse, mineralite: Absente, boise: Présent, alcool: Brûlante, longueur: Longue }
+
+- vin: Soave Classico
+  appellation: Soave
+  cepages: [Garganega]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Amande, Fleurs blanches, Poire], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Pinot Grigio delle Venezie
+  appellation: Pinot Grigio delle Venezie
+  cepages: [Pinot Gris]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Fruits à chair blanche], aromes_precis: [Poire, Pomme], sucrosite: Sec, acidite: Fraîche, texture: Légère et sèche, mineralite: Absente, boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Gavi
+  appellation: Gavi
+  cepages: [Cortese]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Fruits à chair blanche], aromes_precis: [Citron, Amande], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Discrète, boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Vermentino di Gallura
+  appellation: Vermentino di Gallura
+  cepages: [Vermentino]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Agrumes, Floral, Minéral], aromes_precis: [Citron, Amande, Iode], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Présente, mineralite_type: [Iode], boise: Absent, alcool: Chaleureuse, longueur: Moyenne }
+
+- vin: Verdicchio dei Castelli di Jesi
+  appellation: Verdicchio dei Castelli di Jesi
+  cepages: [Verdicchio]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Agrumes, Fruits à chair blanche], aromes_precis: [Citron, Amande], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Fiano di Avellino
+  appellation: Fiano di Avellino
+  cepages: [Fiano]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Fruits à chair blanche, Floral, Miel/Cire], aromes_precis: [Pêche, Cire d'abeille], sucrosite: Sec, acidite: Fraîche, texture: Onctueuse, mineralite: Présente, mineralite_type: [Fumé], boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Greco di Tufo
+  appellation: Greco di Tufo
+  cepages: [Greco]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Fruits à chair blanche, Minéral], aromes_precis: [Pêche, Citron], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Alto Adige Pinot Bianco
+  appellation: Alto Adige
+  cepages: [Pinot Blanc]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Fruits à chair blanche, Agrumes], aromes_precis: [Pomme, Poire], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Discrète, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Etna Bianco
+  appellation: Etna
+  cepages: [Carricante]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Fumé], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Marquée, mineralite_type: [Fumé], boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Mosel Riesling Kabinett
+  appellation: Mosel
+  cepages: [Riesling]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Fruits à chair blanche, Minéral], aromes_precis: [Citron vert, Pomme verte, Pierre mouillée], sucrosite: Demi-sec, acidite: Tranchante, texture: Légère et sèche, mineralite: Marquée, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Légère, longueur: Longue }
+
+- vin: Rheingau Riesling trocken
+  appellation: Rheingau
+  cepages: [Riesling]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Agrumes, Fruits à chair blanche, Minéral], aromes_precis: [Citron, Pêche], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Pfalz Riesling
+  appellation: Pfalz
+  cepages: [Riesling]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Agrumes, Fruits à chair blanche], aromes_precis: [Pêche, Citron], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Présente, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Wachau Grüner Veltliner
+  appellation: Wachau
+  cepages: [Grüner Veltliner]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal, Épices], aromes_precis: [Citron, Herbe coupée, Poivre], sucrosite: Sec, acidite: Vive, texture: Souple, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Kamptal Riesling
+  appellation: Kamptal
+  cepages: [Riesling]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Minéral], aromes_precis: [Citron vert, Pierre mouillée], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Marquée, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Valais Fendant
+  appellation: Valais
+  cepages: [Chasselas]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Fruits à chair blanche, Floral], aromes_precis: [Pomme, Fleurs blanches], sucrosite: Sec, acidite: Souple, texture: Légère et sèche, mineralite: Discrète, boise: Absent, alcool: Légère, longueur: Courte }
+
+- vin: Lavaux Chasselas
+  appellation: Lavaux
+  cepages: [Chasselas]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Floral, Minéral, Fruits à chair blanche], aromes_precis: [Fleurs blanches, Pierre mouillée], sucrosite: Sec, acidite: Souple, texture: Souple, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Légère, longueur: Moyenne }
+
+- vin: Santorin Assyrtiko
+  appellation: Santorin
+  cepages: [Assyrtiko]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Minéral], aromes_precis: [Citron, Iode], sucrosite: Sec, acidite: Tranchante, texture: Légère et sèche, mineralite: Marquée, mineralite_type: [Iode], boise: Absent, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Vinho Verde
+  appellation: Vinho Verde
+  cepages: [Loureiro, Alvarinho]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes], aromes_precis: [Citron, Pomme verte], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Absente, boise: Absent, alcool: Légère, longueur: Courte, perlant: Petit perlant }
+
+- vin: Marlborough Sauvignon Blanc
+  appellation: Marlborough
+  cepages: [Sauvignon Blanc]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Fruits tropicaux, Végétal, Agrumes], aromes_precis: [Fruit de la passion, Pamplemousse, Herbe coupée], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Moyenne }
+
+- vin: Casablanca Sauvignon Blanc
+  appellation: Valle de Casablanca
+  cepages: [Sauvignon Blanc]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Végétal], aromes_precis: [Pamplemousse, Poivron], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Absente, boise: Absent, alcool: Équilibrée, longueur: Courte }
+
+- vin: Napa Chardonnay
+  appellation: Napa Valley
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits tropicaux, Boisé, Pâtisserie], aromes_precis: [Ananas, Vanille, Beurre], sucrosite: Sec, acidite: Souple, texture: Grasse et ronde, mineralite: Absente, boise: Dominant, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Sonoma Chardonnay
+  appellation: Sonoma County
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Boisé], aromes_precis: [Pêche, Vanille], sucrosite: Sec, acidite: Fraîche, texture: Onctueuse, mineralite: Absente, boise: Présent, alcool: Chaleureuse, longueur: Moyenne }
+
+- vin: Margaret River Chardonnay
+  appellation: Margaret River
+  cepages: [Chardonnay]
+  notes: { type: blanc, robe: Jaune citrin, aromes: [Agrumes, Fruits à chair blanche, Boisé], aromes_precis: [Pamplemousse, Pêche, Grillé], sucrosite: Sec, acidite: Fraîche, texture: Onctueuse, mineralite: Discrète, boise: Présent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Clare Valley Riesling
+  appellation: Clare Valley
+  cepages: [Riesling]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes, Minéral], aromes_precis: [Citron vert, Zeste], sucrosite: Sec, acidite: Tranchante, texture: Légère et sèche, mineralite: Présente, mineralite_type: [Pierre mouillée], boise: Absent, alcool: Équilibrée, longueur: Longue }
+
+- vin: Hunter Valley Sémillon
+  appellation: Hunter Valley
+  cepages: [Sémillon]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Agrumes], aromes_precis: [Citron vert], sucrosite: Sec, acidite: Vive, texture: Légère et sèche, mineralite: Discrète, boise: Absent, alcool: Légère, longueur: Moyenne }
+
+- vin: Swartland Chenin
+  appellation: Swartland
+  cepages: [Chenin Blanc]
+  notes: { type: blanc, robe: Jaune doré, aromes: [Fruits à chair blanche, Miel/Cire], aromes_precis: [Coing, Miel, Pêche], sucrosite: Sec, acidite: Fraîche, texture: Onctueuse, mineralite: Discrète, boise: Discret, alcool: Chaleureuse, longueur: Longue }
+
+- vin: Salta Torrontés
+  appellation: Salta
+  cepages: [Torrontés]
+  notes: { type: blanc, robe: Jaune pâle, aromes: [Floral, Agrumes], aromes_precis: [Rose, Pêche], sucrosite: Sec, acidite: Fraîche, texture: Souple, mineralite: Absente, boise: Absent, alcool: Chaleureuse, longueur: Courte }

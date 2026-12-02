@@ -1,0 +1,18 @@
+# Vins de référence — clairets
+# Mode projet : jamais chargé dans l'app. Rejoué par npm run check:knowledge (-- --references).
+# Écrit par un œnologue, indépendamment des signatures de la base ; tout est « à relire ».
+
+- vin: Bordeaux clairet
+  appellation: Bordeaux
+  cepages: [Merlot, Cabernet Franc]
+  notes: { type: clairet, robe: Rose foncé, aromes: [Cerise, Framboise, Cassis léger] }
+
+- vin: Bordeaux clairet léger
+  appellation: Bordeaux
+  cepages: [Merlot]
+  notes: { type: clairet, robe: Rouge rosé, aromes: [Groseille, Floral rouge] }
+
+- vin: Clairet épicé
+  appellation: Bordeaux
+  cepages: [Cabernet Sauvignon, Merlot]
+  notes: { type: clairet, robe: Grenat très pâle, aromes: [Cerise, Épices légères] }
