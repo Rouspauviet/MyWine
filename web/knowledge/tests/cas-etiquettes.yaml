@@ -135,3 +135,16 @@
     Mis en bouteille au château
     Récolte 2018
   attendu: { appellation: aucune, millesime: '2018' }
+
+- nom: Mâcon suivi d'une commune (dénomination officielle, INAO)
+  texte: |
+    MÂCON-LUGNY
+    Appellation Mâcon-Lugny Contrôlée
+    2022
+  attendu: { appellation: Mâcon, millesime: '2022' }
+
+- nom: Nom officiel depuis 2017 (Pic Saint-Loup), ancien nom encore imprimé
+  texte: |
+    LANGUEDOC PIC SAINT-LOUP
+    Appellation Languedoc Pic Saint-Loup Contrôlée
+  attendu: { appellation: Pic Saint-Loup }

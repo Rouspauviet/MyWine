@@ -2,7 +2,7 @@
 
 > Généré par `npm run check:knowledge` — ne pas modifier à la main. Format et règles : [README.md](README.md) · doutes : [A_RELIRE.md](A_RELIRE.md).
 
-**447 appellations · 104 cépages · 14 régions · 19 pays · 174 cas de test** — relus par un œnologue : 0 appellations, 0 cépages, 0 régions.
+**448 appellations · 104 cépages · 14 régions · 19 pays · 174 cas de test** — relus par un œnologue : 0 appellations, 0 cépages, 0 régions.
 
 | Fichier | Contenu |
 |---|---|
@@ -11,7 +11,7 @@
 | `pays.yaml` | les 19 pays (climat, voisins) ; 18 décrits comme des régions |
 | `cepages.yaml` | 104 fiches cépage ; `autres-cepages.yaml` : cépages seulement nommés |
 | `tests/cas.yaml` | les cas de dégustation rejoués à chaque vérification (sections ci-dessous) |
-| `tests/cas-etiquettes.yaml` | 19 textes d'étiquette et ce que la lecture doit en tirer |
+| `tests/cas-etiquettes.yaml` | 21 textes d'étiquette et ce que la lecture doit en tirer |
 | `tests/references/*.yaml` | 477 vins de référence (mode projet) : couverture du formulaire, justesse du moteur par niveau |
 | `aromes.yaml`, `styles.yaml`, `climats.yaml`, `sols.yaml`, `assemblages.yaml`, `millesimes.yaml`, `producteurs.yaml` | vocabulaire et repères partagés |
 | `outils/propositions/` | propositions chiffrées tirées de notes de dégustation publiques (contrôle, pas vérité) |
@@ -52,7 +52,7 @@ Arbois *(AOC, blanc, rouge)* · Château-Chalon *(AOC, blanc)* · L'Étoile *(AO
 
 ### france/languedoc.yaml (43)
 
-Languedoc *(AOC, rouge, blanc, rosé)* · Languedoc La Clape *(AOC, rouge, blanc)* · Languedoc Pic Saint-Loup *(AOC, rouge)* · Languedoc Pézenas *(AOC, rouge)* · Languedoc Terrasses du Larzac *(AOC, rouge)* · Faugères *(AOC, rouge, blanc, rosé)* · Saint-Chinian *(AOC, rouge, blanc, rosé)* · Fitou *(AOC, rouge)* · Minervois *(AOC, rouge, blanc, rosé)* · Minervois La Livinière *(AOC, rouge)* · Corbières *(AOC, rouge, blanc, rosé)* · Corbières Boutenac *(AOC, rouge)* · Malepère *(AOC, rouge)* · Cabardès *(AOC, rouge)* · Limoux *(AOC, blanc, rouge)* · Crémant de Limoux *(AOC, pétillant)* · Blanquette de Limoux *(AOC, pétillant)* · Clairette du Languedoc *(AOC, blanc)* · Muscat de Frontignan *(AOC, blanc)* · Muscat de Mireval *(AOC, blanc)* · Muscat de Lunel *(AOC, blanc)* · Muscat de Saint-Jean-de-Minervois *(AOC, blanc)* · Pays d'Oc *(IGP, rouge, blanc, rosé)* · Gard *(IGP, rouge, rosé)* · Hérault *(IGP, rouge, blanc)* · Aude *(IGP, rouge, blanc)* · Haute Vallée de l'Aude *(IGP, rouge, blanc)* · Pays Cathare *(IGP, rouge)* · Duché d'Uzès *(IGP, rouge, blanc)* · Cévennes *(IGP, rouge, blanc)* · Mont Baudile *(IGP, rouge)* · Côtes de Thau *(IGP, blanc)* · Val de Cesse *(IGP, rouge)* · Val de Dagne *(IGP, rouge)* · Sables de Camargue *(IGP, rouge, rosé)* · Coteaux Flaviens *(IGP, rouge)* · Terre de Sommières *(IGP, rouge)* · Saint-Guilhem-le-Désert *(IGP, rouge, blanc)* · Haute Vallée de l'Orb *(IGP, rouge)* · Vallée du Paradis *(IGP, rouge)* · Côtes de Brian *(IGP, rouge)* · Picpoul de Pinet *(AOC, blanc)* · Coteaux de Narbonne *(IGP, rouge, blanc)*
+Languedoc *(AOC, rouge, blanc, rosé)* · La Clape *(AOC, rouge, blanc)* · Pic Saint-Loup *(AOC, rouge)* · Languedoc Pézenas *(AOC, rouge)* · Languedoc Terrasses du Larzac *(AOC, rouge)* · Faugères *(AOC, rouge, blanc, rosé)* · Saint-Chinian *(AOC, rouge, blanc, rosé)* · Fitou *(AOC, rouge)* · Minervois *(AOC, rouge, blanc, rosé)* · Minervois La Livinière *(AOC, rouge)* · Corbières *(AOC, rouge, blanc, rosé)* · Corbières Boutenac *(AOC, rouge)* · Malepère *(AOC, rouge)* · Cabardès *(AOC, rouge)* · Limoux *(AOC, blanc, rouge)* · Crémant de Limoux *(AOC, pétillant)* · Blanquette de Limoux *(AOC, pétillant)* · Clairette du Languedoc *(AOC, blanc)* · Muscat de Frontignan *(AOC, blanc)* · Muscat de Mireval *(AOC, blanc)* · Muscat de Lunel *(AOC, blanc)* · Muscat de Saint-Jean-de-Minervois *(AOC, blanc)* · Pays d'Oc *(IGP, rouge, blanc, rosé)* · Gard *(IGP, rouge, rosé)* · Hérault *(IGP, rouge, blanc)* · Aude *(IGP, rouge, blanc)* · Haute Vallée de l'Aude *(IGP, rouge, blanc)* · Pays Cathare *(IGP, rouge)* · Duché d'Uzès *(IGP, rouge, blanc)* · Cévennes *(IGP, rouge, blanc)* · Mont Baudile *(IGP, rouge)* · Côtes de Thau *(IGP, blanc)* · Val de Cesse *(IGP, rouge)* · Val de Dagne *(IGP, rouge)* · Sables de Camargue *(IGP, rouge, rosé)* · Coteaux Flaviens *(IGP, rouge)* · Terre de Sommières *(IGP, rouge)* · Saint-Guilhem-le-Désert *(IGP, rouge, blanc)* · Haute Vallée de l'Orb *(IGP, rouge)* · Vallée du Paradis *(IGP, rouge)* · Côtes de Brian *(IGP, rouge)* · Picpoul de Pinet *(AOC, blanc)* · Coteaux de Narbonne *(IGP, rouge, blanc)*
 
 ### france/loire.yaml (47)
 
@@ -106,9 +106,9 @@ Wachau *(DAC, blanc)* · Kamptal *(DAC, blanc)* · Mittelburgenland *(DAC, rouge
 
 Valle del Maipo *(DO, rouge)* · Valle de Colchagua *(DO, rouge)* · Valle de Casablanca *(DO, blanc)*
 
-### etranger/espagne.yaml (36)
+### etranger/espagne.yaml (37)
 
-Rioja *(DOCa, rouge, blanc, rosé)* · Ribera del Duero *(DO, rouge)* · Toro *(DO, rouge)* · Priorat *(DOQ, rouge)* · Montsant *(DO, rouge)* · Rías Baixas *(DO, blanc)* · Rueda *(DO, blanc)* · Cava *(DO, pétillant)* · Jerez *(DO, blanc)* · Bierzo *(DO, rouge, blanc)* · Navarra *(DO, rosé, rouge)* · Jumilla *(DO, rouge)* · Getariako Txakolina *(DO, blanc)* · Valdeorras *(DO, blanc, rouge)* · Ribeira Sacra *(DO, rouge, blanc)* · Campo de Borja *(DO, rouge)* · Calatayud *(DO, rouge)* · Cariñena *(DO, rouge)* · Somontano *(DO, rouge, blanc)* · Penedès *(DO, blanc, rouge)* · Terra Alta *(DO, blanc, rouge)* · Empordà *(DO, rouge)* · Utiel-Requena *(DO, rouge, rosé)* · Yecla *(DO, rouge)* · Alicante *(DO, rouge, blanc)* · La Mancha *(DO, rouge, blanc)* · Valdepeñas *(DO, rouge)* · Vinos de Madrid *(DO, rouge)* · Montilla-Moriles *(DO, blanc)* · Málaga *(DO, blanc)* · Lanzarote *(DO, blanc)* · Vino de la Tierra de Castilla *(IGP, rouge, blanc)* · Valencia *(DO, rouge, blanc)* · Vino de la Tierra de Castilla y León *(IGP, rouge, blanc)* · Ribeiro *(DO, blanc)* · Cigales *(DO, rosé, rouge)*
+Rioja *(DOCa, rouge, blanc, rosé)* · Ribera del Duero *(DO, rouge)* · Toro *(DO, rouge)* · Priorat *(DOQ, rouge)* · Montsant *(DO, rouge)* · Rías Baixas *(DO, blanc)* · Rueda *(DO, blanc)* · Cava *(DO, pétillant)* · Jerez *(DO, blanc)* · Manzanilla-Sanlúcar de Barrameda *(DO, blanc)* · Bierzo *(DO, rouge, blanc)* · Navarra *(DO, rosé, rouge)* · Jumilla *(DO, rouge)* · Getariako Txakolina *(DO, blanc)* · Valdeorras *(DO, blanc, rouge)* · Ribeira Sacra *(DO, rouge, blanc)* · Campo de Borja *(DO, rouge)* · Calatayud *(DO, rouge)* · Cariñena *(DO, rouge)* · Somontano *(DO, rouge, blanc)* · Penedès *(DO, blanc, rouge)* · Terra Alta *(DO, blanc, rouge)* · Empordà *(DO, rouge)* · Utiel-Requena *(DO, rouge, rosé)* · Yecla *(DO, rouge)* · Alicante *(DO, rouge, blanc)* · La Mancha *(DO, rouge, blanc)* · Valdepeñas *(DO, rouge)* · Vinos de Madrid *(DO, rouge)* · Montilla-Moriles *(DO, blanc)* · Málaga *(DO, blanc)* · Lanzarote *(DO, blanc)* · Vino de la Tierra de Castilla *(IGP, rouge, blanc)* · Valencia *(DO, rouge, blanc)* · Vino de la Tierra de Castilla y León *(IGP, rouge, blanc)* · Ribeiro *(DO, blanc)* · Cigales *(DO, rosé, rouge)*
 
 ### etranger/etats-unis.yaml (4)
 

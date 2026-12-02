@@ -45,5 +45,5 @@
         aromes_precis: { Cerise: souvent, Réglisse: parfois }
         tanins: { Très marqués: souvent, Marqués: souvent }
         tanins_texture: { Granuleux: souvent }
-        acidite: { Fraîche: toujours }
+        acidite: { Vive: souvent, Fraîche: parfois }
         longueur: { Longue: souvent }

@@ -32,7 +32,7 @@
         aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
         aromes_precis: { Pamplemousse: souvent, Buis: parfois }
         acidite: { Vive: souvent, Fraîche: souvent }
-        texture: { Légère et sèche: souvent, Souple: parfois }
+        texture: { Souple: souvent, Légère et sèche: parfois }
     rose:
       frequence: peu courante
       cepages: { Merlot: fréquent, Cabernet Franc: fréquent, Cabernet Sauvignon: fréquent }

@@ -423,7 +423,7 @@
   notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Moyen, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
 
 - vin: Pic Saint-Loup
-  appellation: Languedoc Pic Saint-Loup
+  appellation: Pic Saint-Loup
   cepages: [Syrah, Grenache, Mourvèdre]
   notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Poivre, Garrigue], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Moyen, acidite: Fraîche, alcool: Équilibrée, longueur: Longue, sucrosite: Sec }
 
@@ -433,7 +433,7 @@
   notes: { type: rouge, robe: Pourpre, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Mûre, Herbes sèches, Réglisse], tanins: Marqués, tanins_texture: [Granuleux], maturite: Fruit mûr, corps: Ample, acidite: Fraîche, alcool: Chaleureuse, longueur: Longue, sucrosite: Sec }
 
 - vin: La Clape rouge
-  appellation: Languedoc La Clape
+  appellation: La Clape
   cepages: [Grenache, Syrah, Mourvèdre]
   notes: { type: rouge, robe: Grenat, aromes: [Fruits noirs, Épices, Végétal], aromes_precis: [Prune, Garrigue], tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Ample, acidite: Moyenne, alcool: Chaleureuse, longueur: Moyenne, sucrosite: Sec }
 

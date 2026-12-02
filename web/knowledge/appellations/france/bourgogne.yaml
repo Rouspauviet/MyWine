@@ -528,7 +528,7 @@
         robe: { Rubis: souvent, Grenat: parfois }
         aromes: { Fruits noirs: souvent, Terreux: souvent, Épices: parfois }
         aromes_precis: { Cerise: souvent, Mûre: parfois, Sous-bois: souvent }
-        tanins: { Marqués: souvent }
+        tanins: { Présents: souvent, Marqués: parfois }
         tanins_texture: { Granuleux: parfois, Soyeux: parfois }
         acidite: { Fraîche: souvent }
         corps: { Moyen: souvent, Ample: parfois }
@@ -811,7 +811,7 @@
         robe: { Grenat: souvent, Rubis: parfois }
         aromes: { Fruits noirs: souvent, Terreux: souvent, Fruits rouges: parfois }
         aromes_precis: { Cerise: souvent, Framboise: souvent, Fraise: parfois, Sous-bois: parfois }
-        tanins: { Marqués: souvent }
+        tanins: { Présents: souvent, Marqués: parfois }
         tanins_texture: { Granuleux: parfois, Soyeux: parfois }
         acidite: { Fraîche: souvent }
         corps: { Ample: souvent, Moyen: parfois }
@@ -1537,7 +1537,7 @@
   type: AOC
   region: Bourgogne
   pays: France
-  alias: [Macon]
+  alias: [Macon, Mâcon-Azé, Mâcon-Bray, Mâcon-Burgy, Mâcon-Bussières, Mâcon-Chaintré, Mâcon-Chardonnay, Mâcon-Charnay-lès-Mâcon, Mâcon-Cruzille, Mâcon-Davayé, Mâcon-Fuissé, Mâcon-Igé, Mâcon-Loché, Mâcon-Lugny, Mâcon-Mancey, Mâcon-Milly-Lamartine, Mâcon-Montbellet, Mâcon-Péronne, Mâcon-Pierreclos, Mâcon-Prissé, Mâcon-La Roche-Vineuse, Mâcon-Saint-Gengoux-le-National, Mâcon-Serrières, Mâcon-Solutré-Pouilly, Mâcon-Uchizy, Mâcon-Vergisson, Mâcon-Verzé, Mâcon-Vinzelles]   # les 27 communes officielles (INAO) qui complètent l'AOC Mâcon
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]

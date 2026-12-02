@@ -314,7 +314,7 @@
 - nom: "Pic Saint-Loup"
   notes: { type: rouge, robe: Pourpre, tanins: Marqués, acidite: Fraîche, aromes: [Fruits noirs, Épices, Floral], aromes_precis: [Mûre, Poivre, Violette] }
   choisi: { region: Languedoc }
-  attendu: { appellation: Languedoc Pic Saint-Loup, dans_les: 4 }
+  attendu: { appellation: Pic Saint-Loup, dans_les: 4 }
 
 - nom: "Corbières, Carignan"
   notes: { type: rouge, robe: Grenat, tanins: Marqués, tanins_texture: [Granuleux], corps: Ample, aromes: [Fruits noirs, Épices, Animal] }

@@ -22,7 +22,7 @@
         aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
         tanins: { Très marqués: souvent, Marqués: souvent }
         tanins_texture: { Granuleux: souvent }
-        acidite: { Fraîche: toujours }
+        acidite: { Vive: souvent, Fraîche: parfois }
         longueur: { Longue: souvent }
 
 - id: it-docg-barbaresco
@@ -45,7 +45,7 @@
         aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
         tanins: { Marqués: souvent, Très marqués: parfois }
         tanins_texture: { Granuleux: souvent }
-        acidite: { Fraîche: toujours }
+        acidite: { Vive: souvent, Fraîche: parfois }
         longueur: { Longue: souvent }
 
 - id: it-docg-barbera-d-asti
@@ -67,7 +67,7 @@
         aromes: { Fruits rouges: souvent, Fruits noirs: parfois }
         aromes_precis: { Cerise: souvent, Prune: parfois }
         tanins: { Discrets: souvent }
-        acidite: { Fraîche: toujours }
+        acidite: { Vive: souvent, Fraîche: parfois }
         corps: { Moyen: souvent }
 
 - id: it-docg-moscato-d-asti
@@ -116,7 +116,7 @@
         aromes_precis: { Cerise: souvent, Prune: parfois }
         tanins: { Marqués: souvent, Présents: parfois }
         tanins_texture: { Granuleux: parfois }
-        acidite: { Fraîche: souvent }
+        acidite: { Vive: souvent, Fraîche: parfois }
         corps: { Moyen: souvent }
 
 - id: it-docg-chianti-classico
@@ -139,7 +139,7 @@
         aromes_precis: { Cerise: souvent, Prune: parfois }
         tanins: { Marqués: souvent, Présents: parfois }
         tanins_texture: { Granuleux: parfois }
-        acidite: { Fraîche: souvent }
+        acidite: { Vive: souvent, Fraîche: parfois }
         corps: { Moyen: souvent }
         longueur: { Longue: parfois }
 
@@ -164,7 +164,7 @@
         aromes_precis: { Cerise: souvent, Cuir: parfois }
         tanins: { Marqués: souvent, Très marqués: parfois }
         tanins_texture: { Granuleux: parfois }
-        acidite: { Fraîche: souvent }
+        acidite: { Vive: souvent, Fraîche: parfois }
         corps: { Ample: souvent }
         longueur: { Longue: souvent }
 
@@ -189,7 +189,7 @@
         aromes_precis: { Cerise: souvent, Prune: parfois }
         tanins: { Marqués: souvent, Présents: parfois }
         tanins_texture: { Granuleux: parfois }
-        acidite: { Fraîche: souvent }
+        acidite: { Vive: souvent, Fraîche: parfois }
         corps: { Moyen: souvent }
 
 - id: it-doc-bolgheri
@@ -570,7 +570,7 @@
         aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
         tanins: { Marqués: souvent, Présents: parfois }
         tanins_texture: { Granuleux: souvent }
-        acidite: { Fraîche: toujours }
+        acidite: { Vive: souvent, Fraîche: parfois }
         longueur: { Longue: parfois }
         corps: { Moyen: souvent }
     blanc:
@@ -597,7 +597,7 @@
         robe: { Jaune pâle: souvent, Jaune citrin: parfois }
         aromes: { Fruits à chair blanche: souvent, Floral: parfois }
         aromes_precis: { Poire: souvent, Pêche: parfois, Amande: parfois }
-        acidite: { Fraîche: souvent }
+        acidite: { Souple: souvent, Fraîche: parfois }
         texture: { Souple: souvent }
         boise: { Absent: souvent }
     rouge:
@@ -608,7 +608,7 @@
         aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
         tanins: { Marqués: souvent, Présents: parfois }
         tanins_texture: { Granuleux: souvent }
-        acidite: { Fraîche: toujours }
+        acidite: { Vive: souvent, Fraîche: parfois }
         longueur: { Longue: parfois }
         corps: { Moyen: souvent }
 
@@ -677,7 +677,7 @@
         aromes: { Fruits rouges: souvent, Fruits noirs: parfois }
         aromes_precis: { Cerise: souvent, Prune: parfois }
         tanins: { Discrets: souvent }
-        acidite: { Fraîche: toujours }
+        acidite: { Vive: souvent, Fraîche: parfois }
         corps: { Moyen: souvent, Ample: parfois }
 
 - id: it-docg-gattinara
@@ -701,7 +701,7 @@
         aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
         tanins: { Marqués: souvent, Présents: parfois }
         tanins_texture: { Granuleux: souvent }
-        acidite: { Fraîche: toujours }
+        acidite: { Vive: souvent, Fraîche: parfois }
         longueur: { Longue: parfois }
         corps: { Moyen: souvent }
 
@@ -726,7 +726,7 @@
         aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
         tanins: { Marqués: souvent, Présents: parfois }
         tanins_texture: { Granuleux: souvent }
-        acidite: { Fraîche: toujours }
+        acidite: { Vive: souvent, Fraîche: parfois }
         longueur: { Longue: parfois }
         corps: { Léger: parfois, Moyen: souvent }
 
@@ -1187,7 +1187,7 @@
         aromes: { Agrumes: souvent, Floral: souvent }
         aromes_precis: { Citron: souvent, Fleurs blanches: souvent, Pomme: parfois }
         acidite: { Fraîche: souvent }
-        texture: { Légère et sèche: souvent }
+        texture: { Souple: souvent, Légère et sèche: parfois }
         boise: { Absent: souvent }
 
 - id: it-doc-aglianico-del-vulture

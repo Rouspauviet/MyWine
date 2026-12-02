@@ -420,11 +420,24 @@ if (!errors.length) {
       if (!(d[a].m >= 1 && d[a].m <= 5)) err('cepages.yaml', c.nom, `répartition ${a} : centre ${d[a].m} hors de 1 à 5`)
       if (d[a].v < FLOOR ** 2 - 1e-9) err('cepages.yaml', c.nom, `répartition ${a} : plus étroite que le plancher`)
     }
-    if (d.source !== 'appellations') continue
+    // Comparaison avec les seules appellations où il domine (majoritaire, au plus deux cépages qui comptent) :
+    // une appellation d'assemblage ou générique décrit le vin entier, pas ce cépage (décision coherence-de-la-base)
+    if (d.source !== 'appellations' || c.ecart_assume) continue
+    const dominant = d.comps.filter(k => {
+      if (k.share !== 'majoritaire') return false
+      const a = appellations.find(x => x?.nom === k.from)
+      const e = a?.couleurs?.[c.couleur]
+      const parts = e && typeof e === 'object' && !Array.isArray(e) ? (e.cepages ?? e) : {}
+      return Object.values(parts).filter(v => v === 'majoritaire' || v === 'fréquent').length <= 2
+    })
+    if (!dominant.length) continue
+    const W = dominant.reduce((t, k) => t + k.w, 0)
     const fiche = { tannin: c.tanins, body: c.corps, acidity: c.acidite }
-    const gaps = d.axes.filter(a => fiche[a] != null && Math.abs(fiche[a] - d[a].m) > 0.75)
-      .map(a => `${{ tannin: 'tanins', body: 'corps', acidity: 'acidité' }[a]} ${fiche[a]} sur la fiche, ${d[a].m.toFixed(1)} d'après ses appellations`)
-    if (gaps.length) warn('cepages.yaml', c.nom, `fiche et appellations divergent (${gaps.join(' ; ')}) — à relire`)
+    const gaps = d.axes.filter(a => fiche[a] != null).map(a => ({ a, m: dominant.reduce((t, k) => t + k.w * k[a].m, 0) / W }))
+      // une fiche à l'extrême (1 ou 5) tolère une signature un cran en dessous
+      .filter(({ a, m }) => Math.abs(fiche[a] - m) > 0.75 && !((fiche[a] === 5 || fiche[a] === 1) && Math.abs(fiche[a] - m) <= 1))
+      .map(({ a, m }) => `${{ tannin: 'tanins', body: 'corps', acidity: 'acidité' }[a]} ${fiche[a]} sur la fiche, ${m.toFixed(1)} là où il domine (${dominant.slice(0, 3).map(k => k.from).join(', ')})`)
+    if (gaps.length) warn('cepages.yaml', c.nom, `fiche et appellations divergent (${gaps.join(' ; ')}) — à trancher`)
   }
 }
 

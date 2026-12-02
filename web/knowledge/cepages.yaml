@@ -202,6 +202,9 @@
   a_propos: >-
     Robe presque noire, prune, mûre et violette. Tanins présents, plus veloutés en
     Argentine, plus fermes à Cahors.
+  ecart_assume: >-
+    Deux visages : la fiche décrit le Malbec de Cahors, sombre et ferme ; celui de Mendoza, plus mûr et velouté
+    (tanins présents plutôt que marqués), vit dans ses appellations argentines.
 
 - nom: Tannat
   statut: à relire
@@ -424,6 +427,9 @@
   # vendanges tardives et sélections de grains nobles (Alsace), Spätlese à Trockenbeerenauslese (Allemagne)
   signature:
     sucrosite: { Sec: souvent, Demi-sec: parfois, Moelleux: parfois, Liquoreux: parfois }
+  ecart_assume: >-
+    Deux visages : la fiche décrit le Pinot Gris d'Alsace, ample et riche ; le Pinot Grigio italien, léger et
+    vif, vit dans ses appellations (Venezie, Veneto, Alto Adige).
 
 - nom: Melon de Bourgogne
   statut: à relire

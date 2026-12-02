@@ -200,7 +200,7 @@
   type: DO
   region: Andalousie
   pays: Espagne
-  alias: [Xérès, Sherry, Jerez-Xérès-Sherry, Manzanilla]
+  alias: [Xérès, Sherry, Jerez-Xérès-Sherry]
   alias_faibles: []
   frequence: peu courante
   a_propos: >-
@@ -213,8 +213,30 @@
         robe: { Jaune pâle: parfois, Or: parfois, Ambré: parfois }
         aromes: { Oxydatif: toujours, Minéral: parfois }
         aromes_precis: { Amande: souvent, Noix: souvent, Iode: parfois }
-        acidite: { Fraîche: souvent }
+        acidite: { Souple: souvent, Fraîche: parfois }
         longueur: { Longue: souvent }
+
+- id: es-do-manzanilla-sanlucar
+  statut: à relire
+  nom: Manzanilla-Sanlúcar de Barrameda
+  type: DO
+  region: Andalousie
+  pays: Espagne
+  alias: [Manzanilla, Manzanilla de Sanlúcar]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    La manzanilla : un vin de Palomino élevé sous voile de levures à Sanlúcar de Barrameda, au bord de
+    l'océan ; plus pâle, plus léger et plus salin encore qu'un fino de Jerez.
+  couleurs:
+    blanc:
+      cepages: { Palomino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Oxydatif: souvent, Minéral: souvent }
+        aromes_precis: { Amande: souvent, Iode: souvent }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        longueur: { Longue: parfois, Moyenne: parfois }
 
 - id: es-do-bierzo
   statut: à relire
@@ -576,7 +598,7 @@
         aromes: { Fruits noirs: souvent, Fruits rouges: parfois }
         aromes_precis: { Mûre: souvent, Cerise: parfois }
         tanins: { Présents: souvent }
-        acidite: { Fraîche: parfois, Moyenne: souvent }
+        acidite: { Fraîche: souvent, Moyenne: parfois }
         corps: { Moyen: souvent }
     rose:
       frequence: peu courante

@@ -46,11 +46,11 @@
 
 - id: fr-aoc-languedoc-la-clape
   statut: à relire
-  nom: Languedoc La Clape
+  nom: La Clape
   type: AOC
   region: Languedoc
   pays: France
-  alias: [La Clape]
+  alias: [Languedoc La Clape, Languedoc - La Clape]   # nom officiel « La Clape » depuis 2015 (AOC à part entière)
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
@@ -75,17 +75,17 @@
         robe: { Jaune doré: souvent, Jaune pâle: parfois }
         aromes: { Agrumes: souvent, Minéral: souvent, Floral: parfois }
         aromes_precis: { Pêche: souvent, Fleurs blanches: parfois, Amande: parfois }
-        acidite: { Fraîche: souvent }
+        acidite: { Fraîche: souvent, Vive: parfois }
         texture: { Onctueuse: souvent, Souple: parfois }
         mineralite_type: { Iode: souvent }
 
 - id: fr-aoc-languedoc-pic-saint-loup
   statut: à relire
-  nom: Languedoc Pic Saint-Loup
+  nom: Pic Saint-Loup
   type: AOC
   region: Languedoc
   pays: France
-  alias: [Pic Saint-Loup, Pic Saint Loup]
+  alias: [Pic Saint Loup, Languedoc Pic Saint-Loup, Languedoc - Pic Saint-Loup]   # nom officiel « Pic Saint-Loup » depuis 2017
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
