@@ -49,7 +49,7 @@ Qu'est-ce qui a été décidé ?
 | [2026-12-03-vins-de-reference.md](2026-12-03-vins-de-reference.md) | ~500 vins de référence (mode projet) : couverture du formulaire et justesse du moteur par niveau | ✅ En vigueur |
 | [2026-12-03-gouttes-de-robe.md](2026-12-03-gouttes-de-robe.md) | Le nuancier de robe en gouttes de vin plates, sans relief | ✅ En vigueur |
 | [2026-12-05-profil-roses-bulles-et-pistes-groupees.md](2026-12-05-profil-roses-bulles-et-pistes-groupees.md) | Profil comparé pour rosés et bulles ; pistes d'origine regroupées (« Plutôt Loire, Bourgogne ou Alsace ») | ✅ En vigueur |
-| [2026-12-06-memoire-rapide.md](2026-12-06-memoire-rapide.md) | Mémoriser un vin en trois gestes : photo, « tu as aimé ? », enregistrer ; le reste replié | 📝 Proposée |
+| [2026-12-06-memoire-rapide.md](2026-12-06-memoire-rapide.md) | Mémoriser un vin en trois gestes : photo, « tu as aimé ? », enregistrer ; le reste replié | ✅ Validée (sur `dev`) |
 | [2026-12-05-coherence-de-la-base.md](2026-12-05-coherence-de-la-base.md) | Cohérence de la base : faits sourcés (INAO, Douanes), sucre par couleur, vins de cépage, doutes dans les entrées, A_RELIRE généré | ✅ En vigueur |
 | [2026-12-05-carte-placee-par-cepage.md](2026-12-05-carte-placee-par-cepage.md) | Sur la carte, chaque cépage placé d'après sa fiche (ou sa signature par type de vin), pas d'après les assemblages ; fiches vérifiées sur des sources spécialisées | ✅ En vigueur |
 | [2026-12-05-carte-des-saveurs-v2.md](2026-12-05-carte-des-saveurs-v2.md) | Une carte des saveurs par type de vin, raisins blancs et noirs ; peu de taches, toutes nommées, à la couleur du vin ; carte de Mon palais en pause | ✅ En vigueur |

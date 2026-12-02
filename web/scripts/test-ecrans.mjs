@@ -90,8 +90,26 @@ async function main() {
   await go('/journal')
   check('Journal : une trace de verre par vin sans photo', await page.locator('.record-thumb .logogram').count() === FIXTURES.length)
 
+  // Mémoriser un vin, rapide (décision 2026-12-06-memoire-rapide) : tient sans défiler, un nom suffit
+  await go('/memory/new')
+  check('Mémoire rapide : l\'écran tient sans défiler', await page.evaluate(() => {
+    const more = [...document.querySelectorAll('button')].find(b => b.innerText === 'Plus de détails')
+    const footer = document.querySelector('.btn-primary')
+    return !!more && more.getBoundingClientRect().bottom <= footer.getBoundingClientRect().top
+  }))
+  await page.locator('input[placeholder*="Domaine, cuvée"]').fill('Domaine des Tests'); await page.waitForTimeout(200)
+  await page.getByRole('button', { name: /Ajouter au journal/ }).click(); await page.waitForTimeout(700)
+  check('Mémoire rapide : un nom de domaine suffit, rangé au producteur', /Producteur\s*Domaine des Tests/.test(await text()))
+  await page.getByRole('button', { name: 'Modifier' }).click(); await page.waitForTimeout(600)
+  check('Modifier une fiche : tout le formulaire est déplié', /Millésime/.test(await text()) && /Accords mets/.test(await text()))
+  await go('/memory/new')
+  await page.locator('input[placeholder*="Domaine, cuvée"]').fill('morgon'); await page.waitForTimeout(200)
+  await page.getByRole('button', { name: /Ajouter au journal/ }).click(); await page.waitForTimeout(700)
+  check('Mémoire rapide : « morgon » devient l\'appellation Morgon (Beaujolais)', /Appellation\s*Morgon/.test(await text()) && /Beaujolais/.test(await text()))
+
   // Mémoire : l'appellation se retrouve quelle que soit l'écriture
   await go('/memory/new')
+  await page.getByRole('button', { name: 'Compléter la bouteille' }).click(); await page.waitForTimeout(200)
   const appInput = page.locator('input[placeholder*="Pommard"]')
   await appInput.fill('cotes du rhone'); await page.waitForTimeout(300)
   check('Mémoire : « cotes du rhone » trouve Côtes du Rhône', /Côtes du Rhône/.test(await text()))

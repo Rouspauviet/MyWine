@@ -1,6 +1,6 @@
 # Mémoire rapide : une photo, « tu as aimé ? », et c'est gardé
 
-**Statut : proposée le 2026-12-02 — à valider.**
+**Statut : validée le 2026-12-02 — appliquée sur `dev`.** Le blocage était bien la longueur de l'écran.
 
 ## Contexte
 
@@ -35,8 +35,20 @@ enregistrer, mais l'écran ne le dit pas. Retour de l'utilisateur : c'est aujour
 - Code : `RecordEdit.jsx` (mode rapide pour une nouvelle fiche), `Forms.jsx` (sections repliables), lecture
   d'étiquette poursuivie après l'enregistrement.
 
+## Mise en œuvre (2026-12-02)
+
+- `BottleForm` et `ImpressionForm` (`Forms.jsx`) prennent `quick` ; `RecordEdit` l'active pour une nouvelle fiche.
+  Cadre photo large et bas, sans le paragraphe d'aide : l'écran tient en 390 × 844.
+- « Ou son nom » : appellation reconnue → appellation (région, pays, type complétés) ; « Domaine, Château, Clos,
+  Mas… » → producteur ; sinon → cuvée.
+- Lecture finie après l'enregistrement : `fillLater` (RecordEdit) remplit les champs vides, note `readLater` ; la fiche
+  ouverte se recharge (événement `mywine:record`) et l'affiche. Avec une clé d'API, c'est l'assistant qui lit, comme avant.
+- Fiche : « Compléter la bouteille » en tête quand elle n'a ni appellation, ni producteur, ni cuvée ; carte
+  « La bouteille » vide masquée.
+
 ## Plan de test
 
 - `test:ecrans` : l'écran tient en 390 × 844 sans défilement ; une photo seule s'enregistre ; un nom seul
   s'enregistre ; « Compléter la bouteille » déplie tous les champs ; modifier une fiche montre tout.
 - À l'œil, vue iPhone : mémoriser avec photo, sans photo, puis compléter depuis la fiche.
+- Fait : `test:ecrans` 29/29 ; étiquette générée lue après l'enregistrement (appellation, millésime remplis sur la fiche ouverte).

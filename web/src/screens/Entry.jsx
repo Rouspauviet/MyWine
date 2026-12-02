@@ -1,9 +1,10 @@
 // Fiche complète — souvenir de la bouteille + (en mode Aveugle) notes, hypothèses et comparaison
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useParams, useLocation } from 'react-router-dom'
 import { Pencil, Trash2, Heart, Users } from 'lucide-react'
 import { Screen, Header, Body, Footer, Card, InfoRow, ConfirmModal, Loading, useAsync, ExitButtons } from '../components/Layout'
 import { RATING_LABELS } from '../components/Inputs'
+import { listFields } from '../components/Forms'
 import { ComparisonTable, Insights, summarize, ShareResultButton, HostNote, Lesson, OriginMap, FlavorCard } from './Comparison'
 import { LEVELS } from '../data/levels'
 import * as db from '../db/db'
@@ -39,7 +40,14 @@ export default function Entry() {
   // Arrivée au bout d'un parcours (dégustation, souvenir, nouvelle fiche) : on propose la sortie
   const endOfFlow = !!useLocation().state?.endOfFlow
   const { id } = useParams()
-  const { data: record } = useAsync(() => db.getRecord(id), [id])
+  const { data: record, reload } = useAsync(() => db.getRecord(id), [id])
+  // La lecture d'une étiquette peut finir après l'enregistrement (RecordEdit) : la fiche se recharge
+  useEffect(() => {
+    const onRecord = (e) => { if (e.detail === id) reload() }
+    window.addEventListener('mywine:record', onRecord)
+    return () => window.removeEventListener('mywine:record', onRecord)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id])
   const photos = usePhotoUrls(id)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [zoom, setZoom] = useState(null)
@@ -89,13 +97,20 @@ export default function Entry() {
           </button>
         )}
 
-        {!known && photos.length === 0 && (
-          <button className="banner" onClick={() => navigate(`/entry/${id}/edit`)}>
-            Bouteille non renseignée. Touche ici pour compléter la fiche.
+        {record.readLater?.length > 0 && (
+          <button className="banner success" onClick={() => navigate(`/entry/${id}/edit`)}>
+            Lu sur la photo : {listFields(record.readLater)}. Vérifie, la lecture peut se tromper.
           </button>
         )}
 
-        {(known || photos.length > 0) && (
+        {/* Un souvenir pris vite (une photo, une note) : compléter la bouteille vient en premier */}
+        {!(r.appellation || r.producer || r.cuvee) && (
+          <button className="btn btn-secondary block" onClick={() => navigate(`/entry/${id}/edit`)}>
+            <Pencil size={18} /> Compléter la bouteille
+          </button>
+        )}
+
+        {known && (
           <Card title="La bouteille" tight>
             <InfoRow label="Type" value={labelOf(WINE_TYPES, r.type)} />
             <InfoRow label="Cuvée" value={r.cuvee} />

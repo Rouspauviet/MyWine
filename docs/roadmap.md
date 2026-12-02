@@ -102,7 +102,7 @@ Pistes de remplacement, à décider :
 Après le cycle « savoir » (base fondée sur l'INAO et les Douanes), servir ce que l'utilisateur aime et vit :
 
 1. **Mémoire rapide** — le vrai blocage du mode Mémoire aujourd'hui : une photo, « tu as aimé ? », et c'est gardé ;
-   le reste replié ([décision proposée](decisions/2026-12-06-memoire-rapide.md)).
+   le reste replié ([décision](decisions/2026-12-06-memoire-rapide.md)) — 🚧 fait sur `dev`.
 2. **La leçon de goût en tête de la comparaison**, et le cépage déduit d'une appellation à cépage unique (Morgon →
    Gamay) **pour Débutant et Amateur seulement** : au Confirmé et à l'Expert, faire ce lien fait partie de l'exercice
    (un sommelier qui cherche plus compliqué qu'un Pessac-Léognan ne doit pas recevoir la réponse « évidente »).

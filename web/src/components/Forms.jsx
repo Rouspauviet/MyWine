@@ -37,9 +37,9 @@ export const suggestRegions = suggestFrom(REGIONS)
 export const suggestCountries = suggestFrom(COUNTRIES.filter(c => c !== 'Autre'))
 
 // Photos : `draft` vient de usePhotoDraft()
-export function PhotoPicker({ draft }) {
+export function PhotoPicker({ draft, wide = false }) {
   return (
-    <div className="photo-strip">
+    <div className={`photo-strip ${wide && !draft.photos.length ? 'wide' : ''}`}>
       {draft.photos.map(p => (
         <div key={p.id} className="photo-item">
           <img src={p.url} alt="Photo de la bouteille" />
@@ -69,7 +69,9 @@ export function PhotoPicker({ draft }) {
 //     comprend le texte lu. Le devant et le dos de l'étiquette se complètent : on relit tout ce qui a été lu.
 //   · Avec une clé valide : l'assistant IA lit les photos ; s'il échoue, on retombe sur le téléphone.
 // Pas de lecture pour les photos déjà enregistrées d'une fiche qu'on modifie.
-function LabelReader({ value, onChange, photoDraft }) {
+// `reading` (ref facultative) : la lecture en cours, { done, promise → { reality, filled } }, pour qu'un enregistrement
+// fait avant la fin ne la perde pas (décision 2026-12-06-memoire-rapide).
+function LabelReader({ value, onChange, photoDraft, reading, quiet = false }) {
   const [state, setState] = useState({ busy: false, message: null, kind: null })
   const seen = useRef(new Set())      // photos déjà lues
   const texts = useRef(new Map())     // texte lu sur chaque photo (id → texte), relus ensemble
@@ -107,7 +109,13 @@ function LabelReader({ value, onChange, photoDraft }) {
     return merge(parseLabelText(all))
   }
 
-  const run = async (photos) => {
+  const run = (photos) => {
+    const job = { done: false }
+    job.promise = read(photos).then(() => ({ reality: latest.current, filled: filledSoFar.current })).finally(() => { job.done = true })
+    if (reading) reading.current = job
+  }
+
+  const read = async (photos) => {
     setState({ busy: true, message: 'Lecture de l\'étiquette…', kind: null })
     let filled = []
     try {
@@ -151,7 +159,7 @@ function LabelReader({ value, onChange, photoDraft }) {
   if (state.busy) return <p className="banner"><ScanLine size={14} /> {state.message}</p>
   if (state.message) return <p className={`banner ${state.kind ?? ''}`}>{state.message}</p>
   const fresh = photoDraft.photos.filter(p => p.isNew).length
-  if (!fresh) return <p className="muted left">Une photo pour te souvenir de la bouteille. L'app essaiera aussi d'y lire l'appellation et le millésime, sans garantie : remplis le reste à la main.</p>
+  if (!fresh) return quiet ? null : <p className="muted left">Une photo pour te souvenir de la bouteille. L'app essaiera aussi d'y lire l'appellation et le millésime, sans garantie : remplis le reste à la main.</p>
   if (state.kind === 'empty') {
     return <p className="muted left">{fresh === 1
       ? 'Rien de sûr lu sur cette photo. Si tu veux, ajoute le dos de l\'étiquette : le millésime y est souvent.'
@@ -161,12 +169,17 @@ function LabelReader({ value, onChange, photoDraft }) {
 }
 
 // Noms des champs, pour dire à l'utilisateur ce que l'app a rempli toute seule
-const FIELD_NAMES = { appellation: 'appellation', vintage: 'millésime', producer: 'producteur', abv: 'degré', type: 'type', grapes: 'cépages', region: 'région', country: 'pays' }
-const listFields = (keys) => keys.map(k => FIELD_NAMES[k] ?? k).join(', ')
+const FIELD_NAMES = { appellation: 'appellation', vintage: 'millésime', producer: 'producteur', abv: 'degré', type: 'type', grapes: 'cépages', region: 'région', country: 'pays', cuvee: 'cuvée' }
+const PRODUCER_WORDS = /^(domaine|château|chateau|clos|mas|maison|cave|cellier|bodega|tenuta|weingut|quinta|cantina)\b/i
+export const listFields = (keys) => keys.map(k => FIELD_NAMES[k] ?? k).join(', ')
 
 // Identité réelle de la bouteille — utilisée à la Révélation, en Mémoire et en modification
-export function BottleForm({ value, onChange, photoDraft }) {
+// `quick` (Mémoriser un vin) : la photo, ou un seul nom ; le reste est replié sous « Compléter la bouteille »
+// (décision 2026-12-06-memoire-rapide). `reading` : voir LabelReader.
+export function BottleForm({ value, onChange, photoDraft, quick = false, reading }) {
   const [inferred, setInferred] = useState(null) // ce que l'appellation a permis de remplir
+  const [open, setOpen] = useState(!quick)
+  const [name, setNameText] = useState('')
 
   // Toute modification passe par le moteur : une appellation connue complète les champs encore vides
   // (région, pays, type s'il est unique, cépages typiques pour le type choisi).
@@ -181,13 +194,42 @@ export function BottleForm({ value, onChange, photoDraft }) {
   }
   const set = (key, val) => update({ ...value, [key]: val })
   const pickAppellation = (a) => update({ ...value, appellation: a.name })
+  // Un seul nom : une appellation reconnue va dans l'appellation, « Domaine… », « Château… » au producteur,
+  // tout autre nom dans la cuvée
+  const typeName = (text) => {
+    setNameText(text)
+    const hit = text.trim() && searchAppellations(text.trim()).find(a => a.exact)
+    const estate = !hit && PRODUCER_WORDS.test(text.trim())
+    update({ ...value, appellation: hit ? hit.name : '', producer: estate ? text : '', cuvee: hit || estate ? '' : text })
+  }
+  const pickName = (a) => { setNameText(a.name); update({ ...value, appellation: a.name, cuvee: '' }) }
+
+  const photosAndReading = (
+    <>
+      <Field label={quick ? 'Une photo de l\'étiquette' : 'Photos'} optional={!quick}>
+        <PhotoPicker draft={photoDraft} wide={quick} />
+      </Field>
+      <LabelReader value={value} onChange={update} photoDraft={photoDraft} reading={reading} quiet={quick && !open} />
+    </>
+  )
+
+  if (!open) return (
+    <Card title="La bouteille">
+      {photosAndReading}
+      {photoDraft.photos.length === 0 && (
+        <Field label="Ou son nom">
+          <SuggestInput value={name} onChange={typeName} getSuggestions={searchAppellations} onPick={pickName}
+            renderSuggestion={a => <>{a.name} <small>· {a.region}</small></>}
+            placeholder="Domaine, cuvée ou appellation" />
+        </Field>
+      )}
+      <button type="button" className="link-btn" onClick={() => setOpen(true)}>Compléter la bouteille</button>
+    </Card>
+  )
 
   return (
     <Card title="La bouteille">
-      <Field label="Photos" optional>
-        <PhotoPicker draft={photoDraft} />
-      </Field>
-      <LabelReader value={value} onChange={update} photoDraft={photoDraft} />
+      {photosAndReading}
 
       <Field label="Type">
         <ChipGroup options={WINE_TYPES} value={value.type} onChange={v => set('type', v)} dots />
@@ -239,8 +281,20 @@ export function BottleForm({ value, onChange, photoDraft }) {
 // Impression personnelle — le côté journal : pas de bonne réponse, c'est pour s'en souvenir.
 // Utilisée en Mémoire, en modification d'une fiche, et après la Révélation (« Ton souvenir »).
 // Ordre voulu : du plus personnel au plus optionnel ; les accords tout en bas.
-export function ImpressionForm({ value, onChange, tastedAt, onTastedAtChange, title = 'Mon impression' }) {
+// `quick` (Mémoriser un vin) : la note, le coup de cœur et un mot ; le reste sous « Plus de détails ».
+export function ImpressionForm({ value, onChange, tastedAt, onTastedAtChange, title = 'Mon impression', quick = false }) {
+  const [open, setOpen] = useState(!quick)
   const set = (key, val) => onChange({ ...value, [key]: val })
+  if (!open) return (
+    <Card title={title}>
+      <Field label="Tu as aimé ?">
+        <RatingStars value={value.rating} onChange={v => set('rating', v)} />
+      </Field>
+      <Switch label="Coup de cœur" value={value.favorite} onChange={v => set('favorite', v)} />
+      <TextField label="Un mot ?" optional value={value.overallImpression} onChange={v => set('overallImpression', v)} placeholder="Ce que tu veux en retenir…" />
+      <button type="button" className="link-btn" onClick={() => setOpen(true)}>Plus de détails</button>
+    </Card>
+  )
   return (
     <Card title={title}>
       <Field label="Tu as aimé ?">

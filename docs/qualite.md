@@ -130,6 +130,8 @@ Les points marqués **(auto)** sont vérifiés par `npm run test:ecrans` : à re
 
 - [ ] Accueil → "Mémoriser un vin" → enregistrer à vide → message de validation
 - [ ] Une photo seule suffit pour enregistrer
+- [ ] L'écran tient sans défiler ; « Compléter la bouteille » et « Plus de détails » déplient le reste
+- [ ] Enregistrer pendant la lecture de l'étiquette → la fiche se complète d'elle-même, « Lu sur la photo… Vérifie »
 - [ ] Prix avec virgule (`32,5`) → affiché `32,50 €` sur la fiche et dans le journal
 - [ ] Date modifiable → le journal est trié en conséquence
 

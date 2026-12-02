@@ -18,7 +18,17 @@ Bouton "Mémoriser un vin" → `/memory/new`. Aucune fiche n'est créée en base
 
 ## 2. Fiche rapide `/memory/new`
 
-**Carte "La bouteille"**
+**Un écran qui tient sans défiler** (décision [`2026-12-06`](../decisions/2026-12-06-memoire-rapide.md)) : la photo de
+l'étiquette, ou à défaut **« Ou son nom »** (une appellation reconnue va à l'appellation, « Domaine… », « Château… »
+au producteur, tout autre nom à la cuvée) ; puis « Tu as aimé ? », le coup de cœur, **« Un mot ? »** ; « Ajouter au
+journal ». Le reste est replié : **« Compléter la bouteille »** déplie la carte ci-dessous, **« Plus de détails »** le
+reste de l'impression. Modifier une fiche montre tout, déplié.
+
+La lecture de l'étiquette ne fait jamais attendre : si l'on enregistre avant qu'elle ait fini, elle se termine,
+remplit les champs encore vides de la fiche et l'affiche en haut (« Lu sur la photo : … Vérifie », champ `readLater`,
+effacé quand on corrige la fiche). Une fiche sans nom (une photo seule) propose **« Compléter la bouteille »** en premier.
+
+**Carte "La bouteille"** (dépliée)
 
 | Champ | Détail |
 |---|---|
@@ -38,7 +48,7 @@ Bouton "Mémoriser un vin" → `/memory/new`. Aucune fiche n'est créée en base
 
 Note (1–5 étoiles) · coup de cœur · accords mets · commentaire · occasion · date (aujourd'hui par défaut, modifiable pour noter un vin bu plus tôt).
 
-**Validation minimale** : au moins un nom, un producteur, une appellation **ou une photo**. Une simple photo d'étiquette suffit pour enregistrer un souvenir.
+**Validation minimale** : au moins un nom, un producteur, une appellation **ou une photo** (« Prends l'étiquette en photo, ou donne son nom »). Une simple photo d'étiquette suffit pour enregistrer un souvenir.
 
 "Ajouter au journal" → fiche créée (`mode: 'memory'`, `status: 'done'`) → fiche complète, avec en pied d'écran **« Mon journal »** et **« Accueil »** (fin de parcours ; même sortie après une dégustation et après « Ton souvenir »).
 

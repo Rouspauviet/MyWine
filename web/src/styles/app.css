@@ -363,6 +363,8 @@ input, textarea { font: inherit; color: inherit; }
   cursor: pointer;
 }
 .photo-add input { display: none; }
+/* Mémoriser un vin : un seul grand bouton photo, large et bas, pour que l'écran tienne sans défiler */
+.photo-strip.wide .photo-add { width: 100%; height: auto; min-height: var(--s-16); flex-direction: row; }
 .photo-gallery { display: flex; gap: var(--s-3); overflow-x: auto; margin: 0 calc(-1 * var(--s-4)); padding: 0 var(--s-4); flex-shrink: 0; }
 .photo-gallery img { height: calc(var(--photo) * 2); border-radius: var(--r-lg); border: 1px solid var(--border); display: block; cursor: zoom-in; }
 .lightbox { position: fixed; inset: 0; z-index: 30; background: var(--text); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }

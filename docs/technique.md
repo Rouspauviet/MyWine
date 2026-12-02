@@ -278,6 +278,7 @@ Deux magasins :
   // perception.aromaNotes: []      arômes précis (Confirmé, Expert) ; absent des anciennes fiches
   cluesUsed: 0,                    // indices demandés pendant une dégustation à plusieurs
   reasoningUsed: false,            // ancien bouton « Aide-moi à raisonner » (Amateur, v2) ; seulement lu sur les anciennes fiches
+  readLater: [],                   // champs remplis par une lecture d'étiquette finie après l'enregistrement (« à vérifier ») ; effacé quand on corrige la fiche
 
   // ── Commun aux deux modes ──
   style: { category: null, feel: [], overallImpression: '', rating: 1..5 | null, favorite: false, pairings: [], context: '' },
