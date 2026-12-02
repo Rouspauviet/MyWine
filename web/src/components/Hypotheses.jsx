@@ -159,12 +159,13 @@ function Pistes({ title, items, onPick, picked }) {
   )
 }
 
-// « Souvent assemblé avec… » une fois un cépage choisi
-function Blends({ grape, color }) {
-  const blends = grape ? blendsWith(grape, color) : []
+// « Souvent assemblé avec… » une fois un cépage choisi — l'assemblage de la région choisie d'abord, et où on le trouve
+function Blends({ grape, color, region = '' }) {
+  const blends = grape ? blendsWith(grape, color, region) : []
   if (!blends.length) return null
+  const { nom, others, ou } = blends[0]
   return (
-    <p className="insight-line"><Link2 size={14} /> {grape} est souvent assemblé avec {listInWords(blends[0].others)} ({blends[0].nom.toLowerCase()}).</p>
+    <p className="insight-line"><Link2 size={14} /> {grape} est souvent assemblé avec {listInWords(others)} ({nom.toLowerCase()}{ou.length ? `, ${listInWords(ou)}` : ''}).</p>
   )
 }
 
@@ -264,7 +265,7 @@ function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange, re
             onChange={v => set({ grapes: multi ? v : (v ? [v] : []) })} />
         )}
       </Field>
-      <Blends grape={chosen[0]} color={wineType} />
+      <Blends grape={chosen[0]} color={wineType} region={value.region || value.country} />
 
       <AgeRange value={value} onChange={onChange} age={reasoning.age ?? null} />
       <Confidence value={value} onChange={onChange} beginner />
@@ -324,7 +325,7 @@ function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange, rec
         </Field>
       )}
 
-      <Blends grape={value.grapes?.[0]} color={wineType} />
+      <Blends grape={value.grapes?.[0]} color={wineType} region={value.region || value.country} />
       <AgeRange value={value} onChange={onChange} age={reasoning.age ?? null} />
       <Confidence value={value} onChange={onChange} />
 

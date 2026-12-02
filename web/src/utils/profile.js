@@ -2,7 +2,7 @@
 // Sert au profil comparé, à la carte des saveurs et aux penchants de "Mon palais".
 // Tout est ramené sur une échelle de 1 à 5. Ce sont des tendances : un écart n'est jamais une faute.
 import { findGrape } from '../data/vues'
-import { grapeDistribution, referenceFor, placeIn } from './distribution'
+import { grapeIdentity, referenceFor, placeIn } from './distribution'
 
 export const SCALE_MAX = 5
 
@@ -60,7 +60,7 @@ const axesOf = (dist, perceived = {}) => PROFILE_AXES.filter(axis => dist.axes.i
 
 // Les axes d'un cépage seul (fiche cépage, entraînement)
 export function typicalAxes(grape) {
-  const dist = grape ? grapeDistribution(grape.name ?? grape) : null
+  const dist = grape ? grapeIdentity(grape.name ?? grape) : null
   return dist ? axesOf(dist) : []
 }
 

@@ -93,5 +93,14 @@ export default defineConfig({
   base: './',
   plugins: [react(), ocrFiles(), knowledgeFiles(), precacheList()],
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  // La base de connaissances dans un fichier à part : une correction de code ne la fait pas retélécharger,
+  // une correction de la base ne fait pas retélécharger le code (le nom du fichier suit son contenu)
+  build: {
+    rolldownOptions: {
+      output: {
+        advancedChunks: { groups: [{ name: 'base', test: (id) => id.includes('/knowledge/') || id.startsWith('\0knowledge-dir:') }] },
+      },
+    },
+  },
   server: { port: 5173, host: true },
 })

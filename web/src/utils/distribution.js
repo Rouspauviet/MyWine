@@ -142,7 +142,7 @@ function appellationDistribution(name, color) {
 export function referenceFor(reality, grapeName, color) {
   const app = reality?.appellation ? appellationDistribution(reality.appellation, color) : null
   if (app) return app
-  const grape = grapeName ? grapeDistribution(grapeName) : null
+  const grape = grapeName ? grapeIdentity(grapeName) : null
   return grape && grape.color === color ? grape : null
 }
 
@@ -202,14 +202,41 @@ const MAP_FLOOR = 0.45   // largeur minimale d'une tache : le flou de la percept
 const MAP_SHRINK = 0.5   // part de la dispersion entre appellations gardée (le reste tient aux assemblages)
 const MAP_OWN = 0.7      // poids de l'identité propre (fiche ou signature) dans le centre ; le reste : ses appellations
 const matterOf = (type, c) => (type === 'rouge' ? (c.tannin && c.body ? { m: (c.tannin.m + c.body.m) / 2 } : null) : c.body)
-export function grapeSplat(name, type) {
+// L'identité d'un cépage dans un type de vin, axe par axe — la même partout : vague de sa fiche, profil comparé
+// quand l'appellation n'est pas décrite, tache de la carte. Centre : sa fiche (ou sa signature pour ce type),
+// nuancée par ses appellations ; largeur : la dispersion entre celles où il domine, réduite, plus un plancher.
+const IDENTITY_CACHE = new Map()
+export function grapeIdentity(name, type = null) {
   const grape = grapeNamed(name)
-  const dist = grapeDistribution(name, type)
-  if (!grape || !dist) return null
-  const own = type === grape.couleur ? fromFiche(grape) : fromSignature(grape.signatures?.[type], type)
-  const ownX = matterOf(type, own), ownY = own.acidity
-  // les appellations où il domine : leur dispersion autour de leur propre moyenne
-  const major = dist.comps.filter(c => c.share === 'majoritaire' && matterOf(type, c) && c.acidity)
+  const color = type ?? grape?.couleur
+  const dist = grape ? grapeDistribution(name, color) : null
+  if (!dist) return null
+  const key = grape.nom + '|' + color
+  if (IDENTITY_CACHE.has(key)) return IDENTITY_CACHE.get(key)
+  const own = color === grape.couleur ? fromFiche(grape) : fromSignature(grape.signatures?.[color], color)
+  const major = dist.comps.filter(c => c.share === 'majoritaire')
+  const W = major.reduce((s, c) => s + c.w, 0)
+  const axes = {}
+  for (const a of dist.axes) {
+    const apps = dist[a].m
+    const m = own[a] == null ? apps : dist.source === 'appellations' ? MAP_OWN * own[a].m + (1 - MAP_OWN) * apps : own[a].m
+    let between = 0
+    if (W) { const mm = major.reduce((s, c) => s + c.w * c[a].m, 0) / W; between = major.reduce((s, c) => s + c.w * (c[a].m - mm) ** 2, 0) / W }
+    axes[a] = { m, v: MAP_FLOOR ** 2 + MAP_SHRINK * between }
+  }
+  const source = dist.axes.every(a => own[a]) ? (color === grape.couleur ? 'fiche' : 'signature') : 'appellations'
+  const result = { ...build([{ ...axes, w: 1, from: grape.nom }], color, source, grape.nom), major }
+  IDENTITY_CACHE.set(key, result)
+  return result
+}
+
+export function grapeSplat(name, type) {
+  const id = grapeIdentity(name, type)
+  if (!id) return null
+  // centre : celui de l'identité ; forme : la dispersion entre ses appellations dominantes (penchée si matière
+  // et fraîcheur varient ensemble)
+  const x = matterOf(type, id).m, y = id.acidity.m
+  const major = id.major.filter(c => matterOf(type, c) && c.acidity)
   const W = major.reduce((s, c) => s + c.w, 0)
   let vx = 0, vy = 0, cov = 0
   if (W) {
@@ -220,13 +247,8 @@ export function grapeSplat(name, type) {
     cov = major.reduce((s, c) => s + c.w * (matterOf(type, c).m - mx) * (c.acidity.m - my), 0) / W
   }
   vx = MAP_FLOOR ** 2 + MAP_SHRINK * vx; vy = MAP_FLOOR ** 2 + MAP_SHRINK * vy; cov = MAP_SHRINK * cov
-  const fallback = splatOf(dist)
-  // centre : l'identité du cépage d'abord, nuancée par ses appellations (les notes entières des fiches, seules,
-  // alignent les cépages sur une grille et superposent ceux qui ont les mêmes notes)
-  const blend = (own, apps) => (own == null ? apps : dist.source === 'appellations' ? MAP_OWN * own + (1 - MAP_OWN) * apps : own)
-  const x = blend(ownX?.m, fallback.x), y = blend(ownY?.m, fallback.y)
   const tr = vx + vy, det = vx * vy - cov * cov, r = Math.sqrt(Math.max(tr * tr / 4 - det, 0))
   const l1 = tr / 2 + r, l2 = Math.max(tr / 2 - r, 1e-4)
   const angle = Math.abs(cov) > 1e-9 ? Math.atan2(l1 - vx, cov) * 180 / Math.PI : (vx >= vy ? 0 : 90)
-  return { x, y, sx: Math.sqrt(l1), sy: Math.sqrt(l2), angle, source: ownX && ownY ? (type === grape.couleur ? 'fiche' : 'signature') : 'appellations' }
+  return { x, y, sx: Math.sqrt(l1), sy: Math.sqrt(l2), angle, source: id.source }
 }

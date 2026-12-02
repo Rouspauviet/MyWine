@@ -415,11 +415,14 @@ export function rankAppellations(record, { region = '', grape = '', max = 3 } = 
   return finish(items, max)
 }
 
-// Assemblages qui contiennent ce cépage, pour cette couleur : [{ nom, others, a_propos }]
-export function blendsWith(grapeName, color) {
+// Assemblages qui contiennent ce cépage, pour cette couleur : [{ nom, others, ou, a_propos }] ;
+// ceux de la région choisie (`ou` dans assemblages.yaml) d'abord
+export function blendsWith(grapeName, color, region = '') {
+  const here = (b) => (region && (b.ou ?? []).some(r => key(r) === key(region)) ? 0 : 1)
   return KB.assemblages
     .filter(b => (!color || b.couleur === color || ((color === 'rose' || color === 'clairet') && b.couleur === 'rouge')) && b.cepages.some(c => key(c) === key(grapeName)))
-    .map(b => ({ nom: b.nom, others: b.cepages.filter(c => key(c) !== key(grapeName)), a_propos: b.a_propos ?? '' }))
+    .sort((a, b) => here(a) - here(b))
+    .map(b => ({ nom: b.nom, others: b.cepages.filter(c => key(c) !== key(grapeName)), ou: b.ou ?? [], a_propos: b.a_propos ?? '' }))
 }
 
 // Combien de notes le moteur peut exploiter (pour ne rien proposer sur une fiche presque vide)

@@ -158,7 +158,7 @@ export function Lesson({ record }) {
           </span>
         </p>
       )}
-      {vintage && <p className="lesson-text"><strong>{vintage.region}, {record.reality.vintage}.</strong> {vintage.a_propos}</p>}
+      {vintage && <p className="lesson-text"><strong>{vintage.region}, {record.reality.vintage}{VINTAGE_WORDS[vintage.caractere] ? ` : ${VINTAGE_WORDS[vintage.caractere]}` : ''}.</strong> {vintage.a_propos}</p>}
       {lines.map((line, i) => (
         <p key={i} className="insight">
           {line.kind === 'match' ? <Check size={16} /> : <GraduationCap size={16} />}
@@ -188,6 +188,9 @@ export function OriginMap({ record }) {
     </Card>
   )
 }
+
+// Le caractère d'une année (millesimes.yaml)
+const VINTAGE_WORDS = { solaire: 'année solaire', frais: 'année fraîche', equilibre: 'année équilibrée', difficile: 'année difficile' }
 
 // La bouteille sur la carte des saveurs de son type de vin (décision 2026-12-05-carte-des-saveurs-v2) :
 // le vrai cépage, la piste du dégustateur et ce qu'il a perçu
