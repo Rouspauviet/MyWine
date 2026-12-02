@@ -25,7 +25,7 @@
 
 ## Appellations · france/bordeaux.yaml
 
-- **Médoc** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Médoc** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 - **Entre-Deux-Mers** — L'INAO reconnaît aussi : rouge — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 
 ## Appellations · france/bourgogne.yaml
@@ -47,16 +47,16 @@
 ## Appellations · france/jura.yaml
 
 - **Arbois** — Blancs : signature mêlant ouillé et sous voile — styles non distingués.
-- **Arbois** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Arbois** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 - **Côtes du Jura** — Blancs : signature mêlant ouillé et sous voile (Oxydatif parfois) — styles non distingués.
-- **Côtes du Jura** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Côtes du Jura** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 - **Macvin du Jura** — Vin de liqueur : compte comme doux pour le sucre des cépages (Chardonnay, Savagnin) — à confirmer.
 
 ## Appellations · france/languedoc.yaml
 
-- **Pic Saint-Loup** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Malepère** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Cabardès** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Pic Saint-Loup** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Malepère** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Cabardès** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 
 ## Appellations · france/loire.yaml
 
@@ -64,57 +64,57 @@
 - **Coteaux d'Ancenis** — Blanc de Malvoisie (Pinot Gris) souvent moelleux ; pas de signature écrite.
 - **Anjou** — Notes de dégustation publiques : blancs souvent boisés, amande et noix (Chenins secs élevés en fût) — non retenu, à regarder.
 - **Saumur** — Notes de dégustation publiques : blancs souvent boisés (élevage en fût de certains Chenins) — non retenu, à regarder.
-- **Saumur** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Touraine Amboise** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Touraine Mesland** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Bourgueil** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Saint-Nicolas-de-Bourgueil** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Cheverny** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Valençay** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Orléans** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Saumur** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Touraine Amboise** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Touraine Mesland** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Bourgueil** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Saint-Nicolas-de-Bourgueil** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Cheverny** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Valençay** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Orléans** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 - **Menetou-Salon** — Signature très proche de Sancerre, peu distinctive : à affiner.
-- **Menetou-Salon** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Menetou-Salon** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 - **Quincy** — Signature très proche de Sancerre, peu distinctive : à affiner.
 - **Reuilly** — Signature très proche de Sancerre, peu distinctive : à affiner.
 - **Coteaux du Giennois** — Signature très proche de Sancerre, peu distinctive : à affiner.
-- **Coteaux du Giennois** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Côte Roannaise** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Saint-Pourçain** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Coteaux du Giennois** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Côte Roannaise** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Saint-Pourçain** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 
 ## Appellations · france/provence.yaml
 
 - **Côtes de Provence** — Rosé : Grenache et Cinsault « majoritaire » à égalité ; Tibouren cité sans fiche.
-- **Cassis** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Cassis** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 
 ## Appellations · france/rhone.yaml
 
 - **Hermitage** — Notes publiques : « boisé, vanille, cèdre » (élevage moderne) — non retenu, à discuter.
 - **Cornas** — Notes publiques : « boisé, vanille, cèdre » (élevage moderne) — non retenu, à discuter.
-- **Gigondas** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Rasteau** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Gigondas** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Rasteau** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 - **Vinsobres** — L'INAO reconnaît aussi : blanc — couleur(s) absente(s) de la base (cépages et signature à écrire), à vérifier sur la fiche INAO.
 - **Costières de Nîmes** — Rattachée au Rhône (administrativement), géographiquement en Languedoc : signature écrite en conséquence.
 
 ## Appellations · france/roussillon.yaml
 
-- **Maury** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Banyuls** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Maury** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Banyuls** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 
 ## Appellations · france/savoie.yaml
 
 - **Vin de Savoie** — Crus (Apremont, Chignin, Abymes…) non distingués ; Crépy y est intégré depuis 2018.
-- **Vin de Savoie** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Vin de Savoie** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 - **Bugey** — Vivacité « fraîche » malgré le sucre (Cerdon) à confirmer.
-- **Bugey** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Bugey** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 
 ## Appellations · france/sud-ouest.yaml
 
-- **Côtes du Marmandais** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Buzet** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Gaillac** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Marcillac** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Estaing** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
-- **Béarn** — Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges.
+- **Côtes du Marmandais** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Buzet** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Gaillac** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Marcillac** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Estaing** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
+- **Béarn** — Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire.
 
 ## Cépages
 

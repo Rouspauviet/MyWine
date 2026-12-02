@@ -882,3 +882,15 @@
   notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, perlant: Petit perlant, aromes: [Agrumes, Minéral] }
   choisi: { region: Loire }
   attendu: { cepage: Melon de Bourgogne, dans_les: 2 }
+
+# ── Couleurs ajoutées d'après l'INAO (2026-12-05) ──
+
+- nom: "Rosé de Bourgueil, Loire choisie"
+  notes: { type: rose, robe: Rose saumon, aromes: [Fruits rouges légers], vivacite: Fraîche, corps: Léger, sucrosite: Sec }
+  choisi: { region: Loire }
+  attendu: { appellation: Bourgueil, dans_les: 6 }
+
+- nom: "Banyuls blanc (vin doux naturel)"
+  notes: { type: blanc, robe: Or, aromes: [Miel/Cire, Fruits à chair blanche], sucrosite: Moelleux, texture: Onctueuse, alcool: Chaleureuse }
+  choisi: { region: Roussillon }
+  attendu: { appellation: Banyuls, dans_les: 3 }

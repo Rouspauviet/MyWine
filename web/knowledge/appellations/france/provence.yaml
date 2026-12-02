@@ -176,8 +176,14 @@
         structure: { Aucune: souvent, Légère présence: parfois }
     rouge:
       cepages: { Grenache: majoritaire, Mourvèdre: fréquent, Cinsault: fréquent }
+      signature:
+        robe: { Rubis: souvent }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        tanins: { Présents: souvent, Discrets: parfois }
+        corps: { Moyen: souvent }
+        alcool: { Chaleureuse: parfois, Équilibrée: souvent }
   doute:
-    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
+    - "Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire."
 
 - id: fr-aoc-bandol
   statut: à relire

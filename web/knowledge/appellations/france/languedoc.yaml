@@ -112,8 +112,14 @@
         longueur: { Longue: parfois, Moyenne: souvent }
     rose:
       cepages: { Syrah: majoritaire, Grenache: fréquent, Mourvèdre: fréquent }
+      signature:
+        robe: { Rose pâle: souvent }
+        aromes: { Fruits rouges légers: souvent, Agrumes: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
   doute:
-    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
+    - "Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire."
 
 - id: fr-aoc-languedoc-pezenas
   statut: à relire
@@ -461,8 +467,14 @@
         corps: { Moyen: souvent }
     rose:
       cepages: { Merlot: majoritaire, Cabernet Franc: fréquent, Malbec: fréquent, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
   doute:
-    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
+    - "Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire."
 
 - id: fr-aoc-cabardes
   statut: à relire
@@ -490,8 +502,14 @@
         corps: { Moyen: souvent }
     rose:
       cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent, Syrah: fréquent, Grenache: fréquent }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent, Épices: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
   doute:
-    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
+    - "Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire."
 
 - id: fr-aoc-limoux
   statut: à relire

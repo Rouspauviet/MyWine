@@ -104,10 +104,16 @@
     blanc:
       sucre: doux
       cepages: { Grenache Blanc: majoritaire, Macabeo: fréquent }
+      signature:
+        robe: { Or: souvent, Ambré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Miel/Cire: souvent, Oxydatif: parfois }
+        sucrosite: { Moelleux: souvent, Liquoreux: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        alcool: { Chaleureuse: souvent }
 
   doux: true
   doute:
-    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
+    - "Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire."
 
 - id: fr-aoc-banyuls
   statut: à relire
@@ -138,10 +144,16 @@
     blanc:
       sucre: doux
       cepages: { Grenache Blanc: majoritaire, Macabeo: fréquent }
+      signature:
+        robe: { Or: souvent, Ambré: parfois }
+        aromes: { Fruits à chair blanche: souvent, Miel/Cire: souvent, Oxydatif: parfois }
+        sucrosite: { Moelleux: souvent, Liquoreux: parfois }
+        texture: { Onctueuse: souvent, Grasse et ronde: parfois }
+        alcool: { Chaleureuse: souvent }
 
   doux: true
   doute:
-    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
+    - "Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire."
 
 - id: fr-aoc-collioure
   statut: à relire

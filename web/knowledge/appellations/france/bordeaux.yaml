@@ -105,8 +105,14 @@
         longueur: { Moyenne: souvent }
     blanc:
       cepages: { Sauvignon Blanc: majoritaire, Sémillon: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: souvent }
+        aromes: { Agrumes: souvent, Végétal: parfois, Fruits à chair blanche: parfois }
+        acidite: { Fraîche: souvent, Vive: parfois }
+        texture: { Souple: souvent }
+        boise: { Absent: souvent, Discret: parfois }
   doute:
-    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
+    - "Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire."
 
 - id: fr-aoc-haut-medoc
   statut: à relire

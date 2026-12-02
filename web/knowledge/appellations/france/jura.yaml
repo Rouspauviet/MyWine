@@ -36,10 +36,16 @@
         acidite: { Fraîche: souvent }
     rose:
       cepages: { Poulsard: fréquent, Trousseau: fréquent, Pinot Noir: fréquent }
+      signature:
+        robe: { Rose pâle: souvent, Orangé: parfois }
+        aromes: { Fruits rouges légers: souvent, Épices: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
 
   doute:
     - "Blancs : signature mêlant ouillé et sous voile — styles non distingués."
-    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
+    - "Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire."
 
 - id: fr-aoc-chateau-chalon
   statut: à relire
@@ -120,10 +126,16 @@
         acidite: { Fraîche: souvent }
     rose:
       cepages: { Poulsard: fréquent, Trousseau: fréquent, Pinot Noir: fréquent }
+      signature:
+        robe: { Rose pâle: souvent, Orangé: parfois }
+        aromes: { Fruits rouges légers: souvent, Épices: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
 
   doute:
     - "Blancs : signature mêlant ouillé et sous voile (Oxydatif parfois) — styles non distingués."
-    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
+    - "Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire."
 
 - id: fr-aoc-cremant-du-jura
   statut: à relire

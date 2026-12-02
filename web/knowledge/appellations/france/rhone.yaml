@@ -339,8 +339,14 @@
         corps: { Moyen: souvent }
     blanc:
       cepages: { Clairette: majoritaire, Grenache Blanc: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Onctueuse: souvent }
+        alcool: { Chaleureuse: parfois, Équilibrée: souvent }
   doute:
-    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
+    - "Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire."
 
 - id: fr-aoc-vacqueyras
   statut: à relire
@@ -468,10 +474,23 @@
         longueur: { Moyenne: souvent, Longue: parfois }
     rose:
       cepages: { Grenache: majoritaire, Syrah: fréquent, Mourvèdre: fréquent }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent, Épices: parfois }
+        sucrosite: { Sec: souvent }
+        vivacite: { Fraîche: souvent, Souple: parfois }
+        corps: { Moyen: souvent }
+        alcool: { Chaleureuse: parfois, Équilibrée: souvent }
     blanc:
       cepages: { Grenache Blanc: majoritaire, Clairette: fréquent, Roussanne: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois }
+        acidite: { Souple: souvent, Fraîche: parfois }
+        texture: { Onctueuse: souvent }
+        alcool: { Chaleureuse: parfois, Équilibrée: souvent }
   doute:
-    - "Couleur ajoutée d'après les produits INAO (cépages seulement) : signature à écrire, parts des cépages à vérifier dans le cahier des charges."
+    - "Couleur ajoutée d'après les produits INAO ; cépages et signature proposés par l'IA, à relire."
 
 - id: fr-aoc-lirac
   statut: à relire
