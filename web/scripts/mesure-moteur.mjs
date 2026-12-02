@@ -306,3 +306,21 @@ for (const family of ['cloche', 'vagues']) {
     }
   }
 }
+
+// ── Régions et pays : sucre binaire ou gradué (PARAMS.sweetPlace) ──
+{
+  const sweetWine = (w) => ['Moelleux', 'Liquoreux', 'Doux'].includes(w.sucre)
+  const base = scoresWith({ ...DEFAULTS, sweetPlace: 'binaire' })
+  const graded = scoresWith({ ...DEFAULTS, sweetPlace: 'gradue' })
+  Object.assign(PARAMS, DEFAULTS); resetEngine()
+  table('Régions et pays, sucre gradué — vins doux seulement', graded.filter(r => sweetWine(r.wine)), 1)
+  for (const task of ['debutant', 'origine', 'appellation']) for (const [label, keep] of [['tous les vins', () => true], ['vins doux', (r) => sweetWine(r.wine)]]) {
+    const per = graded.map((r, i) => ({ r, i })).filter(x => x.r.task === task && keep(x.r))
+      .map(({ r, i }) => ({ place: r.place, d: Math.log(Math.max(judgeRow(r, 1).p, EPS)) - Math.log(Math.max(judgeRow(base[i], 1).p, EPS)) }))
+    const grouped = new Map(places.map(p => [p, per.filter(x => x.place === p)]))
+    const boot = []
+    for (let b = 0; b < 1000; b++) boot.push(mean(Array.from({ length: places.length }, () => grouped.get(places[Math.floor(rand() * places.length)])).flat().map(x => x.d)))
+    boot.sort((a, b) => a - b)
+    console.log(`  gradué face à binaire, ${task}, ${label} : gain ${mean(per.map(x => x.d)).toFixed(3)} [${boot[25].toFixed(3)} ; ${boot[974].toFixed(3)}]`)
+  }
+}

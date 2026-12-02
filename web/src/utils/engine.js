@@ -17,7 +17,7 @@ export const PARAMS = {
   base: 0.3,        // probabilité « neutre » d'une observation : au-dessus elle renforce, en dessous elle affaiblit
   clip: 0.01,       // plus petite probabilité retenue pour une observation (un écart n'élimine jamais une piste)
   temperature: 1,   // > 1 : pistes moins tranchées ; < 1 : plus tranchées (ne change pas l'ordre)
-  wholeList: false, // true : les parts (« piste forte ») se calculent sur toutes les pistes, pas seulement les premières
+  wholeList: false, // true : les parts (« piste la plus probable ») se calculent sur toutes les pistes, pas seulement les premières
   // Comment la fiche d'un cépage (tanins, corps, acidité de 1 à 5) devient des probabilités par réponse :
   //   'crans'  : la réponse la plus proche « souvent », ses voisines « parfois » (comportement de l'app)
   //   'cloche' : une gaussienne centrée sur la fiche, d'écart-type `spread`
@@ -31,6 +31,7 @@ export const PARAMS = {
   // appellations) · 'sucre' (tout ou rien : un cépage sans appellation de vins doux
   // l'est rarement) · 'complet' (en plus, un vin noté moelleux, liquoreux ou doux est comparé aux appellations
   // douces du cépage — Chenin du Layon, Sémillon de Sauternes — plutôt qu'à sa fiche, qui décrit le vin sec)
+  sweetPlace: 'binaire', // le même pour une région ou un pays : 'binaire' (fait-elle des vins doux ?) ou 'gradue'
   sweet: 'gradue',   // mesuré : gain établi sur les vins doux et sur l'ensemble (décision 2026-12-04-cepages-doux)
 }
 const ABSENT_SHARE = 0.04        // cépage absent de la liste d'une région : pas impossible, mais peu probable
@@ -288,8 +289,24 @@ function impliedFor(holder, color, field) {
   if (heat) implied.alcool = heat
   if (field === 'couleurs') implied.sucrosite = SUGAR[color][holder.doux ? 'doux' : 'sec']
   // une région ou un pays : fait-il aussi des vins doux de cette couleur (Sauternes à Bordeaux, Banyuls en Roussillon) ?
+  else if (PARAMS.sweetPlace === 'gradue' && (color === 'blanc' || color === 'rouge')) implied.sucrosite = placeSugar(holder.nom, color)
   else implied.sucrosite = SUGAR[color][KB.appellations.some(a => a.doux && a.couleurs?.[color] && inPlace(a, holder.nom)) ? 'mixte' : 'sec']
   return Object.keys(implied).length ? implied : null
+}
+// Sucre d'une région ou d'un pays, gradué par la part de vins doux parmi ses appellations de cette couleur
+// (Sauternes et Monbazillac pèsent à Bordeaux et dans le Sud-Ouest ; le seul Macvin, peu dans le Jura)
+function placeSugar(name, color) {
+  let all = 0, sweet = 0
+  for (const a of KB.appellations) {
+    if (!a.couleurs?.[color] || !inPlace(a, name)) continue
+    const w = commonness(colorEntry(a.couleurs[color])?.frequence ?? a.frequence, 'peu courante')
+    all += w
+    if (a.doux) sweet += w
+  }
+  const s = Math.min(1, 2 * (all ? sweet / all : 0))
+  return color === 'blanc'
+    ? { Sec: 0.7, 'Demi-sec': 0.4, Moelleux: 0.12 + 0.6 * s, Liquoreux: 0.12 + 0.6 * s }
+    : { Sec: 0.9, 'Légèrement sucré': 0.12, Doux: 0.02 + 0.68 * s }
 }
 const IMPLIED_WEIGHT = 1.5      // autant qu'un cépage majoritaire et demi : la déduction compte, sans écraser les cépages
 const shareWeight = (share) => SHARES[share] ?? SHARES['minoritaire']
@@ -321,7 +338,7 @@ function shareIn(entry, grapeName) {
   return g ? shareWeight(g.share) : null
 }
 
-// Probabilités relatives (pour dire « piste forte » / « possible ») à partir des scores
+// Probabilités relatives (pour dire « piste la plus probable » / « possible ») à partir des scores
 function finish(items, max) {
   const sorted = items.sort((a, b) => b.score - a.score)
   const top = PARAMS.wholeList ? sorted : sorted.slice(0, Math.max(max, 1) * 3)

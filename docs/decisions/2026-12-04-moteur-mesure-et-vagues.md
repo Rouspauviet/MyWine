@@ -54,3 +54,12 @@ Règle posée : aucune modification sans mesure.
 - Le moteur de l'app ne change pas. Les réglages et l'outil restent, pour remesurer à chaque évolution de la base.
 - 11 fiches cépage ont été recalées à part (contenu, `A_RELIRE.md`) ; la mesure a été faite après.
 - À rejouer quand des données indépendantes existeront : « lieux plus tolérants » d'abord.
+
+## Suites (2026-12-02)
+
+- Libellé : « piste forte » devient « piste la plus probable », réservé à la première piste (validé).
+- Partage anonyme des dégustations pour mesurer le moteur : **écarté**. Un envoi (par fichier ou vers un service)
+  ouvrirait une surface d'attaque (données injectées, adresse de collecte publique dans un dépôt public) et
+  romprait la règle 1. Le moteur reste mesuré sur les vins de référence.
+- Régions et pays : un sucre gradué (part de vins doux parmi leurs appellations) n'apporte rien, gain nul sur
+  toutes les tâches — ils tiennent déjà compte du sucre appellation par appellation. Réglage gardé (`sweetPlace`).

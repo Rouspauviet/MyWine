@@ -140,16 +140,18 @@ function OriginChips({ choices, value, onChange, label = 'De quelle région vien
 // Une piste : son nom, sa force relative, et ce qui colle dans les notes (« tanins soyeux : souvent »).
 // Toucher une piste la choisit. Ce sont des tendances, jamais une réponse.
 
-const strength = (share) => (share >= 0.35 ? 'piste forte' : share >= 0.15 ? 'piste possible' : 'piste')
+// « la plus probable » plutôt que « forte » : mesurée, une telle piste d'origine n'est juste qu'une fois sur deux
+// (décision 2026-12-04-moteur-mesure-et-vagues)
+const strength = (share, first) => (first && share >= 0.35 ? 'piste la plus probable' : share >= 0.15 ? 'piste possible' : 'piste')
 
 function Pistes({ title, items, onPick, picked }) {
   if (!items.length) return null
   return (
     <div className="pistes">
       <p className="pistes-title"><Compass size={14} /> {title}</p>
-      {items.map(item => (
+      {items.map((item, index) => (
         <button type="button" key={item.name} className={`piste ${picked === item.name ? 'active' : ''}`} onClick={() => onPick?.(item.name)}>
-          <span className="piste-name">{item.name} <small>· {strength(item.share)}</small></span>
+          <span className="piste-name">{item.name} <small>· {strength(item.share, index === 0)}</small></span>
           {item.fits.length > 0 && <span className="piste-why">{item.fits.slice(0, 3).map(f => `${f.text} (${f.word})`).join(', ')}</span>}
         </button>
       ))}
