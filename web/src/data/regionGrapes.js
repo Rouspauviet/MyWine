@@ -1,5 +1,5 @@
 // Cépages typiques de chaque région française, par couleur, avec le « petit cours » du Débutant —
-// vue de web/knowledge/regions.yaml (champ par_couleur). Ce sont des tendances (règle 12).
+// vue de web/knowledge/regions.yaml (champ par_couleur). Ce sont des tendances (règle 9).
 import { nameKey } from '../utils/text'
 import { KB, colorEntry } from './knowledgeBase'
 

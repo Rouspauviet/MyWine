@@ -101,7 +101,7 @@ Pistes de remplacement, à décider :
 | Priorité | Tâche |
 |---|---|
 | ✅ | Mise en ligne sur GitHub Pages : https://rouspauviet.github.io/MyWine/ |
-| P0 | Testeurs extérieurs sur l'adresse stable (règle 13) : recueillir et traiter leurs retours |
+| P0 | Testeurs extérieurs sur l'adresse stable (règle 11) : recueillir et traiter leurs retours |
 | ✅ | Fin de parcours : « Mon journal » / « Accueil » (1er retour testeur) — à mettre en ligne |
 | P0 | Tester l'assistant IA avec une vraie clé depuis l'iPhone : étiquette, recto/verso, invitation préparée vue chez un invité ; confirmer le modèle par défaut |
 | P0 | Une vraie dégustation à plusieurs : scan du QR code, lisibilité, compréhension par des débutants |

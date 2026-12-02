@@ -26,7 +26,7 @@ de la piste. C'est vous qui écrivez ces fréquences et ces signatures.
 | **Producteurs** | Lecture de l'étiquette en photo : reconnaître « Bollinger » ou « Pontet-Canet », et en déduire l'appellation |
 | **Cas de test** | Vérifier, à chaque modification, que l'app trouve toujours les bonnes pistes |
 
-Règle d'or (règle 12 de l'app) : tout est présenté comme **typique**, jamais comme une vérité. Un vin
+Règle d'or (règle 9 de l'app) : tout est présenté comme **typique**, jamais comme une vérité. Un vin
 qui s'écarte de sa signature n'est jamais une faute du dégustateur.
 
 ## Les mots à utiliser

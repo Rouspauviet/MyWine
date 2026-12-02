@@ -19,19 +19,28 @@ Trois usages : **déguster à l'aveugle** avec un formulaire adapté à son nive
 
 ## Règles non négociables
 
-1. **Données locales** — les données restent sur l'appareil (IndexedDB). Pas de compte, pas de serveur. Seule exception, volontaire : l'assistant IA, quand l'utilisateur l'a activé avec sa clé et le déclenche, envoie la photo ou la fiche concernée à Anthropic. La dégustation à plusieurs fait voyager la bouteille dans un lien chiffré, pas par un serveur.
-2. **Tokens everywhere** — `web/src/styles/tokens.css` pour toutes les valeurs visuelles, jamais de valeur en dur dans `app.css` ou les composants.
-3. **Pas de TypeScript** (fichiers `.jsx`).
-4. **Pas de refactor UX sans décision** — créer un fichier dans `docs/60_Decisions/`.
-5. **Deux modes = deux intentions** — ne jamais mélanger Aveugle et Mémoire. La dégustation à plusieurs est un mode Aveugle dont la vérité vient de l'hôte.
-6. **Anti-objectif révélation** — en mode Aveugle, jamais d'info réelle avant l'étape Révélation. Chez un invité, la bouteille reste chiffrée jusqu'au code.
-9. **Pas de score ni de classement** — la comparaison est bienveillante ; le niveau adapte le formulaire, il ne juge pas.
-7. **Lecture d'étiquette sur l'appareil, au vocabulaire fermé** — la photo est lue sur le téléphone (`web/src/utils/ocr.js`) et le moteur de connaissances (`web/src/utils/knowledge.js`) n'y cherche que ce qu'il connaît (appellations, millésime, producteur) ; dans le doute, il ne devine pas. La photo est d'abord un souvenir : la lecture ne promet rien et ne remplit que les champs vides. L'assistant IA (`web/src/utils/ai.js`) n'est qu'un bonus — décisions [`2026-12-01`](docs/60_Decisions/2026-12-01-lecture-photo-sur-l-appareil.md), [`2026-12-03`](docs/60_Decisions/2026-12-03-photo-souvenir-lecture-bonus.md).
-10. **Aucun secret dans le dépôt** — il est public. La clé d'API de l'utilisateur vit dans le navigateur de son appareil, jamais dans un fichier, un test ou un commit. Elle n'en sort que s'il la prête lui-même à un ami, chiffrée dans un lien (jamais dans une invitation de dégustation).
-11. **L'app fonctionne entièrement sans clé d'API** — l'assistant IA n'ajoute que du confort.
-12. **Tendances, pas vérités** — ce que disent la base de connaissances et l'assistant est présenté comme typique ; un écart n'est jamais une faute. Le contenu vin vit dans `web/knowledge/*.yaml`, jamais en dur dans le code (`npm run check:knowledge`).
-8. **Toute évolution du modèle de données reste compatible** avec les fiches et les sauvegardes existantes (valeurs par défaut à la lecture).
-13. **Une seule adresse, stable : https://rouspauviet.github.io/MyWine** — des testeurs l'ont dans Safari (et sur l'écran d'accueil) et ne peuvent pas en changer. Toute mise à jour leur arrive par un push sur `main`, à cette adresse : ne jamais changer le chemin de publication (`/MyWine/`, `base` de Vite), le nom ou la portée du service worker, les routes existantes (`#/journal`, `#/entry/:id`…), ni les clés du stockage local (`mywine.apiKey`, `mywine.aiModel`…) : leurs fiches, leur clé d'API et leur réglages doivent survivre à chaque mise à jour. Les liens déjà partagés (invitations, prêt de l'assistant) restent lisibles par les versions suivantes. Un push sur `main` est donc une mise en ligne chez eux : tester avant, et toujours demander.
+### Vie privée et données
+1. **Tout reste sur l'appareil.** Pas de compte, pas de serveur : les fiches vivent dans le navigateur (IndexedDB). Une dégustation à plusieurs voyage dans un lien chiffré, jamais par un serveur.
+2. **L'IA est un bonus, jamais une dépendance.** L'app fonctionne entièrement sans clé d'API. La clé de l'utilisateur reste dans son navigateur ; elle n'en sort que s'il la prête lui-même à un ami, chiffrée dans un lien (jamais dans une invitation). L'IA n'envoie à Anthropic que la photo ou la fiche que l'utilisateur lui confie.
+3. **Le dépôt est public : ni secret, ni donnée personnelle.** Aucune clé, aucune photo ou bouteille d'un utilisateur dans un fichier, un test ou un commit. Les tests utilisent des bouteilles publiques.
+
+### Produit
+4. **Deux intentions, jamais mélangées** : Aveugle (deviner, apprendre) et Mémoire (garder un souvenir). La dégustation à plusieurs est un mode Aveugle dont la vérité vient de l'hôte.
+5. **Rien de réel avant la révélation.** En Aveugle, aucune info sur la vraie bouteille avant l'étape Révélation ; le moteur ne lit que les notes du joueur ; chez un invité, la bouteille reste chiffrée jusqu'au code.
+6. **Bienveillance, pas de jugement.** Pas de note globale ni de classement entre personnes ; on dit « juste, proche, à revoir » champ par champ, et le niveau adapte l'aide sans juger.
+7. **La photo est un souvenir ; la lire est un bonus.** Lue sur le téléphone, elle n'y cherche que ce que la base connaît, ne remplit que les champs vides et, dans le doute, ne devine rien.
+8. **Pas de changement d'expérience sans décision écrite** dans `docs/60_Decisions/`.
+
+### Contenu vin
+9. **Des tendances, pas des vérités.** Ce que disent la base et l'IA est présenté comme typique ; un écart n'est jamais une faute (un Vin de France s'écarte souvent volontairement).
+10. **Le contenu vin vit dans la base, jamais dans le code** (`web/knowledge/`). Rien d'inventé : ni producteur, ni appellation, ni millésime fictifs. Ce qui est rédigé sans relecture porte `statut: à relire` ; une entrée `relu` par un œnologue ne se modifie pas.
+
+### Publication
+11. **Une seule adresse, stable : https://rouspauviet.github.io/MyWine.** Le chemin de publication (`/MyWine/`, `base` de Vite), le nom et la portée du service worker, les routes (`#/journal`, `#/entry/:id`…), les clés du stockage local (`mywine.apiKey`, `mywine.aiModel`…) et le format des liens partagés (invitations, prêt de l'assistant) ne changent jamais. Les fiches et sauvegardes existantes restent lisibles par chaque nouvelle version (valeurs par défaut à la lecture).
+12. **Un push sur `main` est une mise en ligne chez les testeurs : on teste avant, et on demande toujours.** Testé = `npm run check:knowledge` réussi (base, cas de dégustation, étiquettes) et les écrans touchés vérifiés en vue mobile.
+
+### Conventions
+JavaScript sans TypeScript (`.jsx`) · toute valeur visuelle (couleurs, tailles, durées) en token dans `web/src/styles/tokens.css` · une source de vérité par sujet · ce qui est généré (`knowledge/INDEX.md`) ne s'écrit jamais à la main.
 
 ## Rôle attendu (IA)
 

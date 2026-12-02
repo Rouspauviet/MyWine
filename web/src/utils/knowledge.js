@@ -3,7 +3,7 @@
 //   · d'une appellation : la région, le pays, la couleur et les cépages typiques ;
 //   · du texte d'une étiquette (scanné avec le « Texte en direct » de l'iPhone, ou collé) :
 //     l'appellation, le millésime, le producteur, le degré, le type, les cépages écrits.
-// Tout ce qui sort d'ici est une tendance à vérifier (règle 12) : l'app ne remplit que les champs vides.
+// Tout ce qui sort d'ici est une tendance à vérifier (règle 9) : l'app ne remplit que les champs vides.
 import { APPELLATION_LIST } from '../data/appellationList'
 import { APPELLATION_PROFILES } from '../data/appellationProfiles'
 import { REGION_GRAPES } from '../data/regionGrapes'

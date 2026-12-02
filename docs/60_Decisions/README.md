@@ -46,6 +46,7 @@ Qu'est-ce qui a été décidé ?
 | [2026-12-03-donnees-publiques-reconnaissance-et-base.md](2026-12-03-donnees-publiques-reconnaissance-et-base.md) | Pas de reconnaissance par l'image ; propositions chiffrées pour contrôler la base | ✅ En vigueur |
 | [2026-12-03-pays-etrangers.md](2026-12-03-pays-etrangers.md) | Un pays décrit se comporte comme une région ; appellations étrangères et leurs mentions | ✅ En vigueur |
 | [2026-12-03-vin-de-france.md](2026-12-03-vin-de-france.md) | « Vin de France » : hors appellation, sans profil, non comparé à la révélation | ✅ En vigueur |
+| [2026-12-03-regles-reecrites.md](2026-12-03-regles-reecrites.md) | Les règles non négociables réécrites (12 règles par thème + conventions) ; correspondance avec l'ancienne numérotation | ✅ En vigueur |
 | [2026-12-03-logogramme.md](2026-12-03-logogramme.md) | Le logogramme (rond de verre ouvert comme une question) : icône, accueil, révélation, journal | ✅ En vigueur |
 | [2026-12-03-base-en-fichiers-et-sommaire.md](2026-12-03-base-en-fichiers-et-sommaire.md) | Un fichier d'appellations par région et par pays ; sommaire `INDEX.md` généré | ✅ En vigueur |
 

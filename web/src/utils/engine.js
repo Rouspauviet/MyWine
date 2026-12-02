@@ -5,7 +5,7 @@
 // meilleures, avec leurs raisons. Les choix du dégustateur (une région, un cépage) servent aussi
 // d'indices : on enchaîne cépage ↔ région ↔ appellation.
 // Anti-révélation : il ne lit que les notes et les choix du joueur, jamais la vraie bouteille.
-// Tout ce qu'il dit est une tendance (règle 12).
+// Tout ce qu'il dit est une tendance (règle 9).
 import { KB, colorEntry, sharesOf, appellationNamed, grapeNamed, placeNamed } from '../data/knowledgeBase'
 import { OBSERVABLES, FREQUENCIES, SHARES, COMMONNESS, optionOf, observableOf } from '../data/vocabulary'
 import { nameKey } from './text'
