@@ -158,23 +158,31 @@
   frequence: peu courante
   climat: chaud
   voisines: [Provence, Languedoc, Roussillon]
-  a_propos: Cépages locaux (Niellucciu, Sciaccarellu, Vermentinu) entre mer et montagne.
+  a_propos: >-
+    Une île-montagne où la vigne regarde la mer : des cépages qu'on ne trouve presque nulle part
+    ailleurs (Niellucciu, Sciaccarellu, Vermentinu), le parfum du maquis, et d'abord du rosé.
   par_couleur:
-    rouge:
-      cepages: { Niellucciu: majoritaire, Sciaccarellu: fréquent, Grenache: fréquent, Syrah: minoritaire }
-      petit_cours: >-
-        Deux cépages corses. Le Niellucciu (cousin du Sangiovese), au nord à Patrimonio : cerise,
-        réglisse, tanins fermes. Le Sciaccarellu, au sud : rouge clair, framboise et poivre. Et
-        toujours une note de maquis.
-    blanc:
-      frequence: peu courante
-      cepages: { Vermentino: majoritaire }
-      petit_cours: >-
-        Le Vermentino : agrumes, fleurs, amande, une note saline de bord de mer.
     rose:
       frequence: courante
-      cepages: { Sciaccarellu: fréquent, Niellucciu: fréquent, Grenache: fréquent }
-      petit_cours: Des rosés pâles et frais, poivrés.
+      cepages: { Niellucciu: fréquent, Sciaccarellu: fréquent, Grenache: fréquent, Cinsault: minoritaire }
+      petit_cours: >-
+        Plus de la moitié des vins corses sont des rosés : pâles et frais, agrumes et petits fruits,
+        avec souvent une pointe poivrée. Au sud, le Sciaccarellu les fait très clairs et fins ; au
+        nord, le Niellucciu leur donne plus de corps.
+    rouge:
+      cepages: { Niellucciu: majoritaire, Sciaccarellu: fréquent, Grenache: fréquent, Syrah: minoritaire, Carcaghjolu Neru: rare, Graciano: rare }
+      petit_cours: >-
+        Deux cépages corses. Le Niellucciu (proche du Sangiovese), au nord à Patrimonio : cerise,
+        réglisse, tanins fermes et fraîcheur. Le Sciaccarellu, au sud (Ajaccio, Sartène) : rouge
+        clair, framboise et poivre, des tanins fins. Ailleurs on les assemble au Grenache. Et
+        souvent une note de maquis, entre garrigue et myrte.
+    blanc:
+      frequence: peu courante
+      cepages: { Vermentino: majoritaire, Biancu Gentile: rare }
+      petit_cours: >-
+        Le Vermentinu (Vermentino) fait presque tous les blancs : agrumes, fleurs blanches, amande,
+        et une finale saline de bord de mer. Plus ample à Patrimonio, plus tendu et iodé sur les
+        schistes du cap Corse. Le Biancu Gentile, sauvé de l'oubli, est plus exotique et rond.
 
 - nom: Jura
   statut: à relire

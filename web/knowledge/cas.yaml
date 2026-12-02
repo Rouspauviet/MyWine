@@ -741,3 +741,84 @@
   notes: { type: rose, robe: Rose foncé, corps: Moyen, sucrosite: Sec, aromes: [Fruits rouges légers] }
   choisi: { pays: Espagne }
   attendu: { appellation: Cigales, dans_les: 3 }
+
+# ── Corse ──
+
+- nom: "Sans rien choisir : rosé très pâle, agrumes, sec et frais → Corse ou Provence"
+  notes: { type: rose, robe: Rose pâle, sucrosite: Sec, vivacite: Fraîche, corps: Léger, aromes: [Fruits rouges légers, Agrumes] }
+  attendu: { region: Corse, dans_les: 3 }
+
+- nom: "Sciaccarellu choisi : rouge clair, framboise, poivre → Corse"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Épices], aromes_precis: [Framboise, Poivre] }
+  choisi: { cepage: Sciaccarellu }
+  attendu: { region: Corse }
+
+- nom: "Patrimonio rouge"
+  notes: { type: rouge, robe: Rubis, tanins: Marqués, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Balsamique], aromes_precis: [Cerise, Réglisse] }
+  choisi: { region: Corse }
+  attendu: { appellation: Patrimonio, cepage: Niellucciu, dans_les: 2 }
+
+- nom: "Patrimonio blanc"
+  notes: { type: blanc, robe: Jaune citrin, acidite: Fraîche, texture: Onctueuse, aromes: [Fruits à chair blanche, Minéral], aromes_precis: [Amande, Pêche] }
+  choisi: { region: Corse }
+  attendu: { appellation: Patrimonio, dans_les: 2 }
+
+- nom: "Patrimonio rosé"
+  notes: { type: rose, robe: Rose saumon, sucrosite: Sec, corps: Moyen, structure: Présente, aromes: [Fruits rouges légers] }
+  choisi: { region: Corse }
+  attendu: { appellation: Patrimonio, dans_les: 3 }
+
+- nom: "Ajaccio, Sciaccarellu"
+  notes: { type: rouge, robe: Rubis clair, tanins: Discrets, tanins_texture: [Soyeux], acidite: Fraîche, corps: Léger, aromes: [Fruits rouges, Épices, Floral], aromes_precis: [Framboise, Poivre] }
+  choisi: { region: Corse }
+  attendu: { appellation: Ajaccio, cepage: Sciaccarellu, dans_les: 2 }
+
+- nom: "Sartène rouge"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Moyenne, corps: Moyen, longueur: Longue, aromes: [Fruits rouges, Épices, Balsamique], aromes_precis: [Framboise, Poivre, Réglisse] }
+  choisi: { region: Corse }
+  attendu: { appellation: Vin de Corse Sartène, cepage: Sciaccarellu, dans_les: 3 }
+
+- nom: "Calvi rouge"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, tanins_texture: [Veloutés], maturite: Fruit mûr, corps: Ample, acidite: Moyenne, aromes: [Fruits rouges, Fruits noirs, Épices], aromes_precis: [Cerise, Poivre] }
+  choisi: { region: Corse }
+  attendu: { appellation: Vin de Corse Calvi, dans_les: 3 }
+
+- nom: "Calvi blanc"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Fraîche, texture: Souple, aromes: [Floral, Fruits à chair blanche], aromes_precis: [Fleurs blanches, Pêche] }
+  choisi: { region: Corse }
+  attendu: { appellation: Vin de Corse Calvi, dans_les: 3 }
+
+- nom: "Figari rouge"
+  notes: { type: rouge, robe: Grenat, tanins: Marqués, corps: Moyen, acidite: Moyenne, aromes: [Fruits noirs, Épices], aromes_precis: [Mûre, Réglisse] }
+  choisi: { region: Corse }
+  attendu: { appellation: Vin de Corse Figari, dans_les: 2 }
+
+- nom: "Porto-Vecchio rosé"
+  notes: { type: rose, robe: Rose pâle, sucrosite: Sec, vivacite: Vive, corps: Léger, aromes: [Agrumes, Fruits rouges légers] }
+  choisi: { region: Corse }
+  attendu: { appellation: Vin de Corse Porto-Vecchio, dans_les: 3 }
+
+- nom: "Porto-Vecchio rouge"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, acidite: Fraîche, corps: Moyen, aromes: [Fruits rouges, Floral], aromes_precis: [Cerise, Framboise] }
+  choisi: { region: Corse }
+  attendu: { appellation: Vin de Corse Porto-Vecchio, dans_les: 3 }
+
+- nom: "Coteaux du Cap Corse blanc"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Vive, texture: Légère et sèche, mineralite: Marquée, mineralite_type: [Iode], aromes: [Agrumes, Minéral], aromes_precis: [Citron, Iode] }
+  choisi: { region: Corse }
+  attendu: { appellation: Vin de Corse Coteaux du Cap Corse }
+
+- nom: "Muscat du Cap Corse"
+  notes: { type: blanc, robe: Jaune doré, texture: Grasse et ronde, aromes: [Floral, Agrumes, Miel/Cire], aromes_precis: [Rose, Orange] }
+  choisi: { region: Corse }
+  attendu: { appellation: Muscat du Cap Corse, cepage: Muscat }
+
+- nom: "Vin de Corse rouge"
+  notes: { type: rouge, robe: Rubis, tanins: Présents, corps: Moyen, acidite: Moyenne, maturite: Fruit mûr, aromes: [Fruits rouges], aromes_precis: [Cerise, Fraise] }
+  choisi: { region: Corse }
+  attendu: { appellation: Vin de Corse, dans_les: 3 }
+
+- nom: "Vermentinu"
+  notes: { type: blanc, robe: Jaune pâle, acidite: Fraîche, texture: Souple, aromes: [Agrumes, Floral], aromes_precis: [Citron, Amande] }
+  choisi: { region: Corse }
+  attendu: { cepage: Vermentino }

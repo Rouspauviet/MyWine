@@ -451,7 +451,7 @@
 
 - nom: Vermentino
   statut: à relire
-  synonymes: [Rolle]
+  synonymes: [Rolle, Vermentinu, Malvasia di Corsica, Malvoisie de Corse]
   couleur: blanc
   frequence: courante
   style: blanc-vif
@@ -1036,7 +1036,7 @@
 
 - nom: Sciaccarellu
   statut: à relire
-  synonymes: [Sciaccarello]
+  synonymes: [Sciaccarello, Sciacarello, Sciaccarelu]
   couleur: rouge
   frequence: rare
   style: rouge-leger
@@ -1054,7 +1054,7 @@
 
 - nom: Niellucciu
   statut: à relire
-  synonymes: [Nielluccio]
+  synonymes: [Nielluccio, Niellucio]
   couleur: rouge
   frequence: rare
   style: rouge-structure
@@ -1586,7 +1586,7 @@
 
 - nom: Graciano
   statut: à relire
-  synonymes: []
+  synonymes: [Minustellu, Morrastel]
   couleur: rouge
   frequence: rare
   style: rouge-structure
@@ -1786,3 +1786,39 @@
   etranger: [Espagne]
   a_propos: >-
     Le blanc du Txakoli basque : très vif, citron et pomme verte, peu d'alcool, parfois perlant.
+
+- nom: Biancu Gentile
+  statut: à relire
+  synonymes: [Bianco Gentile]
+  couleur: blanc
+  frequence: rare
+  style: blanc-aromatique
+  corps: 4
+  acidite: 3
+  familles: [Fruits tropicaux, Fruits à chair blanche, Floral]
+  aromes: [Mangue, Pêche, Fleurs blanches]
+  confusions: [Viognier, Vermentino]
+  regions: [Corse]
+  etranger: []
+  a_propos: >-
+    Un vieux blanc corse sauvé de l'oubli : parfumé, fruits exotiques et pêche, ample et rond,
+    souvent assemblé au Vermentinu.
+
+- nom: Carcaghjolu Neru
+  statut: à relire
+  synonymes: [Carcajolo Nero]
+  couleur: rouge
+  frequence: rare
+  style: rouge-structure
+  robe: profond
+  tanins: 4
+  corps: 4
+  acidite: 4
+  familles: [Fruits noirs, Épices]
+  aromes: [Mûre, Réglisse, Poivre]
+  confusions: [Niellucciu, Graciano]
+  regions: [Corse]
+  etranger: []
+  a_propos: >-
+    Un rouge corse ancien, remis en culture surtout dans le sud (Figari) : très coloré, fruits
+    noirs, épices, tanins fermes ; on l'assemble pour donner de la couleur et de la tenue.

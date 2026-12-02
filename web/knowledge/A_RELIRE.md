@@ -87,3 +87,13 @@ Reste pour les œnologues humains : les noms officiels de La Clape et Pic Saint-
 - Alias à surveiller pour la lecture d'étiquette (noms de villes) : Alicante, Málaga, Marsala, Trento, Orvieto, Frascati — le moteur ne les prend que sur une ligne courte ou après « Denominación de Origen » / « DOC ».
 - Cépages cités sans fiche : Carricante, Schiava, Friulano, Ribolla Gialla, Rondinella, Grechetto, Malvasia Nera, Frappato, Catarratto, Vernaccia, Tinta Negra.
 - Compléments : Friuli Colli Orientali, Maremma Toscana, Veneto, Salento, Puglia, Umbria (IGT), Valencia, Vino de la Tierra de Castilla y León, Ribeiro, Cigales ; écritures longues d'étiquette ajoutées en alias (Valpolicella Classico Superiore Ripasso, Barbera d'Asti Superiore, Bolgheri Superiore…). Cépages cités sans fiche en plus : Refosco, Nero di Troia, Merseguera, Treixadura.
+
+## Corse — 2026-12-03
+
+- Corse, lot détaillé (2026-12-03) : chaque dénomination a maintenant sa signature (Sartène : Sciaccarellu plus solaire qu'Ajaccio ; Calvi : rouges mûrs, blancs floraux ; Figari : rouges sombres et fermes ; Porto-Vecchio : frais, rosés vifs) — ce sont des tendances de terroir, à confirmer par des dégustateurs corses.
+- Nouvelle dénomination : Vin de Corse Coteaux du Cap Corse (blancs de Vermentinu très salins sur schistes).
+- Le rosé passe en premier pour Vin de Corse et Porto-Vecchio (plus de la moitié de la production corse) ; à vérifier par dénomination.
+- Minustellu ajouté comme synonyme du Graciano (identité génétique admise) ; Niellucciu présenté comme « proche du Sangiovese » (parenté discutée).
+- Fiches ajoutées : Biancu Gentile, Carcaghjolu Neru. Cités sans fiche : Codivarta. Restent hors base : Morescola, Barbarossa, Genovese, Rossola.
+- Sans rien choisir, un rouge clair poivré et framboisé sort d'abord Beaujolais, Bourgogne, Loire, Jura avant la Corse : normal (régions bien plus courantes, profils proches) ; la Corse sort dès que le Sciaccarellu est choisi.
+- Écritures corses reconnues sur les étiquettes : Vermentinu, Malvasia di Corsica, « Corse Calvi », « Corse Sartène »….

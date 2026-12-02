@@ -177,18 +177,24 @@ function detectAppellation(lines) {
   }
   // 2. « de l'appellation Bordeaux », « AOC Pauillac », « AOP Sancerre », « Pauillac AOC » : ce qui suit
   //    (ou précède) la mention, même sans « contrôlée ». L'appellation la plus longue qui colle.
-  for (const m of all.matchAll(/\b(?:appell?ation|aoc|aop|igp)\s+(.{3,60})/g)) {
+  for (const m of all.matchAll(/\b(?:appell?ation|aoc|aop|igp|igt|docg?|doca|dop|dac)\s+(.{3,60})/g)) {
     const after = m[1]
     const hit = APPELLATION_KEYS.find(({ key }) => after.startsWith(key + ' ') || after === key)
     if (hit) return hit.a
   }
-  for (const m of all.matchAll(/(.{3,60})\s+(?:aoc|aop|igp)\b/g)) {
+  for (const m of all.matchAll(/(.{3,60})\s+(?:aoc|aop|igp|igt|docg?|doca|dop|dac)\b/g)) {
     const before = m[1]
     const hit = APPELLATION_KEYS.find(({ key }) => before.endsWith(' ' + key) || before === key)
     if (hit) return hit.a
   }
   // 3. Une ligne qui est le nom d'une appellation, éventuellement suivi de peu (« Mercurey 2019 »,
   //    « Bordeaux rouge ») : sur une étiquette, l'appellation a souvent sa propre ligne.
+  //    D'abord deux lignes qui se suivent et forment ensemble un nom (« Vin de Corse » / « Coteaux du Cap Corse »).
+  for (let i = 0; i + 1 < lines.length; i++) {
+    const l = flat(lines[i] + ' ' + lines[i + 1])
+    const hit = APPELLATION_KEYS.find(({ key }) => l === key || (l.startsWith(key + ' ') && l.length - key.length <= 9))
+    if (hit && hit.key.length > flat(lines[i]).length + 1 && hit.key.length > flat(lines[i + 1]).length + 1) return hit.a
+  }
   for (const line of lines) {
     const l = flat(line)
     const hit = APPELLATION_KEYS.find(({ key }) => l === key || (l.startsWith(key + ' ') && l.length - key.length <= 9))
@@ -327,7 +333,11 @@ const GRAPE_NAMES = [...new Set([
   ...Object.values(APPELLATION_PROFILES).flatMap(p => Object.values(p.grapes).flat()),
   ...Object.values(REGION_GRAPES).flatMap(r => Object.values(r).flatMap(e => e.grapes)),
 ])]
-const GRAPE_ALIASES = { 'shiraz': 'Syrah', 'sauvignon': 'Sauvignon Blanc', 'chenin': 'Chenin Blanc', 'cot': 'Malbec', 'rolle': 'Vermentino', 'meunier': 'Pinot Meunier', 'melon': 'Melon de Bourgogne', 'grenache noir': 'Grenache' }
+// Les autres noms d'un cépage écrits dans la base (Vermentinu, Primitivo, Garnacha…) se lisent aussi sur l'étiquette
+const GRAPE_ALIASES = {
+  ...Object.fromEntries(KB.cepages.flatMap(g => (g.synonymes ?? []).map(s => [flat(s), g.nom]))),
+  'shiraz': 'Syrah', 'sauvignon': 'Sauvignon Blanc', 'chenin': 'Chenin Blanc', 'cot': 'Malbec', 'rolle': 'Vermentino', 'meunier': 'Pinot Meunier', 'melon': 'Melon de Bourgogne', 'grenache noir': 'Grenache',
+}
 const GRAPE_KEYS = [
   ...GRAPE_NAMES.map(name => ({ key: flat(name), name })),
   ...Object.entries(GRAPE_ALIASES).map(([key, name]) => ({ key, name })),
