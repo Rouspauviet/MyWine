@@ -670,6 +670,8 @@ button.banner { text-align: left; width: 100%; }
 .flavor-name.real { fill: var(--zone-ink); font-size: var(--f-sm); font-weight: var(--w-bold); }
 .flavor-name.guess { fill: var(--text); font-size: var(--f-sm); font-weight: var(--w-semibold); }
 .flavor-name.near { fill: var(--text); }
+.mine-dot { fill: var(--surface); stroke: var(--text); stroke-width: 1.2; }
+.mine-dot.liked { fill: var(--text); }
 .flavor-you circle { fill: var(--text); stroke: var(--surface); stroke-width: var(--stroke); }
 .flavor-you text { font-size: var(--f-xs); font-weight: var(--w-bold); fill: var(--text); paint-order: stroke; stroke: var(--surface-sunken); stroke-width: 3; }
 .legend-mark.zone { width: var(--s-5); height: var(--s-3); border-radius: var(--r-full); border: var(--stroke) solid var(--zone-ink); background: color-mix(in srgb, var(--zone) 35%, transparent); }
@@ -677,6 +679,7 @@ button.banner { text-align: left; width: 100%; }
 .legend-mark.skin-rouge { width: var(--s-2); height: var(--s-2); background: var(--border-strong); }
 .legend-mark.skin-blanc { width: var(--s-2); height: var(--s-2); border: var(--stroke) solid var(--border-strong); }
 .legend-mark.you-map { background: var(--text); }
+.legend-mark.mine-other { background: var(--surface); border: 1px solid var(--text); }
 
 /* ── Liens dans le texte, réponses de l'entraînement ── */
 .text-link { display: inline; padding: 0; color: var(--primary); text-decoration: underline; text-underline-offset: 2px; font: inherit; }

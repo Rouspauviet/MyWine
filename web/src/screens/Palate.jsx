@@ -1,5 +1,5 @@
-// Mon palais — ce que je bois, ce que j'aime, ce que je reconnais à l'aveugle.
-// Un portrait, pas un bulletin : ni score, ni niveau, ni comparaison avec d'autres.
+// Mon palais — ce que tu aimes (et pourquoi), ton palais à l'aveugle, ce que tu bois — décision
+// 2026-12-06-mon-palais-ce-que-tu-aimes. Un portrait, pas un bulletin : ni score, ni niveau, ni comparaison avec d'autres.
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Lightbulb, GraduationCap } from 'lucide-react'
@@ -8,7 +8,11 @@ import { StackBar, BarList } from '../components/Charts'
 import FranceMap from '../components/FranceMap'
 import * as db from '../db/db'
 import { buildPalate } from '../utils/palate'
+import FlavorMap from '../components/FlavorMap'
+import { grapePath } from './Grape'
 
+// Noms des types de vin, au singulier et au pluriel
+const WINE_WORDS = { rouge: ['rouge', 'rouges'], blanc: ['blanc', 'blancs'], rose: ['rosé', 'rosés'], petillant: ['vin à bulles', 'vins à bulles'] }
 const stars = (value) => `${value.toFixed(1).replace('.', ',')} ★`
 
 export default function Palate() {
@@ -34,13 +38,88 @@ export default function Palate() {
   }
 
   const regionNames = Object.keys(palate.regionCounts)
-  const liked = palate.likedGrapes.length > 0 || palate.likedRegions.length > 0
+  // Ce que tu aimes, par type : complet dès trois vins aimés, sinon ce qu'il manque
+  const complete = palate.tastes.filter(t => t.zone)
+  const partial = palate.tastes.filter(t => !t.zone && t.count > 0)
 
   return (
     <Screen>
       <Header title="Mon palais" label={`${palate.total} ${palate.total > 1 ? 'vins' : 'vin'} au journal`} onBack={back} />
       <Body>
-        <Card title="Ce que je bois">
+        <Card title="Ce que tu aimes">
+          {complete.map(t => (
+            <div key={t.type} className="chart-block">
+              <p className="lesson-text"><strong>{t.sentence}</strong>{t.likedGrapes.length > 0 && ` Tes vins aimés : ${t.likedGrapes.join(', ')}.`}</p>
+              <FlavorMap color={t.type} likedZone={t.zone} mine={t.mine} named={t.toTry} onPick={name => navigate(grapePath(name))} />
+              <div className={`legend zone-colors type-${t.type}`}>
+                <span><span className="legend-mark zone" /> Ce que tu aimes</span>
+                <span><span className="legend-mark you-map" /> Tes bouteilles aimées</span>
+                {t.mine.some(b => !b.liked) && <span><span className="legend-mark mine-other" /> les autres</span>}
+              </div>
+              {t.toTry.length > 0 && (
+                <p className="insight"><Lightbulb size={16} /><span>À essayer, au cœur de ce que tu aimes :{' '}
+                  {t.toTry.map((g, i) => <span key={g}>{i > 0 && ', '}<button type="button" className="text-link strong" onClick={() => navigate(grapePath(g))}>{g}</button></span>)}.
+                </span></p>
+              )}
+              {t.feels.length > 0 && <p className="muted left">Tes mots pour ces vins : {t.feels.join(', ')}.</p>}
+            </div>
+          ))}
+          {partial.map(t => {
+            const [one, many] = WINE_WORDS[t.type]
+            return (
+              <p key={t.type} className="muted left">
+                {t.liked ? `${t.liked} ${t.liked > 1 ? `${many} aimés` : `${one} aimé`}` : `Aucun ${one} aimé pour l'instant`} : encore {t.missing} pour dessiner tes {many} préférés.
+              </p>
+            )
+          })}
+          {!complete.length && !partial.length && (
+            <p className="muted left">Note tes vins (4 ou 5 étoiles, ou coup de cœur) : dès trois vins aimés d'un même type, tu verras ici le style que tu préfères.</p>
+          )}
+          {palate.likedRegions.length > 0 && (
+            <>
+              <p className="chart-title">Régions les mieux notées</p>
+              <BarList items={palate.likedRegions.map(r => ({ ...r, note: stars(r.value) }))} />
+            </>
+          )}
+          {palate.favorites > 0 && <p className="muted left">{palate.favorites} {palate.favorites > 1 ? 'coups de cœur' : 'coup de cœur'} au journal.</p>}
+        </Card>
+
+        <Card title="Ton palais à l'aveugle">
+          {palate.blind.length > 0 ? (
+            <>
+              {palate.blind.map(field => (
+                <div key={field.key} className="chart-block">
+                  <p className="chart-title">{field.label}</p>
+                  <StackBar label={field.label} segments={[
+                    { key: 'exact', label: field.exact > 1 ? 'justes' : 'juste', value: field.exact, tone: 'match' },
+                    { key: 'close', label: field.close > 1 ? 'proches' : 'proche', value: field.close, tone: 'close' },
+                    { key: 'miss', label: 'à revoir', value: field.miss, tone: 'miss' },
+                  ]} />
+                </div>
+              ))}
+              <p className="muted left">Sur {palate.blindCount} {palate.blindCount > 1 ? 'dégustations' : 'dégustation'} à l'aveugle. Un repère pour toi, pas une note.</p>
+            </>
+          ) : (
+            <p className="muted left">Fais une dégustation à l'aveugle jusqu'à la révélation : tu verras ici ce que tu reconnais le mieux.</p>
+          )}
+          <p className="chart-title">Tes penchants</p>
+          {palate.leanings.length > 0 ? (
+            <>
+              {palate.leanings.map(l => (
+                <p key={l.key} className="insight"><Lightbulb size={16} /><span>Tu perçois souvent {l.text} que la plupart des vins dégustés ({l.count} dégustations).</span></p>
+              ))}
+              <p className="muted left">Ce n'est pas une erreur, c'est ton palais. Le savoir aide à ajuster tes hypothèses.</p>
+            </>
+          ) : (
+            <p className="muted left">
+              {palate.profiled >= 3
+                ? 'Aucun penchant net : ta perception suit de près les profils typiques.'
+                : 'Après trois dégustations à l\'aveugle, tu verras ici si tu perçois les tanins, le corps ou l\'acidité plus ou moins que la moyenne.'}
+            </p>
+          )}
+        </Card>
+
+        <Card title="Ce que tu bois">
           <StackBar label="Répartition par type" segments={palate.types} />
           {palate.grapes.length > 0 && (
             <>
@@ -50,10 +129,8 @@ export default function Palate() {
           )}
         </Card>
 
-        {/* Ma carte des saveurs : en pause (décision 2026-12-05-carte-des-saveurs-v2) — à repenser avec Mon palais */}
-
         {(regionNames.length > 0 || palate.countries.length > 0) && (
-          <Card title="Mon tour de France">
+          <Card title="Ton tour de France">
             <FranceMap counts={palate.regionCounts} selected={region} onPick={name => setRegion(r => (r === name ? null : name))} />
             <p className="muted">
               {region
@@ -73,65 +150,6 @@ export default function Palate() {
             )}
           </Card>
         )}
-
-        <Card title="Ce que j'aime">
-          {liked ? (
-            <>
-              {palate.likedGrapes.length > 0 && (
-                <>
-                  <p className="chart-title">Cépages les mieux notés</p>
-                  <BarList items={palate.likedGrapes.map(g => ({ ...g, note: stars(g.value) }))} />
-                </>
-              )}
-              {palate.likedRegions.length > 0 && (
-                <>
-                  <p className="chart-title">Régions les mieux notées</p>
-                  <BarList items={palate.likedRegions.map(r => ({ ...r, note: stars(r.value) }))} />
-                </>
-              )}
-            </>
-          ) : (
-            <p className="muted left">Note au moins deux vins d'un même cépage ou d'une même région pour voir tes préférences se dessiner.</p>
-          )}
-          {palate.favorites > 0 && <p className="muted left">{palate.favorites} {palate.favorites > 1 ? 'coups de cœur' : 'coup de cœur'} au journal.</p>}
-        </Card>
-
-        <Card title="Ce que je reconnais à l'aveugle">
-          {palate.blind.length > 0 ? (
-            <>
-              {palate.blind.map(field => (
-                <div key={field.key} className="chart-block">
-                  <p className="chart-title">{field.label}</p>
-                  <StackBar label={field.label} segments={[
-                    { key: 'exact', label: field.exact > 1 ? 'justes' : 'juste', value: field.exact, tone: 'match' },
-                    { key: 'close', label: field.close > 1 ? 'proches' : 'proche', value: field.close, tone: 'close' },
-                    { key: 'miss', label: 'à revoir', value: field.miss, tone: 'miss' },
-                  ]} />
-                </div>
-              ))}
-              <p className="muted left">Sur {palate.blindCount} {palate.blindCount > 1 ? 'dégustations' : 'dégustation'} à l'aveugle. Un repère pour toi, pas une note.</p>
-            </>
-          ) : (
-            <p className="muted left">Fais une dégustation à l'aveugle jusqu'à la révélation : tu verras ici ce que tu reconnais le mieux.</p>
-          )}
-        </Card>
-
-        <Card title="Mes penchants">
-          {palate.leanings.length > 0 ? (
-            <>
-              {palate.leanings.map(l => (
-                <p key={l.key} className="insight"><Lightbulb size={16} /><span>Tu perçois souvent {l.text} que la plupart des vins dégustés ({l.count} dégustations).</span></p>
-              ))}
-              <p className="muted left">Ce n'est pas une erreur, c'est ton palais. Le savoir aide à ajuster tes hypothèses.</p>
-            </>
-          ) : (
-            <p className="muted left">
-              {palate.profiled >= 3
-                ? 'Aucun penchant net : ta perception suit de près les profils typiques.'
-                : 'Après trois dégustations à l\'aveugle de rouges ou de blancs, tu verras ici si tu perçois les tanins, le corps ou l\'acidité plus ou moins que la moyenne.'}
-            </p>
-          )}
-        </Card>
       </Body>
       <Footer>
         <button className="btn btn-secondary grow" onClick={() => navigate('/quiz')}>

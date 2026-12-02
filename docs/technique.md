@@ -104,7 +104,7 @@ src/
 | `/join/:token` | Join — arrivée de l'invité, choix du niveau | À plusieurs |
 | `/memory/new` | RecordEdit (création) | Mémoire |
 | `/journal` | Journal | commun |
-| `/palate` | Palate — "Mon palais" : portrait calculé à partir du journal (sa carte des saveurs est en pause) | commun |
+| `/palate` | Palate — "Mon palais" : ce que tu aimes (tache sur la carte des saveurs), ton palais à l'aveugle, ce que tu bois | commun |
 | `/grape/:name` | Grape — fiche d'un cépage de la base | commun |
 | `/quiz` | Quiz — entraînement à reconnaître un cépage, sans score | commun |
 | `/entry/:id` | Entry — fiche complète | commun |
@@ -170,7 +170,7 @@ Aucune bibliothèque de graphiques : tout est en SVG ou en HTML/CSS écrits dans
 | `utils/engine.js` · `PARAMS` | Réglages du moteur, valeurs de l'app par défaut ; `resetEngine()` après un changement (outil de mesure). `sweet: 'gradue'` : un cépage est doux selon la part de vins doux parmi ses appellations (décision cepages-doux) |
 | `components/Charts.jsx` | `ProfileChart` (une vague par axe), `StackBar` (barre empilée), `BarList` (classement) |
 | `data/franceMap.js`, `components/FranceMap.jsx` | Contour de France simplifié et position des quatorze régions, calculés à partir de coordonnées approximatives. Deux usages : `real` / `guess` (Comparaison) ou `counts` (Mon palais) |
-| `utils/palate.js`, `screens/Palate.jsx` | `buildPalate(records)` : ce que je bois, aime, reconnais, et mes penchants. Rien n'est stocké |
+| `utils/palate.js`, `screens/Palate.jsx` | `buildPalate(records)` : ce que je bois, reconnais, mes penchants, et `tastes` — par type, la zone des vins aimés sur la carte des saveurs (place du cépage, ou du cépage d'une appellation à cépage unique), la phrase, les cépages à essayer. Rien n'est stocké. `FlavorMap` reçoit `likedZone`, `mine`, `named` |
 | `data/sensory.js`, `components/Sensory.jsx` | `RobePicker`, `AromaWheel`, `Gauge`. Chaque robe et chaque famille aromatique renvoie à un token `--robe-*` ou `--aroma-*`. Un champ de `STRUCTURE_FIELDS` marqué `scale: true` passe par la jauge |
 | `data/vues.js` (profils) | Profils fins (1 à 5), arômes précis, régions et pays de chaque cépage ; `aromasOf(famille, type)` : arômes précis d'une famille pour une couleur de vin |
 | `utils/profile.js` | Aussi : `perceivedOf(record)` (la saisie ramenée de 1 à 5), `typicalAxes(grape)`, `flavorPoint(profil, couleur)` |

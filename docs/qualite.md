@@ -45,7 +45,7 @@ Les points marqués **(auto)** sont vérifiés par `npm run test:ecrans` : à re
 - [ ] Après "Comparer et enregistrer" (ou le code, à plusieurs) : le logogramme se trace puis se ferme (auto) ; réponses dévoilées une à une, puis la bouteille et sa photo ; "Tout révéler" saute ; rouvrir la comparaison ne rejoue pas
 - [ ] Comparaison : carte "D'où il vient" (région réelle, hypothèse, trait), profil comparé en tête de "Pour comprendre"
 - [ ] "Partager mon résultat" : la feuille de partage propose une image ; en solo aussi
-- [ ] Accueil et journal → "Mon palais" : types, cépages, carte de France (toucher une région), préférences, reconnaissance à l'aveugle, penchants ; journal vide → message d'attente (pas de carte des saveurs : en pause)
+- [ ] Accueil et journal → "Mon palais" : ce que tu aimes (phrase, tache « Ce que tu aimes », à essayer — dès trois vins aimés d'un type), palais à l'aveugle et penchants, ce que tu bois, carte de France (toucher une région) ; journal vide → message d'attente
 - [ ] Débutant, étape Hypothèses (rouge ou blanc, corps ou tanins et acidité notés) : carte des saveurs avec le point "Toi" ; Amateur : la carte dans "Aide-moi à raisonner"
 - [ ] Comparaison : carte des saveurs du type de vin (rouge, blanc, rosé, bulles) — tache du cépage à la couleur du vin, piste en pointillé, « Toi », noms lisibles dans le cadre ; toucher un cépage ouvre sa fiche
 - [ ] Comparaison : profil comparé en vagues, comparé à l'appellation révélée (rouge, blanc, rosé, bulles : corps et vivacité)

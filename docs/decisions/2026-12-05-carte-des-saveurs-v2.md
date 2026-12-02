@@ -1,6 +1,6 @@
 # Carte des saveurs v2 : peu de taches, toutes nommées, à la couleur du vin
 
-**Statut : validée le 2026-12-02 — en ligne en v4.8.0.** Placement des cépages revu : [carte-placee-par-cepage](2026-12-05-carte-placee-par-cepage.md).
+**Statut : validée le 2026-12-02 — en ligne en v4.8.0.** Mon palais retrouve une carte (une seule tache, « Ce que tu aimes ») : [mon-palais-ce-que-tu-aimes](2026-12-06-mon-palais-ce-que-tu-aimes.md). Placement des cépages revu : [carte-placee-par-cepage](2026-12-05-carte-placee-par-cepage.md).
 
 ## Contexte
 

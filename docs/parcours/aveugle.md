@@ -112,14 +112,12 @@ Un champ n'est comparé que si l'hypothèse **et** la réalité sont renseignée
 
 ## 6 bis. Mon palais `/palate`
 
-Ouvert depuis l'accueil et le journal. Un portrait calculé à l'affichage, sans score ni classement :
+Ouvert depuis l'accueil et le journal. Un portrait calculé à l'affichage, sans score ni classement, qui réunit l'Aveugle et la Mémoire — décision [mon-palais-ce-que-tu-aimes](../decisions/2026-12-06-mon-palais-ce-que-tu-aimes.md) :
 
-- **Ce que je bois** : répartition par type, cépages les plus goûtés.
-- **Mon tour de France** : la carte, un point par région goûtée, plus gros avec le nombre de bouteilles ; toucher une région donne son détail et un lien vers ses bouteilles. Vins étrangers listés par pays.
-- ~~Ma carte des saveurs~~ : **en pause** depuis la carte v2 — illisible avec des dizaines de bouteilles ; à repenser avec tout Mon palais (roadmap).
-- **Ce que j'aime** : cépages et régions les mieux notés (à partir de deux vins notés).
-- **Ce que je reconnais à l'aveugle** : juste / proche / à revoir, champ par champ.
-- **Mes penchants** : "Tu perçois souvent les tanins plus marqués que le profil typique" — affiché à partir de trois dégustations et d'un écart moyen d'un demi-niveau.
+- **Ce que tu aimes**, par type de vin, dès trois vins aimés (4 ou 5 étoiles, ou coup de cœur) : une phrase (« Tes rouges préférés sont plutôt légers et vifs », d'après la place typique de leurs cépages sur la carte des saveurs), la carte du type avec **une seule tache, « Ce que tu aimes »**, tes bouteilles en points d'encre (pleins : aimées), **À essayer** (jusqu'à trois cépages au cœur de la tache, absents du journal) et tes mots de ressenti les plus fréquents. Avant trois vins aimés : ce qu'il manque. Puis les régions les mieux notées et les coups de cœur.
+- **Ton palais à l'aveugle** : juste / proche / à revoir, champ par champ ; puis **tes penchants** : "Tu perçois souvent les tanins plus marqués que le profil typique" — affiché à partir de trois dégustations et d'un écart moyen d'un demi-niveau.
+- **Ce que tu bois** : répartition par type, cépages les plus goûtés.
+- **Ton tour de France** : la carte, un point par région goûtée, plus gros avec le nombre de bouteilles ; toucher une région donne son détail et un lien vers ses bouteilles. Vins étrangers listés par pays.
 - En bas, "M'entraîner à reconnaître les cépages" ouvre l'entraînement (`/quiz`) : un profil, quatre propositions, l'explication. Sans score.
 
 ## 7. Fiche `/entry/:id`

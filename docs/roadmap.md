@@ -108,7 +108,7 @@ Après le cycle « savoir » (base fondée sur l'INAO et les Douanes), servir ce
    (un sommelier qui cherche plus compliqué qu'un Pessac-Léognan ne doit pas recevoir la réponse « évidente »).
    Garder en tête : des testeurs débutants (v3) ne connaissaient pas les noms de cépages proposés.
 3. **Le récapitulatif de la table** (dégustation à plusieurs) : sur quoi la table était d'accord ; formulaire de l'hôte allégé.
-4. **Refonte de « Mon palais »**, en dernier : le lieu où se rejoignent l'Aveugle et la Mémoire (perçu, aimé, penchants).
+4. 🚧 Fait sur `dev` ([décision](decisions/2026-12-06-mon-palais-ce-que-tu-aimes.md)) — **Refonte de « Mon palais »** : le lieu où se rejoignent l'Aveugle et la Mémoire (perçu, aimé, penchants).
 
 ## Prochain chantier — validation en conditions réelles ⏳
 
@@ -129,7 +129,7 @@ Après le cycle « savoir » (base fondée sur l'INAO et les Douanes), servir ce
 | P1 | Cahiers des charges (INAO) : titre d'alcool minimal et règles de sucre par appellation, pour remplacer les deux hypothèses générales du moteur — en attente des PDF (le serveur de documents de l'INAO coupe la connexion depuis l'environnement cloud) | |
 | P1 | Couleurs reconnues par l'INAO encore absentes (IGP surtout) et « Entre-deux-Mers rouge » à vérifier ; 34 couleurs ajoutées le 2026-12-02 avec signature proposée, à relire : voir A_RELIRE.md | |
 | P1 | Cahiers de relecture par région pour les œnologues (pilote : Rhône) | |
-| P1 | Refonte de « Mon palais » (gros chantier) | Sa carte des saveurs est en pause depuis la carte v2 : illisible avec 50 bouteilles et 20 cépages. Repenser l'écran entier (ce qu'on y cherche, à quelle échelle) ; y intégrer dépense moyenne et progression dans le temps |
+| ✅ | Refonte de « Mon palais » (fait sur `dev`, décision 2026-12-06-mon-palais-ce-que-tu-aimes) ; restent dépense moyenne et progression dans le temps | Sa carte des saveurs est en pause depuis la carte v2 : illisible avec 50 bouteilles et 20 cépages. Repenser l'écran entier (ce qu'on y cherche, à quelle échelle) ; y intégrer dépense moyenne et progression dans le temps |
 | P2 | Bulles : blanc de blancs, blanc de noirs | Sur la carte des bulles, Pinot Noir, Meunier et Chardonnay se superposent (le Champagne les réunit) : décrire ces styles à part dans la base pour les séparer |
 | P2 | Carte des vins doux | Les liquoreux sont exclus des cartes des vins secs ; une carte à eux, avec ses propres axes |
 | P2 | Note libre lue par l'assistant | Le dégustateur dicte, la grille se remplit. Demande une clé chez lui |

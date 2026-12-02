@@ -4,6 +4,10 @@
 //   real  : le cépage de la bouteille — tache pleine, à la couleur du vin, nommée
 //   guess : la piste du dégustateur — contour en pointillé · near : des voisins — contour léger
 //   you   : { x, y } ce que le dégustateur a perçu — un point d'encre
+// Mon palais (décision 2026-12-06-mon-palais-ce-que-tu-aimes) :
+//   likedZone : { x, y, sx, sy } « Ce que tu aimes » — la tache pleine, nommée, à la place d'un cépage
+//   mine  : [{ x, y, liked }] tes bouteilles — points d'encre (pleins : aimées)
+//   named : cépages nommés sans tache (« à essayer »), si la place le permet
 // Une tache = un cépage nommé ; les autres cépages sont de petits points, seuls les plus courants sont nommés.
 // Ne montre que la base de connaissances : rien ici ne peut révéler la bouteille d'une dégustation (règle 5).
 import { useId, useMemo } from 'react'
@@ -22,6 +26,9 @@ const CHAR = { big: 7.4, small: 6.4 }   // largeur d'un caractère (mesurée : j
 const LINE = 13
 // Où essayer de poser un nom autour de son point : au-dessus, en dessous, à droite, à gauche, plus loin
 const SPOTS = [[0, -8, 'middle'], [0, 15, 'middle'], [7, 4, 'start'], [-7, 4, 'end'], [0, -19, 'middle'], [0, 26, 'middle']]
+
+// Plusieurs bouteilles du même cépage sont au même endroit : on les écarte un peu, en spirale, pour les compter
+const jitter = (i) => ({ dx: i ? Math.cos(i * 2.4) * Math.sqrt(i) * 3 : 0, dy: i ? Math.sin(i * 2.4) * Math.sqrt(i) * 3 : 0 })
 
 // Cadrage et positions d'un type de vin, calculés une fois
 const FRAMES = new Map()
@@ -70,12 +77,14 @@ function placeLabels(items, blocked) {
   return out
 }
 
-export default function FlavorMap({ color, you, real, guess, near = [], onPick }) {
+export default function FlavorMap({ color, you, real, guess, near = [], likedZone = null, mine = [], named = [], onPick }) {
   const id = useId().replace(/:/g, '')
   const frame = frameOf(color)
   const realName = grapeNamed(real)?.nom ?? real
   const guessName = grapeNamed(guess)?.nom ?? guess
   const nearNames = near.map(n => grapeNamed(n)?.nom ?? n)
+  const namedNames = named.map(n => grapeNamed(n)?.nom ?? n)
+  const zoneAt = likedZone && frame ? { name: 'Ce que tu aimes', x: frame.px(likedZone.x), y: frame.py(likedZone.y), rx: likedZone.sx * (frame.px(1) - frame.px(0)), ry: likedZone.sy * (frame.py(0) - frame.py(1)), angle: 0 } : null
   const labels = useMemo(() => {
     if (!frame) return []
     const by = new Map(frame.grapes.map(g => [g.name, g]))
@@ -83,18 +92,21 @@ export default function FlavorMap({ color, you, real, guess, near = [], onPick }
     const items = [
       by.get(realName) && { ...by.get(realName), kind: 'real', big: true, force: true },
       guessName !== realName && by.get(guessName) && { ...by.get(guessName), kind: 'guess', big: true, force: true },
+      // le nom de la tache se pose au-dessus d'elle : son centre reste aux bouteilles et aux cépages à essayer
+      zoneAt && { ...zoneAt, y: zoneAt.y - Math.max(zoneAt.ry, 6), kind: 'real', big: true, force: true },
       ...nearNames.filter(n => n !== realName && n !== guessName && by.get(n)).map(n => ({ ...by.get(n), kind: 'near', force: true })),
-      ...frame.grapes.slice(0, LANDMARKS).filter(g => ![realName, guessName, ...nearNames].includes(g.name)).map(g => ({ ...g, kind: 'landmark' })),
+      ...namedNames.filter(n => by.get(n)).map(n => ({ ...by.get(n), kind: 'near' })),   // posés seulement s'il y a la place (listés sous la carte)
+      ...frame.grapes.slice(0, LANDMARKS).filter(g => ![realName, guessName, ...nearNames, ...namedNames].includes(g.name)).map(g => ({ ...g, kind: 'landmark' })),
     ].filter(Boolean)
     return placeLabels(items, youAt ? [[youAt[0] - 9, youAt[1] - 9, youAt[0] + 9, youAt[1] + 24]] : [])
-  }, [frame, realName, guessName, nearNames.join('|'), you?.x, you?.y])
+  }, [frame, realName, guessName, nearNames.join('|'), namedNames.join('|'), likedZone?.x, likedZone?.y, you?.x, you?.y])
   if (!frame) return null
 
   const axes = FLAVOR_AXES[color]
   const realGrape = frame.grapes.find(g => g.name === realName)
   const guessGrape = guessName !== realName ? frame.grapes.find(g => g.name === guessName) : null
   const nearGrapes = frame.grapes.filter(g => nearNames.includes(g.name) && g.name !== realName && g.name !== guessName)
-  const keyNames = new Set([realName, guessName, ...nearNames])
+  const keyNames = new Set([realName, guessName, ...nearNames, ...namedNames])
   const youAt = you ? { x: Math.min(Math.max(frame.px(you.x), PAD.left + 8), WIDTH - PAD.right - 8), y: Math.min(Math.max(frame.py(you.y), PAD.top + 8), HEIGHT - PAD.bottom - 8) } : null
   const zone = (g, spread, props) => (
     <ellipse cx={g.x} cy={g.y} rx={Math.max(g.rx * spread, 6)} ry={Math.max(g.ry * spread, 6)}
@@ -102,6 +114,7 @@ export default function FlavorMap({ color, you, real, guess, near = [], onPick }
   )
   const label = [
     `Carte des saveurs : ${{ rouge: 'rouges', blanc: 'blancs', rose: 'rosés', petillant: 'bulles' }[color]}`,
+    zoneAt && `ce que tu aimes y est placé, avec tes ${mine.length} ${mine.length > 1 ? 'bouteilles' : 'bouteille'}`,
     realGrape && `la bouteille : ${realName}`,
     guessGrape && `ta piste : ${guessName}`,
     you && 'ta perception y est placée',
@@ -125,6 +138,7 @@ export default function FlavorMap({ color, you, real, guess, near = [], onPick }
         {nearGrapes.map(g => <g key={g.name}>{zone(g, CORE, { className: 'zone-near' })}</g>)}
         {guessGrape && zone(guessGrape, CORE, { className: 'zone-guess' })}
         {realGrape && <g>{zone(realGrape, GLOW, { fill: `url(#glow${id})` })}{zone(realGrape, CORE, { className: 'zone-real' })}</g>}
+        {zoneAt && <g>{zone(zoneAt, GLOW, { fill: `url(#glow${id})` })}{zone(zoneAt, CORE, { className: 'zone-real' })}</g>}
       </g>
       {frame.grapes.map(g => (
         <g key={g.name} className={`flavor-grape skin-${g.skin} ${keyNames.has(g.name) ? 'key' : ''}`} onClick={onPick ? () => onPick(g.name) : undefined}>
@@ -132,9 +146,12 @@ export default function FlavorMap({ color, you, real, guess, near = [], onPick }
           <circle className="flavor-dot" cx={g.x} cy={g.y} r={keyNames.has(g.name) ? 3.6 : 2.4} />
         </g>
       ))}
+      {mine.map((b, i) => (
+        <circle key={i} className={`mine-dot ${b.liked ? 'liked' : ''}`} cx={frame.px(b.x) + jitter(i).dx} cy={frame.py(b.y) + jitter(i).dy} r={b.liked ? 3.2 : 2.6} />
+      ))}
       {labels.map(l => (
         <text key={l.name} className={`flavor-name ${l.kind}`} x={l.lx} y={l.ly} textAnchor={l.anchor}
-          onClick={onPick ? () => onPick(l.name) : undefined}>{l.name}</text>
+          onClick={onPick && l.name !== zoneAt?.name ? () => onPick(l.name) : undefined}>{l.name}</text>
       ))}
       {youAt && (
         <g className="flavor-you">

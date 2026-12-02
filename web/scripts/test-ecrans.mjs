@@ -188,6 +188,24 @@ async function main() {
   await go('/palate')
   check('Mon palais : pas de faux penchant', /Aucun penchant net/.test(await text()) && !/NaN|undefined/.test(await text()))
 
+  // Mon palais — ce que tu aimes (décision 2026-12-06-mon-palais-ce-que-tu-aimes) : sans vin aimé, l'invitation ;
+  // avec trois rouges aimés, la phrase, la tache « Ce que tu aimes », les cépages à essayer, des noms lisibles
+  check('Mon palais : sans vin aimé, l\'invitation', /dès trois vins aimés|encore \d pour dessiner/.test(await text()))
+  await page.evaluate(async (liked) => {
+    await new Promise((ok, ko) => {
+      const q = indexedDB.open('mywine', 1)
+      q.onsuccess = () => { const tx = q.result.transaction('records', 'readwrite'); liked.forEach(r => tx.objectStore('records').put(r)); tx.oncomplete = ok; tx.onerror = ko }
+      q.onerror = ko
+    })
+  }, [['Morgon', []], ['Volnay', ['Pinot Noir']], ['Chinon', ['Cabernet Franc']]].map(([app, grapes], i) => record(`test-aime-${i}`, 'rouge', app, {
+    style: { category: null, feel: ['frais'], overallImpression: '', rating: 5, favorite: false, pairings: [], context: '' },
+    reality: { type: 'rouge', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2021', grapes, appellation: app, region: '', country: 'France', abv: '', price: '', purchasePlace: '' },
+  })))
+  await go('/palate')
+  check('Mon palais : trois rouges aimés → « plutôt légers et vifs », la tache et des cépages à essayer',
+    /Tes rouges préférés sont plutôt légers et vifs/.test(await text()) && /À essayer/.test(await text()) && /Ce que tu aimes/.test(await page.locator('svg.flavor').first().innerHTML()))
+  check('Mon palais : noms de la carte dans le cadre, sans chevauchement', await mapFits())
+
   // Écrans chargés à la demande
   for (const [route, expected] of [['/grape/Garnacha', /Grenache/], ['/quiz', /Quel cépage/], ['/palate', /Mon palais/], ['/settings', /Réglages|Assistant/], ['/group', /plusieurs/i]]) {
     await go(route)

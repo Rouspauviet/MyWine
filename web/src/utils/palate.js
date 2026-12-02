@@ -4,7 +4,11 @@ import { WINE_TYPES } from '../data/wineData'
 import { findGrape, grapeKey } from '../data/vues'
 import { MAP_REGIONS } from '../data/franceMap'
 import { normalize } from './text'
-import { buildProfile, PROFILE_AXES } from './profile'
+import { buildProfile, PROFILE_AXES, FLAVOR_AXES } from './profile'
+import { grapesOf, grapeSplat } from './distribution'
+import { grapeNamed } from '../data/knowledgeBase'
+import { grapeOfAppellation } from './pedagogy'
+import { FEEL_OPTIONS } from '../data/wineData'
 
 const TOP = 5                 // longueur des classements
 const MIN_RATED = 2           // notes nécessaires pour parler d'un cépage ou d'une région "bien notés"
@@ -88,16 +92,92 @@ export function buildPalate(records) {
 
   return {
     total: done.length,
+    tastes: tastesOf(done),
     favorites,
     types: WINE_TYPES.map(t => ({ key: t.value, label: t.label, value: typeCounts[t.value] ?? 0, tone: t.value })),
     grapes: grapes.top().slice(0, TOP),
     regionCounts: Object.fromEntries(regions.top().map(r => [r.name, r.value])),
     countries: countries.top(),
-    likedGrapes: grapes.liked().slice(0, 3),
     likedRegions: regions.liked().slice(0, 3),
     blindCount,
     blind: BLIND_FIELDS.map(f => ({ ...f, ...blind[f.key], total: blind[f.key].exact + blind[f.key].close + blind[f.key].miss })).filter(f => f.total > 0),
     leanings,
     profiled: Math.max(...PROFILE_AXES.map(a => gaps[a.key].length)),
   }
+}
+
+// ─── Ce que tu aimes (décision 2026-12-06-mon-palais-ce-que-tu-aimes) ──────────────────────────────────────────
+// Chaque vin est placé là où son cépage se trouve sur la carte des saveurs de son type (pas là où le dégustateur l'a
+// perçu) : la même bouteille est au même endroit en Aveugle et en Mémoire. Un vin aimé : 4 ou 5 étoiles, ou coup de cœur.
+const MIN_LIKED = 3
+const FLOOR = 0.45            // étendue minimale de la tache, comme celle d'un cépage
+const LEAN = 0.3              // écart au centre de la carte à partir duquel on nomme un penchant
+const TRY_RADIUS = 1.2        // « à essayer » : un cépage au cœur de la tache (en étendues)
+const TASTE_TYPES = [
+  { type: 'rouge', noun: 'rouges', fem: false },
+  { type: 'blanc', noun: 'blancs', fem: false },
+  { type: 'rose', noun: 'rosés', fem: false },
+  { type: 'petillant', noun: 'bulles', fem: true },
+]
+const FEMININE = { léger: 'légère', vif: 'vive', vineux: 'vineuse', rond: 'ronde', plat: 'plate', puissant: 'puissante' }
+const agree = (word, fem) => {
+  const w = word.toLowerCase()
+  const g = fem ? (FEMININE[w] ?? w) : w
+  return g.endsWith('x') ? g : g + 's'
+}
+const average = (values) => values.reduce((s, v) => s + v, 0) / values.length
+const spread = (values, m) => Math.max(Math.sqrt(average(values.map(v => (v - m) ** 2))), FLOOR)
+
+// Le cépage qui place une bouteille sur la carte de son type, ou null
+function placeOf(reality, onMap) {
+  const named = (reality.grapes ?? []).map(n => grapeNamed(n)?.nom).find(n => n && onMap.has(n))
+  if (named) return named
+  const deduced = grapeNamed(grapeOfAppellation(reality) ?? '')?.nom
+  return deduced && onMap.has(deduced) ? deduced : null
+}
+
+function tastesOf(done) {
+  const tasted = new Set(done.flatMap(r => (r.reality?.grapes ?? []).map(n => grapeNamed(n)?.nom ?? n)))
+  return TASTE_TYPES.map(({ type, noun, fem }) => {
+    const grapes = grapesOf(type).map(d => ({ name: d.name, ...grapeSplat(d.name, type) })).filter(g => Number.isFinite(g.x))
+    const onMap = new Set(grapes.map(g => g.name))
+    const mine = []
+    const feels = new Map()
+    for (const record of done) {
+      if (record.reality?.type !== type) continue
+      const grape = placeOf(record.reality, onMap)
+      if (!grape) continue
+      const at = grapes.find(g => g.name === grape)
+      const liked = (record.style?.rating ?? 0) >= 4 || !!record.style?.favorite
+      mine.push({ x: at.x, y: at.y, liked, grape })
+      if (liked) for (const f of record.style?.feel ?? []) feels.set(f, (feels.get(f) ?? 0) + 1)
+    }
+    const liked = mine.filter(p => p.liked)
+    if (!liked.length && !mine.length) return null
+    if (liked.length < MIN_LIKED) return { type, noun, count: mine.length, liked: liked.length, missing: MIN_LIKED - liked.length }
+    const x = average(liked.map(p => p.x)), y = average(liked.map(p => p.y))
+    const zone = { x, y, sx: spread(liked.map(p => p.x), x), sy: spread(liked.map(p => p.y), y) }
+    // les mots du penchant, par rapport au centre de la carte (la moyenne des cépages du type)
+    const cx = average(grapes.map(g => g.x)), cy = average(grapes.map(g => g.y))
+    const axes = FLAVOR_AXES[type]
+    const words = [
+      x < cx - LEAN ? axes.x[0] : x > cx + LEAN ? axes.x[1] : null,
+      y > cy + LEAN ? axes.y[1] : y < cy - LEAN ? axes.y[0] : null,
+    ].filter(Boolean).map(w => agree(w, fem))
+    const sentence = `Tes ${noun} ${fem ? 'préférées' : 'préférés'} sont ${words.length ? `plutôt ${words.join(' et ')}` : `au centre de la carte : ${fem ? 'équilibrées' : 'équilibrés'}`}.`
+    const toTry = grapes
+      .filter(g => !tasted.has(g.name))
+      .map(g => ({ name: g.name, d: Math.hypot((g.x - x) / zone.sx, (g.y - y) / zone.sy) }))
+      .filter(g => g.d <= TRY_RADIUS)
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 3)
+      .map(g => g.name)
+    const counts = new Map()
+    liked.forEach(p => counts.set(p.grape, (counts.get(p.grape) ?? 0) + 1))
+    return {
+      type, noun, count: mine.length, liked: liked.length, zone, mine, sentence, toTry,
+      likedGrapes: [...counts].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([name]) => name),
+      feels: [...feels].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([v]) => FEEL_OPTIONS.find(o => o.value === v)?.label ?? v),
+    }
+  }).filter(Boolean).sort((a, b) => b.liked - a.liked)
 }
