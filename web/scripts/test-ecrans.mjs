@@ -43,10 +43,11 @@ const FIXTURES = [
   // un blanc à l'aveugle : le profil se compare à l'appellation (décision 2026-12-04-profil-continu)
   record('test-aveugle-blanc', 'blanc', 'Savennières', {
     mode: 'blind', structure: { v: 2, data: { texture: 'souple', acidity: 'vive' } },
+    hypotheses: { grapes: ['Sauvignon Blanc'], confidence: 3, country: 'France', region: '', appellation: '', vintage: '', vintageRange: null, producer: '', climate: null, soil: null, styleGuess: null },
     comparison: { matches: { type: 'exact', grapes: 'miss', region: 'exact' }, insights: [] },
     reality: { type: 'blanc', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Chenin'], appellation: 'Savennières', region: 'Loire', country: 'France', abv: '', price: '', purchasePlace: '' },
   }),
-  record('test-rose', 'rose', 'Tavel'),
+  record('test-rose', 'rose', 'Tavel', { reality: { type: 'rose', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Grenache'], appellation: 'Tavel', region: 'Rhône', country: 'France', abv: '', price: '', purchasePlace: '' } }),
 ]
 
 async function main() {
@@ -125,6 +126,12 @@ async function main() {
   await go('/comparison/test-aveugle-blanc')
   check('Profil : une vague par axe, comparée à l\'appellation', await page.locator('.track-wave').count() === 2 && /plupart des Savennières/.test(await text()))
   check('Carte des saveurs (révélation) : noms dans le cadre, sans chevauchement', await page.locator('svg.flavor').count() > 0 && await mapFits())
+  check('Carte des saveurs (révélation) : tache dorée du vrai cépage, ta piste en pointillé, tout est nommé',
+    await page.locator('svg.flavor.type-blanc .zone-real').count() === 1 && await page.locator('svg.flavor .zone-guess').count() === 1
+      && /Chenin Blanc/.test(await page.locator('svg.flavor').innerHTML()) && /Sauvignon Blanc/.test(await page.locator('svg.flavor').innerHTML()))
+  await go('/entry/test-rose')
+  await go('/comparison/test-rose')
+  check('Carte des saveurs : un rosé a sa carte, raisins noirs et blancs', await page.locator('svg.flavor.type-rose .zone-real').count() === 1)
   await go('/grape/Chenin Blanc')
   check('Carte des saveurs (cépage et voisins) : noms dans le cadre, sans chevauchement', await mapFits())
 

@@ -21,6 +21,7 @@ const BODY_RED = { leger: THREE.low, moyen: THREE.mid, ample: THREE.high }
 const ACIDITY_RED = { faible: 1, moyenne: 2.5, fraiche: 4, vive: 5 }
 const ACIDITY_WHITE = { plate: 1, souple: 2, fraiche: 3, vive: 4, tranchante: 5 }
 const BODY_WHITE = { legere: 1.5, souple: 3, onctueuse: 4, grasse: 5 }
+const VIVACITY = { plate: 1, souple: 2.33, fraiche: 3.67, vive: 5 }
 
 // Ce que le dégustateur a noté : { tannin, body, acidity } de 1 à 5, null si non noté
 export function perceivedOf(record) {
@@ -30,6 +31,9 @@ export function perceivedOf(record) {
   }
   if (record.wineType === 'blanc') {
     return { tannin: null, body: BODY_WHITE[data.texture] ?? null, acidity: ACIDITY_WHITE[data.acidity] ?? null }
+  }
+  if (record.wineType === 'rose' || record.wineType === 'petillant') {
+    return { tannin: null, body: BODY_RED[data.body] ?? null, acidity: VIVACITY[data.vivacity] ?? null }
   }
   return { tannin: null, body: null, acidity: null }
 }
@@ -84,6 +88,8 @@ export function buildProfile(record) {
 export const FLAVOR_AXES = {
   rouge: { x: ['Léger', 'Puissant'], y: ['Rond', 'Vif'] },
   blanc: { x: ['Léger', 'Ample'], y: ['Rond', 'Vif'] },
+  rose: { x: ['Léger', 'Ample'], y: ['Plat', 'Vif'] },
+  petillant: { x: ['Léger', 'Vineux'], y: ['Souple', 'Vif'] },
 }
 
 const mean = (values) => {

@@ -7,7 +7,7 @@
 // Rien n'est ajouté à la base : tout est calculé ici, une fois par cépage ou appellation. Le moteur n'en dépend pas.
 import { KB, colorEntry, grapeNamed, appellationNamed } from '../data/knowledgeBase'
 import { SHARES, COMMONNESS, FREQUENCIES } from '../data/vocabulary'
-import { TANNIN_INTENSITY, BODY_3, ACIDITY_RED, ACIDITY_5, TEXTURE_WHITE } from '../data/wineData'
+import { TANNIN_INTENSITY, BODY_3, ACIDITY_RED, ACIDITY_5, TEXTURE_WHITE, VIVACITY } from '../data/wineData'
 
 export const FLOOR = 0.5        // écart-type minimal : le flou de la perception (un cran d'écart reste « en bordure »)
 export const FICHE_SPREAD = 0.6 // écart-type d'une fiche cépage seule
@@ -24,8 +24,17 @@ export const POSITIONS = {
     body: { cle: 'texture', values: at(TEXTURE_WHITE, [1.5, 3, 4, 5]) },
     acidity: { cle: 'acidite', values: at(ACIDITY_5, [1, 2, 3, 4, 5]) },
   },
+  // rosés et bulles : la fraîcheur se dit « vivacité » dans leur formulaire (carte des saveurs v2)
+  rose: {
+    body: { cle: 'corps', values: at(BODY_3, [1.5, 3, 4.5]) },
+    acidity: { cle: 'vivacite', values: at(VIVACITY, [1, 2.33, 3.67, 5]) },
+  },
+  petillant: {
+    body: { cle: 'corps', values: at(BODY_3, [1.5, 3, 4.5]) },
+    acidity: { cle: 'vivacite', values: at(VIVACITY, [1, 2.33, 3.67, 5]) },
+  },
 }
-const AXES = { rouge: ['tannin', 'body', 'acidity'], blanc: ['body', 'acidity'] }
+const AXES = { rouge: ['tannin', 'body', 'acidity'], blanc: ['body', 'acidity'], rose: ['body', 'acidity'], petillant: ['body', 'acidity'] }
 // Ce qui décrit ce que le vin est (rarement / jamais disent ce qu'il n'est pas : ils n'entrent pas dans la vague)
 const PRESENT = ['toujours', 'souvent', 'parfois']
 
@@ -64,18 +73,23 @@ function summarize(comps, axes) {
   return moments
 }
 
-const build = (comps, color, source, name) => ({ name, color, source, comps, ...summarize(comps, AXES[color]), axes: AXES[color] })
+const build = (comps, color, source, name) => ({ name, color, source, comps, weight: comps.reduce((s, c) => s + c.w, 0), ...summarize(comps, AXES[color]), axes: AXES[color] })
 
-// La vague d'un cépage : { name, color, source: 'appellations' | 'fiche', comps, tannin?, body, acidity }
+// La vague d'un cépage dans un type de vin (par défaut, celui de sa peau) :
+//   { name, color, source: 'appellations' | 'fiche', comps, weight, tannin?, body, acidity }
+// Les appellations de vins doux n'y entrent pas : un liquoreux n'est pas un blanc sec ample (carte v2).
+// Un raisin noir a une vague en rosé ou en bulles s'il compte dans des appellations de ces types.
 const GRAPE_CACHE = new Map()
-export function grapeDistribution(name) {
+export function grapeDistribution(name, type = null) {
   const grape = grapeNamed(name)
-  if (!grape || !AXES[grape.couleur]) return null
-  if (GRAPE_CACHE.has(grape.nom)) return GRAPE_CACHE.get(grape.nom)
-  const color = grape.couleur
-  const fiche = fromFiche(grape)
+  const color = type ?? grape?.couleur
+  if (!grape || !AXES[color]) return null
+  const cacheKey = grape.nom + '|' + color
+  if (GRAPE_CACHE.has(cacheKey)) return GRAPE_CACHE.get(cacheKey)
+  const fiche = color === grape.couleur ? fromFiche(grape) : {}
   const comps = []
   for (const app of KB.appellations) {
+    if (app.doux) continue
     const entry = colorEntry(app.couleurs?.[color])
     const share = entry?.grapes.find(g => grapeNamed(g.name)?.nom === grape.nom)?.share
     if (!entry?.signature || !['majoritaire', 'fréquent'].includes(share)) continue
@@ -88,9 +102,27 @@ export function grapeDistribution(name) {
   }
   const complete = AXES[color].every(a => fiche[a])
   const result = comps.length ? build(comps, color, 'appellations', grape.nom)
-    : complete ? build([{ ...fiche, w: 1, from: grape.nom }], color, 'fiche', grape.nom) : null
-  GRAPE_CACHE.set(grape.nom, result)
+    : complete ? build([{ ...fiche, w: COMMONNESS[grape.frequence] ?? COMMONNESS['peu courante'], from: grape.nom }], color, 'fiche', grape.nom) : null
+  GRAPE_CACHE.set(cacheKey, result)
   return result
+}
+
+// Les cépages d'un type de vin qui ont une vague, du plus présent au moins présent : ceux qui comptent dans
+// ses appellations (raisins blancs ou noirs), et pour un rouge ou un blanc, ceux de cette peau décrits par leur fiche
+const TYPE_CACHE = new Map()
+export function grapesOf(type) {
+  if (!AXES[type]) return []
+  if (!TYPE_CACHE.has(type)) {
+    const names = new Set(KB.cepages.filter(g => g.couleur === type).map(g => g.nom))
+    for (const app of KB.appellations) {
+      for (const g of colorEntry(app.couleurs?.[type])?.grapes ?? []) {
+        const known = grapeNamed(g.name)
+        if (known && ['majoritaire', 'fréquent'].includes(g.share)) names.add(known.nom)
+      }
+    }
+    TYPE_CACHE.set(type, [...names].map(n => grapeDistribution(n, type)).filter(Boolean).sort((a, b) => b.weight - a.weight))
+  }
+  return TYPE_CACHE.get(type)
 }
 
 // La vague d'une appellation pour une couleur, si sa signature renseigne tous les axes (sinon null)

@@ -45,9 +45,10 @@ Les points marqués **(auto)** sont vérifiés par `npm run test:ecrans` : à re
 - [ ] Après "Comparer et enregistrer" (ou le code, à plusieurs) : le logogramme se trace puis se ferme (auto) ; réponses dévoilées une à une, puis la bouteille et sa photo ; "Tout révéler" saute ; rouvrir la comparaison ne rejoue pas
 - [ ] Comparaison : carte "D'où il vient" (région réelle, hypothèse, trait), profil comparé en tête de "Pour comprendre"
 - [ ] "Partager mon résultat" : la feuille de partage propose une image ; en solo aussi
-- [ ] Accueil et journal → "Mon palais" : types, cépages, carte (toucher une région), préférences, reconnaissance à l'aveugle, penchants ; journal vide → message d'attente
+- [ ] Accueil et journal → "Mon palais" : types, cépages, carte de France (toucher une région), préférences, reconnaissance à l'aveugle, penchants ; journal vide → message d'attente (pas de carte des saveurs : en pause)
 - [ ] Débutant, étape Hypothèses (rouge ou blanc, corps ou tanins et acidité notés) : carte des saveurs avec le point "Toi" ; Amateur : la carte dans "Aide-moi à raisonner"
-- [ ] Comparaison : carte des saveurs avec le cépage de la bouteille et la perception ; toucher un cépage ouvre sa fiche
+- [ ] Comparaison : carte des saveurs du type de vin (rouge, blanc, rosé, bulles) — tache du cépage à la couleur du vin, piste en pointillé, « Toi », noms lisibles dans le cadre ; toucher un cépage ouvre sa fiche
+- [ ] Comparaison : profil comparé en vagues, comparé à l'appellation révélée
 - [ ] Fiche cépage : profil, arômes, voisins, carte de France, bouteilles du journal ; cépage hors base → message
 - [ ] Confirmé : "Plus précisément" sous la roue ; retirer une famille retire ses arômes précis ; visibles sur la fiche
 - [ ] Débutant avec une dégustation antérieure du même type : "Par rapport à…" règle la jauge du corps

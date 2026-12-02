@@ -393,6 +393,14 @@ function recordOf(file, name, notes, keep = null) {
 // centrée entre 1 et 5 ; une fiche cépage qui s'écarte nettement de ses propres appellations est signalée
 if (!errors.length) {
   const { grapeDistribution, FLOOR } = await import('../src/utils/distribution.js')
+  // carte des saveurs v2 : chaque cépage d'une carte a une position finie (les vins doux n'y entrent pas)
+  const { grapesOf, splatOf } = await import('../src/utils/distribution.js')
+  for (const type of ['rouge', 'blanc', 'rose', 'petillant']) {
+    for (const d of grapesOf(type)) {
+      const s = splatOf(d)
+      if (![s.x, s.y, s.sx, s.sy].every(Number.isFinite)) err('carte des saveurs', `${d.name} (${type})`, 'position incalculable')
+    }
+  }
   for (const c of cepages) {
     if (!['rouge', 'blanc'].includes(c?.couleur) || c.corps == null || c.acidite == null) continue
     const d = grapeDistribution(c.nom)

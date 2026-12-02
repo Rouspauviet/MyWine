@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Lightbulb, GraduationCap } from 'lucide-react'
 import { Screen, Header, Body, Footer, Card, Loading, useAsync } from '../components/Layout'
-import FlavorMap from '../components/FlavorMap'
 import { findGrape } from '../data/vues'
 import { grapePath } from './Grape'
 import { StackBar, BarList } from '../components/Charts'
@@ -55,17 +54,7 @@ export default function Palate() {
           )}
         </Card>
 
-        {tastedColors.length > 0 && (
-          <Card title="Ma carte des saveurs">
-            {tastedColors.map(color => (
-              <div key={color} className="chart-block">
-                <p className="chart-title">{color === 'rouge' ? 'Mes rouges' : 'Mes blancs'}</p>
-                <FlavorMap color={color} counts={palate.grapeCounts} onPick={name => navigate(grapePath(name))} />
-              </div>
-            ))}
-            <p className="muted left">Plus le point est gros, plus tu as goûté ce cépage. Touche un cépage pour ouvrir sa fiche.</p>
-          </Card>
-        )}
+        {/* Ma carte des saveurs : en pause (décision 2026-12-05-carte-des-saveurs-v2) — à repenser avec Mon palais */}
 
         {(regionNames.length > 0 || palate.countries.length > 0) && (
           <Card title="Mon tour de France">

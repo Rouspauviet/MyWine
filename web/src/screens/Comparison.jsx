@@ -11,6 +11,8 @@ import { labelOf, hasReality, recordTitle, normalize } from '../utils/text'
 import { LEVELS } from '../data/levels'
 import { buildProfile, mainGrapeOf, perceivedOf, flavorPoint } from '../utils/profile'
 import FlavorMap from '../components/FlavorMap'
+import { grapesOf } from '../utils/distribution'
+import { grapeNamed } from '../data/knowledgeBase'
 import { grapePath } from './Grape'
 import { ProfileChart } from '../components/Charts'
 import FranceMap from '../components/FranceMap'
@@ -187,18 +189,28 @@ export function OriginMap({ record }) {
   )
 }
 
-// La bouteille sur la carte des saveurs, et l'endroit où la perception du dégustateur le plaçait
+// La bouteille sur la carte des saveurs de son type de vin (décision 2026-12-05-carte-des-saveurs-v2) :
+// le vrai cépage, la piste du dégustateur et ce qu'il a perçu
+const MAP_TYPES = ['rouge', 'blanc', 'rose', 'petillant']
 export function FlavorCard({ record }) {
   const navigate = useNavigate()
-  const grape = mainGrapeOf(record)
+  const type = record.reality?.type || record.wineType
+  if (!MAP_TYPES.includes(type)) return null
+  const onMap = new Set(grapesOf(type).map(d => d.name))
+  const grape = (record.reality?.grapes ?? []).map(n => grapeNamed(n)?.nom).find(n => n && onMap.has(n))
   if (!grape) return null
-  const you = record.mode === 'blind' && record.wineType === grape.color ? flavorPoint(perceivedOf(record), grape.color) : null
+  const guess = (record.hypotheses?.grapes ?? []).map(n => grapeNamed(n)?.nom).find(n => n && onMap.has(n) && n !== grape) ?? null
+  const blind = record.mode === 'blind'
+  const you = blind && record.wineType === type ? flavorPoint(perceivedOf(record), type) : null
+  const mixed = type === 'rose' || type === 'petillant'
   return (
     <Card title="Sur la carte des saveurs">
-      <FlavorMap color={grape.color} real={grape.name} you={you} onPick={name => navigate(grapePath(name))} />
-      <div className="legend">
-        <span><span className="legend-mark real" /> Typique du cépage {grape.name}</span>
+      <FlavorMap color={type} real={grape} guess={blind ? guess : null} you={you} onPick={name => navigate(grapePath(name))} />
+      <div className={`legend zone-colors type-${type}`}>
+        <span><span className="legend-mark zone" /> La plupart des {grape}</span>
+        {blind && guess && <span><span className="legend-mark zone-guess" /> Ta piste</span>}
         {you && <span><span className="legend-mark you-map" /> Ce que tu as perçu</span>}
+        {mixed && <span><span className="legend-mark skin-rouge" /> raisin noir <span className="legend-mark skin-blanc" /> raisin blanc</span>}
       </div>
       <p className="muted left">Deux cépages proches sur la carte se ressemblent en bouche. Touche un cépage pour ouvrir sa fiche.</p>
     </Card>

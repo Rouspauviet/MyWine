@@ -1,6 +1,6 @@
 # Carte des saveurs v2 : peu de taches, toutes nommées, à la couleur du vin
 
-**Statut : proposée — à valider avant toute modification de l'app.** Maquettes : présentées en conversation.
+**Statut : validée le 2026-12-02 — en ligne en v4.8.0.**
 
 ## Contexte
 
@@ -60,3 +60,16 @@ Selon l'écran, la question change de sujet :
   sans nom ; noms dans le cadre et sans chevauchement en 390 px ; carte d'un rosé révélé affichée.
 - `check:knowledge` : chaque cépage d'une carte a une position ; les appellations `doux` exclues des cartes sèches.
 - À l'œil, vue iPhone : révélation d'un blanc, d'un rouge, d'un rosé ; fiche cépage ; Mon palais ; aveugle en cours.
+
+## Mise en œuvre (2026-12-02)
+
+- `utils/distribution.js` : vagues par type de vin (`grapeDistribution(nom, type)`, `grapesOf(type)`), vins doux exclus ;
+  `components/FlavorMap.jsx` réécrit ; carte de la révélation pour les quatre types, avec la piste du dégustateur.
+- Base : corps et vivacité écrits pour 21 appellations de bulles (à relire).
+- **Mon palais** : sa carte des saveurs est mise en pause (avec 50 bouteilles et 20 cépages, elle serait illisible) ;
+  l'écran sera repensé d'un bloc (roadmap). La route `/palate` ne change pas.
+- Design : exception documentée (taches translucides à la couleur du type, `design.md` §2.6) ; jetons `--wine-*-ink`.
+- Constats : sur les bulles, Pinot Noir, Meunier et Chardonnay se superposent, et en rosé Grenache et Cinsault — la
+  base décrit des appellations d'assemblage, pas des styles par cépage (roadmap : blanc de blancs, blanc de noirs).
+- Vérifié : `check:knowledge` (positions de tous les cépages de chaque carte), `test:ecrans` 22/22 (tache dorée et
+  piste d'un blanc, carte d'un rosé, noms dans le cadre sans chevauchement), vue iPhone des quatre types.

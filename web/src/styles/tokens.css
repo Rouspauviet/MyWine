@@ -49,6 +49,10 @@
   --wine-orange:     #C77B3A;
   --wine-clairet:    #B8485A;
   --wine-autre:      #9A8A7E;
+  /* teintes foncées, pour les contours et les noms sur la carte des saveurs (contraste sur fond crème) */
+  --wine-rouge-ink:  #6B1F1F;
+  --wine-blanc-ink:  #7A5C0F;
+  --wine-rose-ink:   #A3445C;
 
   --overlay:         rgba(28, 21, 18, 0.55);
 

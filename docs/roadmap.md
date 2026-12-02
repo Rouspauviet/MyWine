@@ -59,7 +59,7 @@
 | ✅ | Relecture de l'étranger et Italie/Espagne complétées (+62 appellations, 16 cépages) |
 | ✅ | Trous du formulaire : sucrosité, chaleur, effervescence, perlant, robes rouges des pétillants, 34 arômes (décision 2026-12-03-formulaire-sucre-chaleur-aromes) |
 | P2 | Compléter l'étranger : Allemagne, Autriche, Portugal, Nouveau Monde |
-| P1 | Ajuster les seuils du moteur (valeurs des fréquences, « piste forte ») sur des dégustations réelles |
+| P1 | Ajuster les seuils du moteur sur des dégustations réelles — mesuré sur les vins de référence (`npm run mesure:moteur`) : rien à gagner en l'état ; le partage anonyme a été écarté (sécurité), il faudra une autre source indépendante |
 | P2 | Aperçu de l'app par proposition de modification de la base, pour les œnologues |
 | P2 | Écran caché « Base de connaissances » pour relire le contenu tel qu'il est affiché |
 
@@ -113,7 +113,9 @@ Pistes de remplacement, à décider :
 
 | Priorité | Idée | Note |
 |---|---|---|
-| P2 | Statistiques, suite | "Mon palais" couvre types, cépages, régions, reconnaissance à l'aveugle et penchants. Restent : dépense moyenne, progression dans le temps |
+| P1 | Refonte de « Mon palais » (gros chantier) | Sa carte des saveurs est en pause depuis la carte v2 : illisible avec 50 bouteilles et 20 cépages. Repenser l'écran entier (ce qu'on y cherche, à quelle échelle) ; y intégrer dépense moyenne et progression dans le temps |
+| P2 | Bulles : blanc de blancs, blanc de noirs | Sur la carte des bulles, Pinot Noir, Meunier et Chardonnay se superposent (le Champagne les réunit) : décrire ces styles à part dans la base pour les séparer |
+| P2 | Carte des vins doux | Les liquoreux sont exclus des cartes des vins secs ; une carte à eux, avec ses propres axes |
 | P2 | Note libre lue par l'assistant | Le dégustateur dicte, la grille se remplit. Demande une clé chez lui |
 | P2 | Nappe | Placer les vins d'une soirée les uns par rapport aux autres. Va avec la session multi-bouteilles |
 | P2 | Carte hors de France | La carte ne couvre que les régions françaises |

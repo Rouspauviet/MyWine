@@ -646,24 +646,31 @@ button.banner { text-align: left; width: 100%; }
 .flavor-frame { fill: var(--surface-sunken); stroke: var(--border); stroke-width: 1; }
 .flavor-axis { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
 .flavor-end { font-size: var(--f-xs); fill: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; }
-.flavor-dot { fill: var(--border-strong); }
+.flavor, .zone-colors { --zone: var(--wine-rouge); --zone-ink: var(--wine-rouge-ink); }
+.type-blanc, .type-petillant { --zone: var(--wine-blanc); --zone-ink: var(--wine-blanc-ink); }
+.type-rose { --zone: var(--wine-rose); --zone-ink: var(--wine-rose-ink); }
+.glow-core { stop-color: var(--zone); stop-opacity: 0.5; }
+.glow-mid { stop-color: var(--zone); stop-opacity: 0.22; }
+.glow-edge { stop-color: var(--zone); stop-opacity: 0; }
+.zone-real { fill: none; stroke: var(--zone-ink); stroke-width: 1.4; }
+.zone-guess { fill: none; stroke: var(--text); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.zone-near { fill: none; stroke: var(--zone-ink); stroke-width: 1; stroke-opacity: 0.45; }
+/* la peau du raisin : point plein = raisin noir, anneau = raisin blanc */
+.flavor-dot { fill: var(--border-strong); stroke: var(--border-strong); stroke-width: 1.3; }
+.flavor-grape.skin-blanc .flavor-dot { fill: var(--surface-sunken); }
+.flavor-grape.key .flavor-dot { stroke: var(--text); }
+.flavor-grape.key.skin-rouge .flavor-dot { fill: var(--text); }
 .flavor-name { font-size: var(--f-xs); fill: var(--text-secondary); paint-order: stroke; stroke: var(--surface-sunken); stroke-width: 3; stroke-linejoin: round; }
-.splat-core { stop-color: var(--primary-mid); stop-opacity: 0.2; }
-.splat-edge { stop-color: var(--primary-mid); stop-opacity: 0; }
-.splat-core.real { stop-color: var(--primary); stop-opacity: 0.45; }
-.splat-mid.real { stop-color: var(--primary); stop-opacity: 0.2; }
-.splat-edge.real { stop-color: var(--primary); stop-opacity: 0; }
-.splat-outline { fill: none; stroke: var(--primary); stroke-width: 1.2; stroke-dasharray: 4 3; }
-.flavor-splat.idle { opacity: 0.5; }
-.flavor-grape.near .flavor-dot { fill: var(--close); }
-.flavor-name.near { fill: var(--close); font-weight: var(--w-semibold); }
-.flavor-grape.visited .flavor-dot { fill: var(--primary-mid); fill-opacity: 0.75; }
-.flavor-name.visited { fill: var(--text); font-weight: var(--w-semibold); }
-.flavor-grape.real .flavor-dot { fill: var(--primary); }
-.flavor-name.real { fill: var(--primary); font-weight: var(--w-bold); }
-.flavor-you circle { fill: var(--match); stroke: var(--surface); stroke-width: var(--stroke); }
-.flavor-you text { font-size: var(--f-xs); font-weight: var(--w-bold); fill: var(--match); paint-order: stroke; stroke: var(--surface-sunken); stroke-width: 3; }
-.legend-mark.you-map { background: var(--match); }
+.flavor-name.real { fill: var(--zone-ink); font-size: var(--f-sm); font-weight: var(--w-bold); }
+.flavor-name.guess { fill: var(--text); font-size: var(--f-sm); font-weight: var(--w-semibold); }
+.flavor-name.near { fill: var(--text); }
+.flavor-you circle { fill: var(--text); stroke: var(--surface); stroke-width: var(--stroke); }
+.flavor-you text { font-size: var(--f-xs); font-weight: var(--w-bold); fill: var(--text); paint-order: stroke; stroke: var(--surface-sunken); stroke-width: 3; }
+.legend-mark.zone { width: var(--s-5); height: var(--s-3); border-radius: var(--r-full); border: var(--stroke) solid var(--zone-ink); background: color-mix(in srgb, var(--zone) 35%, transparent); }
+.legend-mark.zone-guess { width: var(--s-5); height: var(--s-3); border-radius: var(--r-full); border: var(--stroke) dashed var(--text); }
+.legend-mark.skin-rouge { width: var(--s-2); height: var(--s-2); background: var(--border-strong); }
+.legend-mark.skin-blanc { width: var(--s-2); height: var(--s-2); border: var(--stroke) solid var(--border-strong); }
+.legend-mark.you-map { background: var(--text); }
 
 /* ── Liens dans le texte, réponses de l'entraînement ── */
 .text-link { display: inline; padding: 0; color: var(--primary); text-decoration: underline; text-underline-offset: 2px; font: inherit; }

@@ -48,6 +48,10 @@ Qu'est-ce qui a été décidé ?
 | [2026-12-03-vin-de-france.md](2026-12-03-vin-de-france.md) | « Vin de France » : hors appellation, sans profil, non comparé à la révélation | ✅ En vigueur |
 | [2026-12-03-vins-de-reference.md](2026-12-03-vins-de-reference.md) | ~500 vins de référence (mode projet) : couverture du formulaire et justesse du moteur par niveau | ✅ En vigueur |
 | [2026-12-03-gouttes-de-robe.md](2026-12-03-gouttes-de-robe.md) | Le nuancier de robe en gouttes de vin plates, sans relief | ✅ En vigueur |
+| [2026-12-05-carte-des-saveurs-v2.md](2026-12-05-carte-des-saveurs-v2.md) | Une carte des saveurs par type de vin, raisins blancs et noirs ; peu de taches, toutes nommées, à la couleur du vin ; carte de Mon palais en pause | ✅ En vigueur |
+| [2026-12-04-cepages-doux.md](2026-12-04-cepages-doux.md) | Le moteur relie chaque cépage au sucre (part de vins doux parmi ses appellations) | ✅ En vigueur |
+| [2026-12-04-moteur-mesure-et-vagues.md](2026-12-04-moteur-mesure-et-vagues.md) | Mesurer le moteur avant de le régler (`mesure:moteur`) : BASE, température, vagues — aucun gain, moteur gardé ; « piste la plus probable » ; partage anonyme écarté | ✅ En vigueur |
+| [2026-12-04-profil-continu.md](2026-12-04-profil-continu.md) | Profil comparé en vagues, comparé à l'appellation révélée | ✅ En vigueur (sa carte remplacée par la carte v2) |
 | [2026-12-03-formulaire-sucre-chaleur-aromes.md](2026-12-03-formulaire-sucre-chaleur-aromes.md) | Sucrosité, chaleur, effervescence, perlant, 34 arômes ; ce que le moteur en déduit ; bandeau « nouvelle version » | ✅ En vigueur |
 | [2026-12-03-regles-reecrites.md](2026-12-03-regles-reecrites.md) | Les règles non négociables réécrites (12 règles par thème + conventions) ; correspondance avec l'ancienne numérotation | ✅ En vigueur |
 | [2026-12-03-logogramme.md](2026-12-03-logogramme.md) | Le logogramme (rond de verre ouvert comme une question) : icône, accueil, révélation, journal | ✅ En vigueur |

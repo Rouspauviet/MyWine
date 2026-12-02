@@ -62,6 +62,7 @@ Version dans `web/package.json`, affichée en bas de l'accueil. Versions de côt
 
 | Version | Date | Contenu |
 |---|---|---|
+| 4.8.0 | 2026-12-02 | Carte des saveurs v2 : une carte par type de vin (rouges, blancs, rosés, bulles) avec raisins blancs et noirs, tache du vrai cépage à la couleur du vin, ta piste en pointillé ; cépages des vins doux mieux devinés ; « piste la plus probable » ; carte de Mon palais en pause |
 | 4.7.1 | 2026-12-02 | 11 fiches cépage recalées sur le vin courant (Chenin, Sauvignon, Syrah, Malbec, Tannat, Gamay…) ; outil de mesure du moteur (mode projet) |
 | 4.7.0 | 2026-12-02 | Profil comparé en vagues (où se situent la plupart de ces vins), comparé à l'appellation révélée ; carte des saveurs en taches floues, axes élargis, noms gardés dans le cadre ; « acidité vive » d'un rouge enfin placée |
 | 4.6.0 | 2026-12-03 | Robes en gouttes de vin ; roue des arômes : Oxydatif pour le rouge, Terreux pour le blanc, « fumé », arômes propres à chaque couleur ; formulaire décrit en un seul endroit ; code et docs réorganisés ; 477 vins de référence (mode projet) |

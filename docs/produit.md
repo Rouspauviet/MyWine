@@ -57,7 +57,8 @@ promettre. Détail → [Memory.md](parcours/memoire.md).
 - **Comprendre, pas seulement comparer** — après la révélation, « Pour comprendre » relie ce qui a été perçu au
   profil typique du cépage, de la région, de l'appellation, des sols et du millésime.
 - **Voir plutôt que lire** — révélation mise en scène (le logogramme se trace puis se ferme), carte, profil
-  comparé, « Mon palais », saisie au nuancier et à la roue des arômes.
+  comparé (en vagues depuis la v4.7), « Mon palais » (sa carte des saveurs en pause), saisie au nuancier et à la roue des arômes ;
+  carte des saveurs v2 : une par type de vin, avec raisins blancs et noirs (v4.8).
 - **Assistant IA, en option** — avec sa propre clé d'API, l'utilisateur fait lire une étiquette difficile ou
   prépare une invitation. Sans clé, tout fonctionne.
 

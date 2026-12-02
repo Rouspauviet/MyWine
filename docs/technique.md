@@ -104,7 +104,7 @@ src/
 | `/join/:token` | Join — arrivée de l'invité, choix du niveau | À plusieurs |
 | `/memory/new` | RecordEdit (création) | Mémoire |
 | `/journal` | Journal | commun |
-| `/palate` | Palate — "Mon palais" : portrait calculé à partir du journal | commun |
+| `/palate` | Palate — "Mon palais" : portrait calculé à partir du journal (sa carte des saveurs est en pause) | commun |
 | `/grape/:name` | Grape — fiche d'un cépage de la base | commun |
 | `/quiz` | Quiz — entraînement à reconnaître un cépage, sans score | commun |
 | `/entry/:id` | Entry — fiche complète | commun |
@@ -164,14 +164,15 @@ Aucune bibliothèque de graphiques : tout est en SVG ou en HTML/CSS écrits dans
 | `components/RevealSequence.jsx` | Mise en scène de la révélation. Jouée quand la Comparaison est ouverte avec `state: { reveal: true }` (posé par `Reveal.jsx`), puis l'état est retiré |
 | `utils/profile.js` | `buildProfile(record)` : perception face à la vague de la référence la plus précise — l'appellation révélée, sinon le cépage principal (`reference`, `axes`, `aromas`, `extra`) ; `null` si la comparaison n'a pas de sens |
 | `scripts/mesure-moteur.mjs` | Mode projet : rejoue les vins de référence avec différents `PARAMS` du moteur (log-loss, calibration, validation croisée par lieu, bootstrap) — décision 2026-12-04-moteur-mesure-et-vagues |
-| `utils/distribution.js` | Répartitions continues (décision 2026-12-04-profil-continu) : `grapeDistribution`, `appellationDistribution`, `referenceFor`, `curve`, `placeIn` (au cœur / en bordure / rare), `splatOf` (tache de la carte). Tirées des signatures, jamais utilisées par le moteur |
+| `utils/distribution.js` | Répartitions continues (décisions profil-continu, carte-des-saveurs-v2) : `grapeDistribution(nom, type)` (vins doux exclus ; un raisin noir a sa vague en rosé ou en bulles), `grapesOf(type)`, `appellationDistribution`, `referenceFor`, `curve`, `placeIn` (au cœur / en bordure / rare), `splatOf` (tache de la carte). Tirées des signatures ; le moteur ne s'en sert pas par défaut |
+| `utils/engine.js` · `PARAMS` | Réglages du moteur, valeurs de l'app par défaut ; `resetEngine()` après un changement (outil de mesure). `sweet: 'gradue'` : un cépage est doux selon la part de vins doux parmi ses appellations (décision cepages-doux) |
 | `components/Charts.jsx` | `ProfileChart` (une vague par axe), `StackBar` (barre empilée), `BarList` (classement) |
 | `data/franceMap.js`, `components/FranceMap.jsx` | Contour de France simplifié et position des quatorze régions, calculés à partir de coordonnées approximatives. Deux usages : `real` / `guess` (Comparaison) ou `counts` (Mon palais) |
 | `utils/palate.js`, `screens/Palate.jsx` | `buildPalate(records)` : ce que je bois, aime, reconnais, et mes penchants. Rien n'est stocké |
 | `data/sensory.js`, `components/Sensory.jsx` | `RobePicker`, `AromaWheel`, `Gauge`. Chaque robe et chaque famille aromatique renvoie à un token `--robe-*` ou `--aroma-*`. Un champ de `STRUCTURE_FIELDS` marqué `scale: true` passe par la jauge |
 | `data/vues.js` (profils) | Profils fins (1 à 5), arômes précis, régions et pays de chaque cépage ; `AROMA_DETAILS` : arômes précis par famille |
 | `utils/profile.js` | Aussi : `perceivedOf(record)` (la saisie ramenée de 1 à 5), `typicalAxes(grape)`, `flavorPoint(profil, couleur)` |
-| `components/FlavorMap.jsx` | Carte des saveurs. Props : `you` (perception), `real` (cépage de la bouteille), `near` (cépages à souligner), `counts` (journal), `onPick`. Les noms sont écartés automatiquement quand ils se chevauchent |
+| `components/FlavorMap.jsx` | Carte des saveurs v2, une par type (`color` : rouge, blanc, rose, petillant). Props : `real` (tache pleine), `guess` (contour pointillé), `near` (contours légers), `you` (perception), `onPick`. Cadrée sur les cépages du type ; tous les cépages en points (peau du raisin), 7 repères nommés ; les noms sont posés sans chevauchement ni débordement, ceux de `real` et `guess` toujours |
 | `screens/Grape.jsx` (`/grape/:name`), `screens/Quiz.jsx` (`/quiz`) | Fiche cépage et entraînement. `grapePath(nom)` donne le lien vers une fiche |
 | `utils/shareCard.js` | `buildShareImage()` : image 1080 × 1350 dessinée sur un canvas, couleurs lues dans les tokens |
 

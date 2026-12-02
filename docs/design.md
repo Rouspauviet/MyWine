@@ -162,7 +162,11 @@ Autre :      #9A8A7E   ← taupe neutre
 
 **Règles absolues :**
 - Jamais d'emoji pour représenter un type de vin
-- Jamais une couleur de type utilisée comme fond d'une zone > 48px
+- Jamais une couleur de type utilisée comme fond d'une zone > 48px — **une exception** : les taches de la carte des
+  saveurs, dégradés translucides qui sont une donnée (où se trouvent la plupart des vins d'un cépage), pas un fond
+  (décision [2026-12-05-carte-des-saveurs-v2](decisions/2026-12-05-carte-des-saveurs-v2.md))
+- Sur la carte des saveurs, contours et noms prennent la teinte foncée du type (`--wine-rouge-ink`, `--wine-blanc-ink`,
+  `--wine-rose-ink`) pour rester lisibles sur fond crème ; « Toi » est un point d'encre (`--text`)
 - La pastille est un indicateur, pas un identifiant unique
 - Sur fond `surfaceAlt` ou `surface`, la pastille est posée sans bordure
 
