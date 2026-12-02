@@ -42,7 +42,7 @@ MyWine/
 
 | Branche | Rôle | En ligne |
 |---|---|---|
-| `main` | Version publiée (v4.9.0) — chaque push est une mise en ligne chez les testeurs (règles 11 et 12) | https://rouspauviet.github.io/MyWine/ |
+| `main` | Version publiée (v4.10.0) — chaque push est une mise en ligne chez les testeurs (règles 11 et 12) | https://rouspauviet.github.io/MyWine/ |
 | `dev` | Branche de travail (ou celle qu'indique la session) ; fusionnée dans `main` sur demande | — |
 | `archive/…` | `archive/v3-derniers-tests` : la v3 telle qu'aux derniers tests sur iPhone · `archive/v2.5` : la version en ligne avant la v4 | Ne pas modifier |
 
@@ -70,6 +70,7 @@ Ce tableau est **la seule source** de l'état du projet : `CLAUDE.md`, la Roadma
 | Cépages et sucre : noter « liquoreux » oriente vers les cépages de vins doux (cépage en tête 61 → 81 % sur les vins doux) | ✅ En ligne (v4.8) | [décision](decisions/2026-12-04-cepages-doux.md) |
 | Carte des saveurs v2 : une carte par type (rouges, blancs, rosés, bulles), raisins blancs et noirs, tache du vrai cépage à la couleur du vin et piste en pointillé ; « piste la plus probable » ; bulles décrites (corps, vivacité) ; carte de Mon palais en pause | ✅ En ligne (v4.8) | [décision](decisions/2026-12-05-carte-des-saveurs-v2.md) |
 | Carte : cépages placés d'après leur fiche (pas les assemblages) ; fiches vérifiées sur sources spécialisées | ✅ En ligne (v4.9) | [décision](decisions/2026-12-05-carte-placee-par-cepage.md) |
+| Base fondée sur des sources : sucre par couleur et couleurs d'après l'INAO (249 liens), volumes des Douanes (283 appellations), vins de cépage (Alsace…), climat du Rhône nord, 34 couleurs ajoutées, doutes dans les entrées et A_RELIRE généré ; profil des rosés et bulles ; pistes d'origine regroupées ; positions des réponses en un seul endroit ; base dans un fichier à part | ✅ En ligne (v4.10) | [cohérence](decisions/2026-12-05-coherence-de-la-base.md), [profil et pistes](decisions/2026-12-05-profil-roses-bulles-et-pistes-groupees.md) |
 | Prochaines étapes | Retours des testeurs ; relecture œnologique (dont les écarts fiche / appellations) ; refonte de « Mon palais » ; bulles par style (blanc de blancs, blanc de noirs) | [Roadmap](roadmap.md) | [Roadmap](roadmap.md) |
 
 ---

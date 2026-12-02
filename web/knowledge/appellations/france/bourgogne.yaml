@@ -11,7 +11,7 @@
   alias_faibles: [Burgundy]
   frequence: très courante
   sols: [calcaire, argile, marnes]
-  inao: https://www.inao.gouv.fr/produit/bourgogne-aligote-18000
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Bourgogne
   volume_hl: 296259
   a_propos: >-
     L'appellation régionale : un Pinot Noir léger aux fruits rouges, un Chardonnay souple et fruité.
@@ -56,7 +56,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/bourgogne-aligote-18000
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Bourgogne%20Aligot%C3%A9
   volume_hl: 89351
   a_propos: >-
     Le blanc vif de la Bourgogne, d'Aligoté : citron, pomme verte, très frais ; la base du kir.
@@ -81,7 +81,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/bourgogne-passe-tout-grains-rose-12312
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Bourgogne%20Passe-Tout-Grains
   volume_hl: 7802
   a_propos: >-
     Un rouge léger qui assemble Gamay et Pinot Noir : fruité, simple, à boire jeune.
@@ -116,7 +116,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/cremant-de-bourgogne-blanc-24384
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Cr%C3%A9mant%20de%20Bourgogne
   volume_hl: 226985
   a_propos: >-
     Les bulles de Bourgogne, de Chardonnay et de Pinot Noir : fines, fraîches, une note de brioche ;
@@ -142,7 +142,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
-  inao: https://www.inao.gouv.fr/produit/petit-chablis-18091
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Petit%20Chablis
   volume_hl: 69315
   a_propos: >-
     Le plus simple des Chablis, sur les plateaux : léger, citronné, très vif, à boire jeune.
@@ -170,7 +170,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/chablis-23041
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Chablis
   volume_hl: 204522
   a_propos: >-
     Le Chardonnay du nord de la Bourgogne, sur des marnes à fossiles d'huîtres : vif, citronné,
@@ -198,7 +198,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/chablis-premier-cru-23042
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Chablis%20Premier%20Cru
   volume_hl: 37167
   a_propos: >-
     Les meilleurs coteaux de Chablis : plus de profondeur et de longueur, la même tension minérale.
@@ -228,7 +228,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/chablis-grand-cru-21903
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Chablis%20Grand%20Cru
   volume_hl: 3495
   a_propos: >-
     Sept climats sur un seul coteau face à Chablis : des blancs denses, parfois boisés, minéraux et
@@ -259,7 +259,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/irancy-7698
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Irancy
   volume_hl: 7083
   a_propos: >-
     Un rouge de l'Yonne, près de Chablis : Pinot Noir plus coloré et plus ferme, parfois avec un peu
@@ -286,7 +286,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/saint-bris-23162
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Saint-Bris
   volume_hl: 9343
   a_propos: >-
     La seule appellation de Sauvignon en Bourgogne, près de Chablis : vif, agrumes et buis.
@@ -310,7 +310,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/marsannay-blanc-16404
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Marsannay
   volume_hl: 10668
   a_propos: >-
     Le premier village de la Côte de Nuits en venant de Dijon : des rouges fruités, et le seul rosé
@@ -357,7 +357,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/fixin-blanc-21911
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Fixin
   volume_hl: 4125
   a_propos: >-
     Un village de la Côte de Nuits aux rouges solides et un peu rustiques jeunes, proches de Gevrey.
@@ -395,7 +395,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/gevrey-chambertin-7700
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Gevrey-Chambertin
   volume_hl: 14921
   a_propos: >-
     Le plus grand village rouge de la Côte de Nuits : un Pinot Noir puissant, sombre, aux fruits
@@ -423,7 +423,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/morey-saint-denis-blanc-7711
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Morey-Saint-Denis
   volume_hl: 3344
   a_propos: >-
     Entre Gevrey et Chambolle, et un peu des deux : des rouges à la fois charpentés et fins.
@@ -461,7 +461,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
-  inao: https://www.inao.gouv.fr/produit/chambolle-musigny-7683
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Chambolle-Musigny
   volume_hl: 4844
   a_propos: >-
     Le village le plus délicat de la Côte de Nuits : un Pinot Noir fin, floral (violette, rose), aux
@@ -489,7 +489,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/vougeot-blanc-7684
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Vougeot
   volume_hl: 462
   a_propos: >-
     Le petit village autour du Clos de Vougeot : quelques rouges et un blanc rare.
@@ -527,7 +527,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/vosne-romanee-22145
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Vosne-Roman%C3%A9e
   volume_hl: 5090
   a_propos: >-
     Le village des plus grands crus de Bourgogne : un Pinot Noir dense et soyeux, épices et fruits
@@ -555,7 +555,7 @@
   alias_faibles: [NSG]
   frequence: courante
   sols: [calcaire, marnes, argile]
-  inao: https://www.inao.gouv.fr/produit/nuits-saint-georges-blanc-22191
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Nuits-Saint-Georges
   volume_hl: 9566
   a_propos: >-
     La ville qui donne son nom à la Côte : des rouges charnus et terriens, aux tanins fermes, fruits
@@ -594,7 +594,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/cote-de-nuits-villages-blanc-ou-vins-fins-de-la-cote-de-nuits-blanc-24388
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=C%C3%B4te%20de%20Nuits-Villages
   volume_hl: 5748
   a_propos: >-
     Les villages des deux extrémités de la Côte de Nuits : un Pinot Noir fruité et plus simple.
@@ -631,7 +631,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/ladoix-blanc-24596
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Ladoix
   volume_hl: 4355
   a_propos: >-
     Au pied de la colline de Corton : des rouges fruités, un peu fermes, et quelques blancs.
@@ -668,7 +668,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/pernand-vergelesses-blanc-7710
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Pernand-Vergelesses
   volume_hl: 6264
   a_propos: >-
     Un village niché derrière Corton : rouges frais et blancs vifs, minéraux.
@@ -706,7 +706,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/aloxe-corton-7695
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Aloxe-Corton
   volume_hl: 4247
   a_propos: >-
     Le village de la colline de Corton : des rouges parmi les plus charpentés de la Côte de Beaune.
@@ -743,7 +743,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, sable, argile]
-  inao: https://www.inao.gouv.fr/produit/savigny-les-beaune-blanc-7729
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Savigny-l%C3%A8s-Beaune
   volume_hl: 13699
   a_propos: >-
     Un vallon près de Beaune : des rouges légers, gourmands et fruités.
@@ -780,7 +780,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, argile]
-  inao: https://www.inao.gouv.fr/produit/chorey-les-beaune-7686
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Chorey-l%C3%A8s-Beaune
   volume_hl: 5784
   a_propos: >-
     Dans la plaine, au nord de Beaune : un Pinot Noir souple et fruité, à boire assez jeune.
@@ -817,7 +817,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/beaune-7696
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Beaune
   volume_hl: 14902
   a_propos: >-
     La capitale du vin de Bourgogne : des rouges ronds et fruités, entre finesse et chair.
@@ -854,7 +854,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, marnes]
-  inao: https://www.inao.gouv.fr/produit/pommard-7702
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Pommard
   volume_hl: 11153
   a_propos: >-
     Le rouge le plus charpenté de la Côte de Beaune : sombre, ferme, fruits noirs, qui demande du
@@ -881,7 +881,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
-  inao: https://www.inao.gouv.fr/produit/volnay-24736
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Volnay
   volume_hl: 7680
   a_propos: >-
     La voisine de Pommard, tout en finesse : un Pinot Noir floral et soyeux, la dentelle de la Côte
@@ -908,7 +908,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/monthelie-blanc-7738
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Month%C3%A9lie
   volume_hl: 4763
   a_propos: >-
     Un petit village entre Volnay et Meursault : des rouges fins et frais.
@@ -945,7 +945,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
-  inao: https://www.inao.gouv.fr/produit/saint-aubin-blanc-7690
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Saint-Aubin
   volume_hl: 7568
   a_propos: >-
     Un village perché derrière Puligny : des blancs vifs et minéraux, proches de ses illustres
@@ -984,7 +984,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/auxey-duresses-blanc-6000
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Auxey-Duresses
   volume_hl: 5966
   a_propos: >-
     Un vallon derrière Meursault : rouges frais et blancs tendus.
@@ -1021,7 +1021,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/meursault-blanc-25229
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Meursault
   volume_hl: 18805
   a_propos: >-
     Le blanc gras et généreux de la Côte de Beaune : noisette, beurre, grillé, une bouche ample.
@@ -1058,7 +1058,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire]
-  inao: https://www.inao.gouv.fr/produit/puligny-montrachet-blanc-7694
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Puligny-Montrachet
   volume_hl: 10900
   a_propos: >-
     Le blanc le plus fin et le plus tendu de la Côte de Beaune : agrumes, fleurs blanches,
@@ -1097,7 +1097,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/chassagne-montrachet-7685
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Chassagne-Montrachet
   volume_hl: 15231
   a_propos: >-
     La voisine de Puligny : des blancs plus amples, noisette et fruits blancs, et aussi des rouges.
@@ -1134,7 +1134,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/santenay-blanc-7699
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Santenay
   volume_hl: 13991
   a_propos: >-
     Au sud de la Côte de Beaune : des rouges charpentés et un peu rustiques jeunes.
@@ -1171,7 +1171,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/maranges-7691
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Maranges
   volume_hl: 8712
   a_propos: >-
     La pointe sud de la Côte de Beaune : des rouges solides, fruités, à bon prix.
@@ -1208,7 +1208,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/cote-de-beaune-villages-7688
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=C%C3%B4te%20de%20Beaune-Villages
   a_propos: >-
     Un assemblage de villages de la Côte de Beaune : un Pinot Noir fruité et simple.
   couleurs:
@@ -1233,7 +1233,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/corton-basses-mourottes-rouge-10253
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Corton
   volume_hl: 2763
   a_propos: >-
     Le seul grand cru rouge de la Côte de Beaune, sur la colline de Corton : puissant, ferme, de
@@ -1272,7 +1272,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/corton-charlemagne-7715
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Corton-Charlemagne
   volume_hl: 2103
   a_propos: >-
     Le grand cru blanc de la colline de Corton : un Chardonnay dense, minéral et de longue garde.
@@ -1301,7 +1301,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
-  inao: https://www.inao.gouv.fr/produit/montrachet-7677
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Montrachet
   volume_hl: 314
   a_propos: >-
     Le plus célèbre grand cru blanc du monde, entre Puligny et Chassagne : dense, profond, d'une
@@ -1329,7 +1329,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/chambertin-7717
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Chambertin
   volume_hl: 781
   a_propos: >-
     Le grand cru le plus célèbre de Gevrey : un Pinot Noir puissant, profond et de très longue
@@ -1357,7 +1357,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/clos-de-vougeot-ou-clos-vougeot-25528
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Clos%20de%20Vougeot
   volume_hl: 1472
   a_propos: >-
     Le grand clos des moines cisterciens : un grand cru rouge charnu, aux styles variés selon les
@@ -1385,7 +1385,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
-  inao: https://www.inao.gouv.fr/produit/musigny-blanc-7709
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Musigny
   volume_hl: 258
   a_propos: >-
     Le grand cru de Chambolle : la quintessence de la finesse, floral et soyeux.
@@ -1423,7 +1423,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/richebourg-7734
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Richebourg
   volume_hl: 228
   a_propos: >-
     Un grand cru de Vosne-Romanée : riche, velouté, épicé.
@@ -1450,7 +1450,7 @@
   alias_faibles: [DRC]
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/romanee-conti-7731
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Roman%C3%A9e-Conti
   a_propos: >-
     Le grand cru le plus mythique de Bourgogne, d'un seul domaine : soyeux, épicé, d'une profondeur
     rare.
@@ -1477,7 +1477,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/bouzeron-7747
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Bouzeron
   volume_hl: 3109
   a_propos: >-
     Le seul village dédié à l'Aligoté, en Côte chalonnaise : un Aligoté plus profond et plus rond
@@ -1504,7 +1504,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/rully-blanc-7740
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Rully
   volume_hl: 16150
   a_propos: >-
     Au nord de la Côte chalonnaise : des blancs vifs et fruités, souvent aussi en crémant, et des
@@ -1544,7 +1544,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, marnes, argile]
-  inao: https://www.inao.gouv.fr/produit/mercurey-blanc-23382
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Mercurey
   volume_hl: 25378
   a_propos: >-
     La plus grande appellation de la Côte chalonnaise : des rouges fruités et assez fermes, à bon
@@ -1582,7 +1582,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/givry-blanc-5826
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Givry
   volume_hl: 13750
   a_propos: Un village chalonnais réputé pour ses rouges fruités et frais.
   couleurs:
@@ -1618,7 +1618,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/montagny-7742
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Montagny
   volume_hl: 20731
   a_propos: >-
     Le blanc du sud de la Côte chalonnaise : un Chardonnay vif et fruité, souvent en premier cru.
@@ -1644,7 +1644,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/macon-aze-blanc-24396
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=M%C3%A2con
   volume_hl: 23870
   a_propos: >-
     Le Mâconnais : des blancs de Chardonnay souples et fruités, souvent avec le nom du village
@@ -1690,7 +1690,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/macon-villages-24491
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=M%C3%A2con%20Villages
   volume_hl: 244009
   a_propos: >-
     Le Mâcon blanc des meilleurs villages : un Chardonnay fruité, floral, sans boisé marqué.
@@ -1715,7 +1715,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/pouilly-fuisse-17635
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Pouilly-Fuiss%C3%A9
   volume_hl: 41003
   a_propos: >-
     Le grand blanc du Mâconnais, sous les roches de Solutré : un Chardonnay riche et mûr, fruits
@@ -1741,7 +1741,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/pouilly-loche-18185
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Pouilly-Loch%C3%A9
   volume_hl: 1834
   a_propos: Une petite voisine de Pouilly-Fuissé, au style proche mais plus léger.
   couleurs:
@@ -1765,7 +1765,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/pouilly-vinzelles-18187
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Pouilly-Vinzelles
   volume_hl: 2767
   a_propos: >-
     Une autre petite voisine de Pouilly-Fuissé : un Chardonnay mûr et rond.
@@ -1790,7 +1790,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/saint-veran-16846
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Saint-V%C3%A9ran
   volume_hl: 43128
   a_propos: >-
     Autour de Pouilly-Fuissé : un Chardonnay frais et floral, plus léger que son voisin.
@@ -1815,7 +1815,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/vire-clesse-14457
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Vir%C3%A9-Cless%C3%A9
   volume_hl: 27226
   a_propos: >-
     Au nord du Mâconnais : un Chardonnay mûr, parfois tendre, aux fruits jaunes.

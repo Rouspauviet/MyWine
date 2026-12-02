@@ -11,7 +11,7 @@
   alias_faibles: [Savoie]
   frequence: courante
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/vin-de-savoie-abymes-ou-les-abymes-17460
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Vin%20de%20Savoie
   volume_hl: 91969
   a_propos: >-
     Les vins des Alpes, souvent avec le nom d'un cru (Apremont, Chignin, Abymes…) : blancs de
@@ -86,7 +86,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/roussette-de-savoie-16752
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Roussette%20de%20Savoie
   volume_hl: 2504
   a_propos: >-
     Le blanc d'Altesse de Savoie : plus ample et plus parfumé que la Jacquère, fleurs et fruits
@@ -112,7 +112,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/seyssel-24393
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Seyssel
   volume_hl: 2299
   a_propos: >-
     Sur le Rhône, au nord de la Savoie : blancs d'Altesse et bulles légères.
@@ -147,7 +147,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, marnes]
-  inao: https://www.inao.gouv.fr/produit/bugey-blanc-21074
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Bugey
   volume_hl: 16004
   a_propos: >-
     Dans l'Ain : rouges légers et bulles, dont le Cerdon, un rosé pétillant doux de Gamay.
@@ -203,7 +203,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire]
-  inao: https://www.inao.gouv.fr/produit/roussette-du-bugey-21039
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Roussette%20du%20Bugey
   volume_hl: 706
   a_propos: L'Altesse du Bugey, florale et fraîche.
   couleurs:

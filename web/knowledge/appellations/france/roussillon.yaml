@@ -11,7 +11,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste, argile, galets]
-  inao: https://www.inao.gouv.fr/produit/cotes-du-roussillon-blanc-16937
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=C%C3%B4tes%20du%20Roussillon
   volume_hl: 73894
   a_propos: >-
     L'appellation régionale du Roussillon catalan : des rouges chaleureux de Grenache et Carignan,
@@ -56,7 +56,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste, granit, argile]
-  inao: https://www.inao.gouv.fr/produit/cotes-du-roussillon-villages-24344
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=C%C3%B4tes%20du%20Roussillon%20Villages
   volume_hl: 51865
   a_propos: >-
     Le nord du Roussillon, vers l'Agly : des rouges plus denses et plus profonds, souvent sur
@@ -84,7 +84,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
-  inao: https://www.inao.gouv.fr/produit/maury-ambre-9033
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Maury
   volume_hl: 5069
   a_propos: >-
     Un vin doux naturel de Grenache noir sur schistes noirs : fruits confits, cacao, café ; aussi en
@@ -125,7 +125,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste]
-  inao: https://www.inao.gouv.fr/produit/banyuls-ambre-20055
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Banyuls
   volume_hl: 6902
   a_propos: >-
     Le vin doux naturel des terrasses face à la mer : Grenache confit, fruits secs, café, parfois
@@ -165,7 +165,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
-  inao: https://www.inao.gouv.fr/produit/collioure-blanc-7797
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Collioure
   volume_hl: 14812
   a_propos: >-
     Les mêmes terrasses que Banyuls, mais en vin sec : des rouges denses, minéraux et épicés.
@@ -209,7 +209,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, galets, schiste]
-  inao: https://www.inao.gouv.fr/produit/muscat-de-rivesaltes-25675
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Muscat%20de%20Rivesaltes
   volume_hl: 41844
   a_propos: >-
     Le muscat doux du Roussillon : raisin frais, agrumes, fleur d'oranger, servi frais.
@@ -234,7 +234,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, galets, schiste]
-  inao: https://www.inao.gouv.fr/produit/rivesaltes-17223
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Rivesaltes
   volume_hl: 15826
   a_propos: >-
     Le grand vin doux naturel du Roussillon, en rouge ou en « ambré » (oxydatif) : fruits secs,
@@ -285,7 +285,7 @@
   alias: [Cotes Catalanes, IGP Côtes Catalanes, IGP Cotes Catalanes]
   alias_faibles: []
   frequence: peu courante
-  inao: https://www.inao.gouv.fr/produit/cotes-catalanes-blanc-15976
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=C%C3%B4tes%20Catalanes
   volume_hl: 121253
   a_propos: >-
     Les vins de pays du Roussillon, souvent de vieilles vignes de Grenache et de Carignan

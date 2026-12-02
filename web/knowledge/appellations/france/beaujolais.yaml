@@ -11,7 +11,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [argile, calcaire, granit]
-  inao: https://www.inao.gouv.fr/produit/beaujolais-beaujeu-blanc-25363
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Beaujolais
   volume_hl: 168577
   a_propos: >-
     Le Gamay du sud du Beaujolais : léger, fruité, à boire jeune et frais ; c'est aussi le
@@ -57,7 +57,7 @@
   alias_faibles: []
   frequence: courante
   sols: [granit, schiste]
-  inao: https://www.inao.gouv.fr/produit/beaujolais-villages-blanc-25513
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Beaujolais%20Villages
   volume_hl: 130716
   a_propos: >-
     Le Gamay des villages du nord, sur les granits : un peu plus de corps et de fruit que le
@@ -103,7 +103,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [granit, schiste]
-  inao: https://www.inao.gouv.fr/produit/brouilly-ou-brouilly-cru-du-beaujolais-18176
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Brouilly
   volume_hl: 56825
   a_propos: >-
     Le plus grand des crus du Beaujolais : un Gamay fruité et gourmand, raisin et prune.
@@ -129,7 +129,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit, schiste]
-  inao: https://www.inao.gouv.fr/produit/cote-de-brouilly-ou-cote-de-brouilly-cru-du-beaujolais-16768
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=C%C3%B4te%20de%20Brouilly
   volume_hl: 14173
   a_propos: >-
     Les pentes du mont Brouilly, sur des roches volcaniques : un Gamay plus concentré et minéral que
@@ -156,7 +156,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit]
-  inao: https://www.inao.gouv.fr/produit/chenas-ou-chenas-cru-du-beaujolais-18181
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Ch%C3%A9nas
   volume_hl: 8759
   a_propos: >-
     Le plus petit des crus, voisin du Moulin-à-Vent : un Gamay solide et floral.
@@ -182,7 +182,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit]
-  inao: https://www.inao.gouv.fr/produit/chiroubles-ou-chiroubles-cru-du-beaujolais-17295
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Chiroubles
   volume_hl: 11079
   a_propos: >-
     Le cru le plus haut perché : un Gamay léger, floral, très frais.
@@ -209,7 +209,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [granit]
-  inao: https://www.inao.gouv.fr/produit/fleurie-ou-fleurie-cru-du-beaujolais-16759
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Fleurie
   volume_hl: 34021
   a_propos: >-
     Le cru le plus « féminin » : un Gamay floral (iris, violette) et soyeux.
@@ -238,7 +238,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit, schiste]
-  inao: https://www.inao.gouv.fr/produit/julienas-ou-julienas-cru-du-beaujolais-17296
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Juli%C3%A9nas
   volume_hl: 22431
   a_propos: >-
     Un cru au nord du Beaujolais : fruité et épicé, avec un peu de corps.
@@ -264,7 +264,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [granit, schiste]
-  inao: https://www.inao.gouv.fr/produit/morgon-ou-morgon-cru-du-beaujolais-18178
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Morgon
   volume_hl: 54277
   a_propos: >-
     Le cru le plus structuré avec Moulin-à-Vent, sur des roches décomposées : cerise, kirsch, et un
@@ -320,7 +320,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit, sable]
-  inao: https://www.inao.gouv.fr/produit/regnie-ou-regnie-cru-du-beaujolais-17297
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=R%C3%A9gni%C3%A9
   volume_hl: 18295
   a_propos: >-
     Le cru le plus récent : un Gamay léger et fruité, groseille et framboise.
@@ -346,7 +346,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit, schiste]
-  inao: https://www.inao.gouv.fr/produit/saint-amour-ou-saint-amour-cru-du-beaujolais-18183
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Saint-Amour
   volume_hl: 15445
   a_propos: >-
     Le cru le plus au nord : un Gamay fruité et épicé.
@@ -372,7 +372,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit, argile]
-  inao: https://www.inao.gouv.fr/produit/coteaux-du-lyonnais-blanc-6340
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Coteaux%20du%20Lyonnais
   volume_hl: 6509
   a_propos: >-
     Les coteaux autour de Lyon : Gamay léger et fruité, quelques blancs et rosés.

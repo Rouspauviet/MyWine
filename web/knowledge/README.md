@@ -80,7 +80,7 @@ les profils et la carte des saveurs des vins secs (décisions cepages-doux, cart
   doux et « Jurançon sec »). Prime sur l'ancien drapeau `doux` de l'appellation.
 - `par_cepage` (par couleur) : pour les appellations de vins de cépage (Alsace…), la signature de chaque cépage.
 - `climat` : seulement quand il diffère de celui de la région (Rhône nord continental…).
-- `inao` : le lien de la fiche produit officielle ; `doute` : ce qui reste à vérifier, à côté du contenu concerné.
+- `inao` : le lien vers les produits officiels de l'appellation (recherche INAO) ; `doute` : ce qui reste à vérifier, à côté du contenu concerné.
 
 **Profils et carte des saveurs sont tirés des signatures d'appellations** : `corps`/`texture` et `acidite`
 (`vivacite` pour un rosé ou des bulles) y placent chaque cépage. Une signature qui les omet laisse le cépage

@@ -62,6 +62,7 @@ Version dans `web/package.json`, affichée en bas de l'accueil. Versions de côt
 
 | Version | Date | Contenu |
 |---|---|---|
+| 4.10.0 | 2026-12-02 | Profil comparé des rosés et des bulles ; pistes d'origine regroupées (« Plutôt Loire, Bourgogne ou Alsace ») ; vins d'Alsace décrits cépage par cépage ; sucre, couleurs et volumes fondés sur l'INAO et les Douanes ; 34 couleurs ajoutées ; noms officiels (La Clape, Pic Saint-Loup, Manzanilla) ; communes du Mâcon reconnues ; assemblage de la région et caractère du millésime affichés ; mises à jour plus légères (base dans un fichier à part) |
 | 4.9.0 | 2026-12-02 | Carte des saveurs : chaque cépage placé d'après sa fiche (ou sa signature en bulles et en rosé), taches plus serrées ; Sémillon recalé ; fiches vérifiées sur sources spécialisées |
 | 4.8.1 | 2026-12-02 | Correctif : « Mes penchants » (Mon palais) n'affiche plus de faux penchants depuis le profil en vagues ; ménage du code (variantes du moteur écartées, styles et données orphelins) |
 | 4.8.0 | 2026-12-02 | Carte des saveurs v2 : une carte par type de vin (rouges, blancs, rosés, bulles) avec raisins blancs et noirs, tache du vrai cépage à la couleur du vin, ta piste en pointillé ; cépages des vins doux mieux devinés ; « piste la plus probable » ; carte de Mon palais en pause |

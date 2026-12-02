@@ -11,7 +11,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit]
-  inao: https://www.inao.gouv.fr/produit/ajaccio-blanc-6421
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Ajaccio
   volume_hl: 8148
   a_propos: >-
     Les coteaux de granit autour d'Ajaccio : le pays du Sciaccarellu, un rouge clair, poivré, à la
@@ -55,7 +55,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile, schiste]
-  inao: https://www.inao.gouv.fr/produit/patrimonio-blanc-16825
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Patrimonio
   volume_hl: 14416
   a_propos: >-
     Au nord, autour de Saint-Florent, le seul vrai îlot calcaire de l'île : un Niellucciu presque
@@ -103,7 +103,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, calcaire]
-  inao: https://www.inao.gouv.fr/produit/muscat-du-cap-corse-6423
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Muscat%20du%20Cap%20Corse
   volume_hl: 561
   a_propos: >-
     Un vin doux naturel de Muscat à petits grains, au cap Corse et à Patrimonio : raisin frais,
@@ -129,7 +129,7 @@
   alias_faibles: []
   frequence: courante
   sols: [granit, schiste, argile]
-  inao: https://www.inao.gouv.fr/produit/vin-de-corse-ou-corse-blanc-16057
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Vin%20de%20Corse
   volume_hl: 74055
   a_propos: >-
     L'appellation de toute l'île, surtout de la plaine orientale : d'abord des rosés pâles et frais,
@@ -344,7 +344,7 @@
   alias: [Ile de Beaute, IGP Ile de Beaute]
   alias_faibles: []
   frequence: peu courante
-  inao: https://www.inao.gouv.fr/produit/ile-de-beaute-blanc-17299
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=%C3%8Ele%20de%20Beaut%C3%A9
   volume_hl: 216007
   a_propos: >-
     Les vins de pays de Corse : cépages corses et internationaux.

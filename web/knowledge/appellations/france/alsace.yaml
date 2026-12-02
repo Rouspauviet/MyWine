@@ -11,7 +11,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [marnes, calcaire, granit, schiste]
-  inao: https://www.inao.gouv.fr/produit/alsace-bergheim-blanc-24996
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Alsace
   volume_hl: 628430
   a_propos: >-
     Des vins de cépage, rarement boisés, dans des flûtes : Riesling vif, Gewurztraminer exubérant
@@ -89,7 +89,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [marnes, calcaire, granit, schiste]
-  inao: https://www.inao.gouv.fr/produit/alsace-grand-cru-altenberg-de-bergbieten-gewurztraminer-21621
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Alsace%20Grand%20Cru
   volume_hl: 28908
   a_propos: >-
     51 coteaux classés, pour quatre cépages nobles : Riesling, Gewurztraminer, Pinot Gris, Muscat.

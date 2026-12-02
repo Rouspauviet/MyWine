@@ -237,9 +237,11 @@ function colorEntryNow(holder, color, field) {
 const SUGAR = {
   // doux : une appellation de vins doux · sec : une appellation de vins secs · mixte : une région qui fait les deux
   blanc: { doux: { Moelleux: 'souvent', Liquoreux: 'souvent', 'Demi-sec': 'parfois', Sec: 'rarement' }, sec: { Sec: 'souvent', 'Demi-sec': 'parfois', Moelleux: 'rarement', Liquoreux: 'rarement' },
-    mixte: { Sec: 'souvent', 'Demi-sec': 'parfois', Moelleux: 'souvent', Liquoreux: 'souvent' } },
+    mixte: { Sec: 'souvent', 'Demi-sec': 'parfois', Moelleux: 'souvent', Liquoreux: 'souvent' },
+    aussi_doux: { Sec: 'souvent', 'Demi-sec': 'parfois', Moelleux: 'parfois', Liquoreux: 'parfois' } },
   rouge: { doux: { Doux: 'souvent', 'Légèrement sucré': 'parfois', Sec: 'rarement' }, sec: { Sec: 'toujours', 'Légèrement sucré': 'rarement', Doux: 'jamais' },
-    mixte: { Sec: 'souvent', 'Légèrement sucré': 'parfois', Doux: 'souvent' } },
+    mixte: { Sec: 'souvent', 'Légèrement sucré': 'parfois', Doux: 'souvent' },
+    aussi_doux: { Sec: 'souvent', 'Légèrement sucré': 'parfois', Doux: 'parfois' } },
   rose: { doux: { 'Demi-sec': 'souvent', 'Légèrement sucré': 'souvent', Sec: 'rarement' }, sec: { Sec: 'souvent', 'Légèrement sucré': 'parfois' },
     mixte: { Sec: 'souvent', 'Légèrement sucré': 'parfois', 'Demi-sec': 'parfois' } },
 }
@@ -259,7 +261,8 @@ function impliedFor(holder, color, field) {
   const implied = {}
   const heat = HEAT_BY_CLIMATE[climateOfPlace(holder, field)]
   if (heat) implied.alcool = heat
-  if (field === 'couleurs') implied.sucrosite = SUGAR[color][{ doux: 'doux', sec_et_doux: 'mixte', sec: 'sec' }[sugarOf(holder, color)]]
+  // une appellation « sec et doux » (Alsace, Bordeaux blanc…) fait surtout du sec : ses vins doux sont une minorité
+  if (field === 'couleurs') implied.sucrosite = SUGAR[color][{ doux: 'doux', sec_et_doux: 'aussi_doux', sec: 'sec' }[sugarOf(holder, color)]] ?? SUGAR[color].mixte
   // une région ou un pays : fait-il aussi des vins doux de cette couleur (Sauternes à Bordeaux, Banyuls en Roussillon) ?
   else implied.sucrosite = SUGAR[color][KB.appellations.some(a => sugarOf(a, color) !== 'sec' && inPlace(a, holder.nom)) ? 'mixte' : 'sec']
   return Object.keys(implied).length ? implied : null

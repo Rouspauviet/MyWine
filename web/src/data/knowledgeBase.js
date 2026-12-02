@@ -70,8 +70,8 @@ export function signatureFor(entry, grapeName) {
   return own ? { ...(entry.signature ?? {}), ...own } : entry.signature
 }
 
-// Part de vins doux d'une appellation pour une couleur : 1 doux, 0,5 les deux, 0 sec
-export const sweetShare = (app, color) => ({ doux: 1, sec_et_doux: 0.5, sec: 0 })[sugarOf(app, color)] ?? 0
+// Part de vins doux d'une appellation pour une couleur : 1 doux, 0,25 « sec et doux » (le doux y est minoritaire), 0 sec
+export const sweetShare = (app, color) => ({ doux: 1, sec_et_doux: 0.25, sec: 0 })[sugarOf(app, color)] ?? 0   // « sec et doux » : surtout sec
 
 // Parts des cépages : [{ name, share }] — une liste devient majoritaire, fréquent, puis minoritaire
 const ORDER_SHARES = ['majoritaire', 'fréquent', 'minoritaire']

@@ -2,6 +2,8 @@
 
 **Statut : tranché le 2026-12-02 et appliqué sur `dev`** — avec la règle de l'utilisateur : n'écrire un fait que quand une source le dit (INAO, Douanes), pas de généralité. Point 16 corrigé en route : les communes complètent l'AOC Mâcon (INAO), pas Mâcon-Villages. Point 5 (alcool et sucre des cahiers des charges) en attente des PDF.
 
+**Appliqué (2026-12-02, v4.10.0)** : vérification ciblée ; sucre par couleur (`sucre`, d'après les produits INAO ; « sec et doux » = surtout sec, le doux y est « parfois ») ; vins de cépage (`par_cepage`) en Alsace, Alsace Grand Cru, Savoie, Haut-Adige, Collio, Rheinhessen ; climat tempéré du Rhône nord ; volumes des Douanes (`volume_hl`) ; acidité vive des grands rouges italiens ; 10 désaccords tranchés ; Pinot Gris, Malbec, Pinot Noir, Touriga Nacional à deux visages ; La Clape, Pic Saint-Loup, Manzanilla-Sanlúcar, 27 communes du Mâcon ; 34 couleurs reconnues par l'INAO ajoutées avec signature proposée ; doutes dans les entrées, A_RELIRE.md généré.
+
 ## Contexte
 
 Trois sources d'incohérence relevées dans l'audit du 2026-12-02 :

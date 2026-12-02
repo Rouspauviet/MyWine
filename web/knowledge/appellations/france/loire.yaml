@@ -11,7 +11,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste, granit, sable]
-  inao: https://www.inao.gouv.fr/produit/muscadet-23104
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Muscadet
   volume_hl: 45177
   a_propos: >-
     Le blanc du pays nantais, près de l'océan : léger, sec, citronné, avec une note iodée qui
@@ -38,7 +38,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste, granit]
-  inao: https://www.inao.gouv.fr/produit/muscadet-sevre-et-maine-23091
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Muscadet%20S%C3%A8vre%20et%20Maine
   volume_hl: 162138
   a_propos: >-
     Le cœur du Muscadet. Souvent « sur lie » : le vin reste sur ses levures, ce qui lui donne un peu
@@ -69,7 +69,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, sable]
-  inao: https://www.inao.gouv.fr/produit/muscadet-cotes-de-grandlieu-23100
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Muscadet%20C%C3%B4tes%20de%20Grandlieu
   volume_hl: 6532
   a_propos: >-
     Le Muscadet du lac de Grand-Lieu, sur des sols légers : un peu plus souple et fruité que celui
@@ -96,7 +96,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, granit]
-  inao: https://www.inao.gouv.fr/produit/muscadet-coteaux-de-la-loire-15239
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Muscadet%20Coteaux%20de%20la%20Loire
   volume_hl: 2917
   a_propos: >-
     Le Muscadet le plus à l'est, sur les coteaux de la Loire vers Ancenis : un peu plus ample, moins
@@ -123,7 +123,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste, sable]
-  inao: https://www.inao.gouv.fr/produit/gros-plant-du-pays-nantais-23352
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Gros%20Plant%20du%20Pays%20Nantais
   volume_hl: 15806
   a_propos: >-
     Le plus vif des blancs nantais, issu de la Folle Blanche : très léger, acidulé, sans artifice.
@@ -148,7 +148,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste, granit]
-  inao: https://www.inao.gouv.fr/produit/fiefs-vendeens-brem-blanc-25304
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Fiefs%20Vend%C3%A9ens
   volume_hl: 3959
   a_propos: >-
     Des vins de Vendée, proches de l'océan : rosés et rouges légers, blancs vifs.
@@ -228,7 +228,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste, calcaire]
-  inao: https://www.inao.gouv.fr/produit/anjou-blanc-24317
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Anjou
   volume_hl: 66451
   a_propos: >-
     L'appellation générale de l'Anjou : rouges de Cabernet souples et frais, blancs de Chenin secs
@@ -289,7 +289,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste]
-  inao: https://www.inao.gouv.fr/produit/anjou-villages-23129
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Anjou%20Villages
   volume_hl: 5565
   a_propos: >-
     Les meilleurs rouges de l'Anjou : du Cabernet plus mûr et plus structuré, sur des schistes.
@@ -338,7 +338,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste]
-  inao: https://www.inao.gouv.fr/produit/savennieres-18121
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Savenni%C3%A8res
   a_propos: >-
     Un grand Chenin sec sur des schistes et du sable volcanique : austère jeune, minéral, cireux,
     qui gagne à vieillir.
@@ -365,7 +365,7 @@
   alias_faibles: []
   frequence: courante
   sols: [schiste]
-  inao: https://www.inao.gouv.fr/produit/coteaux-du-layon-23135
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Coteaux%20du%20Layon
   volume_hl: 31996
   a_propos: >-
     Le liquoreux de l'Anjou : du Chenin passerillé ou botrytisé, miel et coing, porté par une belle
@@ -416,7 +416,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
-  inao: https://www.inao.gouv.fr/produit/bonnezeaux-23131
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Bonnezeaux
   volume_hl: 435
   a_propos: >-
     Un grand liquoreux de Chenin, sur les coteaux du Layon : riche, confit, d'une grande longueur.
@@ -442,7 +442,7 @@
   alias_faibles: []
   frequence: rare
   sols: [schiste]
-  inao: https://www.inao.gouv.fr/produit/quarts-de-chaume-17035
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Quarts%20de%20Chaume
   volume_hl: 54
   a_propos: >-
     Le grand cru des coteaux du Layon : un liquoreux de Chenin dense, confit, à la fraîcheur
@@ -469,7 +469,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire]
-  inao: https://www.inao.gouv.fr/produit/saumur-blanc-24305
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Saumur
   volume_hl: 157908
   a_propos: >-
     Le pays du tuffeau, un calcaire blanc : Chenin sec et tendu, rouges de Cabernet Franc, et
@@ -554,7 +554,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire]
-  inao: https://www.inao.gouv.fr/produit/cremant-de-loire-blanc-24312
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Cr%C3%A9mant%20de%20Loire
   volume_hl: 243323
   a_propos: >-
     Le crémant de toute la Loire, souvent né dans les caves de tuffeau de Saumur : bulles fines,
@@ -580,7 +580,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, silex]
-  inao: https://www.inao.gouv.fr/produit/touraine-amboise-blanc-25691
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Touraine
   volume_hl: 187157
   a_propos: >-
     Le grand vignoble de Touraine : Sauvignon vif et fruité, rouges légers de Gamay, de Côt ou de
@@ -624,7 +624,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, silex]
-  inao: https://www.inao.gouv.fr/produit/touraine-amboise-blanc-25691
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Touraine%20Amboise
   volume_hl: 2619
   a_propos: >-
     Près d'Amboise, une spécialité de Côt (Malbec) : rouges plus sombres et poivrés que le reste de
@@ -667,7 +667,7 @@
   alias_faibles: []
   frequence: rare
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/touraine-azay-le-rideau-blanc-25694
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Touraine%20Azay-le-Rideau
   volume_hl: 1087
   a_propos: >-
     Un petit village de Touraine : Chenin sec et délicat, et un rosé de Grolleau.
@@ -699,7 +699,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, silex, sable]
-  inao: https://www.inao.gouv.fr/produit/touraine-mesland-blanc-25699
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Touraine%20Mesland
   volume_hl: 2378
   a_propos: >-
     Au nord-est de Touraine : rouges d'assemblage Gamay–Cabernet–Côt souples et fruités, blancs de
@@ -744,7 +744,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, argile, silex]
-  inao: https://www.inao.gouv.fr/produit/vouvray-16401
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Vouvray
   volume_hl: 104699
   a_propos: >-
     Le grand Chenin de Touraine, du sec au moelleux selon l'année, et en fines bulles : coing, miel,
@@ -780,7 +780,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [argile, silex, calcaire]
-  inao: https://www.inao.gouv.fr/produit/montlouis-sur-loire-25683
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Montlouis-sur-Loire
   volume_hl: 16333
   a_propos: >-
     La voisine de Vouvray, de l'autre côté de la Loire : Chenin plus vif et plus tendu, souvent en
@@ -816,7 +816,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, sable, graves]
-  inao: https://www.inao.gouv.fr/produit/chinon-blanc-25287
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Chinon
   volume_hl: 89854
   a_propos: >-
     Le grand rouge de Cabernet Franc de Touraine : sur les sables, léger et fruité ; sur le tuffeau,
@@ -861,7 +861,7 @@
   alias_faibles: []
   frequence: courante
   sols: [calcaire, graves, sable]
-  inao: https://www.inao.gouv.fr/produit/bourgueil-rose-25664
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Bourgueil
   volume_hl: 51182
   a_propos: >-
     Le Cabernet Franc de la rive droite de la Loire : plus charpenté que ses voisins, mûre et
@@ -898,7 +898,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [sable, graves]
-  inao: https://www.inao.gouv.fr/produit/saint-nicolas-de-bourgueil-rose-25689
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Saint-Nicolas-de-Bourgueil
   volume_hl: 60602
   a_propos: >-
     Le voisin de Bourgueil, sur des sables et graviers : Cabernet Franc plus léger et gourmand, à
@@ -935,7 +935,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, argile, silex]
-  inao: https://www.inao.gouv.fr/produit/cheverny-blanc-25666
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Cheverny
   volume_hl: 30520
   a_propos: >-
     Près de Blois : un blanc assemblé, Sauvignon vif adouci de Chardonnay, et des rouges légers de
@@ -981,7 +981,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, argile]
-  inao: https://www.inao.gouv.fr/produit/cour-cheverny-25680
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Cour-Cheverny
   volume_hl: 2901
   a_propos: >-
     Une curiosité : le Romorantin, cépage local, en blanc sec très vif, miellé et cireux avec l'âge.
@@ -1006,7 +1006,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, silex]
-  inao: https://www.inao.gouv.fr/produit/valencay-13170
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Valen%C3%A7ay
   volume_hl: 10301
   a_propos: >-
     À l'est de la Touraine : Sauvignon vif et rouges légers d'assemblage (Gamay, Pinot, Côt).
@@ -1051,7 +1051,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, graves]
-  inao: https://www.inao.gouv.fr/produit/orleans-blanc-25686
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Orl%C3%A9ans
   volume_hl: 904
   a_propos: >-
     Le vignoble d'Orléans : rouges légers où domine le Pinot Meunier, rare en vin tranquille, et un
@@ -1091,7 +1091,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, graves]
-  inao: https://www.inao.gouv.fr/produit/orleans-clery-25752
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Orl%C3%A9ans-Cl%C3%A9ry
   volume_hl: 318
   a_propos: >-
     Un rouge de Cabernet Franc des bords de Loire, près d'Orléans : léger et frais.
@@ -1117,7 +1117,7 @@
   alias_faibles: []
   frequence: courante
   sols: [silex, calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/pouilly-fume-ou-blanc-fume-de-pouilly-21971
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Pouilly-Fum%C3%A9
   volume_hl: 78670
   a_propos: >-
     Le Sauvignon de la rive droite, face à Sancerre : sur les silex, une note de pierre à fusil et
@@ -1146,7 +1146,7 @@
   alias_faibles: []
   frequence: très courante
   sols: [calcaire, silex, argile]
-  inao: https://www.inao.gouv.fr/produit/sancerre-blanc-7929
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Sancerre
   volume_hl: 177815
   a_propos: >-
     Le plus connu des Sauvignons : agrumes, buis, pierre à fusil, très vif. Aussi des rouges et
@@ -1194,7 +1194,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [calcaire, argile]
-  inao: https://www.inao.gouv.fr/produit/menetou-salon-blanc-7985
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Menetou-Salon
   volume_hl: 31934
   a_propos: >-
     Le voisin de Sancerre, un peu plus souple et fruité : Sauvignon aux agrumes, et rouges légers de
@@ -1242,7 +1242,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, graves]
-  inao: https://www.inao.gouv.fr/produit/quincy-16854
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Quincy
   volume_hl: 22344
   a_propos: >-
     Un Sauvignon du Berry sur des sables et graviers : très aromatique, vif et léger.
@@ -1269,7 +1269,7 @@
   alias_faibles: []
   frequence: rare
   sols: [sable, calcaire]
-  inao: https://www.inao.gouv.fr/produit/reuilly-blanc-16914
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Reuilly
   volume_hl: 14808
   a_propos: >-
     Près de Quincy : Sauvignon vif, rouges légers de Pinot Noir, et un rosé original de Pinot Gris.
@@ -1314,7 +1314,7 @@
   alias_faibles: []
   frequence: rare
   sols: [silex, calcaire]
-  inao: https://www.inao.gouv.fr/produit/coteaux-du-giennois-blanc-25595
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Coteaux%20du%20Giennois
   volume_hl: 9316
   a_propos: >-
     Au nord de Pouilly : Sauvignon léger et vif, rouges d'assemblage Pinot Noir–Gamay.
@@ -1361,7 +1361,7 @@
   alias_faibles: []
   frequence: rare
   sols: [granit]
-  inao: https://www.inao.gouv.fr/produit/cote-roannaise-rose-7914
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=C%C3%B4te%20Roannaise
   volume_hl: 6150
   a_propos: >-
     Un Gamay des coteaux granitiques de la haute Loire, proche du Beaujolais : fruit croquant et
@@ -1398,7 +1398,7 @@
   alias_faibles: []
   frequence: rare
   sols: [argile, granit, sable]
-  inao: https://www.inao.gouv.fr/produit/saint-pourcain-blanc-25319
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Saint-Pour%C3%A7ain
   volume_hl: 20202
   a_propos: >-
     Un vieux vignoble de l'Allier : rouges Gamay–Pinot légers, et un blanc où le Tressallier, cépage
@@ -1441,7 +1441,7 @@
   alias: [IGP Val de Loire]
   alias_faibles: []
   frequence: courante
-  inao: https://www.inao.gouv.fr/produit/val-de-loire-allier-blanc-22471
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Val%20de%20Loire
   volume_hl: 264132
   a_propos: >-
     Les vins de pays de toute la vallée de la Loire, souvent de cépage : Sauvignon, Chardonnay,
@@ -1548,7 +1548,7 @@
   alias_faibles: []
   frequence: peu courante
   sols: [schiste, calcaire]
-  inao: https://www.inao.gouv.fr/produit/rose-de-loire-25290
+  inao: https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Ros%C3%A9%20de%20Loire
   volume_hl: 36541
   a_propos: >-
     Le rosé sec de l'Anjou et de la Touraine : vif, léger, aux petits fruits rouges.

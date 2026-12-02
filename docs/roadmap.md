@@ -113,6 +113,9 @@ Pistes de remplacement, à décider :
 
 | Priorité | Idée | Note |
 |---|---|---|
+| P1 | Cahiers des charges (INAO) : titre d'alcool minimal et règles de sucre par appellation, pour remplacer les deux hypothèses générales du moteur — en attente des PDF (le serveur de documents de l'INAO coupe la connexion depuis l'environnement cloud) | |
+| P1 | Couleurs reconnues par l'INAO encore absentes (surtout des IGP) et « Entre-deux-Mers rouge » à vérifier : voir A_RELIRE.md | |
+| P1 | Cahiers de relecture par région pour les œnologues (pilote : Rhône) | |
 | P1 | Refonte de « Mon palais » (gros chantier) | Sa carte des saveurs est en pause depuis la carte v2 : illisible avec 50 bouteilles et 20 cépages. Repenser l'écran entier (ce qu'on y cherche, à quelle échelle) ; y intégrer dépense moyenne et progression dans le temps |
 | P2 | Bulles : blanc de blancs, blanc de noirs | Sur la carte des bulles, Pinot Noir, Meunier et Chardonnay se superposent (le Champagne les réunit) : décrire ces styles à part dans la base pour les séparer |
 | P2 | Carte des vins doux | Les liquoreux sont exclus des cartes des vins secs ; une carte à eux, avec ses propres axes |
