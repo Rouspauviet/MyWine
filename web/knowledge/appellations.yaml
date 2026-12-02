@@ -1,6 +1,19 @@
 # Base de connaissances MyWine — appellations.yaml
 # Guide de contribution : knowledge/README.md · vérification : npm run check:knowledge
 
+- id: fr-vsig-vin-de-france
+  statut: à relire
+  nom: Vin de France
+  type: VSIG
+  pays: France
+  alias: [Vin de table de France]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Hors appellation, et souvent par choix du vigneron : un cépage, un assemblage ou une façon
+    de faire que le cahier des charges de sa région n'autorise pas. Rien n'y est typique, c'est le
+    vigneron qui parle ; seul le lieu où il travaille donne une piste.
+
 - id: fr-aoc-bordeaux
   statut: à relire
   nom: Bordeaux
@@ -8491,3 +8504,1955 @@
       cepages: { Tannat: fréquent, Merlot: fréquent, Cabernet Sauvignon: fréquent }
     blanc:
       cepages: { Colombard: majoritaire, Ugni Blanc: fréquent, Gros Manseng: fréquent, Sauvignon Blanc: fréquent }
+
+- id: it-docg-barolo
+  statut: à relire
+  nom: Barolo
+  type: DOCG
+  region: Piémont
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le « roi des vins » du Piémont : un Nebbiolo pâle mais très tannique, rose, cerise, goudron et
+    truffe, de longue garde.
+  couleurs:
+    rouge:
+      cepages: { Nebbiolo: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Grenat: souvent, Tuilé: parfois }
+        aromes: { Floral: souvent, Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
+        tanins: { Très marqués: souvent, Marqués: souvent }
+        tanins_texture: { Granuleux: souvent }
+        acidite: { Fraîche: toujours }
+        longueur: { Longue: souvent }
+
+- id: it-docg-barbaresco
+  statut: à relire
+  nom: Barbaresco
+  type: DOCG
+  region: Piémont
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le voisin du Barolo : le même Nebbiolo, souvent un peu plus fin et accessible plus tôt.
+  couleurs:
+    rouge:
+      cepages: { Nebbiolo: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Grenat: souvent, Tuilé: parfois }
+        aromes: { Floral: souvent, Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Rose: souvent, Cerise: souvent, Réglisse: parfois, Goudron: parfois, Truffe: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        tanins_texture: { Granuleux: souvent }
+        acidite: { Fraîche: toujours }
+        longueur: { Longue: souvent }
+
+- id: it-docg-barbera-d-asti
+  statut: à relire
+  nom: Barbera d'Asti
+  type: DOCG
+  region: Piémont
+  pays: Italie
+  alias: [Barbera d Asti]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le rouge de tous les jours du Piémont : très peu de tanins, une acidité vive, cerise noire.
+  couleurs:
+    rouge:
+      cepages: { Barbera: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Rubis: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        tanins: { Discrets: souvent }
+        acidite: { Fraîche: toujours }
+        corps: { Moyen: souvent }
+
+- id: it-docg-moscato-d-asti
+  statut: à relire
+  nom: Moscato d'Asti
+  type: DOCG
+  region: Piémont
+  pays: Italie
+  alias: [Moscato d Asti, Asti]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Une bulle légère et douce de Muscat : raisin frais, fleurs, à peine 5 % d'alcool.
+  couleurs:
+    petillant:
+      cepages: { Muscat: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: parfois, Pomme/Poire: parfois }
+        dosage: { Doux: toujours }
+        registre: { Fruit frais dominant: toujours }
+        bulles: { Fines: souvent }
+        corps: { Léger: toujours }
+  doux: true
+
+- id: it-docg-chianti
+  statut: à relire
+  nom: Chianti
+  type: DOCG
+  region: Toscane
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    Le grand classique de Toscane, à base de Sangiovese : cerise acidulée, tanins fermes, une note
+    de terre et d'herbes.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: majoritaire, Merlot: minoritaire, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: parfois, Terreux: parfois, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        tanins_texture: { Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: it-docg-chianti-classico
+  statut: à relire
+  nom: Chianti Classico
+  type: DOCG
+  region: Toscane
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le cœur historique du Chianti, au coq noir : un Sangiovese plus profond et plus fin.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: majoritaire, Merlot: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Floral: parfois, Terreux: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        tanins_texture: { Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+        longueur: { Longue: parfois }
+
+- id: it-docg-brunello-di-montalcino
+  statut: à relire
+  nom: Brunello di Montalcino
+  type: DOCG
+  region: Toscane
+  pays: Italie
+  alias: [Brunello]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le Sangiovese le plus puissant de Toscane, 100 % et longuement élevé : cerise, cuir, de grande
+    garde.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: majoritaire }
+      signature:
+        robe: { Grenat: souvent }
+        aromes: { Fruits rouges: souvent, Végétal: parfois, Terreux: parfois, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Cuir: parfois }
+        tanins: { Marqués: souvent, Très marqués: parfois }
+        tanins_texture: { Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Ample: souvent }
+        longueur: { Longue: souvent }
+
+- id: it-docg-vino-nobile-di-montepulciano
+  statut: à relire
+  nom: Vino Nobile di Montepulciano
+  type: DOCG
+  region: Toscane
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Un Sangiovese (Prugnolo Gentile) de la ville de Montepulciano — à ne pas confondre avec le
+    cépage Montepulciano.
+  couleurs:
+    rouge:
+      cepages: { Sangiovese: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: parfois }
+        aromes: { Fruits rouges: souvent, Végétal: parfois, Terreux: parfois, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Prune: parfois }
+        tanins: { Marqués: souvent, Présents: parfois }
+        tanins_texture: { Granuleux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: it-doc-bolgheri
+  statut: à relire
+  nom: Bolgheri
+  type: DOC
+  region: Toscane
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Sur la côte toscane, le berceau des « super toscans » : des assemblages à la bordelaise,
+    Cabernet et Merlot.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: fréquent, Cabernet Franc: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Vanille: souvent, Menthe: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+        acidite: { Fraîche: parfois }
+
+- id: it-doc-valpolicella
+  statut: à relire
+  nom: Valpolicella
+  type: DOC
+  region: Vénétie
+  pays: Italie
+  alias: [Valpolicella Ripasso, Ripasso]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le rouge léger de Vérone, de Corvina : cerise, fraîcheur, peu de tanins. En « Ripasso », repassé
+    sur les marcs d'Amarone, plus riche.
+  couleurs:
+    rouge:
+      cepages: { Corvina: majoritaire, Rondinella: fréquent }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: souvent, Moyen: parfois }
+
+- id: it-docg-amarone-della-valpolicella
+  statut: à relire
+  nom: Amarone della Valpolicella
+  type: DOCG
+  region: Vénétie
+  pays: Italie
+  alias: [Amarone]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Fait de raisins séchés des mois avant d'être pressés : un rouge sec mais immense, cerise
+    confite, prune, chocolat, 15 à 16 % d'alcool.
+  couleurs:
+    rouge:
+      cepages: { Corvina: majoritaire, Rondinella: fréquent }
+      signature:
+        robe: { Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Prune: souvent, Cerise: souvent, Café: parfois }
+        maturite: { Fruit cuit/confit: toujours }
+        corps: { Ample: toujours }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        longueur: { Longue: souvent }
+
+- id: it-doc-soave
+  statut: à relire
+  nom: Soave
+  type: DOC
+  region: Vénétie
+  pays: Italie
+  alias: [Soave Classico, Soave Superiore]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le blanc de Vérone, de Garganega : amande, fleurs blanches, frais ; « Classico » sur les
+    collines volcaniques historiques.
+  couleurs:
+    blanc:
+      cepages: { Garganega: majoritaire, Ugni Blanc: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Fruits à chair blanche: souvent, Floral: souvent, Minéral: parfois }
+        aromes_precis: { Amande: souvent, Fleurs blanches: souvent, Poire: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+        boise: { Absent: souvent }
+
+- id: it-doc-prosecco
+  statut: à relire
+  nom: Prosecco
+  type: DOC
+  region: Vénétie
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    La bulle italienne la plus vendue, de Glera, en cuve close : légère, poire et pomme, souvent un
+    peu sucrée.
+  couleurs:
+    petillant:
+      cepages: { Glera: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: parfois }
+        registre: { Fruit frais dominant: toujours }
+        bulles: { Moyennes: souvent, Fines: parfois }
+        dosage: { Brut: souvent, Légèrement sucré: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+
+- id: it-docg-conegliano-valdobbiadene
+  statut: à relire
+  nom: Conegliano Valdobbiadene Prosecco Superiore
+  type: DOCG
+  region: Vénétie
+  pays: Italie
+  alias: [Valdobbiadene, Prosecco Superiore]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le Prosecco des collines historiques : plus fin, plus parfumé.
+  couleurs:
+    petillant:
+      cepages: { Glera: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Pomme/Poire: souvent, Agrumes: parfois }
+        registre: { Fruit frais dominant: toujours }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent, Légèrement sucré: souvent }
+        vivacite: { Fraîche: souvent }
+        corps: { Léger: souvent }
+
+- id: it-docg-franciacorta
+  statut: à relire
+  nom: Franciacorta
+  type: DOCG
+  region: Lombardie
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le grand mousseux italien en méthode traditionnelle, près du lac d'Iseo : Chardonnay et Pinot
+    Noir, brioche et fruits mûrs.
+  couleurs:
+    petillant:
+      cepages: { Chardonnay: majoritaire, Pinot Noir: fréquent, Pinot Blanc: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Doré: parfois }
+        aromes: { Brioche: souvent, Pomme/Poire: souvent, Agrumes: parfois, Toast: parfois }
+        registre: { Levure/Brioche: souvent, Fruit frais dominant: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent }
+
+- id: it-doc-delle-venezie
+  statut: à relire
+  nom: Pinot Grigio delle Venezie
+  type: DOC
+  region: Vénétie
+  pays: Italie
+  alias: [Delle Venezie, Pinot Grigio]
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    Le Pinot Gris italien : léger, neutre, frais, très loin du Pinot Gris alsacien.
+  couleurs:
+    blanc:
+      cepages: { Pinot Gris: majoritaire }
+      signature:
+        robe: { Jaune pâle: toujours }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: parfois }
+        aromes_precis: { Poire: souvent, Pomme: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Légère et sèche: souvent }
+        boise: { Absent: toujours }
+
+- id: it-doc-montepulciano-d-abruzzo
+  statut: à relire
+  nom: Montepulciano d'Abruzzo
+  type: DOC
+  region: Abruzzes
+  pays: Italie
+  alias: [Montepulciano d Abruzzo]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Un rouge généreux et bon marché du centre de l'Italie : très coloré, prune, souple.
+  couleurs:
+    rouge:
+      cepages: { Montepulciano: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: parfois }
+
+- id: it-doc-primitivo-di-manduria
+  statut: à relire
+  nom: Primitivo di Manduria
+  type: DOC
+  region: Pouilles
+  pays: Italie
+  alias: [Primitivo]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le Primitivo (Zinfandel) du talon de la botte : très mûr, confituré, chaleureux.
+  couleurs:
+    rouge:
+      cepages: { Zinfandel: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit cuit/confit: souvent, Fruit mûr: souvent }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }
+        tanins: { Présents: souvent }
+
+- id: it-docg-taurasi
+  statut: à relire
+  nom: Taurasi
+  type: DOCG
+  region: Campanie
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    L'Aglianico de Campanie, « Barolo du sud » : sombre, très tannique, acide, de longue garde.
+  couleurs:
+    rouge:
+      cepages: { Aglianico: majoritaire }
+      signature:
+        robe: { Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Terreux: parfois, Épices: parfois }
+        tanins: { Très marqués: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Ample: souvent }
+
+- id: it-doc-etna
+  statut: à relire
+  nom: Etna
+  type: DOC
+  region: Sicile
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste]
+  a_propos: >-
+    Les vignes du volcan : un Nerello Mascalese pâle, fin et fumé, souvent comparé au Bourgogne ; et
+    des blancs de Carricante.
+  couleurs:
+    rouge:
+      cepages: { Nerello Mascalese: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Rubis: souvent }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Cerise: souvent, Fumé: souvent, Framboise: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Granuleux: parfois, Soyeux: parfois }
+        acidite: { Fraîche: souvent }
+        corps: { Léger: parfois, Moyen: souvent }
+
+- id: it-doc-sicilia
+  statut: à relire
+  nom: Sicilia
+  type: DOC
+  region: Sicile
+  pays: Italie
+  alias: [Sicile]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Les vins de toute la Sicile, surtout du Nero d'Avola : fruits noirs mûrs, chaleur, souplesse.
+  couleurs:
+    rouge:
+      cepages: { Nero d'Avola: majoritaire, Syrah: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }
+    blanc:
+      cepages: { Chardonnay: fréquent, Grillo: fréquent }
+
+- id: it-doc-lambrusco
+  statut: à relire
+  nom: Lambrusco
+  type: DOC
+  region: Émilie-Romagne
+  pays: Italie
+  alias: [Lambrusco di Sorbara, Lambrusco Grasparossa]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Un rouge pétillant d'Émilie, servi frais avec la charcuterie : violet, cerise, sec ou doux.
+  couleurs:
+    petillant:
+      cepages: { Lambrusco: majoritaire }
+      signature:
+        robe: { Rosé: souvent }
+        aromes: { Fraise: souvent }
+        bulles: { Vives et piquantes: souvent, Moyennes: parfois }
+        dosage: { Brut: parfois, Demi-sec: parfois }
+        registre: { Fruit frais dominant: toujours }
+
+- id: it-docg-vermentino-di-gallura
+  statut: à relire
+  nom: Vermentino di Gallura
+  type: DOCG
+  region: Sardaigne
+  pays: Italie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Le Vermentino du nord de la Sardaigne, sur granit : agrumes, amande, salinité.
+  couleurs:
+    blanc:
+      cepages: { Vermentino: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Floral: parfois, Minéral: parfois }
+        aromes_precis: { Citron: souvent, Amande: souvent, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+
+- id: es-doca-rioja
+  statut: à relire
+  nom: Rioja
+  type: DOCa
+  region: Rioja
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    Le grand rouge espagnol, de Tempranillo : cerise, et la vanille et la noix de coco des fûts
+    américains ; Crianza, Reserva, Gran Reserva selon la durée d'élevage.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: majoritaire, Grenache: fréquent, Carignan: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: souvent }
+        aromes: { Fruits rouges: souvent, Boisé: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Vanille: souvent, Cuir: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: rare
+      cepages: { Macabeo: majoritaire }
+    rose:
+      frequence: rare
+      cepages: { Grenache: fréquent, Tempranillo: fréquent }
+
+- id: es-do-ribera-del-duero
+  statut: à relire
+  nom: Ribera del Duero
+  type: DO
+  region: Castille-et-León
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le Tempranillo (Tinto Fino) des hauts plateaux de Castille : plus sombre et plus tannique que le
+    Rioja, fruits noirs et bois.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: majoritaire, Cabernet Sauvignon: minoritaire, Merlot: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Boisé: souvent }
+        aromes_precis: { Mûre: souvent, Vanille: souvent, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Ample: souvent }
+
+- id: es-do-toro
+  statut: à relire
+  nom: Toro
+  type: DO
+  region: Castille-et-León
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Tempranillo (Tinta de Toro) le plus puissant : très mûr, très coloré, chaleureux.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Boisé: souvent }
+        aromes_precis: { Mûre: souvent, Vanille: souvent, Réglisse: parfois }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Ample: souvent }
+        maturite: { Fruit cuit/confit: souvent }
+
+- id: es-doq-priorat
+  statut: à relire
+  nom: Priorat
+  type: DOQ
+  region: Catalogne
+  pays: Espagne
+  alias: [Priorato]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste]
+  a_propos: >-
+    Sur des schistes noirs (llicorella) : de vieux Grenache et Carignan concentrés, réglisse,
+    minéral, puissants.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Carignan: fréquent, Syrah: minoritaire, Cabernet Sauvignon: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent }
+
+- id: es-do-montsant
+  statut: à relire
+  nom: Montsant
+  type: DO
+  region: Catalogne
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Autour du Priorat, dans le même esprit mais plus accessible : Grenache et Carignan, fruits noirs
+    et épices.
+  couleurs:
+    rouge:
+      cepages: { Grenache: majoritaire, Carignan: fréquent, Syrah: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        tanins: { Présents: souvent }
+        corps: { Ample: souvent }
+
+- id: es-do-rias-baixas
+  statut: à relire
+  nom: Rías Baixas
+  type: DO
+  region: Galice
+  pays: Espagne
+  alias: [Rias Baixas]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le blanc atlantique de Galice, d'Albariño : pêche, agrumes, une note saline ; le vin des fruits
+    de mer.
+  couleurs:
+    blanc:
+      cepages: { Albariño: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: parfois, Floral: parfois }
+        aromes_precis: { Pêche: souvent, Citron: souvent, Iode: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+
+- id: es-do-rueda
+  statut: à relire
+  nom: Rueda
+  type: DO
+  region: Castille-et-León
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le blanc le plus vendu d'Espagne, de Verdejo : herbe, agrumes, une finale amère d'amande.
+  couleurs:
+    blanc:
+      cepages: { Verdejo: majoritaire, Sauvignon Blanc: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Pamplemousse: parfois, Herbe coupée: souvent, Amande: parfois }
+        acidite: { Vive: souvent, Fraîche: parfois }
+        texture: { Souple: souvent }
+
+- id: es-do-cava
+  statut: à relire
+  nom: Cava
+  type: DO
+  region: Catalogne
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: très courante
+  a_propos: >-
+    La méthode traditionnelle espagnole, surtout en Catalogne : Macabeo, Xarel·lo, Parellada ;
+    pomme, agrumes, une note terreuse.
+  couleurs:
+    petillant:
+      cepages: { Macabeo: majoritaire, Xarel·lo: fréquent, Parellada: fréquent, Chardonnay: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Doré: parfois }
+        aromes: { Brioche: souvent, Pomme/Poire: souvent, Agrumes: parfois, Toast: parfois }
+        registre: { Fruit frais dominant: souvent, Levure/Brioche: parfois }
+        bulles: { Fines: souvent }
+        dosage: { Brut: souvent }
+        vivacite: { Fraîche: souvent }
+
+- id: es-do-jerez
+  statut: à relire
+  nom: Jerez
+  type: DO
+  region: Andalousie
+  pays: Espagne
+  alias: [Xérès, Sherry, Jerez-Xérès-Sherry, Manzanilla]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le xérès : un vin muté et élevé en soleras, sous voile (fino, manzanilla : secs, amande, salins)
+    ou au contact de l'air (oloroso : noix, ambré).
+  couleurs:
+    blanc:
+      cepages: { Palomino: majoritaire, Pedro Ximénez: minoritaire }
+      signature:
+        robe: { Jaune pâle: parfois, Or: parfois, Ambré: parfois }
+        aromes: { Oxydatif: toujours, Minéral: parfois }
+        aromes_precis: { Amande: souvent, Noix: souvent, Iode: parfois }
+        acidite: { Fraîche: souvent }
+        longueur: { Longue: souvent }
+
+- id: es-do-bierzo
+  statut: à relire
+  nom: Bierzo
+  type: DO
+  region: Castille-et-León
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Au nord-ouest, de Mencía : un rouge frais, floral et fruité, au style presque ligérien.
+  couleurs:
+    rouge:
+      cepages: { Mencía: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Floral: souvent }
+        aromes_precis: { Framboise: souvent, Violette: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: es-do-navarra
+  statut: à relire
+  nom: Navarra
+  type: DO
+  region: Navarre
+  pays: Espagne
+  alias: [Navarre]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Au nord de la Rioja : des rosés de Grenache réputés et des rouges souples.
+  couleurs:
+    rose:
+      cepages: { Grenache: majoritaire }
+      signature:
+        robe: { Rose framboise: souvent }
+        aromes: { Fruits rouges légers: souvent }
+        sucrosite: { Sec: souvent }
+        corps: { Moyen: souvent }
+    rouge:
+      cepages: { Tempranillo: fréquent, Grenache: fréquent, Merlot: minoritaire }
+      signature:
+        robe: { Rubis: souvent, Grenat: souvent }
+        aromes: { Fruits rouges: souvent, Boisé: souvent, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Vanille: souvent, Cuir: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: parfois, Soyeux: parfois }
+        acidite: { Moyenne: souvent, Fraîche: parfois }
+        corps: { Moyen: souvent }
+
+- id: es-do-jumilla
+  statut: à relire
+  nom: Jumilla
+  type: DO
+  region: Murcie
+  pays: Espagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Monastrell (Mourvèdre) du sud-est espagnol : très mûr, puissant, fruits noirs et épices.
+  couleurs:
+    rouge:
+      cepages: { Mourvèdre: majoritaire, Syrah: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Réglisse: souvent, Fumé: parfois }
+        maturite: { Fruit cuit/confit: souvent }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent }
+
+- id: pt-doc-porto
+  statut: à relire
+  nom: Porto
+  type: DOC
+  region: Douro
+  pays: Portugal
+  alias: [Port, Porto Tawny, Porto Ruby]
+  alias_faibles: []
+  frequence: courante
+  sols: [schiste]
+  a_propos: >-
+    Un vin muté du Douro : le sucre du raisin est gardé. Ruby et Vintage : fruits noirs confits ;
+    Tawny : élevé longtemps, noix, caramel, robe tuilée.
+  couleurs:
+    rouge:
+      cepages: { Touriga Nacional: fréquent, Tempranillo: fréquent, Touriga Franca: fréquent }
+      signature:
+        robe: { Grenat: souvent, Pourpre: parfois, Tuilé: parfois }
+        aromes: { Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Prune: souvent, Mûre: parfois, Café: parfois }
+        maturite: { Fruit cuit/confit: toujours }
+        corps: { Ample: toujours }
+        tanins: { Présents: souvent, Marqués: parfois }
+        longueur: { Longue: souvent }
+  doux: true
+
+- id: pt-doc-douro
+  statut: à relire
+  nom: Douro
+  type: DOC
+  region: Douro
+  pays: Portugal
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste]
+  a_propos: >-
+    Les vins secs de la vallée du Porto, sur schistes : rouges denses, floraux et fruités.
+  couleurs:
+    rouge:
+      cepages: { Touriga Nacional: fréquent, Tempranillo: fréquent, Touriga Franca: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Floral: parfois, Épices: parfois }
+        aromes_precis: { Mûre: souvent, Violette: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Ample: souvent }
+        acidite: { Fraîche: parfois, Moyenne: souvent }
+
+- id: pt-doc-vinho-verde
+  statut: à relire
+  nom: Vinho Verde
+  type: DOC
+  region: Minho
+  pays: Portugal
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le « vin vert » (jeune) du nord du Portugal : très léger, citronné, parfois perlant, peu
+    alcoolisé.
+  couleurs:
+    blanc:
+      cepages: { Albariño: fréquent, Loureiro: fréquent }
+      signature:
+        robe: { Jaune pâle: toujours }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: toujours }
+        boise: { Absent: toujours }
+
+- id: pt-doc-dao
+  statut: à relire
+  nom: Dão
+  type: DOC
+  region: Dão
+  pays: Portugal
+  alias: [Dao]
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Des plateaux granitiques du centre : des rouges frais et élégants, de Touriga Nacional.
+  couleurs:
+    rouge:
+      cepages: { Touriga Nacional: majoritaire, Tempranillo: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Floral: parfois, Épices: parfois }
+        aromes_precis: { Mûre: souvent, Violette: parfois }
+        tanins: { Marqués: souvent }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: souvent }
+
+- id: pt-doc-alentejo
+  statut: à relire
+  nom: Alentejo
+  type: DOC
+  region: Alentejo
+  pays: Portugal
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le sud chaud du Portugal : des rouges ronds, mûrs, généreux.
+  couleurs:
+    rouge:
+      cepages: { Tempranillo: fréquent, Trincadeira: fréquent, Syrah: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }
+        tanins_texture: { Veloutés: parfois }
+
+- id: pt-doc-madeira
+  statut: à relire
+  nom: Madère
+  type: DOC
+  region: Madère
+  pays: Portugal
+  alias: [Madeira]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Un vin muté et volontairement chauffé, presque inaltérable : noix, caramel, agrumes confits, une
+    acidité vive ; du sec (Sercial) au doux (Malvasia).
+  couleurs:
+    blanc:
+      cepages: { Sercial: fréquent, Malvasia: fréquent }
+      signature:
+        robe: { Ambré: souvent }
+        aromes: { Oxydatif: toujours, Miel/Cire: parfois }
+        aromes_precis: { Noix: souvent, Orange: parfois }
+        acidite: { Vive: souvent }
+        longueur: { Longue: souvent }
+
+- id: de-qw-mosel
+  statut: à relire
+  nom: Mosel
+  type: Qualitätswein
+  region: Moselle
+  pays: Allemagne
+  alias: [Moselle, Mosel-Saar-Ruwer]
+  alias_faibles: []
+  frequence: peu courante
+  sols: [schiste]
+  a_propos: >-
+    Les Rieslings des pentes d'ardoise de la Moselle : légers, très vifs, souvent une pointe de
+    sucre, pêche et pierre.
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pêche: parfois, Pierre mouillée: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        mineralite: { Marquée: souvent }
+        boise: { Absent: souvent }
+
+- id: de-qw-rheingau
+  statut: à relire
+  nom: Rheingau
+  type: Qualitätswein
+  region: Rheingau
+  pays: Allemagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Rhin face au sud : des Rieslings plus amples et plus secs qu'en Moselle.
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pêche: parfois, Pierre mouillée: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Souple: souvent }
+        mineralite: { Présente: souvent }
+        boise: { Absent: souvent }
+
+- id: de-qw-pfalz
+  statut: à relire
+  nom: Pfalz
+  type: Qualitätswein
+  region: Palatinat
+  pays: Allemagne
+  alias: [Palatinat]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Palatinat, chaud et sec : Rieslings mûrs et secs, et de bons Pinots Noirs (Spätburgunder).
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire, Pinot Gris: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: parfois }
+        aromes_precis: { Citron: souvent, Pêche: parfois, Pierre mouillée: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        mineralite: { Présente: souvent }
+        boise: { Absent: souvent }
+    rouge:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: de-qw-rheinhessen
+  statut: à relire
+  nom: Rheinhessen
+  type: Qualitätswein
+  region: Hesse rhénane
+  pays: Allemagne
+  alias: [Hesse rhénane]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    La plus grande région allemande : du Riesling, du Sylvaner, du Müller-Thurgau, souvent simples
+    et fruités.
+  couleurs:
+    blanc:
+      cepages: { Riesling: fréquent, Sylvaner: fréquent, Müller-Thurgau: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pêche: parfois, Pierre mouillée: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        mineralite: { Présente: souvent }
+        boise: { Absent: souvent }
+
+- id: de-qw-nahe
+  statut: à relire
+  nom: Nahe
+  type: Qualitätswein
+  region: Nahe
+  pays: Allemagne
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Une petite vallée aux sols variés : des Rieslings entre Moselle et Rheingau.
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Pêche: parfois, Pierre mouillée: souvent, Pomme: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        mineralite: { Présente: souvent }
+        boise: { Absent: souvent }
+
+- id: at-dac-wachau
+  statut: à relire
+  nom: Wachau
+  type: DAC
+  region: Basse-Autriche
+  pays: Autriche
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [granit]
+  a_propos: >-
+    Les terrasses du Danube : de grands Grüner Veltliner et Rieslings secs, précis, minéraux.
+  couleurs:
+    blanc:
+      cepages: { Grüner Veltliner: majoritaire, Riesling: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Herbe coupée: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Légère et sèche: parfois }
+        boise: { Absent: souvent }
+        mineralite: { Présente: souvent }
+
+- id: at-dac-kamptal
+  statut: à relire
+  nom: Kamptal
+  type: DAC
+  region: Basse-Autriche
+  pays: Autriche
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: Grüner Veltliner et Riesling, frais et poivrés.
+  couleurs:
+    blanc:
+      cepages: { Grüner Veltliner: majoritaire, Riesling: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Végétal: souvent, Fruits à chair blanche: parfois }
+        aromes_precis: { Citron: souvent, Pomme: parfois, Herbe coupée: parfois }
+        acidite: { Vive: souvent }
+        texture: { Souple: souvent, Légère et sèche: parfois }
+        boise: { Absent: souvent }
+
+- id: at-dac-mittelburgenland
+  statut: à relire
+  nom: Mittelburgenland
+  type: DAC
+  region: Burgenland
+  pays: Autriche
+  alias: [Burgenland]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le pays du Blaufränkisch : un rouge frais, poivré, aux fruits noirs.
+  couleurs:
+    rouge:
+      cepages: { Blaufränkisch: majoritaire }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent }
+        aromes_precis: { Mûre: souvent, Poivre: souvent, Cerise: parfois }
+        tanins: { Présents: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: ch-aoc-valais
+  statut: à relire
+  nom: Valais
+  type: AOC
+  region: Valais
+  pays: Suisse
+  alias: [Fendant]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le grand vignoble alpin de Suisse : le Fendant (Chasselas), la Petite Arvine, et des rouges de
+    Pinot Noir et de Cornalin.
+  couleurs:
+    blanc:
+      cepages: { Chasselas: majoritaire, Petite Arvine: minoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits à chair blanche: souvent, Floral: parfois }
+        acidite: { Fraîche: souvent, Souple: parfois }
+        texture: { Légère et sèche: souvent }
+    rouge:
+      cepages: { Pinot Noir: majoritaire, Gamay: fréquent }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: ch-aoc-lavaux
+  statut: à relire
+  nom: Lavaux
+  type: AOC
+  region: Vaud
+  pays: Suisse
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Les terrasses du Léman, classées à l'Unesco : un Chasselas fin, floral, qui garde la fraîcheur.
+  couleurs:
+    blanc:
+      cepages: { Chasselas: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Floral: souvent, Fruits à chair blanche: souvent, Minéral: parfois }
+        acidite: { Fraîche: souvent, Souple: parfois }
+        texture: { Souple: souvent }
+
+- id: hu-aop-tokaj
+  statut: à relire
+  nom: Tokaj
+  type: AOP
+  region: Tokaj
+  pays: Hongrie
+  alias: [Tokaji, Tokaji Aszú, Tokay]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le grand liquoreux de Hongrie, de Furmint botrytisé (Aszú) : abricot, orange confite, miel, et
+    une acidité éclatante ; aussi en sec.
+  couleurs:
+    blanc:
+      cepages: { Furmint: majoritaire, Hárslevelű: fréquent }
+      signature:
+        robe: { Or: souvent, Ambré: parfois }
+        aromes: { Miel/Cire: toujours, Fruits à chair blanche: souvent, Agrumes: souvent }
+        aromes_precis: { Miel: souvent, Coing: parfois, Orange: parfois }
+        acidite: { Vive: souvent }
+        texture: { Grasse et ronde: souvent }
+        longueur: { Longue: souvent }
+  doux: true
+
+- id: gr-aop-santorin
+  statut: à relire
+  nom: Santorin
+  type: AOP
+  region: Cyclades
+  pays: Grèce
+  alias: [Santorini]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Des vignes en panier sur les cendres du volcan : un Assyrtiko très vif, salin, minéral.
+  couleurs:
+    blanc:
+      cepages: { Assyrtiko: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Minéral: toujours }
+        aromes_precis: { Citron: souvent, Iode: souvent, Pierre mouillée: parfois }
+        acidite: { Tranchante: souvent, Vive: souvent }
+        mineralite: { Marquée: souvent }
+        mineralite_type: { Iode: souvent }
+
+- id: gr-aop-naoussa
+  statut: à relire
+  nom: Naoussa
+  type: AOP
+  region: Macédoine
+  pays: Grèce
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Xinomavro du nord de la Grèce : pâle, tannique, acide, tomate séchée et cerise, souvent
+    comparé au Nebbiolo.
+  couleurs:
+    rouge:
+      cepages: { Xinomavro: majoritaire }
+      signature:
+        robe: { Rubis clair: souvent, Grenat: souvent, Tuilé: parfois }
+        aromes: { Floral: souvent, Fruits rouges: souvent, Épices: parfois, Terreux: parfois }
+        aromes_precis: { Cerise: souvent, Réglisse: parfois }
+        tanins: { Très marqués: souvent, Marqués: souvent }
+        tanins_texture: { Granuleux: souvent }
+        acidite: { Fraîche: toujours }
+        longueur: { Longue: souvent }
+
+- id: ge-aop-kakheti
+  statut: à relire
+  nom: Kakhétie
+  type: AOP
+  region: Kakhétie
+  pays: Géorgie
+  alias: [Kakheti, Mukuzani, Kindzmarauli]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le cœur viticole de la Géorgie, berceau du vin : rouges sombres de Saperavi, et blancs « ambrés
+    » de Rkatsiteli macérés en jarres de terre (qvevri).
+  couleurs:
+    rouge:
+      cepages: { Saperavi: majoritaire }
+      signature:
+        robe: { Pourpre: toujours }
+        aromes: { Fruits noirs: souvent, Épices: parfois }
+        aromes_precis: { Mûre: souvent, Prune: parfois }
+        tanins: { Marqués: souvent }
+        acidite: { Fraîche: souvent }
+    orange:
+      cepages: { Rkatsiteli: majoritaire }
+      signature:
+        robe: { Or cuivré: souvent, Jaune ambré: souvent }
+        aromes: { Abricot sec: souvent, Noix: souvent, Thé: parfois }
+        texture_phenolique: { Marquée: souvent, Présente: souvent }
+        amers: { Présents: souvent }
+
+- id: lb-gi-bekaa
+  statut: à relire
+  nom: Bekaa
+  type: GI
+  region: Bekaa
+  pays: Liban
+  alias: [Vallée de la Bekaa]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    La haute vallée de la Bekaa, au Liban : des rouges d'assemblage chaleureux (Cabernet, Cinsault,
+    Syrah), épicés.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: fréquent, Cinsault: fréquent, Syrah: fréquent, Carignan: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Animal: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }
+
+- id: us-ava-napa-valley
+  statut: à relire
+  nom: Napa Valley
+  type: AVA
+  region: Californie
+  pays: États-Unis
+  alias: [Napa]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le Cabernet Sauvignon californien : très mûr, cassis, vanille et moka, puissant et velouté.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Vanille: souvent, Menthe: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Chardonnay: majoritaire, Sauvignon Blanc: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Boisé: souvent, Fruits à chair blanche: souvent }
+        aromes_precis: { Ananas: parfois, Vanille: souvent, Pêche: parfois }
+        acidite: { Fraîche: parfois, Souple: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        boise: { Présent: souvent }
+
+- id: us-ava-sonoma
+  statut: à relire
+  nom: Sonoma County
+  type: AVA
+  region: Californie
+  pays: États-Unis
+  alias: [Sonoma, Russian River Valley]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Plus frais que Napa, près du Pacifique : Chardonnay, Pinot Noir (Russian River) et vieux
+    Zinfandels.
+  couleurs:
+    rouge:
+      cepages: { Pinot Noir: fréquent, Zinfandel: fréquent, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Boisé: souvent, Fruits à chair blanche: souvent }
+        aromes_precis: { Ananas: parfois, Vanille: souvent, Pêche: parfois }
+        acidite: { Fraîche: parfois, Souple: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        boise: { Présent: souvent }
+
+- id: us-ava-lodi
+  statut: à relire
+  nom: Lodi
+  type: AVA
+  region: Californie
+  pays: États-Unis
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le pays des vieux Zinfandels : rouges très mûrs, confiturés, épicés.
+  couleurs:
+    rouge:
+      cepages: { Zinfandel: majoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: souvent }
+        aromes: { Fruits noirs: souvent, Fruits rouges: parfois, Épices: souvent, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Mûre: parfois }
+        maturite: { Fruit cuit/confit: souvent }
+        corps: { Ample: souvent }
+        acidite: { Moyenne: souvent }
+
+- id: us-ava-willamette-valley
+  statut: à relire
+  nom: Willamette Valley
+  type: AVA
+  region: Oregon
+  pays: États-Unis
+  alias: [Oregon]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    L'Oregon, frais et pluvieux : un Pinot Noir fin, cerise et sous-bois, à mi-chemin entre
+    Bourgogne et Californie.
+  couleurs:
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Terreux: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Pinot Gris: fréquent, Chardonnay: fréquent }
+
+- id: ar-gi-mendoza
+  statut: à relire
+  nom: Mendoza
+  type: GI
+  region: Mendoza
+  pays: Argentine
+  alias: [Luján de Cuyo, Valle de Uco]
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Les vignes d'altitude au pied des Andes : le Malbec argentin, violet, prune et violette,
+    velouté.
+  couleurs:
+    rouge:
+      cepages: { Malbec: majoritaire, Cabernet Sauvignon: fréquent, Bonarda: minoritaire }
+      signature:
+        robe: { Pourpre: toujours }
+        aromes: { Fruits noirs: souvent, Floral: parfois, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Mûre: souvent, Violette: souvent }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        corps: { Ample: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Chardonnay: fréquent, Torrontés: fréquent }
+
+- id: ar-gi-salta
+  statut: à relire
+  nom: Salta
+  type: GI
+  region: Salta
+  pays: Argentine
+  alias: [Cafayate]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Les vignobles parmi les plus hauts du monde (Cafayate) : un Torrontés très parfumé, rose et
+    agrumes, et des Malbecs intenses.
+  couleurs:
+    blanc:
+      cepages: { Torrontés: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Floral: toujours, Agrumes: souvent }
+        aromes_precis: { Rose: souvent, Pêche: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Souple: souvent }
+    rouge:
+      cepages: { Malbec: majoritaire }
+      signature:
+        robe: { Pourpre: toujours }
+        aromes: { Fruits noirs: souvent, Floral: parfois, Boisé: parfois }
+        aromes_precis: { Prune: souvent, Mûre: souvent, Violette: souvent }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        corps: { Ample: souvent }
+
+- id: cl-do-maipo
+  statut: à relire
+  nom: Valle del Maipo
+  type: DO
+  region: Valle Central
+  pays: Chili
+  alias: [Maipo, Maipo Valley]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Au pied de Santiago : le Cabernet Sauvignon chilien, cassis et une note mentholée.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Carménère: fréquent, Merlot: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Menthe: souvent, Eucalyptus: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+
+- id: cl-do-colchagua
+  statut: à relire
+  nom: Valle de Colchagua
+  type: DO
+  region: Valle Central
+  pays: Chili
+  alias: [Colchagua]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Une vallée chaude du Chili central : Carménère et Cabernet mûrs, épicés, avec une note de
+    poivron.
+  couleurs:
+    rouge:
+      cepages: { Carménère: fréquent, Cabernet Sauvignon: fréquent, Syrah: minoritaire, Malbec: minoritaire }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Végétal: souvent, Épices: parfois }
+        aromes_precis: { Poivron: souvent, Cassis: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+
+- id: cl-do-casablanca
+  statut: à relire
+  nom: Valle de Casablanca
+  type: DO
+  region: Aconcagua
+  pays: Chili
+  alias: [Casablanca]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Une vallée rafraîchie par le Pacifique : Sauvignon Blanc vif et Chardonnay frais.
+  couleurs:
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire, Chardonnay: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Végétal: souvent }
+        aromes_precis: { Fruit de la passion: souvent, Pamplemousse: souvent, Herbe coupée: souvent, Poivron: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+
+- id: za-wo-stellenbosch
+  statut: à relire
+  nom: Stellenbosch
+  type: WO
+  region: Cap occidental
+  pays: Afrique du Sud
+  alias: []
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Le cœur du vignoble sud-africain : Cabernet et assemblages bordelais, et le Pinotage local.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Pinotage: fréquent, Merlot: fréquent, Syrah: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Terreux: parfois }
+        aromes_precis: { Cassis: souvent, Vanille: souvent, Menthe: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+    blanc:
+      frequence: peu courante
+      cepages: { Chenin Blanc: majoritaire, Sauvignon Blanc: fréquent, Chardonnay: fréquent }
+
+- id: za-wo-swartland
+  statut: à relire
+  nom: Swartland
+  type: WO
+  region: Cap occidental
+  pays: Afrique du Sud
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Une région chaude et sèche, devenue celle des vignerons « nature » : vieux Chenins amples et
+    Syrahs épicées.
+  couleurs:
+    blanc:
+      cepages: { Chenin Blanc: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Miel/Cire: parfois, Fruits tropicaux: parfois }
+        aromes_precis: { Coing: souvent, Pêche: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Onctueuse: souvent }
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Cinsault: fréquent }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Boisé: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Poivre: parfois, Vanille: parfois, Eucalyptus: parfois, Café: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Moyen: souvent, Ample: parfois }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+
+- id: au-gi-barossa-valley
+  statut: à relire
+  nom: Barossa Valley
+  type: GI
+  region: Australie-Méridionale
+  pays: Australie
+  alias: [Barossa]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    La Shiraz australienne dans toute sa puissance : mûre, épicée, chocolat et réglisse, de très
+    vieilles vignes.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: fréquent, Cabernet Sauvignon: fréquent }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Boisé: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Poivre: parfois, Vanille: parfois, Eucalyptus: parfois, Café: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: toujours }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+
+- id: au-gi-mclaren-vale
+  statut: à relire
+  nom: McLaren Vale
+  type: GI
+  region: Australie-Méridionale
+  pays: Australie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Près de la mer, au sud d'Adélaïde : Shiraz et Grenache mûrs mais plus frais que Barossa.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Grenache: fréquent }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Boisé: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Poivre: parfois, Vanille: parfois, Eucalyptus: parfois, Café: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Ample: toujours }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+
+- id: au-gi-coonawarra
+  statut: à relire
+  nom: Coonawarra
+  type: GI
+  region: Australie-Méridionale
+  pays: Australie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  sols: [calcaire]
+  a_propos: >-
+    Une bande de terra rossa sur calcaire : le Cabernet Sauvignon australien, cassis et menthe.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Syrah: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Menthe: souvent, Eucalyptus: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+
+- id: au-gi-margaret-river
+  statut: à relire
+  nom: Margaret River
+  type: GI
+  region: Australie-Occidentale
+  pays: Australie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    À l'ouest, au bord de l'océan Indien : Cabernets élégants et Chardonnays fins.
+  couleurs:
+    rouge:
+      cepages: { Cabernet Sauvignon: majoritaire, Merlot: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Vanille: souvent, Menthe: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Ample: souvent }
+    blanc:
+      cepages: { Chardonnay: majoritaire, Sémillon: fréquent, Sauvignon Blanc: fréquent }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits tropicaux: souvent, Boisé: souvent, Fruits à chair blanche: souvent }
+        aromes_precis: { Ananas: parfois, Vanille: souvent, Pêche: parfois }
+        acidite: { Fraîche: parfois, Souple: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        boise: { Présent: souvent }
+
+- id: au-gi-clare-valley
+  statut: à relire
+  nom: Clare Valley
+  type: GI
+  region: Australie-Méridionale
+  pays: Australie
+  alias: [Eden Valley]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le Riesling australien : sec, citron vert, très vif, qui prend des notes de pétrole et de pain
+    grillé.
+  couleurs:
+    blanc:
+      cepages: { Riesling: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent, Jaune citrin: parfois }
+        aromes: { Agrumes: souvent, Fruits à chair blanche: souvent, Minéral: souvent, Boisé: jamais }
+        aromes_precis: { Citron: souvent, Zeste: souvent, Grillé: parfois }
+        acidite: { Vive: souvent, Tranchante: parfois }
+        texture: { Légère et sèche: toujours }
+        mineralite: { Présente: souvent }
+        boise: { Absent: souvent }
+
+- id: au-gi-hunter-valley
+  statut: à relire
+  nom: Hunter Valley
+  type: GI
+  region: Nouvelle-Galles du Sud
+  pays: Australie
+  alias: [Hunter]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Au nord de Sydney : un Sémillon léger et vif qui devient miellé et grillé avec l'âge, et des
+    Shiraz souples.
+  couleurs:
+    blanc:
+      cepages: { Sémillon: majoritaire, Chardonnay: fréquent }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Agrumes: souvent, Miel/Cire: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent }
+    rouge:
+      cepages: { Syrah: majoritaire }
+      signature:
+        robe: { Pourpre: souvent }
+        aromes: { Fruits noirs: souvent, Épices: souvent, Boisé: souvent, Balsamique: parfois }
+        aromes_precis: { Mûre: souvent, Poivre: parfois, Vanille: parfois, Eucalyptus: parfois, Café: parfois }
+        maturite: { Fruit mûr: souvent, Fruit cuit/confit: parfois }
+        corps: { Moyen: souvent }
+        tanins: { Présents: souvent }
+        tanins_texture: { Veloutés: souvent }
+        acidite: { Moyenne: souvent, Faible: parfois }
+
+- id: au-gi-yarra-valley
+  statut: à relire
+  nom: Yarra Valley
+  type: GI
+  region: Victoria
+  pays: Australie
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Près de Melbourne, au frais : Pinot Noir et Chardonnay fins, et des bulles.
+  couleurs:
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+    blanc:
+      cepages: { Chardonnay: majoritaire }
+      signature:
+        robe: { Jaune doré: souvent }
+        aromes: { Fruits à chair blanche: souvent, Agrumes: souvent, Boisé: parfois }
+        aromes_precis: { Ananas: parfois, Vanille: souvent, Pêche: parfois }
+        acidite: { Fraîche: souvent }
+        texture: { Grasse et ronde: souvent, Onctueuse: souvent }
+        boise: { Présent: souvent }
+
+- id: nz-gi-marlborough
+  statut: à relire
+  nom: Marlborough
+  type: GI
+  region: Île du Sud
+  pays: Nouvelle-Zélande
+  alias: []
+  alias_faibles: []
+  frequence: courante
+  a_propos: >-
+    Le Sauvignon néo-zélandais qui a conquis le monde : fruit de la passion, pamplemousse, herbe
+    coupée, très vif.
+  couleurs:
+    blanc:
+      cepages: { Sauvignon Blanc: majoritaire }
+      signature:
+        robe: { Jaune pâle: souvent }
+        aromes: { Fruits tropicaux: souvent, Végétal: souvent, Agrumes: souvent }
+        aromes_precis: { Fruit de la passion: souvent, Pamplemousse: souvent, Herbe coupée: souvent, Poivron: parfois }
+        acidite: { Vive: souvent }
+        texture: { Légère et sèche: souvent, Souple: parfois }
+        boise: { Absent: souvent }
+    rouge:
+      frequence: peu courante
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Rubis clair: parfois }
+        aromes: { Fruits rouges: souvent, Épices: parfois, Boisé: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: nz-gi-central-otago
+  statut: à relire
+  nom: Central Otago
+  type: GI
+  region: Île du Sud
+  pays: Nouvelle-Zélande
+  alias: []
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Le vignoble le plus austral du monde : un Pinot Noir intense, cerise noire et épices.
+  couleurs:
+    rouge:
+      cepages: { Pinot Noir: majoritaire }
+      signature:
+        robe: { Rubis: souvent, Pourpre: parfois }
+        aromes: { Fruits rouges: souvent, Fruits noirs: parfois, Épices: parfois }
+        aromes_precis: { Cerise: souvent, Framboise: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Discrets: souvent, Présents: parfois }
+        tanins_texture: { Soyeux: souvent }
+        acidite: { Fraîche: souvent }
+        corps: { Moyen: souvent }
+
+- id: nz-gi-hawkes-bay
+  statut: à relire
+  nom: Hawke's Bay
+  type: GI
+  region: Île du Nord
+  pays: Nouvelle-Zélande
+  alias: [Hawkes Bay]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Sur l'île du Nord, plus chaude : des assemblages bordelais et des Syrahs poivrées.
+  couleurs:
+    rouge:
+      cepages: { Merlot: fréquent, Cabernet Sauvignon: fréquent, Syrah: fréquent }
+      signature:
+        robe: { Pourpre: souvent, Grenat: parfois }
+        aromes: { Fruits noirs: souvent, Boisé: souvent, Végétal: rarement }
+        aromes_precis: { Cassis: souvent, Vanille: souvent, Menthe: parfois }
+        maturite: { Fruit mûr: souvent }
+        tanins: { Marqués: souvent }
+        tanins_texture: { Veloutés: parfois }
+        corps: { Moyen: souvent }
+        acidite: { Fraîche: parfois }
+
+- id: fr-igp-collines-rhodaniennes
+  statut: à relire
+  nom: Collines Rhodaniennes
+  type: IGP
+  region: Rhône
+  pays: France
+  alias: [IGP Collines Rhodaniennes]
+  alias_faibles: []
+  frequence: peu courante
+  a_propos: >-
+    Les vins de pays du Rhône nord, souvent de cépage : Syrah poivrée, Viognier, Roussanne, parfois
+    par de grands vignerons hors appellation.
+  couleurs:
+    rouge:
+      cepages: { Syrah: majoritaire, Gamay: minoritaire }
+    blanc:
+      cepages: { Viognier: fréquent, Roussanne: fréquent, Marsanne: fréquent }
+
+- id: fr-igp-coteaux-de-narbonne
+  statut: à relire
+  nom: Coteaux de Narbonne
+  type: IGP
+  region: Languedoc
+  pays: France
+  alias: [IGP Coteaux de Narbonne]
+  alias_faibles: []
+  frequence: rare
+  a_propos: >-
+    Les vins de pays autour de Narbonne : rouges et blancs du Midi.
+  couleurs:
+    rouge:
+      cepages: { Syrah: fréquent, Grenache: fréquent, Carignan: fréquent }
+    blanc:
+      cepages: { Grenache Blanc: fréquent, Vermentino: fréquent }

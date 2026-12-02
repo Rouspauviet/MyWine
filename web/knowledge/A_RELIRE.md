@@ -66,3 +66,11 @@ en `statut: relu` et rayez la ligne ici.
 Relecture d'ensemble des 14 régions après rédaction. Vérifié : aucune couleur, aucun cépage, aucune mention « doux » perdus par rapport à la base d'origine ; les parts et les cépages autorisés sont cohérents avec les cahiers des charges connus.
 Corrigé : Tavel (« seule appellation du Rhône consacrée au rosé », pas un « grand cru ») ; Syrah « fréquent » et non « majoritaire » pour le Rhône rouge ; sols de Corbières-Boutenac (argilo-calcaires) ; Crépy intégré à Vin de Savoie depuis 2018 ; La Clape (2015) et Pic Saint-Loup (2017) devenues appellations à part entière ; « Fruits rouges : toujours » ramené à « souvent » pour le Pinot de Bourgogne.
 Reste pour les œnologues humains : les noms officiels de La Clape et Pic Saint-Loup (la base garde « Languedoc La Clape », « Languedoc Pic Saint-Loup », avec les noms courts en alias), et les points listés région par région ci-dessus.
+
+## Pays étrangers — 2026-12-03
+
+- Pays étrangers : première version (2026-12-03). Chaque pays a ses cépages par couleur et un petit cours ; ~70 appellations étrangères principales, avec signature. Beaucoup d'autres restent à ajouter (Italie et Espagne surtout).
+- Types d'appellations étendus pour l'étranger : DOCG, DOC, IGT, DOCa, DOQ, DO, Qualitätswein, DAC, AVA, WO, GI.
+- Cépages cités sans fiche (rares) : Rondinella, Touriga Franca, Trincadeira, Loureiro, Sercial, Malvasia, Xarel·lo, Parellada, Pedro Ximénez, Müller-Thurgau, Dornfelder, Zweigelt, Petite Arvine, Hárslevelű, Agiorgitiko, Bonarda, Grillo.
+- Porto et Madère : le formulaire n'a pas de champ « sucre » pour les rouges ; décrits par le fruit confit et le corps (comme les vins doux naturels).
+- Géorgie : un vin orange (qvevri) décrit avec le vocabulaire « orange » du formulaire.

@@ -286,12 +286,14 @@ function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange, rec
   const grows = !origin && value.grapes?.[0] ? whereGrows(value.grapes[0]) : null
   const appellations = value.region && known ? appellationsOf(value.region) : []
   const enough = evidenceOf(rec) >= 2
-  // Pistes d'origine : d'après les notes et le cépage déjà choisi (à plusieurs : parmi les propositions de l'hôte)
-  const originPistes = !origin && enough && !mcq?.country
-    ? rankRegions(rec, { grape: value.grapes?.[0], max: 3, among: mcq?.region ?? null })
+  // Pistes d'origine : d'après les notes et le cépage déjà choisi (à plusieurs : parmi les propositions de l'hôte,
+  // régions ou pays — les pays décrits dans la base sont classés comme des régions)
+  const originPistes = !origin && enough
+    ? rankRegions(rec, { grape: value.grapes?.[0], max: 3, among: mcq?.region ?? mcq?.country ?? null })
     : []
-  // « As-tu pensé à… » : les appellations de la région choisie qui collent le mieux aux notes et au cépage
-  const appPistes = value.region && known && enough ? rankAppellations(rec, { region: value.region, grape: value.grapes?.[0], max: 3 }) : []
+  // « As-tu pensé à… » : les appellations de la région (ou du pays étranger) choisi qui collent le mieux aux notes
+  const place = placeOf(value)
+  const appPistes = place && known && enough ? rankAppellations(rec, { region: place, grape: value.grapes?.[0], max: 3 }) : []
 
   return (
     <>
@@ -342,6 +344,9 @@ function Amateur({ wineType, mcq, removedGrapes, reasoning, value, onChange, rec
 // Ordre : du plus large au plus précis.
 
 // Confirmé : une piste seulement s'il la demande (elle figure ensuite dans le résultat, comme les indices)
+// Le lieu choisi pour resserrer les pistes : la région française, sinon le pays étranger
+const placeOf = (value) => value.region || (value.country && value.country !== 'France' ? value.country : '')
+
 function AskPiste({ rec, value, onChange }) {
   if (!value.pistesAsked) {
     return (
@@ -351,8 +356,8 @@ function AskPiste({ rec, value, onChange }) {
     )
   }
   const regions = rankRegions(rec, { grape: value.grapes?.[0], max: 2 })
-  const grapes = rankGrapes(rec, { region: value.region, max: 2 })
-  const apps = value.region ? rankAppellations(rec, { region: value.region, grape: value.grapes?.[0], max: 2 }) : []
+  const grapes = rankGrapes(rec, { region: placeOf(value), max: 2 })
+  const apps = placeOf(value) ? rankAppellations(rec, { region: placeOf(value), grape: value.grapes?.[0], max: 2 }) : []
   if (!regions.length && !grapes.length) return <p className="muted left">Note d'abord la robe, le nez et la bouche : l'app part de tes notes.</p>
   return (
     <>

@@ -171,7 +171,9 @@ const grapesByKey = () => new Map(KB.cepages.flatMap(g => [g.nom, ...(g.synonyme
 let GRAPE_INDEX = null
 const grapeNamed = (name) => (GRAPE_INDEX ??= grapesByKey()).get(key(name)) ?? null
 
-const regionNamed = (name) => KB.regions.find(r => key(r.nom) === key(name)) ?? null
+// Une région française, ou un pays décrit dans pays.yaml (par_couleur) : le moteur les traite de la même façon
+const regionNamed = (name) => KB.regions.find(r => key(r.nom) === key(name)) ?? KB.pays.find(p => p.par_couleur && key(p.nom) === key(name)) ?? null
+const inPlace = (a, name) => key(a.region) === key(name) || (key(a.pays) === key(name) && key(name) !== key('France'))
 const appellationNamed = (name) => KB.appellations.find(a => key(a.nom) === key(name) || (a.alias ?? []).some(x => key(x) === key(name))) ?? null
 
 // Les cépages d'une région ou d'une appellation pour une couleur : [{ name, share }]
@@ -239,7 +241,7 @@ export function rankGrapes(record, { region = '', appellation = '', max = 5, amo
 // fréquence. La connaissance écrite au niveau des appellations profite ainsi à toute la région.
 function appellationSources(regionName, color) {
   return KB.appellations
-    .filter(a => key(a.region) === key(regionName))
+    .filter(a => inPlace(a, regionName))
     .map(a => ({ a, entry: colorEntryOf(a, color, 'couleurs') }))
     .filter(x => x.entry?.signature)
     .map(x => ({ signature: compileSignature(color, x.entry.signature), weight: 2 * commonness(x.entry.frequence ?? x.a.frequence, 'peu courante') }))
@@ -262,12 +264,17 @@ export function rankRegions(record, { grape = '', max = 3, among = null } = {}) 
   return finish(items, max)
 }
 
+// Pays décrits (hors France), d'après les notes ; un cépage choisi favorise les pays où il compte.
+export function rankCountries(record, { grape = '', max = 3, among = null } = {}) {
+  return rankRegions(record, { grape, max, among: among ?? KB.pays.filter(p => p.par_couleur).map(p => p.nom) })
+}
+
 // Appellations, d'après les notes ; une région et un cépage choisis resserrent les pistes.
 export function rankAppellations(record, { region = '', grape = '', max = 3 } = {}) {
   const { color, obs } = observe(record)
   if (!color) return []
   const regionData = regionNamed(region)
-  const pool = KB.appellations.filter(a => (!region || key(a.region) === key(region)) && colorEntryOf(a, color, 'couleurs'))
+  const pool = KB.appellations.filter(a => (!region || inPlace(a, region)) && colorEntryOf(a, color, 'couleurs'))
   const items = pool.map(a => {
     const entry = colorEntryOf(a, color, 'couleurs')
     let sources = sourcesFor(entry, color)

@@ -8,7 +8,7 @@ Lecture : pour chaque appellation et couleur, la part des notes qui citent un de
 (mêmes région et couleur ; ×1,8 = cité 1,8 fois plus souvent que chez les voisines). Seul ce qui **distingue**
 une appellation est proposé, en « souvent » ou « parfois ». Jamais « rarement » : une note ne dit pas tout, ce qui
 n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la signature, ✗ la signature dit autre chose, + nouveau.
-106 appellations-couleurs avec au moins 30 notes, 20335 notes françaises reliées à la base.
+106 appellations-couleurs avec au moins 30 notes, 20341 notes françaises reliées à la base.
 
 
 ## Alsace
@@ -760,7 +760,7 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Cuir | **souvent** | 21% | ×1.7 | + nouveau |
+| `aromes_precis` | Cuir | **souvent** | 21% | ×1.8 | + nouveau |
 | `aromes_precis` | Cerise | **parfois** | 62% | ×1.6 | ✓ |
 | `aromes` | Animal | **parfois** | 23% | ×1.4 | + nouveau |
 | `aromes` | Terreux | **parfois** | 12% | ×1.4 | + nouveau |
@@ -771,7 +771,7 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 |---|---|---|---|---|---|
 | `aromes_precis` | Cuir | **souvent** | 24% | ×2.1 | ✓ |
 | `aromes_precis` | Réglisse | **parfois** | 9% | ×1.9 | ✓ |
-| `aromes` | Terreux | **parfois** | 14% | ×1.8 | ✓ |
+| `aromes` | Terreux | **parfois** | 14% | ×1.9 | ✓ |
 | `tanins_texture` | Soyeux | **parfois** | 17% | ×1.8 | + nouveau |
 | `corps` | Ample | **souvent** | 44% | ×1.8 | ✓ |
 | `aromes` | Animal | **souvent** | 27% | ×1.8 | ✓ |
@@ -786,15 +786,15 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 | `mineralite_type` | Pierre mouillée | **parfois** | 15% | ×3.9 | + nouveau |
 | `aromes_precis` | Poire | **souvent** | 30% | ×2.2 | + nouveau |
 | `aromes_precis` | Ananas | **souvent** | 39% | ×1.7 | + nouveau |
-| `aromes` | Minéral | **souvent** | 21% | ×1.7 | + nouveau |
-| `mineralite` | Présente | **souvent** | 21% | ×1.7 | + nouveau |
+| `aromes` | Minéral | **souvent** | 21% | ×1.6 | + nouveau |
+| `mineralite` | Présente | **souvent** | 21% | ×1.6 | + nouveau |
 | `aromes` | Fruits tropicaux | **parfois** | 42% | ×1.5 | + nouveau |
 
 ### Crozes-Hermitage — rouge (70 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Fumé | **parfois** | 17% | ×2.9 | ✓ |
+| `aromes_precis` | Fumé | **parfois** | 17% | ×2.8 | ✓ |
 | `aromes_precis` | Mûre | **parfois** | 16% | ×2.4 | ✓ |
 | `acidite` | Fraîche | **parfois** | 14% | ×1.9 | ✓ |
 | `aromes_precis` | Vanille | **parfois** | 14% | ×1.8 | + nouveau |
@@ -807,7 +807,7 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
 | `aromes_precis` | Grillé | **parfois** | 10% | ×3.1 | + nouveau |
-| `aromes_precis` | Cassis | **parfois** | 12% | ×3.0 | + nouveau |
+| `aromes_precis` | Cassis | **parfois** | 12% | ×2.9 | + nouveau |
 | `aromes_precis` | Vanille | **souvent** | 20% | ×2.7 | + nouveau |
 | `aromes_precis` | Cèdre | **parfois** | 16% | ×2.3 | + nouveau |
 | `aromes` | Fruits rouges | **souvent** | 32% | ×2.1 | + nouveau |
@@ -863,7 +863,7 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Cassis | **parfois** | 16% | ×4.2 | + nouveau |
+| `aromes_precis` | Cassis | **parfois** | 16% | ×4.1 | + nouveau |
 | `tanins` | Marqués | **souvent** | 31% | ×3.2 | ✓ |
 | `aromes_precis` | Cèdre | **parfois** | 16% | ×2.2 | + nouveau |
 | `corps` | Ample | **souvent** | 45% | ×1.6 | ✓ |
@@ -875,7 +875,7 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes` | Floral | **souvent** | 33% | ×3.1 | ✓ |
+| `aromes` | Floral | **souvent** | 33% | ×3.2 | ✓ |
 | `aromes_precis` | Fleurs blanches | **parfois** | 9% | ×2.5 | + nouveau |
 | `aromes` | Boisé | **souvent** | 46% | ×1.8 | + nouveau |
 | `boise` | Présent | **souvent** | 46% | ×1.8 | ✓ |
@@ -887,31 +887,31 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes_precis` | Violette | **parfois** | 12% | ×8.5 | ✓ |
+| `aromes_precis` | Violette | **parfois** | 12% | ×8.6 | ✓ |
 | `aromes` | Floral | **souvent** | 23% | ×4.0 | ✓ |
-| `aromes_precis` | Fumé | **parfois** | 20% | ×3.3 | ✓ |
+| `aromes_precis` | Fumé | **parfois** | 20% | ×3.2 | ✓ |
 | `aromes_precis` | Cassis | **parfois** | 9% | ×2.1 | + nouveau |
 | `aromes_precis` | Framboise | **parfois** | 18% | ×1.8 | + nouveau |
 | `tanins_texture` | Soyeux | **parfois** | 18% | ×1.8 | ✓ |
 | `tanins` | Marqués | **parfois** | 18% | ×1.7 | ✓ |
-| `aromes` | Boisé | **parfois** | 29% | ×1.4 | + nouveau |
+| `aromes` | Boisé | **parfois** | 29% | ×1.5 | + nouveau |
 
 ### Châteauneuf-du-Pape — blanc (55 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
 | `longueur` | Longue | **souvent** | 29% | ×2.1 | + nouveau |
-| `aromes_precis` | Ananas | **souvent** | 42% | ×1.8 | + nouveau |
+| `aromes_precis` | Ananas | **souvent** | 42% | ×1.7 | + nouveau |
 | `aromes_precis` | Grillé | **parfois** | 25% | ×1.5 | + nouveau |
-| `aromes` | Fruits tropicaux | **parfois** | 44% | ×1.5 | + nouveau |
+| `aromes` | Fruits tropicaux | **parfois** | 44% | ×1.4 | + nouveau |
 
 ### Hermitage — blanc (45 notes)
 
 | Champ | Valeur | Proposé | Notes qui le citent | Par rapport aux voisines | Base actuelle |
 |---|---|---|---|---|---|
-| `aromes` | Oxydatif | **parfois** | 9% | ×13.1 | + nouveau |
-| `aromes_precis` | Noix | **souvent** | 20% | ×4.9 | ✓ |
-| `aromes_precis` | Amande | **parfois** | 11% | ×2.3 | ✓ |
+| `aromes` | Oxydatif | **parfois** | 9% | ×13.2 | + nouveau |
+| `aromes_precis` | Noix | **souvent** | 20% | ×5.0 | ✓ |
+| `aromes_precis` | Amande | **parfois** | 11% | ×2.4 | ✓ |
 | `texture` | Onctueuse | **parfois** | 11% | ×1.7 | ✓ |
 | `texture` | Grasse et ronde | **souvent** | 76% | ×1.7 | ✓ |
 | `aromes_precis` | Pêche | **souvent** | 22% | ×1.7 | + nouveau |
@@ -930,7 +930,6 @@ n'est pas écrit n'est pas absent. « Base actuelle » : ✓ déjà dans la sign
 | `aromes` | Épices | **parfois** | 58% | ×1.5 | ✓ |
 | `maturite` | Fruit cuit/confit | **parfois** | 10% | ×1.5 | ✓ |
 | `aromes_precis` | Cuir | **parfois** | 19% | ×1.4 | + nouveau |
-| `aromes` | Fruits rouges | **parfois** | 23% | ×1.4 | + nouveau |
 
 ## Sud-Ouest
 

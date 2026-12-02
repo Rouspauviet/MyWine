@@ -3,7 +3,7 @@
 
 - nom: Pinot Noir
   statut: à relire
-  synonymes: []
+  synonymes: [Spätburgunder, Blauburgunder]
   couleur: rouge
   frequence: très courante
   style: rouge-leger
@@ -118,7 +118,7 @@
 
 - nom: Grenache
   statut: à relire
-  synonymes: [Garnacha, Grenache Noir]
+  synonymes: [Garnacha, Grenache Noir, Cannonau]
   couleur: rouge
   frequence: très courante
   style: rouge-rond
@@ -155,7 +155,7 @@
 
 - nom: Carignan
   statut: à relire
-  synonymes: []
+  synonymes: [Cariñena, Mazuelo, Carignano]
   couleur: rouge
   frequence: courante
   style: rouge-structure
@@ -173,7 +173,7 @@
 
 - nom: Malbec
   statut: à relire
-  synonymes: [Cot, Côt]
+  synonymes: [Cot, Côt, Auxerrois noir]
   couleur: rouge
   frequence: courante
   style: rouge-structure
@@ -211,7 +211,7 @@
 
 - nom: Sangiovese
   statut: à relire
-  synonymes: []
+  synonymes: [Brunello, Prugnolo Gentile, Morellino]
   couleur: rouge
   frequence: peu courante
   style: rouge-structure
@@ -249,7 +249,7 @@
 
 - nom: Tempranillo
   statut: à relire
-  synonymes: [Tinta Roriz, Tinto Fino]
+  synonymes: [Tinta Roriz, Tinto Fino, Aragonez, Cencibel, Tinta de Toro]
   couleur: rouge
   frequence: peu courante
   style: rouge-rond
@@ -320,7 +320,7 @@
 
 - nom: Chenin Blanc
   statut: à relire
-  synonymes: [Chenin]
+  synonymes: [Chenin, Steen]
   couleur: blanc
   frequence: courante
   style: blanc-vif
@@ -468,7 +468,7 @@
 
 - nom: Muscat
   statut: à relire
-  synonymes: [Muscat Blanc, Muscat à Petits Grains]
+  synonymes: [Muscat Blanc, Muscat à Petits Grains, Moscato, Moscatel]
   couleur: blanc
   frequence: courante
   style: blanc-aromatique
@@ -1106,3 +1106,405 @@
   a_propos: >-
     Le troisième blanc de Bordeaux, très parfumé (fleurs), en petite part dans les liquoreux et les
     blancs secs.
+
+- nom: Barbera
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-leger
+  robe: profond
+  tanins: 2
+  corps: 3
+  acidite: 5
+  familles: [Fruits rouges, Fruits noirs]
+  aromes: [Cerise, Prune]
+  confusions: [Sangiovese, Merlot]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le rouge de tous les jours du Piémont : très coloré, très acide, presque sans tanins, cerise
+    noire.
+
+- nom: Corvina
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-leger
+  robe: clair
+  tanins: 2
+  corps: 2
+  acidite: 4
+  familles: [Fruits rouges, Épices]
+  aromes: [Cerise, Framboise]
+  confusions: [Gamay, Pinot Noir]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le cépage de la Valpolicella et de l'Amarone : léger et acidulé, cerise, il se concentre en
+    séchant.
+
+- nom: Montepulciano
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: courante
+  style: rouge-rond
+  robe: profond
+  tanins: 3
+  corps: 4
+  acidite: 3
+  familles: [Fruits noirs, Épices]
+  aromes: [Prune, Mûre]
+  confusions: [Merlot, Grenache]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le rouge généreux du centre de l'Italie (Abruzzes) : très coloré, prune, souple. À ne pas
+    confondre avec le village de Montepulciano.
+
+- nom: Aglianico
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-structure
+  robe: profond
+  tanins: 5
+  corps: 4
+  acidite: 4
+  familles: [Fruits noirs, Terreux, Épices]
+  aromes: [Mûre, Cuir]
+  confusions: [Nebbiolo, Tannat]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le grand rouge du sud de l'Italie (Taurasi) : sombre, très tannique et acide, de garde.
+
+- nom: Nerello Mascalese
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-leger
+  robe: clair
+  tanins: 3
+  corps: 3
+  acidite: 4
+  familles: [Fruits rouges, Épices, Terreux]
+  aromes: [Cerise, Fumé]
+  confusions: [Pinot Noir, Nebbiolo]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le rouge de l'Etna : pâle, fin, fumé, aux tanins présents — un « Bourgogne volcanique ».
+
+- nom: Nero d'Avola
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-rond
+  robe: profond
+  tanins: 3
+  corps: 4
+  acidite: 3
+  familles: [Fruits noirs, Épices]
+  aromes: [Prune, Mûre]
+  confusions: [Syrah, Merlot]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le rouge de Sicile : fruits noirs mûrs, chaleureux, souple.
+
+- nom: Lambrusco
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-leger
+  robe: moyen
+  tanins: 2
+  corps: 2
+  acidite: 4
+  familles: [Fruits rouges]
+  aromes: [Fraise, Cerise]
+  confusions: [Gamay]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    La famille de cépages du Lambrusco pétillant d'Émilie : violet, fruité, acidulé.
+
+- nom: Touriga Nacional
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-structure
+  robe: profond
+  tanins: 4
+  corps: 4
+  acidite: 3
+  familles: [Fruits noirs, Floral]
+  aromes: [Mûre, Violette]
+  confusions: [Syrah, Cabernet Sauvignon]
+  regions: []
+  etranger: [Portugal]
+  a_propos: >-
+    Le grand rouge portugais (Porto, Douro, Dão) : très coloré, mûre, violette, tanins fermes.
+
+- nom: Mencía
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-leger
+  robe: moyen
+  tanins: 3
+  corps: 3
+  acidite: 4
+  familles: [Fruits rouges, Floral]
+  aromes: [Framboise, Violette]
+  confusions: [Cabernet Franc, Pinot Noir]
+  regions: []
+  etranger: [Espagne, Portugal]
+  a_propos: >-
+    Le rouge frais du nord-ouest de l'Espagne (Bierzo) : fruits rouges, fleurs, un style presque
+    ligérien.
+
+- nom: Carménère
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: peu courante
+  style: rouge-rond
+  robe: profond
+  tanins: 3
+  corps: 4
+  acidite: 3
+  familles: [Fruits noirs, Végétal, Épices]
+  aromes: [Poivron, Cassis, Poivre]
+  confusions: [Cabernet Franc, Merlot, Cabernet Sauvignon]
+  regions: [Bordeaux]
+  etranger: [Chili]
+  a_propos: >-
+    Un ancien cépage bordelais, aujourd'hui chilien : fruits noirs, épices et une note de poivron
+    marquée.
+
+- nom: Pinotage
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-rond
+  robe: profond
+  tanins: 3
+  corps: 4
+  acidite: 3
+  familles: [Fruits noirs, Terreux, Animal]
+  aromes: [Mûre, Fumé]
+  confusions: [Syrah, Pinot Noir]
+  regions: []
+  etranger: [Afrique du Sud]
+  a_propos: >-
+    Né au Cap, du Pinot Noir et du Cinsault : fruits noirs, fumé, une note terreuse caractéristique.
+
+- nom: Blaufränkisch
+  statut: à relire
+  synonymes: [Kékfrankos, Lemberger]
+  couleur: rouge
+  frequence: rare
+  style: rouge-epice
+  robe: profond
+  tanins: 3
+  corps: 3
+  acidite: 4
+  familles: [Fruits noirs, Épices]
+  aromes: [Mûre, Poivre, Cerise]
+  confusions: [Syrah, Gamay]
+  regions: []
+  etranger: [Autriche, Hongrie, Allemagne]
+  a_propos: >-
+    Le rouge d'Autriche (Kékfrankos en Hongrie) : fruits noirs, poivre, une belle fraîcheur.
+
+- nom: Xinomavro
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-structure
+  robe: clair
+  tanins: 5
+  corps: 3
+  acidite: 5
+  familles: [Fruits rouges, Épices, Terreux]
+  aromes: [Cerise, Réglisse]
+  confusions: [Nebbiolo, Pinot Noir]
+  regions: []
+  etranger: [Grèce]
+  a_propos: >-
+    Le grand rouge du nord de la Grèce (Naoussa) : pâle, très tannique et acide, tomate séchée et
+    cerise.
+
+- nom: Saperavi
+  statut: à relire
+  synonymes: []
+  couleur: rouge
+  frequence: rare
+  style: rouge-structure
+  robe: profond
+  tanins: 4
+  corps: 4
+  acidite: 4
+  familles: [Fruits noirs, Épices]
+  aromes: [Mûre, Prune]
+  confusions: [Syrah, Malbec]
+  regions: []
+  etranger: [Géorgie]
+  a_propos: >-
+    Le rouge de Géorgie, à la chair rouge : très sombre, fruits noirs, acidité vive.
+
+- nom: Glera
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: courante
+  style: blanc-vif
+  corps: 2
+  acidite: 3
+  familles: [Fruits à chair blanche, Floral]
+  aromes: [Poire, Pomme, Acacia]
+  confusions: [Chardonnay, Muscat]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le cépage du Prosecco : léger, poire et pomme, fleurs blanches.
+
+- nom: Garganega
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 3
+  acidite: 3
+  familles: [Fruits à chair blanche, Floral]
+  aromes: [Amande, Poire, Fleurs blanches]
+  confusions: [Chardonnay, Chenin Blanc]
+  regions: []
+  etranger: [Italie]
+  a_propos: >-
+    Le blanc de Soave : amande, fleurs, poire, une texture douce et fraîche.
+
+- nom: Verdejo
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: peu courante
+  style: blanc-vif
+  corps: 3
+  acidite: 4
+  familles: [Agrumes, Végétal]
+  aromes: [Herbe coupée, Pamplemousse, Amande]
+  confusions: [Sauvignon Blanc]
+  regions: []
+  etranger: [Espagne]
+  a_propos: >-
+    Le blanc de Rueda : herbe, agrumes, et une finale légèrement amère d'amande.
+
+- nom: Palomino
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 2
+  acidite: 2
+  familles: [Oxydatif, Fruits à chair blanche]
+  aromes: [Amande, Noix]
+  confusions: [Chardonnay]
+  regions: []
+  etranger: [Espagne]
+  a_propos: >-
+    Le cépage du Jerez : neutre et peu acide, il prend tout son sens sous voile ou à l'air.
+
+- nom: Grüner Veltliner
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 3
+  acidite: 4
+  familles: [Agrumes, Végétal, Fruits à chair blanche]
+  aromes: [Citron, Pomme, Herbe coupée]
+  confusions: [Sauvignon Blanc, Riesling]
+  regions: []
+  etranger: [Autriche]
+  a_propos: >-
+    Le blanc d'Autriche : agrumes, pomme, une note de poivre blanc et de lentille verte, sec et
+    frais.
+
+- nom: Furmint
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 3
+  acidite: 5
+  familles: [Agrumes, Miel/Cire, Minéral]
+  aromes: [Orange, Miel, Coing]
+  confusions: [Chenin Blanc, Riesling]
+  regions: []
+  etranger: [Hongrie]
+  a_propos: >-
+    Le cépage du Tokaj : très acide, fumé en sec, orange confite et miel en liquoreux.
+
+- nom: Assyrtiko
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 3
+  acidite: 5
+  familles: [Agrumes, Minéral]
+  aromes: [Citron, Iode]
+  confusions: [Riesling, Albariño]
+  regions: []
+  etranger: [Grèce]
+  a_propos: >-
+    Le blanc de Santorin : très vif, salin, citronné, minéral.
+
+- nom: Rkatsiteli
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-vif
+  corps: 3
+  acidite: 4
+  familles: [Fruits à chair blanche, Agrumes]
+  aromes: [Pomme, Coing]
+  confusions: [Chenin Blanc]
+  regions: []
+  etranger: [Géorgie]
+  a_propos: Le grand blanc de Géorgie, souvent macéré en jarre (qvevri) pour donner des vins ambrés.
+
+- nom: Torrontés
+  statut: à relire
+  synonymes: []
+  couleur: blanc
+  frequence: rare
+  style: blanc-aromatique
+  corps: 3
+  acidite: 3
+  familles: [Floral, Agrumes]
+  aromes: [Rose, Pêche]
+  confusions: [Muscat, Gewurztraminer, Viognier]
+  regions: []
+  etranger: [Argentine]
+  a_propos: >-
+    Le blanc argentin : un nez de Muscat (rose, agrumes) mais une bouche sèche.

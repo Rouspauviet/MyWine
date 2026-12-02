@@ -54,6 +54,7 @@ La v3 sera fusionnée dans `main` une fois validée sur iPhone.
 | v4 sur `main`, adresse stable pour les testeurs (règle 13 de `CLAUDE.md`) | ✅ En ligne ; retours en cours | [50_Release](50_Release/README.md#une-adresse-stable-pour-les-testeurs) |
 | Fin de parcours : « Mon journal » / « Accueil » | ✅ Branche de travail, à mettre en ligne | [Memory.md](10_Product_UX/Flows/Memory.md) |
 | Données publiques : pas de reconnaissance par l'image ; propositions chiffrées pour la base (notes Wine Enthusiast) | ✅ Décidé, propositions générées | [décision](60_Decisions/2026-12-03-donnees-publiques-reconnaissance-et-base.md), [propositions](../web/knowledge/propositions/README.md) |
+| Pays étrangers : 18 pays décrits, ~70 appellations, le moteur raisonne sur un pays choisi ; « Vin de France » hors appellation | ✅ En ligne (v4.2) | [décision](60_Decisions/2026-12-03-pays-etrangers.md) |
 | Prochaines étapes | Retours des testeurs ; essai réel de la clé d'API sur iPhone ; rédaction de la base région par région, appuyée sur les propositions chiffrées | [Roadmap](70_Backlog/Roadmap.md) |
 
 ---

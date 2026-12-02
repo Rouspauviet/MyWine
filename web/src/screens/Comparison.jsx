@@ -124,7 +124,7 @@ export function Lesson({ record }) {
   const soils = (app?.sols ?? []).map(soilNamed).filter(Boolean)
   const guessedSoil = record.hypotheses?.soil && record.hypotheses.soil !== 'nsp' ? soilNamed(record.hypotheses.soil) : null
   const vintage = record.reality?.vintage ? vintageInfo(record.reality?.region, record.reality.vintage) : null
-  if (!aiProfile && !lesson.grapes.length && !lesson.region && !app?.a_propos && !soils.length && !vintage) return null
+  if (!aiProfile && !lesson.grapes.length && !lesson.region && !app?.a_propos && app?.type !== 'VSIG' && !soils.length && !vintage) return null
   return (
     <Card title="Pour comprendre">
       {profile && <ProfileChart profile={profile} />}
@@ -140,6 +140,12 @@ export function Lesson({ record }) {
         <p className="lesson-text"><strong>{lesson.region.name}.</strong> {lesson.region.about}</p>
       )}
       {app?.a_propos && <p className="lesson-text"><strong>{app.nom}.</strong> {app.a_propos}</p>}
+      {app?.type === 'VSIG' && (
+        <p className="insight">
+          <GraduationCap size={16} />
+          <span>Hors appellation : si ce vin ne ressemble pas {record.reality?.region ? `à un ${record.reality.region} typique` : 'aux vins typiques de sa région'}, c'est sans doute voulu par le vigneron.</span>
+        </p>
+      )}
       {soils.length > 0 && (
         <p className="insight">
           {guessedSoil && soils.some(x => x.cle === guessedSoil.cle) ? <Check size={16} /> : <GraduationCap size={16} />}
