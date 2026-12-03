@@ -200,3 +200,20 @@ export function nearestGrapes(color, point, n = 3) {
   const x = frame.px(point.x), y = frame.py(point.y)
   return [...frame.grapes].sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y)).slice(0, n).map(g => g.name)
 }
+
+// Ce que tu as perçu face au cépage révélé, dit sans jugement (règle 6) : comme la plupart, ou plus léger, plus vif…
+// Seulement après la révélation : `grape` est le vrai cépage.
+export function whereYouWere(color, grape, you) {
+  const g = grape && you ? grapeSplat(grape, color) : null
+  if (!g) return null
+  const spread = (g.sx + g.sy) / 2
+  const dx = you.x - g.x, dy = you.y - g.y
+  if (Math.hypot(dx, dy) <= spread * 1.2) return `Tu l'as perçu comme la plupart des ${grape}.`
+  const axes = FLAVOR_AXES[color]
+  const words = [
+    Math.abs(dx) > 0.4 && `plus ${(dx > 0 ? axes.x[1] : axes.x[0]).toLowerCase()}`,
+    Math.abs(dy) > 0.4 && `plus ${(dy > 0 ? axes.y[1] : axes.y[0]).toLowerCase()}`,
+  ].filter(Boolean)
+  if (!words.length) return `Tu l'as perçu près de la plupart des ${grape}.`
+  return `Tu l'as trouvé ${words.join(' et ')} que la plupart des ${grape} : chaque vin a le droit de s'en écarter.`
+}

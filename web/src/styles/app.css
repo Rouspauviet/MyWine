@@ -53,7 +53,7 @@ input, textarea { font: inherit; color: inherit; }
   min-height: calc(var(--tap) + var(--s-3));
 }
 .header-text { flex: 1; min-width: 0; }
-.header-label { font-size: var(--f-xs); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+.header-label { font-size: var(--f-xs); color: var(--text-secondary); }
 .header-title { font-size: var(--f-lg); font-weight: var(--w-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .header-actions { display: flex; gap: var(--s-2); }
 
@@ -299,7 +299,6 @@ input, textarea { font: inherit; color: inherit; }
   padding: 2px var(--s-2);
   border-radius: var(--r-sm);
   font-size: var(--f-xs); font-weight: var(--w-semibold);
-  text-transform: uppercase; letter-spacing: 0.04em;
   white-space: nowrap;
 }
 .badge.match { background: var(--match-subtle); color: var(--match); }
@@ -397,7 +396,7 @@ input, textarea { font: inherit; color: inherit; }
 .summary { text-align: center; padding: var(--s-4); }
 .summary-main { font-size: var(--f-lg); font-weight: var(--w-semibold); }
 .summary-sub { font-size: var(--f-sm); color: var(--text-secondary); margin-top: var(--s-1); }
-.comp-head { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s-2); padding: var(--s-3) var(--s-4); background: var(--surface-alt); border-bottom: 1px solid var(--border); font-size: var(--f-xs); font-weight: var(--w-semibold); text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+.comp-head { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s-2); padding: var(--s-3) var(--s-4); background: var(--surface-alt); border-bottom: 1px solid var(--border); font-size: var(--f-xs); font-weight: var(--w-semibold); color: var(--text-secondary); }
 .comp-head span:last-child { text-align: right; }
 .comp-row { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--border); }
 .comp-row:last-child { border-bottom: none; }
@@ -532,10 +531,10 @@ button.banner { text-align: left; width: 100%; }
 }
 .reveal-card.closed { background: var(--primary-subtle); border-color: var(--primary-border); }
 .reveal-card.open { animation: reveal-open var(--t-reveal) ease-out; }
-.reveal-label { grid-column: 1 / -1; font-size: var(--f-xs); font-weight: var(--w-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+.reveal-label { grid-column: 1 / -1; font-size: var(--f-sm); font-weight: var(--w-semibold); color: var(--text-secondary); }
 .reveal-hypo { font-size: var(--f-sm); color: var(--text-secondary); }
-.reveal-real { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); font-size: var(--f-xl); font-weight: var(--w-semibold); }
-.reveal-mystery { font-size: var(--f-3xl); font-weight: var(--w-bold); color: var(--primary); line-height: 1; }
+.reveal-real { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); font-family: var(--font-display); font-size: var(--f-2xl); font-weight: 400; }
+.reveal-mystery { font-family: var(--font-display); font-size: var(--f-3xl); color: var(--primary); line-height: 1; }
 .reveal-card.bottle { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: var(--s-2); padding: var(--s-6) var(--s-4); color: var(--text-secondary); }
 .reveal-card.bottle img { height: var(--reveal-photo); border-radius: var(--r-lg); border: 1px solid var(--border); }
 .reveal-bottle-name { font-size: var(--f-2xl); font-weight: var(--w-bold); color: var(--primary); }
@@ -805,3 +804,11 @@ button.banner { text-align: left; width: 100%; }
 .where-title { font-family: var(--font-display); font-weight: 400; font-size: var(--f-2xl); line-height: 1.1; }
 .where-say { font-size: var(--f-base); line-height: 1.45; }
 .where-say .grape { font-family: var(--font-display); font-size: var(--f-lg); }
+
+/* Révélation (lot 3) : la carte reste en haut pendant que les réponses tombent ; le vrai cépage s'y allume */
+.reveal-map { position: sticky; top: calc(-1 * var(--s-4)); z-index: 1; background: var(--bg); padding-block: var(--s-2); margin-bottom: var(--s-3); }
+.reveal-map svg.flavor { display: block; width: 100%; max-width: 250px; margin-inline: auto; }
+.reveal-map.lit .zone-real, .reveal-map.lit [fill^="url(#glow"] { animation: lit-name var(--t-lit) ease-out both; }
+.reveal-map.lit .flavor-name.real { animation: lit-name var(--t-lit) ease-out both; }
+@keyframes lit-name { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .reveal-map.lit * { animation: none !important; } }

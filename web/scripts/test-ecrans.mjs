@@ -56,7 +56,7 @@ const FIXTURES = [
   morgon('test-morgon-amateur', 'amateur'),
   morgon('test-morgon-expert', 'expert'),
   record('test-aveugle', 'rouge', 'Saint-Joseph', {
-    mode: 'blind', hypotheses: { grapes: ['Grenache'], confidence: 3, country: 'France', region: 'Rhône', appellation: 'Cornas', vintage: '', vintageRange: null, producer: '', climate: null, soil: null, styleGuess: null },
+    mode: 'blind', structure: { v: 2, data: { taninIntensity: 't3', body: 'moyen', acidity: 'fraiche' } }, hypotheses: { grapes: ['Grenache'], confidence: 3, country: 'France', region: 'Rhône', appellation: 'Cornas', vintage: '', vintageRange: null, producer: '', climate: null, soil: null, styleGuess: null },
     comparison: { matches: { type: 'exact', grapes: 'exact', region: 'exact' }, insights: [] },
     reality: { type: 'rouge', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Garnacha'], appellation: 'Saint-Joseph', region: 'Rhône', country: 'France', abv: '', price: '', purchasePlace: '' },
   }),
@@ -172,18 +172,18 @@ async function main() {
     /Plutôt léger et vif/.test(where) && /Proche de/.test(where) && await page.locator('.where svg.flavor .flavor-you').count() === 1 && !/Saint-Joseph|Domaine de test/.test(where))
   await page.evaluate(() => new Promise(ok => { const q = indexedDB.open('mywine', 1); q.onsuccess = () => { const tx = q.result.transaction('records', 'readwrite'); tx.objectStore('records').delete('test-en-cours'); tx.oncomplete = ok } }))
 
-  // Révélation : le rond se trace puis se ferme ; Grenache / Garnacha compte comme juste
+  // Révélation : toi sur la carte dès le départ, le vrai cépage s'y allume une fois révélé ; Grenache / Garnacha compte comme juste
   await page.evaluate(() => window.history.replaceState({ usr: { reveal: true }, key: 'test', idx: 0 }, '', '#/comparison/test-aveugle'))
   await page.reload(); await page.waitForTimeout(800)
-  check('Révélation : logogramme ouvert au départ', await page.locator('.logogram.closed').count() === 0 && await page.locator('.logogram').count() === 1)
+  check('Révélation : la carte montre ce que tu as perçu, sans le cépage', await page.locator('.reveal-map .flavor-you').count() === 1 && await page.locator('.reveal-map.lit, .reveal-map .zone-real').count() === 0)
   for (let i = 0; i < 10; i++) {
     const button = page.locator('.btn-primary').first()
     if (/apprend/.test(await button.innerText())) break
     await button.click(); await page.waitForTimeout(150)
   }
-  check('Révélation : le cercle se ferme quand la bouteille apparaît', await page.locator('.logogram.closed').count() === 1)
+  check('Révélation : le vrai cépage s\'allume sur la carte une fois révélé', await page.locator('.reveal-map.lit .zone-real').count() === 1)
   await page.locator('.btn-primary').first().click(); await page.waitForTimeout(600)
-  check('Comparaison : Grenache face à Garnacha compte juste', /Garnacha[\s\S]{0,40}|Juste/.test(await text()) && !(await text()).includes('Cépage(s)\nGrenache\nÀ REVOIR'))
+  check('Comparaison : Grenache face à Garnacha compte juste', /Garnacha[\s\S]{0,40}|Juste/.test(await text()) && !(await text()).includes('Cépage(s)\nGrenache\nÀ revoir'))
 
   // Profil en vagues et carte des saveurs : la référence est l'appellation, les noms restent dans le cadre
   const mapFits = async () => page.evaluate(() => [...document.querySelectorAll('svg.flavor')].every(svg => {
@@ -211,7 +211,7 @@ async function main() {
   // Comparaison : la leçon de goût d'abord ; le cépage d'une appellation à cépage unique, au Débutant et à l'Amateur
   await go('/comparison/test-morgon-amateur')
   const order = await page.evaluate(() => [...document.querySelectorAll('.card-title, .card h2, .card h3')].map(e => e.innerText).join('|'))
-  check('Comparaison : « Ce que tu as goûté » et la carte avant le tableau', /Ce que tu as goûté[\s\S]*carte des saveurs/i.test(order) && (await text()).search(/Ce que tu as goûté/i) < (await text()).search(/Mes hypothèses/i), order)
+  check('Comparaison : la carte puis « Ce que tu as goûté », avant le tableau', /carte des saveurs[\s\S]*Ce que tu as goûté/i.test(order) && (await text()).search(/Ce que tu as goûté/i) < (await text()).search(/Mes hypothèses/i), order)
   check('Comparaison (Amateur) : Morgon sans cépage noté → repère Gamay', /se fait presque toujours avec le Gamay/.test(await text()) && /Gamay/.test(await page.locator('svg.flavor').innerHTML()))
   await go('/comparison/test-morgon-expert')
   check('Comparaison (Expert) : pas de cépage déduit', !/se fait presque toujours/.test(await text()) && await page.locator('svg.flavor').count() === 0)

@@ -10,7 +10,7 @@ import { WINE_TYPES, CLIMATE_OPTIONS, SOIL_OPTIONS } from '../data/wineData'
 import { labelOf, hasReality, recordTitle, normalize } from '../utils/text'
 import { LEVELS } from '../data/levels'
 import { buildProfile, perceivedOf, flavorPoint } from '../utils/profile'
-import FlavorMap from '../components/FlavorMap'
+import FlavorMap, { whereYouWere } from '../components/FlavorMap'
 import { grapesOf } from '../utils/distribution'
 import { grapeNamed } from '../data/knowledgeBase'
 import { grapePath } from './Grape'
@@ -210,19 +210,27 @@ const VINTAGE_WORDS = { solaire: 'année solaire', frais: 'année fraîche', equ
 // La bouteille sur la carte des saveurs de son type de vin (décision 2026-12-05-carte-des-saveurs-v2) :
 // le vrai cépage, la piste du dégustateur et ce qu'il a perçu
 const MAP_TYPES = ['rouge', 'blanc', 'rose', 'petillant']
-export function FlavorCard({ record }) {
-  const navigate = useNavigate()
+export function flavorOf(record) {
   const type = record.reality?.type || record.wineType
   if (!MAP_TYPES.includes(type)) return null
   const onMap = new Set(grapesOf(type).map(d => d.name))
   const grape = (record.reality?.grapes ?? []).map(n => grapeNamed(n)?.nom).find(n => n && onMap.has(n))
   if (!grape) return null
-  const guess = (record.hypotheses?.grapes ?? []).map(n => grapeNamed(n)?.nom).find(n => n && onMap.has(n) && n !== grape) ?? null
   const blind = record.mode === 'blind'
+  const guess = blind ? (record.hypotheses?.grapes ?? []).map(n => grapeNamed(n)?.nom).find(n => n && onMap.has(n) && n !== grape) ?? null : null
   const you = blind && record.wineType === type ? flavorPoint(perceivedOf(record), type) : null
+  return { type, grape, guess, you, blind }
+}
+
+export function FlavorCard({ record }) {
+  const navigate = useNavigate()
+  const map = flavorOf(record)
+  if (!map) return null
+  const { type, grape, guess, you, blind } = map
   const mixed = type === 'rose' || type === 'petillant'
   return (
     <Card title="Sur la carte des saveurs">
+      {you && <p className="where-say">{whereYouWere(type, grape, you)}</p>}
       <FlavorMap color={type} real={grape} guess={blind ? guess : null} you={you} onPick={name => navigate(grapePath(name))} />
       <div className={`legend zone-colors type-${type}`}>
         <span><span className="legend-mark zone" /> La plupart des {grape}</span>
@@ -310,7 +318,7 @@ export default function Comparison() {
 
   if (revealing && known) {
     const done = () => { setRevealing(false); navigate(location.pathname, { replace: true }) }
-    return <RevealSequence record={record} fields={COMPARISON_FIELDS} photo={photos[0] ?? null} onDone={done} />
+    return <RevealSequence record={record} map={flavorOf(lesson)} fields={COMPARISON_FIELDS} photo={photos[0] ?? null} onDone={done} />
   }
 
   return (
@@ -319,8 +327,8 @@ export default function Comparison() {
       <Body>
         <HostNote record={record} />
         {known && <TableShare record={record} />}
-        <TasteCard record={lesson} />
         <FlavorCard record={lesson} />
+        <TasteCard record={lesson} />
         <section className="card summary">
           <p className="summary-main">
             {summary || (known ? 'Rien à comparer' : 'Comparaison impossible')}

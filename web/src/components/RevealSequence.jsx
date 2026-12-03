@@ -4,14 +4,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Eye, ArrowRight, Wine } from 'lucide-react'
 import { Screen, Body, Footer } from './Layout'
-import Logogram from './Logogram'
+import FlavorMap from './FlavorMap'
 import { matchBadge } from '../utils/comparison'
 import { recordTitle, recordSubtitle } from '../utils/text'
 
 // Du plus large au plus précis : chaque réponse resserre le champ
 const ORDER = ['type', 'country', 'region', 'appellation', 'grapes', 'vintage', 'producer']
 
-export default function RevealSequence({ record, fields, photo, onDone }) {
+export default function RevealSequence({ record, map, fields, photo, onDone }) {
   const steps = ORDER
     .map(key => fields.find(f => f.key === key))
     .filter(Boolean)
@@ -21,6 +21,9 @@ export default function RevealSequence({ record, fields, photo, onDone }) {
   const lastRef = useRef(null)
   const bottleShown = shown > steps.length
   const matches = record.comparison?.matches ?? {}
+  // Sur la carte : toi et ta piste dès le début ; le vrai cépage s'allume quand il est révélé
+  const grapeAt = steps.findIndex(s => s.key === 'grapes')
+  const grapeShown = map && (bottleShown || (grapeAt >= 0 && shown > grapeAt))
 
   // La carte qui vient de s'ouvrir, ou la suivante à ouvrir, reste visible
   useEffect(() => { lastRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' }) }, [shown])
@@ -29,12 +32,14 @@ export default function RevealSequence({ record, fields, photo, onDone }) {
     <Screen>
       <Body>
         <div className="hero compact">
-          {/* le rond se trace au fil des réponses ; la bouteille dévoilée, la goutte tombe et le cercle se ferme */}
-          <Logogram size="var(--logo-reveal)" ink seed={record.id} progress={steps.length ? 0.08 + 0.92 * Math.min(shown, steps.length) / steps.length : 1} closed={bottleShown}
-            title={bottleShown ? 'La question a sa réponse' : 'Une question en train de se tracer'} />
           <h1 className="hero-title">Le moment de vérité</h1>
           <p className="hero-text">Une réponse à la fois.</p>
         </div>
+        {map && (map.you || map.guess) && (
+          <div className={`reveal-map ${grapeShown ? 'lit' : ''}`}>
+            <FlavorMap color={map.type} you={map.you} guess={map.guess} real={grapeShown ? map.grape : null} />
+          </div>
+        )}
         <div className="reveal-list">
           {steps.slice(0, shown + 1).map((step, i) => {
             const open = i < shown

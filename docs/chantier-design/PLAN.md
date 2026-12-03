@@ -140,3 +140,9 @@ réflexe ?
   se tassent (dépendance `d3-contour`, calcul local, hors ligne), noms en Gloock, placement des noms sans chevauchement
   (positions éloignées reliées par un trait). `test:ecrans` 44/44.
   **Ensuite** : lot 3, la révélation sur la carte (le vrai cépage, ta piste, toi).
+- 2026-12-03 — **Lot 3 : la révélation sur la carte.** Pendant la mise en scène, la carte remplace l'ancien logogramme :
+  « Toi » et ta piste dès le départ (tes notes seulement), puis la tache du vrai cépage s'allume au moment où le cépage
+  est révélé (opacité seule, coupée si le mouvement est réduit). La comparaison s'ouvre sur la carte, avec une phrase
+  sans jugement (« Tu l'as trouvé plus puissant que la plupart des Gamay : chaque vin a le droit de s'en écarter »).
+  Libellés en capitales retirés (en-têtes, badges, tableau, révélation). `test:ecrans` 44/44.
+  **Ensuite** : lot 4, Mon palais sous brouillard.
