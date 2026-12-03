@@ -154,8 +154,9 @@ réflexe ?
   **Ensuite** : lot 5, journal, souvenir, à plusieurs, réglages et écran d'avant dégustation.
 - 2026-12-03 — **Lot 5, première partie (skill `frontend-design`, plan dans le scratchpad, critique sur captures).**
   Constat du skill : notre palette validée tombe dans le trait n° 1 du « AI slop » (crème, serif, terre cuite) et les
-  écrans dans le n° 4 (le kit de cartes identiques) ; on garde la palette (validée), la singularité vient du N°
-  d'étiquette et de la carte. Fait : `Card` devient une section sans boîte (titre Gloock), journal en livre de cave
+  écrans dans le n° 4 (le kit de cartes identiques). **Erreur de ma part** : j'ai conclu « on garde la palette », alors
+  que la règle tranchée le matin même avec les skills est « la couleur est un champ entier, jamais un simple accent ».
+  Les lots 2 à 5 l'ont enfreinte (fond crème et accents terre cuite partout) : à corriger avant d'aller plus loin. Fait : `Card` devient une section sans boîte (titre Gloock), journal en livre de cave
   (rangées numérotées N°, liseré à la couleur du vin, sans point médian), journal vide qui propose d'agir, « Avant de
   goûter » et « À plusieurs » alignés à gauche sans icône décorative, niveaux en contrôle segmenté, « Réglages »,
   logogramme retiré. Carte : toute la carte se touche (cible ≥ 44 px, cépage le plus proche), carte au niveau

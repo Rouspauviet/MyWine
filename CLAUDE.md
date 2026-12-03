@@ -5,6 +5,24 @@ Trois usages : **déguster à l'aveugle** avec un formulaire adapté à son nive
 
 > **Branche `design` : chantier de refonte en cours.** Avant toute chose, lire [docs/chantier-design/PLAN.md](docs/chantier-design/PLAN.md)
 > (mandat, garde-fous, phases, journal d'avancement à tenir à jour). Ce bloc n'existe que sur la branche `design`.
+>
+> **Skills design : obligatoires pour tout travail visuel ou d'écran** (`.claude/skills/`, provenance dans `PROVENANCE.md`).
+> Les invoquer réellement (outil Skill) à chaque lot, jamais « de mémoire », et dire dans le compte rendu lequel a servi
+> et ce qu'il a changé.
+> - `frontend-design` : avant de coder, un plan (couleurs, typographie, mise en page), confronté à sa liste de tics,
+>   puis une critique sur captures.
+> - `redesign-existing-projects` : l'audit d'un écran existant avant de le retoucher.
+> - `ui-ux-pro-max` : des recherches ciblées (`--domain ux`, `--domain color`…) et la check-list avant livraison
+>   (`references/pro-rules.md`) : cibles de 44 px, contrastes, 375 px, mouvement réduit, grande taille de texte.
+> - `design-taste-frontend` : les réglages originalité, mouvement, densité et sa liste de tics (sans Tailwind ni framer-motion).
+> - `minimalist-ui` : la retenue, un seul geste fort par écran (sans sa palette froide).
+>
+> **Tranché avec les skills le 2026-12-03, à ne pas défaire :**
+> - Pas de fond crème avec une grande serif et un petit accent terre cuite (tic n° 1 de `frontend-design`).
+>   **La couleur est un champ entier, jamais un simple accent.**
+> - Pas de capitales au-dessus des titres, pas de points médians, pas de « → » dans les boutons, pas de libellé
+>   au-dessus d'un titre, pas de cartes identiques en série.
+> - L'écran ne montre que ce qu'il faut pour agir : pas de nom d'app ni de phrase de présentation.
 
 ## Où trouver quoi (ne lire que ce dont la tâche a besoin)
 
