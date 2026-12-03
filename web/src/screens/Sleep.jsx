@@ -35,8 +35,11 @@ export default function Sleep() {
         <button className="btn btn-primary btn-large block" onClick={start}>
           <Play size={22} /> Commencer la dégustation
         </button>
+        <button className="btn btn-secondary block" onClick={() => navigate('/group', { replace: true })}>
+          À plusieurs : organiser ou rejoindre une dégustation
+        </button>
         <button className="link-btn" onClick={() => navigate('/memory/new', { replace: true })}>
-          Tu connais déjà ce vin ? → Mémorise-le
+          Tu connais déjà ce vin ? Garde-le en souvenir
         </button>
         <button className="link-btn" onClick={() => navigate('/', { replace: true })}>Retour</button>
       </Footer>

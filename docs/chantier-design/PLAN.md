@@ -127,3 +127,9 @@ réflexe ?
   Mon palais = une carte sous brouillard que chaque verre lève, avec « à essayer » au bord. Trois écrans avec les vraies
   positions des 48 cépages rouges de la base : https://claude.ai/artifact/FdPqV1BZW3prAKvEar3pfr.
   **En attente** : validation du fil rouge.
+- 2026-12-03 — **Fil rouge validé : « Explorer ce que tu dégustes »** ; décision
+  [2026-12-09-explorer-ce-que-tu-degustes](../decisions/2026-12-09-explorer-ce-que-tu-degustes.md). **Phase 4 lancée.**
+  Lot 1 (fondations) : palette terre cuite et lin dans `tokens.css`, Gloock et Instrument Sans embarquées (78 Ko),
+  échelle de texte relevée (13 px minimum, P0 de l'audit), nouvel accueil (bouteille masquée, étiquette au château,
+  « Me souvenir », Journal, Mon palais), « À plusieurs » depuis l'écran qui précède la dégustation.
+  `test:ecrans` 42/42. **Ensuite** : lot 2, la carte des saveurs au cœur de la dégustation (« Où est ton vin ? »).

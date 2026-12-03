@@ -96,7 +96,10 @@ async function main() {
 
   // Accueil et journal vide
   await go('/')
-  check('Accueil : titre et logogramme', /MyWine/.test(await text()) && await page.locator('.logogram').count() > 0)
+  check('Accueil : deux choix en verbes, journal et palais', /à l'aveugle/.test(await text()) && /Me souvenir/.test(await text()) && /Journal/.test(await text()) && /Mon palais/.test(await text()))
+  check('Accueil : sans nom d\'app ni phrase de présentation', !/MyWine|Goûte, mémorise/.test(await text()))
+  check('Accueil : l\'étiquette porte le numéro du prochain vin', /N° 1\b/.test(await text()))
+  check('Accueil : les deux choix tiennent dans l\'écran', await page.evaluate(() => [...document.querySelectorAll('.home-field')].every(el => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.height >= 120 })))
   await go('/journal')
   check('Journal vide : message', /Aucun vin pour l'instant/.test(await text()))
 
@@ -139,7 +142,7 @@ async function main() {
 
   // Dégustation à l'aveugle : une seule robe à la fois
   await go('/')
-  await page.getByText('Dégustation à l\'aveugle').first().click(); await page.waitForTimeout(700)
+  await page.getByText('à l\'aveugle').first().click(); await page.waitForTimeout(700)
   await page.getByText('Commencer la dégustation').click(); await page.waitForTimeout(600)
   await page.getByRole('button', { name: /^Rouge$/ }).first().click(); await page.waitForTimeout(200)
   await page.getByRole('button', { name: /^Continuer$/ }).first().click(); await page.waitForTimeout(600)

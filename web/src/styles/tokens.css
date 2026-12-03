@@ -1,31 +1,37 @@
-/* Design tokens — MyWine Design System v2 (version web)
+/* Polices embarquées (hors ligne) : Gloock pour les titres, Instrument Sans pour le texte — voir assets/fonts/LICENCES.md */
+@font-face { font-family: 'Gloock'; src: url('../assets/fonts/gloock-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('../assets/fonts/instrument-sans-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('../assets/fonts/instrument-sans-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('../assets/fonts/instrument-sans-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+
+/* Design tokens — direction « terre cuite et lin » (décision 2026-12-09-explorer-ce-que-tu-degustes)
    Source de vérité unique des valeurs visuelles. Aucune valeur en dur dans app.css ni dans les composants.
    Référence : docs/20_Design_UI/Design_System_v2.md */
 
 :root {
   /* ── Fonds & surfaces ── */
-  --bg:              #F8F5F0;  /* papier crème — fond de toutes les vues */
-  --surface:         #FDFCF9;  /* blanc chaud — cards, sections, modals, footers */
-  --surface-alt:     #EDE8E0;  /* sable chaud — en-têtes de section, zones info */
-  --surface-sunken:  #F2EDE6;  /* en creux — fond des champs de saisie */
-  --backdrop:        #2B2522;  /* fond hors application sur grand écran */
+  --bg:              #F4EDE4;  /* papier crème — fond de toutes les vues */
+  --surface:         #FBF6EE;  /* blanc chaud — cards, sections, modals, footers */
+  --surface-alt:     #E9DDCC;  /* sable chaud — en-têtes de section, zones info */
+  --surface-sunken:  #EFE6DA;  /* en creux — fond des champs de saisie */
+  --backdrop:        #2B201A;  /* fond hors application sur grand écran */
 
   /* ── Bordures ── */
-  --border:          #DDD5CB;
-  --border-strong:   #C4B8AE;
+  --border:          #DCCDBA;
+  --border-strong:   #C4AF97;
 
   /* ── Texte ── */
-  --text:            #1C1512;
-  --text-secondary:  #6E5E52;
-  --text-disabled:   #B5A898;
-  --text-placeholder:#9A8A7E;
-  --text-on-primary: #FDFCF9;
+  --text:            #2E211A;
+  --text-secondary:  #6A5546;
+  --text-disabled:   #8C7A6B;
+  --text-placeholder:#8A7666;
+  --text-on-primary: #FBF4EC;
 
   /* ── Accent principal ── */
-  --primary:         #6B2D3E;
-  --primary-mid:     #8F3E52;
-  --primary-subtle:  #F5EAEC;
-  --primary-border:  #D9B0B8;
+  --primary:         #A4532F;
+  --primary-mid:     #8A4426;
+  --primary-subtle:  #F2E1D5;
+  --primary-border:  #DDB9A3;
 
   /* ── États ── */
   --error:           #8B1A2A;
@@ -54,7 +60,7 @@
   --wine-blanc-ink:  #7A5C0F;
   --wine-rose-ink:   #A3445C;
 
-  --overlay:         rgba(28, 21, 18, 0.55);
+  --overlay:         rgba(46, 33, 26, 0.55);
 
   /* ── Robes (nuancier de la saisie sensorielle) ── */
   --robe-rubis-clair:    #C2475A;
@@ -110,16 +116,18 @@
   --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-xl: 14px; --r-full: 999px;
 
   /* ── Typographie ── */
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
-  --f-xs: 11px; --f-sm: 13px; --f-base: 15px; --f-lg: 17px;
-  --f-xl: 20px; --f-2xl: 24px; --f-3xl: 30px;
+  --font: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --f-xs: 13px; --f-sm: 14px; --f-base: 16px; --f-lg: 18px;
+  --f-xl: 21px; --f-2xl: 26px; --f-3xl: 32px;
+  --font-display: 'Gloock', Georgia, serif;   /* titres, noms de vins et de cépages */
+  --f-display: 40px; --f-display-sm: 31px;
   --f-input: 16px;  /* 16px minimum : en dessous, Safari iOS zoome à la mise au point */
   --w-regular: 400; --w-medium: 500; --w-semibold: 600; --w-bold: 700;
 
   /* ── Ombres (teinte chaude, jamais noir pur) ── */
-  --shadow-sm: 0 1px 3px rgba(28, 21, 18, 0.06);
-  --shadow-md: 0 2px 8px rgba(28, 21, 18, 0.09);
-  --shadow-lg: 0 4px 16px rgba(28, 21, 18, 0.13);
+  --shadow-sm: 0 1px 3px rgba(46, 33, 26, 0.06);
+  --shadow-md: 0 2px 8px rgba(46, 33, 26, 0.09);
+  --shadow-lg: 0 4px 16px rgba(46, 33, 26, 0.13);
 
   /* ── Dimensions ── */
   --app-max: 520px;   /* largeur max de l'app sur grand écran */
@@ -146,6 +154,21 @@
   --t-trace: 900ms;   /* le logogramme se trace (révélation) */
   --t-drop: 700ms;    /* la goutte tombe et le cercle se ferme */
   --o-faded: 0.18;    /* trace très pâle (journal vide) */
+
+  /* ── Accueil : deux champs, la bouteille masquée et l'étiquette ── */
+  --lin:            #E6D8C5;  /* champ « Me souvenir » */
+  --label-paper:    #FBF6EE;  /* papier d'étiquette */
+  --label-ink:      #2E211A;
+  --label-red:      #A4532F;  /* filets et ligne rouge d'étiquette */
+  --bottle:         #7E3B20;  /* bouteille sur le champ terre cuite */
+  --bottle-neck:    #5E2A15;
+  --tape:           #F4EDE4;  /* bandes de papier qui masquent l'étiquette */
+  --tape-edge:      #C9B79F;
+  --weave-light:    rgba(255, 255, 255, 0.13);  /* trame de lin */
+  --weave-dark:     rgba(0, 0, 0, 0.05);
+  --r-field:        26px;     /* coins d'un champ de l'accueil */
+  --home-field-ratio: 1.35;   /* le champ « aveugle » est plus grand que celui du souvenir */
+  --t-press:        120ms;
 }
 
 /* App installée sur l'écran d'accueil : la bande floutée d'iOS déborde sous la barre d'état */
