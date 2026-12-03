@@ -1,0 +1,69 @@
+# Chantier design — plan de travail (branche `design`)
+
+> Lu en premier par tout agent qui reprend le chantier. Le **journal d'avancement** en bas de page dit où on en est :
+> le mettre à jour à chaque étape terminée (et commiter).
+
+## Mandat
+
+L'utilisateur demande de retravailler **en profondeur** le design de l'app et ses parcours, « en faisant fi des règles
+déjà établies (pour cette fois) ». Tout se fait sur la branche `design` (partie de `dev`). Rien sur `dev` ni `main`
+sans accord explicite.
+
+## Garde-fous (confirmés par l'utilisateur)
+
+- **Rien ne sort de l'appareil** : pas de police ni d'image chargée depuis un CDN ou un service d'images (picsum,
+  unsplash…). Une police nouvelle serait **embarquée** dans le bundle (hors ligne). Pas de dépendance lourde
+  (Tailwind, framer-motion…) sans décision.
+- **ui-ux-pro-max = bibliothèque d'inspiration, pas verdict** : ses recommandations de style sont génériques
+  (police manuscrite, accent violet pour « journal de dégustation »). On cite, on justifie par le produit.
+- **Gardé malgré le mandat** : vie privée et données locales, « rien de réel avant la révélation », bienveillance
+  (pas de note globale ni de classement), pas de secret dans le dépôt, stabilité des routes / clés / liens (règle 11).
+  Tout le reste (écrans, ordre, vocabulaire visuel, tokens) est rediscutable.
+- Une refonte de parcours retenue → décision écrite dans `docs/decisions/`.
+
+## Rôle de chaque skill (`.claude/skills/`, provenance dans `PROVENANCE.md`)
+
+| Skill | Usage | Écarté |
+|---|---|---|
+| redesign-existing-projects | Grille d'audit (typo, couleur, layout, états, contenu, composants, icônes, code, oublis) | Le parti pris « site premium » |
+| frontend-design | Ancrage dans le sujet, plan en 2 passes (tokens → critique), liste des tics d'IA | — |
+| design-taste-frontend | 3 curseurs par direction (variance, mouvement, densité), tics interdits | Tailwind, framer-motion, bento animés |
+| minimalist-ui | Une direction candidate (éditorial, monochrome chaud) | Images en ligne |
+| ui-ux-pro-max | Règles UX vérifiables (contraste, cibles tactiles, focus, mouvement réduit, formulaires, graphiques), base de palettes/polices | Ses styles imposés |
+
+Constat de départ : l'app coche plusieurs « tics » listés par frontend-design (fond crème + accent unique, étiquettes
+en capitales au-dessus des titres, points médians « A · B · C », cartes identiques). À trier dans l'audit : sens ou
+réflexe ?
+
+## Phases
+
+1. **Audit** (pas de code produit) — livrable : rapport (artifact privé) avec captures annotées, constats P0/P1/P2.
+   - 1a Parcours & intentions : touchers jusqu'au but, texte à lire, impasses, moments forts (Mémoire, Aveugle,
+     À plusieurs, Mon palais, Journal).
+   - 1b Visuel : grille redesign + tics d'IA, écran par écran.
+   - 1c Mesures Playwright (iPhone) : contrastes, cibles < 44 px, safe areas, textes trop petits, reduced-motion.
+   - 1d Code de style : respect de `tokens.css`, valeurs en dur, doublons dans `app.css`.
+2. **Directions visuelles** — 3 directions (palette 4–6 hex, typo, wireframe ASCII, curseurs, l'élément mémorable),
+   dont minimalist-ui, appliquées à 3 écrans témoins (Accueil, une étape Aveugle, Révélation→Comparaison), posées sur
+   le canevas (rangée « Directions »). **L'utilisateur choisit.**
+3. **Parcours** — refonte proposée par parcours, avant/après sur le canevas, décision écrite. **Validation par parcours.**
+4. **Réalisation** sur `design` : tokens + composants de base, puis écrans par priorité d'audit ; un parcours par lot,
+   `npm run test:ecrans` + captures mobiles à chaque lot ; canevas mis à jour.
+5. **Revue** : critique frontend-design + tics, mesures avant/après, bilan, fusion vers `dev` sur accord.
+
+## À trancher avant la phase 2
+
+1. Police embarquée (~50–150 Ko) ou police système ?
+2. Mode sombre dans le périmètre ?
+3. Formulaire de dégustation : peut-on supprimer/fusionner des étapes, ou seulement réorganiser ?
+4. Ordre des parcours (proposé : Aveugle → Mémoire → À plusieurs → Mon palais).
+
+## Ressources
+
+- Canevas design (privé) : https://claude.ai/artifact/GCSyxdcv2DectQB5QxpLwd — captures + écrans modifiables.
+- Scripts de capture utilisés jusqu'ici : hors dépôt (scratchpad de session) ; les nouveaux outils d'audit vivent dans
+  `docs/chantier-design/outils/`.
+
+## Journal d'avancement
+
+- 2026-12-03 — Branche `design` créée, skills installés (031936d), plan validé. **Phase 1 lancée.**

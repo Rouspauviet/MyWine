@@ -3,6 +3,9 @@
 Webapp (PWA) de dégustation de vin — un journal par appareil, données 100% locales, pensée pour iPhone.
 Trois usages : **déguster à l'aveugle** avec un formulaire adapté à son niveau, **faire deviner une bouteille à ses invités**, **garder un souvenir des bouteilles bues**.
 
+> **Branche `design` : chantier de refonte en cours.** Avant toute chose, lire [docs/chantier-design/PLAN.md](docs/chantier-design/PLAN.md)
+> (mandat, garde-fous, phases, journal d'avancement à tenir à jour). Ce bloc n'existe que sur la branche `design`.
+
 ## Où trouver quoi (ne lire que ce dont la tâche a besoin)
 
 | Besoin | Lire |
