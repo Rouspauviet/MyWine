@@ -107,3 +107,11 @@ réflexe ?
   lie-de-vin. **Trois pistes sur l'accueil**, de la maison à la canaille (place de Bok réservée) :
   https://claude.ai/artifact/RhbW4AHkf2Vvq9yDsQnCb3. **Ensuite** : choix d'une piste (ou mélange), puis l'appliquer
   à une étape de dégustation, la révélation et le journal.
+- 2026-12-03 — Pistes refaites avec les skills (frontend-design en deux passes, design-taste-frontend, minimalist-ui,
+  ui-ux-pro-max) : l'écran ne montre que ce qu'il faut pour agir (ni nom d'app, ni phrase de présentation ; le nom
+  **Gumi** reviendra quand un agent aura dessiné son logotype). **Piste retenue : la maison** (terre cuite et lin),
+  variante C : https://claude.ai/artifact/MPSaifYjnt2itjRAongJBB. En haut **« Déguster à l'aveugle »**, une bouteille
+  dont l'étiquette est masquée par des bandes de papier ; en bas **« Me souvenir »**, une vraie étiquette de vin
+  (double filet, N° du vin dans le journal, petit mot puis grand nom, ligne rouge). Les choix sont des verbes. Vignette :
+  un château au trait (recommandé) ou rien, à trancher. **Ensuite** : appliquer la piste à une étape de dégustation,
+  à la révélation et au journal.
