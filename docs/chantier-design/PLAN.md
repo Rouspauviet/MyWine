@@ -120,3 +120,5 @@ réflexe ?
   sur une ligne, château retenu, « Prendre une photo de l'étiquette ». Douze idées d'expérience croquées, par moment
   (déguster sans formulaire, révéler, garder, à plusieurs) et deux fils rouges (la carte, l'étiquette) :
   https://claude.ai/artifact/N5FCWYBcih8cf6if3P8yDv. **En attente** : choix du fil rouge et des idées à pousser.
+- 2026-12-03 — Idée « le verre qui se remplit » (et les deux verres côte à côte) **écartée** : prototype en shader essayé
+  (verre de dégustation sans pied), jugé loin du niveau de qualité attendu. Dix idées restent sur la page d'idées.
