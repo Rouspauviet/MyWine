@@ -178,6 +178,7 @@
   --glass-dark:     rgba(46, 20, 10, 0.38);     /* bords du verre, plus sombres */
   --bottle-ground:  rgba(70, 30, 14, 0.32);     /* ombre de la bouteille sur le champ */
   --rv-map-h:       34dvh;              /* la carte de France qui zoome, sur la feuille */
+  --journal-map-h:  32dvh;              /* la carte de tes vins, en haut du journal */
   --t-tear:         460ms;              /* une bande arrachée s'envole */
   --tape-shadow:    rgba(94, 42, 21, 0.28);
   --weave-light:    rgba(255, 255, 255, 0.13);  /* trame de lin */

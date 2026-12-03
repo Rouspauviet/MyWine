@@ -103,7 +103,7 @@ export default function FranceMap({ real, guess, counts, marked, selected, onPic
             <circle className="map-dot" cx={region.x} cy={region.y} r={r} />
             {named && (
               <text className="map-name" x={nameX} y={nameY} textAnchor={below ? 'middle' : left ? 'end' : 'start'}>
-                {region.name}{counts ? ` · ${counts[region.name]}` : ''}
+                {region.name}{counts ? ` ${counts[region.name]}` : ''}
               </text>
             )}
           </g>

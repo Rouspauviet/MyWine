@@ -112,6 +112,7 @@ async function main() {
     })
   }, FIXTURES)
   await go('/journal')
+  check('Journal : la carte de tes vins en haut, un point par région', await page.locator('.journal-field svg.map').count() === 1 && /dans \d+ régions? de France|Chaque vin y posera son point/.test(await text()))
   check('Journal : chaque vin a son numéro, comme une étiquette', await page.locator('.record-row .record-no').count() === FIXTURES.length && /N° 1\b/.test(await text()))
 
   // Mémoriser un vin, rapide (décision 2026-12-06-memoire-rapide) : tient sans défiler, un nom suffit

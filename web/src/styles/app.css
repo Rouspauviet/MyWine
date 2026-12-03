@@ -902,3 +902,13 @@ button.banner { text-align: left; width: 100%; }
 .rv-bottle.done .rv-line.name .rv-real { font-size: var(--f-xl); line-height: 1.05; }
 .rv-bottle.done .rv-line:last-child .rv-real { font-family: var(--font-display); font-size: var(--f-base); }
 @media (prefers-reduced-motion: reduce) { .rv-bottle { transition: none; } }
+
+/* ─── Journal : la carte de tes vins sur le champ, le livre de cave sur la feuille ─── */
+.landscape svg.map { background: var(--surface); border-radius: var(--r-xl); height: var(--journal-map-h); width: auto; max-width: 100%; margin: 0 auto; }
+.land-link { min-height: 44px; padding: 0 var(--s-2); color: var(--on-field); font-size: var(--f-sm); font-weight: var(--w-semibold); text-decoration: underline; text-underline-offset: 3px; }
+.land-link:focus-visible { outline: 2px solid var(--on-field); outline-offset: 2px; border-radius: var(--r-md); }
+/* Le premier élément sous le champ porte le bord de la feuille (barre de recherche, liste ou état vide) */
+.screen:has(> .landscape) > .landscape + * { background: var(--bg); border-radius: var(--r-sheet) var(--r-sheet) 0 0; margin-top: calc(-1 * var(--r-sheet)); position: relative; }
+.screen:has(> .landscape) > .landscape + * ~ .body { margin-top: 0; border-radius: 0; }
+.toolbar.sheet-top { background: var(--bg); border-bottom: 1px solid var(--border); padding-top: var(--s-5); }
+.journal-field .land-say { padding-top: var(--s-2); }

@@ -1,10 +1,15 @@
-// Journal — toutes les fiches (Aveugle + Mémoire), recherche et filtres
+// Journal — toutes les fiches (Aveugle + Mémoire), recherche et filtres.
+// Le paysage et la feuille (plan du chantier design, point 3) : en haut, sur le champ, la carte de tes vins (un point
+// par région, sa taille suit le nombre de bouteilles ; toucher une région ne garde qu'elle) ; dessous, sur la feuille,
+// la recherche et le livre de cave numéroté.
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Search, X, Heart, ChartNoAxesColumn } from 'lucide-react'
+import { Search, X, Heart } from 'lucide-react'
 import { Screen, Header, Body, useAsync } from '../components/Layout'
 import { ChipGroup } from '../components/Inputs'
 import * as db from '../db/db'
+import FranceMap from '../components/FranceMap'
+import { MAP_REGIONS } from '../data/franceMap'
 import { normalize, formatDate, formatPrice, recordTitle, recordSubtitle } from '../utils/text'
 
 const FILTERS = [
@@ -38,21 +43,34 @@ export default function Journal() {
   const [params] = useSearchParams()
   const [search, setSearch] = useState(params.get('q') ?? '')
   const [filter, setFilter] = useState(null)
+  const [region, setRegion] = useState(null)
 
-  const filtered = (records ?? []).filter(r => matchesSearch(r, search) && matchesFilter(r, filter))
+  // Région de chaque vin sur la carte (son nom tel que la carte l'écrit), s'il y figure
+  const regionOf = (r) => MAP_REGIONS.find(m => normalize(m.name) === normalize(r.reality?.region ?? ''))?.name ?? null
+  const counts = {}
+  ;(records ?? []).forEach(r => { const n = regionOf(r); if (n) counts[n] = (counts[n] ?? 0) + 1 })
+  const placed = Object.values(counts).reduce((a, b) => a + b, 0)
+  const elsewhere = (records ?? []).length - placed
+
+  const filtered = (records ?? []).filter(r => matchesSearch(r, search) && matchesFilter(r, filter) && (!region || regionOf(r) === region))
   // le numéro de chaque vin : son rang d'arrivée au journal (le premier est le N° 1)
   const numbers = new Map([...(records ?? [])].sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? '')).map((r, i) => [r.id, i + 1]))
 
   return (
     <Screen>
-      <Header title="Journal" label={records?.length ? `${records.length} ${records.length > 1 ? 'vins' : 'vin'}` : undefined} onBack={() => navigate('/', { replace: true })}
-        actions={records?.length > 0 && (
-          <button className="icon-btn" onClick={() => navigate('/palate')} aria-label="Mon palais"><ChartNoAxesColumn size={20} /></button>
+      <div className="landscape journal-field">
+        <Header title="Journal" onBack={() => navigate('/', { replace: true })}
+          actions={records?.length > 0 && <button className="land-link" onClick={() => navigate('/palate')}>Mon palais</button>} />
+        {records !== undefined && (
+          <div className="land-body">
+            <FranceMap counts={counts} selected={region} onPick={name => setRegion(r => (r === name ? null : name))} />
+            <p className="land-say" aria-live="polite">{fieldSay(records.length, Object.keys(counts).length, elsewhere, region, counts)}</p>
+          </div>
         )}
-      />
+      </div>
 
       {records?.length > 0 && (
-        <div className="toolbar">
+        <div className="toolbar sheet-top">
           <div className="search-bar">
             <Search size={16} />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher…" aria-label="Rechercher" />
@@ -81,7 +99,7 @@ export default function Journal() {
           <p className="empty-text">Aucune fiche ne correspond à ta recherche.</p>
         </div>
       ) : (
-        <Body>
+        <Body className="journal-sheet">
           <div className="list">
             {filtered.map(record => {
               const rating = record.style?.rating
@@ -112,3 +130,14 @@ export default function Journal() {
     </Screen>
   )
 }
+
+// Ce que dit la carte, sous elle : le compte, ou la région touchée
+function fieldSay(total, regions, elsewhere, region, counts) {
+  if (!total) return 'Chaque vin y posera son point.'
+  if (region) return `${region} : ${counts[region]} ${counts[region] > 1 ? 'vins' : 'vin'}. Touche-la encore pour tout revoir.`
+  const wines = `${total} ${total > 1 ? 'vins' : 'vin'}`
+  const where = regions ? `, dans ${regions} ${regions > 1 ? 'régions' : 'région'} de France` : ''
+  const out = elsewhere ? ` ${elsewhere} hors de cette carte.` : ''
+  return `${wines}${where}.${out}`
+}
+

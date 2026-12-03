@@ -66,6 +66,7 @@ Qu'est-ce qui a été décidé ?
 | [2026-12-03-logogramme.md](2026-12-03-logogramme.md) | Le logogramme (rond de verre ouvert comme une question) : icône, accueil, révélation, journal | ✅ En vigueur |
 | [2026-12-03-base-en-fichiers-et-sommaire.md](2026-12-03-base-en-fichiers-et-sommaire.md) | Un fichier d'appellations par région et par pays ; sommaire `INDEX.md` généré | ✅ En vigueur |
 | [2026-12-10-revelation-bandes-et-zoom.md](2026-12-10-revelation-bandes-et-zoom.md) | Révélation : on arrache les bandes de la bouteille masquée, la carte de France zoome sur le vrai lieu | ✅ En vigueur |
+| [2026-12-10-journal-carte-de-tes-vins.md](2026-12-10-journal-carte-de-tes-vins.md) | Journal : la carte de tes vins en haut (un point par région, toucher filtre), la liste sur la feuille | ✅ En vigueur |
 
 ## Décisions fondatrices UX (février 2026)
 

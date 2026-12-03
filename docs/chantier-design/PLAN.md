@@ -96,6 +96,9 @@ basiques. Ordre validé par l'utilisateur, à faire **dans cet ordre**, chaque p
    France autour, la dernière réponse avant la carte, bouteille réduite pour laisser voir la feuille).
 3. **Le journal** : le champ du haut devient la carte de tes vins (un point par région) ; la liste numérotée reste
    sur la feuille, avec la recherche.
+   *Fait le 2026-12-03* (décision 2026-12-10-journal-carte-de-tes-vins). Skill redesign-existing-projects : audit
+   (compte en libellé au-dessus du titre, icône de graphique pour Mon palais, pas de champ, point médian sur la
+   carte), puis critique sur captures (plaque recadrée sur la France). Reste : la liste n'a que le bas de l'écran.
 4. **Ensuite** : la longueur au geste (doigt posé), le nuancier des robes dans Mon palais, puis la table à plusieurs
    (le téléphone au milieu, ou qui circule).
 
