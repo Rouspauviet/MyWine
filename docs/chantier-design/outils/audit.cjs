@@ -13,7 +13,7 @@ const OUT = path.resolve(process.argv[2] || path.join(__dirname, 'sortie'))
 fs.mkdirSync(OUT, { recursive: true })
 const PORT = 4997
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { cwd: WEB, stdio: 'ignore' })
-const B = `http://localhost:${PORT}/MyWine/`
+const B = `http://localhost:${PORT}/`  // vite preview sert à la racine (base: './')
 
 const now = new Date().toISOString()
 const real = (type, appellation, region, grapes, vintage = '2020') => ({ type, cuvee: '', producer: '', vignerons: '', vintage, grapes, appellation, region, country: 'France', abv: '', price: '', purchasePlace: '' })

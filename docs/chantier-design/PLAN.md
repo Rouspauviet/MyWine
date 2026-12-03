@@ -68,6 +68,7 @@ réflexe ?
 
 ## Ressources
 
+- Rapport d'audit (privé) : https://claude.ai/artifact/1xxfZz4JnQQtwLh6GpPUzj — source et mesures dans `docs/chantier-design/audit/`.
 - Canevas design (privé) : https://claude.ai/artifact/GCSyxdcv2DectQB5QxpLwd — captures + écrans modifiables.
 - Scripts de capture utilisés jusqu'ici : hors dépôt (scratchpad de session) ; les nouveaux outils d'audit vivent dans
   `docs/chantier-design/outils/`.
@@ -75,3 +76,7 @@ réflexe ?
 ## Journal d'avancement
 
 - 2026-12-03 — Branche `design` créée, skills installés (031936d), plan validé. **Phase 1 lancée.**
+- 2026-12-03 — **Phase 1 terminée.** Outil `outils/audit.cjs` (29 écrans, 0 erreur). 3 P0 mesurés (contraste du gris
+  « désactivé » sur du texte utile ; cibles < 44 px : aides 26 px, croix 14 px, puces 36 px ; 325 textes en 11 px),
+  9 P1 visuels/parcours, 3 P2. Proposé : ajouter le Journal aux écrans témoins de la phase 2.
+  **En attente** : réponses aux 4 questions « À trancher » (+ écrans témoins) avant la phase 2.

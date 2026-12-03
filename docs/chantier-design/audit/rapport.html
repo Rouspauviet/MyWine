@@ -1,0 +1,221 @@
+<title>Audit design MyWine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : un rapport d'audit à lire et à transmettre
+   IDEA un relevé d'expert : constats chiffrés, preuves, renvoi à la phase qui les traite
+   PICTURE les 29 écrans à leur vraie hauteur (en écrans d'iPhone), colorés par ce qui y cloche
+   COLOUR blanc, encre brune, bordeaux de l'app pour l'accent, rouge / ambre / gris pour P0 / P1 / P2
+   TYPE Inter Tight (titres) + Inter (texte)
+   LAYOUT titre + conclusion + chiffres, puis la figure pleine largeur ; sur téléphone tout s'empile */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1b1513,#f1ebe6);--mute:light-dark(#5f544d,#b9aea6);--line:light-dark(#e6dfd9,#3a322e);--soft:light-dark(#f6f2ef,#1f1a18);--acc:light-dark(#6b2d3e,#e3a3b3);--p0:light-dark(#b3261e,#ff8a80);--p1:light-dark(#9a5b00,#f2b866);--p2:light-dark(#6f6a66,#a9a29c);--ok:light-dark(#2e6b4f,#8fd4b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px);max-width:18ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;margin-top:16px}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:28px}
+.figs div{padding:14px 12px 14px 0}
+.figs b{display:block;font:700 30px/1.1 'Inter Tight',sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.chart{margin-top:8px}
+.group{margin-top:18px}
+.group h3{font-size:15px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.row{display:grid;grid-template-columns:minmax(0,11em) 1fr 4.5em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.track{position:relative;height:18px}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--line)}
+.bar.p0{background:color-mix(in srgb,var(--p0) 70%,var(--bg))}
+.bar.p1{background:color-mix(in srgb,var(--p1) 60%,var(--bg))}
+.tick{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mute);opacity:.5}
+.row .v{text-align:right;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.sev{display:inline-block;font:600 13px/1 Inter,sans-serif;padding:4px 7px;border-radius:4px;margin-right:8px;vertical-align:2px}
+.s0{background:color-mix(in srgb,var(--p0) 14%,var(--bg));color:var(--p0)}
+.s1{background:color-mix(in srgb,var(--p1) 16%,var(--bg));color:var(--p1)}
+.s2{background:var(--soft);color:var(--p2)}
+.find{display:grid;grid-template-columns:2.2em 1fr;gap:4px 14px;padding:18px 0;border-top:1px solid var(--line)}
+.find .n{font:700 22px/1 'Inter Tight',sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.find p{margin-bottom:6px}
+.find .next{font-size:14px;color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:8px 48px}
+.soft{background:var(--soft)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px}
+figure{margin:0}
+.shot{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f8f5f0}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--p0);color:#fff;font:700 13px/26px Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff}
+.pin.y{background:#9a5b00}.pin.g{background:#2e6b4f}
+figcaption{font-size:14px;margin-top:10px}
+figcaption ol{margin:6px 0 0;padding-left:1.3em}
+figcaption li{margin-bottom:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+ul.keep{margin:0;padding-left:1.2em}
+ul.keep li{margin-bottom:8px}
+ol.q{padding-left:1.3em;margin:0}
+ol.q li{margin-bottom:10px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,8.5em) 1fr 3.6em;font-size:13px}table{font-size:13px}th,td{padding:8px 6px 8px 0}}
+</style>
+
+<header class="band">
+ <div class="in">
+  <p class="muted small" style="margin-bottom:10px">Chantier design, phase 1, branche design. 3 décembre 2026.</p>
+  <h1>Audit design de MyWine</h1>
+  <p class="lead">Une base saine (code propre, identité forte sur la robe, la roue et le logogramme), mais une app qui parle petit et pâle, ressemble aux interfaces génériques, et fait défiler trop longtemps aux moments qui comptent. Trois défauts sont mesurables et bloquants pour la lecture au doigt ; le reste relève des directions visuelles et des parcours.</p>
+  <div class="figs">
+   <div><b>29</b><span>écrans parcourus, 0 erreur</span></div>
+   <div><b>35</b><span>textes sous le contraste minimal</span></div>
+   <div><b>≈ 80</b><span>cibles tactiles sous 44 px</span></div>
+   <div><b>325</b><span>textes en 11 px</span></div>
+   <div><b>10</b><span>touchers minimum, accueil → leçon en Aveugle</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" style="padding-top:0">
+ <div class="in">
+  <h2>Cinq écrans dépassent deux hauteurs d'iPhone</h2>
+  <p class="muted">Chaque barre est un écran, à sa hauteur réelle en écrans d'iPhone (390 × 844). Le trait marque un écran. La couleur dit le pire défaut mesuré sur l'écran.</p>
+  <div class="chart" id="chart"></div>
+  <div class="legend"><span><i style="background:color-mix(in srgb,var(--p0) 70%,var(--bg))"></i>contraste ou cible tactile insuffisants</span><span><i style="background:color-mix(in srgb,var(--p1) 60%,var(--bg))"></i>plus de 2 écrans</span><span><i style="background:var(--line)"></i>sans défaut mesuré</span></div>
+  <p class="muted small" style="margin-top:10px">Le journal est coupé à 5 000 px par l'outil : il est en réalité plus long (55 vins).</p>
+ </div>
+</section>
+
+<section class="band soft">
+ <div class="in">
+  <h2>Bloquant : on lit et on touche mal</h2>
+  <p class="muted">À corriger quelle que soit la direction choisie. Mesuré par script sur tous les écrans.</p>
+  <div class="find"><span class="n">1</span><div><h3><span class="sev s0">P0</span>Les mentions « optionnel », les extrémités des jauges et les « — » sont presque invisibles</h3><p>Contraste de 2,1 à 2,3 pour 1, quand il faut 4,5. La couleur « désactivé » sert à du texte utile : 35 occurrences, surtout dans la perception et les hypothèses.</p><p class="next">→ Phase 4 : une couleur secondaire lisible ; repenser le signalement de l'optionnel (point 6).</p></div></div>
+  <div class="find"><span class="n">2</span><div><h3><span class="sev s0">P0</span>Les boutons d'aide font 26 px, la croix pour retirer un cépage 14 px</h3><p>12 boutons « ? » en 26 × 26, une croix en 14 × 14, environ 60 puces en 36 px de haut, des liens dans le texte à 20 px. Au doigt, sur un vin servi à table, on rate.</p><p class="next">→ Phase 4 : zone tactile de 44 px partout, même quand le dessin reste petit.</p></div></div>
+  <div class="find"><span class="n">3</span><div><h3><span class="sev s0">P0</span>Trop de texte en 11 px, y compris ce qui rassure</h3><p>325 textes en 11 px, dont la promesse de confidentialité dans les réglages, les noms des jauges et les dates du journal. C'est sous le seuil de lecture confortable d'un téléphone tenu à bout de bras.</p><p class="next">→ Phase 2 : une échelle typographique à quatre tailles, rien sous 13 px.</p></div></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Visuel : propre, mais sans voix</h2>
+  <div class="cols">
+   <div class="find"><span class="n">4</span><div><h3><span class="sev s1">P1</span>Une seule taille règne</h3><p>80 % du texte en 15 px, des titres d'écran à 17 px, presque tout en 400 ou 600. Rien ne donne de relief au nom du vin, à la note ou au verdict. Une seule police, celle du système.</p><p class="next">→ Phase 2 : typographie, police embarquée ou non (question 1).</p></div></div>
+   <div class="find"><span class="n">5</span><div><h3><span class="sev s1">P1</span>Les réflexes des interfaces générées</h3><p>Fond crème et accent unique bordeaux ; une étiquette en capitales au-dessus de chaque titre (30 différentes) ; 55 points médians dans le journal ; une carte à bandeau sable identique partout (5 sur la fiche, 7 sur le résultat d'un invité) ; 273 formes en pilule.</p><p class="next">→ Phase 2 : garder ce qui porte un sens, supprimer le reste.</p></div></div>
+   <div class="find"><span class="n">6</span><div><h3><span class="sev s1">P1</span>« Optionnel » est écrit partout</h3><p>15 fois sur la seule étape Perception. Quand presque tout est facultatif, le dire à chaque champ est du bruit ; il suffirait de signaler l'exception, ou de le dire une fois.</p><p class="next">→ Phase 3 : formulaire de dégustation.</p></div></div>
+   <div class="find"><span class="n">7</span><div><h3><span class="sev s1">P1</span>L'accueil est un menu, le journal y est absent</h3><p>Logo centré, slogan, trois boutons empilés, la moitié haute vide. Les 55 vins, la richesse de l'app, se résument à une pastille « 55 vins au journal ». Le bandeau de sauvegarde, beige et ambre, prend la place d'honneur.</p><p class="next">→ Phases 2 et 3 : un accueil qui montre ce qu'on a bu et propose la suite.</p></div></div>
+   <div class="find"><span class="n">8</span><div><h3><span class="sev s1">P1</span>Le journal est monotone et se répète</h3><p>Toutes les lignes sont identiques ; sans photo, la vignette répète le même logogramme ; l'appellation est écrite deux fois (« Savennières / Savennières · 2019 ») ; badge rose en capitales, étoiles brunes, cœur bordeaux : trois couleurs d'accent de plus.</p><p class="next">→ Phase 2 (écran témoin à ajouter) et phase 4.</p></div></div>
+   <div class="find"><span class="n">9</span><div><h3><span class="sev s1">P1</span>La fiche d'un souvenir ressemble à un formulaire administratif</h3><p>Des tableaux libellé / valeur, les faits d'abord (type, région, pays), l'émotion ensuite (note, impression, occasion). Pour un souvenir, l'ordre devrait être inverse.</p><p class="next">→ Phase 3 : parcours Mémoire.</p></div></div>
+   <div class="find"><span class="n">10</span><div><h3><span class="sev s1">P1</span>Les jauges de structure ne montrent pas qu'on peut choisir</h3><p>Au repos, toutes les cases sont beige sur beige : on ne voit ni état sélectionné, ni invitation à toucher. Seules la robe et la roue ont un vrai caractère.</p><p class="next">→ Phase 2 : écran témoin « une étape Aveugle ».</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band soft">
+ <div class="in">
+  <h2>Parcours : trop long avant la récompense</h2>
+  <div class="scroll"><table>
+   <thead><tr><th>Parcours</th><th>Jusqu'au but</th><th>Écrans</th><th>Ce qui pèse</th></tr></thead>
+   <tbody>
+    <tr><td>Mémoire rapide</td><td class="num">3 touchers</td><td class="num">2</td><td>Rien : le modèle à suivre.</td></tr>
+    <tr><td>Aveugle, de l'accueil à la leçon</td><td class="num">≥ 10 touchers</td><td class="num">9</td><td>107 mots pour choisir un niveau avant de goûter ; Hypothèses : 242 mots sur 2,2 écrans ; comparaison sur 3 écrans.</td></tr>
+    <tr><td>Invité, après la révélation</td><td class="num">—</td><td class="num">1 écran de 4,1 hauteurs</td><td>Le QR code pour l'hôte en tête pousse la leçon de goût vers le bas ; 5 actions en pied de page.</td></tr>
+    <tr><td>Mon palais</td><td class="num">—</td><td class="num">1 écran de 3,2 hauteurs</td><td>318 mots ; option en attente de choix (C recommandée).</td></tr>
+   </tbody>
+  </table></div>
+  <div class="cols" style="margin-top:12px">
+   <div class="find"><span class="n">11</span><div><h3><span class="sev s1">P1</span>La révélation, le grand moment, est traitée comme une liste</h3><p>Le logogramme se trace, mais l'écran reste une pile de cartes identiques. C'est l'instant que l'utilisateur attend depuis le début de la dégustation.</p><p class="next">→ Phase 2 : écran témoin, l'élément mémorable de chaque direction.</p></div></div>
+   <div class="find"><span class="n">12</span><div><h3><span class="sev s1">P1</span>Trop de sorties en fin de parcours</h3><p>Comparaison : partager, voir la fiche, journal, accueil. Résultat d'invité : cinq. Une seule devrait dominer.</p><p class="next">→ Phase 3.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Six écrans annotés</h2>
+  <div class="shots">
+   <figure><div class="shot"><img src="captures/04-accueil.png" alt="Accueil avec 55 vins au journal" loading="lazy"><span class="pin y" style="left:50%;top:15%">1</span><span class="pin y" style="left:50%;top:47%">2</span><span class="pin y" style="left:50%;top:74%">3</span></div>
+    <figcaption><b>Accueil</b><ol><li>La moitié haute ne dit rien.</li><li>Le bandeau de sauvegarde occupe la place d'honneur.</li><li>Trois boutons empilés : un menu, pas un journal.</li></ol></figcaption></figure>
+   <figure><div class="shot"><img src="captures/12-journal.png" alt="Journal, liste des vins" loading="lazy"><span class="pin y" style="left:15%;top:30%">1</span><span class="pin y" style="left:44%;top:30%">2</span><span class="pin y" style="left:66%;top:32.5%">3</span></div>
+    <figcaption><b>Journal</b><ol><li>Sans photo, la même vignette partout.</li><li>L'appellation écrite deux fois.</li><li>Badge en capitales, troisième couleur d'accent.</li></ol></figcaption></figure>
+   <figure><div class="shot"><img src="captures/13-aveugle-depart.png" alt="Choix du niveau avant la dégustation" loading="lazy"><span class="pin y" style="left:50%;top:50%">1</span><span class="pin g" style="left:80%;top:24%">2</span></div>
+    <figcaption><b>Avant de goûter</b><ol><li>107 mots et quatre niveaux à lire avant même de commencer.</li><li>À garder : « Tu regarderas la bouteille à la fin ».</li></ol></figcaption></figure>
+   <figure><div class="shot"><img src="captures/15-aveugle-etape-1.png" alt="Étape perception : robe et roue des arômes" loading="lazy"><span class="pin g" style="left:50%;top:22%">1</span><span class="pin" style="left:12%;top:48%">2</span><span class="pin g" style="left:50%;top:74%">3</span></div>
+    <figcaption><b>Perception</b><ol><li>À garder : les gouttes de robe, une vraie signature.</li><li>« Discret », « Expressif », « optionnel » : contraste 2,1.</li><li>À garder : la roue des arômes.</li></ol></figcaption></figure>
+   <figure><div class="shot"><img src="captures/16-aveugle-etape-2.png" alt="Étape structure : jauges" loading="lazy"><span class="pin y" style="left:50%;top:22%">1</span><span class="pin" style="left:92%;top:16%">2</span><span class="pin" style="left:50%;top:36%">3</span></div>
+    <figcaption><b>Structure</b><ol><li>Jauges beige sur beige : on ne voit pas qu'on peut choisir.</li><li>Bouton d'aide de 26 px.</li><li>Puces de 36 px de haut.</li></ol></figcaption></figure>
+   <figure><div class="shot"><img src="captures/09-fiche.png" alt="Fiche d'un vin mémorisé" loading="lazy"><span class="pin y" style="left:50%;top:30%">1</span><span class="pin y" style="left:50%;top:11%">2</span></div>
+    <figcaption><b>Fiche souvenir</b><ol><li>Un tableau libellé / valeur : les faits avant l'émotion.</li><li>Une carte à bandeau sable, répétée cinq fois sur l'écran.</li></ol></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band soft">
+ <div class="in cols">
+  <div>
+   <h2>Ce qu'on garde</h2>
+   <ul class="keep">
+    <li><b>Le code est prêt à changer de peau.</b> Aucune couleur en dur dans les styles, 11 styles en ligne, tous calculés. Une nouvelle palette ou une nouvelle échelle se pose dans <code>tokens.css</code>.</li>
+    <li><b>Les signatures :</b> le logogramme en anneau d'encre, les gouttes de robe, la roue des arômes, la carte des saveurs, la carte de France.</li>
+    <li><b>Le ton :</b> tutoiement, bienveillance, « juste, proche, à revoir ».</li>
+    <li><b>Mémoire rapide :</b> trois touchers, le bon modèle.</li>
+    <li><b>Les bases d'accessibilité :</b> focus visible, mouvement réduit respecté sur la révélation, champs à 16 px (pas de zoom Safari), aucune image sans texte alternatif, aucun débordement horizontal.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>À peaufiner ensuite</h2>
+   <div class="find"><span class="n">13</span><div><h3><span class="sev s2">P2</span>Peu de retours au toucher</h3><p>Seuls les boutons réagissent (opacité) ; puces, cartes et jauges ne bougent pas quand on les touche.</p></div></div>
+   <div class="find"><span class="n">14</span><div><h3><span class="sev s2">P2</span>États vides polis mais passifs</h3><p>Journal vide : « Retour à l'accueil » au lieu de proposer directement une dégustation ou un souvenir.</p></div></div>
+   <div class="find"><span class="n">15</span><div><h3><span class="sev s2">P2</span>Icônes Lucide uniquement</h3><p>87 icônes, cohérentes mais génériques. À revoir seulement si la direction l'exige.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in cols">
+  <div>
+   <h2>À trancher avant la phase 2</h2>
+   <ol class="q">
+    <li><b>Police :</b> en embarquer une (50 à 150 Ko, marche hors ligne) ou rester sur celle de l'iPhone ? L'audit plaide pour une police de titre au moins (constat 4).</li>
+    <li><b>Mode sombre :</b> dans le périmètre ? Une dégustation se fait souvent le soir, à table.</li>
+    <li><b>Formulaire de dégustation :</b> peut-on fusionner ou supprimer des étapes, ou seulement les réorganiser ?</li>
+    <li><b>Ordre des parcours :</b> Aveugle, Mémoire, À plusieurs, Mon palais ?</li>
+    <li><b>Écrans témoins :</b> j'ajoute le Journal aux trois prévus (Accueil, une étape Aveugle, Révélation → Comparaison).</li>
+   </ol>
+  </div>
+  <div>
+   <h2>Méthode</h2>
+   <p class="small">Script Playwright (<code>docs/chantier-design/outils/audit.cjs</code>) sur l'app compilée de la branche design, en 390 × 844 tactile, avec deux journaux fictifs de 50 vins (appellations publiques, aucun producteur, aucune donnée réelle). Il capture chaque écran et mesure : contraste de chaque texte sur son fond réel (WCAG), taille des éléments touchables, tailles et graisses de texte, capitales, points médians, rayons, ombres, débordements. Puis relecture visuelle avec la grille de redesign-existing-projects et la liste des réflexes génériques de frontend-design.</p>
+   <p class="small muted">Non mesuré ici : le rendu sur un vrai iPhone (zones de sécurité en mode installé), la lecture d'étiquette par photo, le mode hors ligne.</p>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const D=[
+["Accueil",[["Accueil vide",1,0],["Accueil",1,0]]],
+["Mémoire",[["Mémoire rapide",1,1],["Mémoire complète",1.9,9],["Fiche",2.5,1],["Modifier la fiche",2.5,23],["Souvenir",1.2,13]]],
+["Journal",[["Journal vide",1,0],["Journal (55 vins)",5.9,3]]],
+["Aveugle",[["Départ, niveau",1,0],["Type",1,0],["Perception",1.2,5],["Structure",1.3,14],["Hypothèses",2.2,24],["Moment de vérité",1,1],["Révélation",1,0],["Tout révélé",1.3,0],["Comparaison",3.1,3]]],
+["Apprendre",[["Fiche cépage",2.1,3],["Quiz",1,0]]],
+["À plusieurs",[["Qui a la bouteille ?",1,0],["L'hôte décrit",1.6,9],["Rejoindre (scan)",1,0],["Résultat d'un invité",4.1,4],["Invitation et table",1.6,0]]],
+["Mon palais",[["Palais vide",1,0],["Mon palais",3.2,6]]],
+["Réglages",[["Réglages",1.5,0]]]];
+const max=6,el=document.getElementById('chart');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+el.innerHTML=D.map(([g,rows])=>'<div class="group"><h3>'+esc(g)+'</h3>'+rows.map(([n,h,d])=>{
+ const cls=d>0?'p0':(h>2?'p1':'');
+ const ticks=[1,2,3,4,5].filter(t=>t<h).map(t=>'<span class="tick" style="left:'+(t/max*100)+'%"></span>').join('');
+ return '<div class="row"><span>'+esc(n)+'</span><span class="track"><span class="bar '+cls+'" style="width:'+(Math.min(h,max)/max*100)+'%"></span>'+ticks+'</span><span class="v">'+h.toString().replace('.',',')+' éc.</span></div>'}).join('')+'</div>').join('');
+}
+</script>

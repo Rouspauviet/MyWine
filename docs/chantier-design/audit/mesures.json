@@ -1,0 +1,3336 @@
+{
+ "date": "2026-12-03T08:34:16.886Z",
+ "errors": [],
+ "results": [
+  {
+   "n": 1,
+   "name": "accueil-vide",
+   "parcours": "Accueil",
+   "url": "#/",
+   "height": 844,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "MyWine"
+   ],
+   "words": 18,
+   "middots": 0,
+   "upperTexts": [],
+   "fontSizes": [
+    [
+     "15px",
+     39
+    ],
+    [
+     "13px",
+     5
+    ],
+    [
+     "17px",
+     4
+    ],
+    [
+     "30px",
+     1
+    ],
+    [
+     "11px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     36
+    ],
+    [
+     "600",
+     13
+    ],
+    [
+     "700",
+     1
+    ]
+   ],
+   "radii": [
+    [
+     "10px",
+     3
+    ],
+    [
+     "6px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 6,
+   "lowContrast": [],
+   "tiny": [
+    "11px v"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 2,
+   "name": "journal-vide",
+   "parcours": "Journal",
+   "url": "#/journal",
+   "height": 844,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "Journal"
+   ],
+   "words": 20,
+   "middots": 0,
+   "upperTexts": [
+    "0 vin"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     28
+    ],
+    [
+     "17px",
+     2
+    ],
+    [
+     "11px",
+     1
+    ],
+    [
+     "13px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     29
+    ],
+    [
+     "600",
+     3
+    ]
+   ],
+   "radii": [
+    [
+     "6px",
+     1
+    ],
+    [
+     "10px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 2,
+   "lowContrast": [],
+   "tiny": [
+    "11px 0 vin"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 3,
+   "name": "palais-vide",
+   "parcours": "Mon palais",
+   "url": "#/palate",
+   "height": 844,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "Mon palais"
+   ],
+   "words": 34,
+   "middots": 0,
+   "upperTexts": [],
+   "fontSizes": [
+    [
+     "15px",
+     10
+    ],
+    [
+     "17px",
+     2
+    ],
+    [
+     "13px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     10
+    ],
+    [
+     "600",
+     3
+    ]
+   ],
+   "radii": [
+    [
+     "6px",
+     1
+    ],
+    [
+     "10px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 2,
+   "lowContrast": [],
+   "tiny": [],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 4,
+   "name": "accueil",
+   "parcours": "Accueil",
+   "url": "#/",
+   "height": 844,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "MyWine"
+   ],
+   "words": 32,
+   "middots": 0,
+   "upperTexts": [],
+   "fontSizes": [
+    [
+     "15px",
+     39
+    ],
+    [
+     "13px",
+     7
+    ],
+    [
+     "17px",
+     4
+    ],
+    [
+     "30px",
+     1
+    ],
+    [
+     "11px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     38
+    ],
+    [
+     "600",
+     13
+    ],
+    [
+     "700",
+     1
+    ]
+   ],
+   "radii": [
+    [
+     "10px",
+     3
+    ],
+    [
+     "6px",
+     2
+    ],
+    [
+     "999px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 7,
+   "lowContrast": [],
+   "tiny": [
+    "11px v"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 5,
+   "name": "reglages",
+   "parcours": "Réglages",
+   "url": "#/settings",
+   "height": 1231,
+   "screens": 1.5,
+   "title": "MyWine",
+   "h1": [
+    "Paramètres"
+   ],
+   "words": 180,
+   "middots": 1,
+   "upperTexts": [],
+   "fontSizes": [
+    [
+     "15px",
+     50
+    ],
+    [
+     "13px",
+     9
+    ],
+    [
+     "11px",
+     7
+    ],
+    [
+     "17px",
+     1
+    ],
+    [
+     "16px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     57
+    ],
+    [
+     "600",
+     7
+    ],
+    [
+     "500",
+     4
+    ]
+   ],
+   "radii": [
+    [
+     "10px",
+     6
+    ],
+    [
+     "6px",
+     2
+    ]
+   ],
+   "shadows": [],
+   "cards": 5,
+   "buttons": 5,
+   "lowContrast": [],
+   "tiny": [
+    "11px Un seul fichier avec toutes les fiches et les photos",
+    "11px Fusionne le fichier avec le journal actuel",
+    "11px Un ami t'a prêté son assistant ? Ouvre son lien, ou colle-le",
+    "11px La clé reste dans ce navigateur : elle n'est ni dans le code",
+    "11px Sur iPhone, ajoute l'app à l'écran d'accueil (Partager → Sur",
+    "11px Irréversible — exporte d'abord si nécessaire",
+    "11px MyWine v"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 6,
+   "name": "memoire-rapide",
+   "parcours": "Mémoire",
+   "url": "#/memory/new",
+   "height": 864,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "Infos & impression"
+   ],
+   "words": 41,
+   "middots": 0,
+   "upperTexts": [
+    "Mémoriser un vin"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     46
+    ],
+    [
+     "13px",
+     14
+    ],
+    [
+     "16px",
+     2
+    ],
+    [
+     "11px",
+     1
+    ],
+    [
+     "17px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     54
+    ],
+    [
+     "600",
+     10
+    ]
+   ],
+   "radii": [
+    [
+     "6px",
+     4
+    ],
+    [
+     "10px",
+     4
+    ],
+    [
+     "999px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 2,
+   "buttons": 12,
+   "lowContrast": [
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    }
+   ],
+   "tiny": [
+    "11px Mémoriser un vin"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 7,
+   "name": "memoire-complete",
+   "parcours": "Mémoire",
+   "url": "#/memory/new",
+   "height": 1622,
+   "screens": 1.9,
+   "title": "MyWine",
+   "h1": [
+    "Infos & impression"
+   ],
+   "words": 92,
+   "middots": 0,
+   "upperTexts": [
+    "Mémoriser un vin"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     76
+    ],
+    [
+     "13px",
+     39
+    ],
+    [
+     "16px",
+     12
+    ],
+    [
+     "11px",
+     2
+    ],
+    [
+     "17px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     109
+    ],
+    [
+     "600",
+     21
+    ]
+   ],
+   "radii": [
+    [
+     "999px",
+     15
+    ],
+    [
+     "6px",
+     14
+    ],
+    [
+     "10px",
+     4
+    ]
+   ],
+   "shadows": [],
+   "cards": 2,
+   "buttons": 28,
+   "lowContrast": [
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    }
+   ],
+   "tiny": [
+    "11px Mémoriser un vin",
+    "11px Une photo pour te souvenir de la bouteille. L'app essaiera a"
+   ],
+   "smallTargets": [
+    {
+     "label": "Rouge",
+     "w": 93,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Blanc",
+     "w": 88,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Rosé",
+     "w": 84,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Pétillant",
+     "w": 103,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Orange",
+     "w": 99,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Clairet",
+     "w": 94,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Autre",
+     "w": 87,
+     "h": 36,
+     "cls": "chip "
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 8,
+   "name": "memoire-enregistrer-vide",
+   "parcours": "Mémoire",
+   "url": "#/memory/new",
+   "height": 864,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "Infos & impression"
+   ],
+   "words": 41,
+   "middots": 0,
+   "upperTexts": [
+    "Mémoriser un vin"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     46
+    ],
+    [
+     "13px",
+     14
+    ],
+    [
+     "16px",
+     2
+    ],
+    [
+     "11px",
+     1
+    ],
+    [
+     "17px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     54
+    ],
+    [
+     "600",
+     10
+    ]
+   ],
+   "radii": [
+    [
+     "6px",
+     4
+    ],
+    [
+     "10px",
+     4
+    ],
+    [
+     "999px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 2,
+   "buttons": 12,
+   "lowContrast": [
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    }
+   ],
+   "tiny": [
+    "11px Mémoriser un vin"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 9,
+   "name": "fiche",
+   "parcours": "Mémoire",
+   "url": "#/entry/d-memoire",
+   "height": 2070,
+   "screens": 2.5,
+   "title": "MyWine",
+   "h1": [
+    "Morgon"
+   ],
+   "words": 185,
+   "middots": 0,
+   "upperTexts": [
+    "Souvenir",
+    "←",
+    "Puissant",
+    "↑",
+    "↓"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     236
+    ],
+    [
+     "13px",
+     35
+    ],
+    [
+     "11px",
+     13
+    ],
+    [
+     "17px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     274
+    ],
+    [
+     "600",
+     8
+    ],
+    [
+     "700",
+     3
+    ]
+   ],
+   "radii": [
+    [
+     "10px",
+     5
+    ],
+    [
+     "6px",
+     3
+    ],
+    [
+     "999px",
+     2
+    ]
+   ],
+   "shadows": [],
+   "cards": 5,
+   "buttons": 4,
+   "lowContrast": [],
+   "tiny": [
+    "11px Souvenir",
+    "11px Beaujolais",
+    "11px ←",
+    "11px Puissant",
+    "11px ↑",
+    "11px ↓",
+    "11px Grenache",
+    "11px Merlot",
+    "11px Pinot Noir",
+    "11px Cabernet Sauvignon",
+    "11px Syrah",
+    "11px Deux cépages proches sur la carte se ressemblent en bouche. ",
+    "11px Repères généraux : chaque vin a le droit de s'en écarter."
+   ],
+   "smallTargets": [
+    {
+     "label": "Gamay",
+     "w": 44,
+     "h": 20,
+     "cls": "text-link strong"
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 10,
+   "name": "fiche-modifier",
+   "parcours": "Mémoire",
+   "url": "#/entry/d-memoire/edit",
+   "height": 2149,
+   "screens": 2.5,
+   "title": "MyWine",
+   "h1": [
+    "Modifier la fiche"
+   ],
+   "words": 106,
+   "middots": 0,
+   "upperTexts": [],
+   "fontSizes": [
+    [
+     "15px",
+     92
+    ],
+    [
+     "13px",
+     60
+    ],
+    [
+     "16px",
+     15
+    ],
+    [
+     "17px",
+     1
+    ],
+    [
+     "11px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     140
+    ],
+    [
+     "600",
+     29
+    ]
+   ],
+   "radii": [
+    [
+     "999px",
+     24
+    ],
+    [
+     "6px",
+     17
+    ],
+    [
+     "10px",
+     4
+    ]
+   ],
+   "shadows": [],
+   "cards": 2,
+   "buttons": 40,
+   "lowContrast": [
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    }
+   ],
+   "tiny": [
+    "11px Une photo pour te souvenir de la bouteille. L'app essaiera a"
+   ],
+   "smallTargets": [
+    {
+     "label": "Rouge",
+     "w": 94,
+     "h": 36,
+     "cls": "chip active"
+    },
+    {
+     "label": "Blanc",
+     "w": 88,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Rosé",
+     "w": 84,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Pétillant",
+     "w": 103,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Orange",
+     "w": 99,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Clairet",
+     "w": 94,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Autre",
+     "w": 87,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Retirer Gamay",
+     "w": 14,
+     "h": 14,
+     "cls": "chip-remove"
+    },
+    {
+     "label": "Aide : Ressenti",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn "
+    },
+    {
+     "label": "Léger",
+     "w": 69,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Frais",
+     "w": 64,
+     "h": 36,
+     "cls": "chip active"
+    },
+    {
+     "label": "Gourmand",
+     "w": 100,
+     "h": 36,
+     "cls": "chip active"
+    },
+    {
+     "label": "Puissant",
+     "w": 86,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Élégant",
+     "w": 80,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Complexe",
+     "w": 95,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Rustique",
+     "w": 88,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Surprenant",
+     "w": 102,
+     "h": 36,
+     "cls": "chip "
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 11,
+   "name": "souvenir",
+   "parcours": "Mémoire",
+   "url": "#/souvenir/d-memoire",
+   "height": 1000,
+   "screens": 1.2,
+   "title": "MyWine",
+   "h1": [
+    "Ton souvenir"
+   ],
+   "words": 62,
+   "middots": 0,
+   "upperTexts": [
+    "Pour ton journal"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     53
+    ],
+    [
+     "13px",
+     21
+    ],
+    [
+     "16px",
+     4
+    ],
+    [
+     "11px",
+     1
+    ],
+    [
+     "17px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     67
+    ],
+    [
+     "600",
+     13
+    ]
+   ],
+   "radii": [
+    [
+     "999px",
+     9
+    ],
+    [
+     "6px",
+     6
+    ],
+    [
+     "10px",
+     2
+    ]
+   ],
+   "shadows": [],
+   "cards": 1,
+   "buttons": 21,
+   "lowContrast": [
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    }
+   ],
+   "tiny": [
+    "11px Pour ton journal"
+   ],
+   "smallTargets": [
+    {
+     "label": "Aide : Ressenti",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn "
+    },
+    {
+     "label": "Léger",
+     "w": 69,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Frais",
+     "w": 64,
+     "h": 36,
+     "cls": "chip active"
+    },
+    {
+     "label": "Gourmand",
+     "w": 100,
+     "h": 36,
+     "cls": "chip active"
+    },
+    {
+     "label": "Puissant",
+     "w": 86,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Élégant",
+     "w": 80,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Complexe",
+     "w": 95,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Rustique",
+     "w": 88,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Surprenant",
+     "w": 102,
+     "h": 36,
+     "cls": "chip "
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 12,
+   "name": "journal",
+   "parcours": "Journal",
+   "url": "#/journal",
+   "height": 5000,
+   "screens": 5.9,
+   "title": "MyWine",
+   "h1": [
+    "Journal"
+   ],
+   "words": 481,
+   "middots": 55,
+   "upperTexts": [
+    "55 vins",
+    "À l'aveugle",
+    "À l'aveugle",
+    "À l'aveugle",
+    "À l'aveugle",
+    "À l'aveugle",
+    "À l'aveugle",
+    "À l'aveugle",
+    "À l'aveugle"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     858
+    ],
+    [
+     "11px",
+     172
+    ],
+    [
+     "13px",
+     58
+    ],
+    [
+     "17px",
+     1
+    ],
+    [
+     "16px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     1026
+    ],
+    [
+     "600",
+     64
+    ]
+   ],
+   "radii": [
+    [
+     "6px",
+     58
+    ],
+    [
+     "999px",
+     58
+    ],
+    [
+     "10px",
+     55
+    ],
+    [
+     "4px",
+     8
+    ]
+   ],
+   "shadows": [
+    [
+     "rgba(28, 21, 18, 0.06) 0px 1px 3px 0px",
+     55
+    ]
+   ],
+   "cards": 0,
+   "buttons": 61,
+   "lowContrast": [],
+   "tiny": [
+    "11px 55 vins",
+    "11px 3 déc. 2026",
+    "11px À l'aveugle",
+    "11px ★★★★",
+    "11px 3 déc. 2026",
+    "11px 3 déc. 2026",
+    "11px À l'aveugle",
+    "11px ★★★★",
+    "11px 3 déc. 2026",
+    "11px À l'aveugle",
+    "11px ★★★★★",
+    "11px 20 nov. 2026",
+    "11px ★★★★★",
+    "11px 22 oct. 2026",
+    "11px ★★★★",
+    "11px 16 oct. 2026",
+    "11px ★★★★★",
+    "11px 10 oct. 2026",
+    "11px ★★★",
+    "11px 4 oct. 2026",
+    "11px ★★★★",
+    "11px 28 sept. 2026",
+    "11px ★★",
+    "11px 22 sept. 2026",
+    "11px ★★★★",
+    "11px 16 sept. 2026",
+    "11px ★★★",
+    "11px 10 sept. 2026",
+    "11px ★★",
+    "11px 4 sept. 2026",
+    "11px ★★",
+    "11px 29 août 2026",
+    "11px ★★★",
+    "11px 23 août 2026",
+    "11px ★★★",
+    "11px 17 août 2026",
+    "11px ★★★",
+    "11px 11 août 2026",
+    "11px À l'aveugle",
+    "11px ★★★★",
+    "11px 5 août 2026",
+    "11px ★★★★",
+    "11px 30 juil. 2026",
+    "11px ★★★★★",
+    "11px 24 juil. 2026",
+    "11px ★★★★",
+    "11px 18 juil. 2026",
+    "11px ★★★★★",
+    "11px 12 juil. 2026",
+    "11px ★★★★★",
+    "11px 6 juil. 2026",
+    "11px 30 juin 2026",
+    "11px ★★★",
+    "11px 24 juin 2026",
+    "11px ★★★",
+    "11px 18 juin 2026",
+    "11px ★★",
+    "11px 12 juin 2026",
+    "11px ★★",
+    "11px 6 juin 2026",
+    "11px ★★",
+    "11px 31 mai 2026",
+    "11px ★★",
+    "11px 25 mai 2026",
+    "11px ★★★",
+    "11px 19 mai 2026",
+    "11px À l'aveugle",
+    "11px ★★★",
+    "11px 13 mai 2026",
+    "11px ★★",
+    "11px 7 mai 2026",
+    "11px ★★★★",
+    "11px 1 mai 2026",
+    "11px ★★★★★",
+    "11px 25 avr. 2026",
+    "11px ★★★",
+    "11px 19 avr. 2026",
+    "11px ★★★★★",
+    "11px 13 avr. 2026",
+    "11px À l'aveugle",
+    "11px ★★★★",
+    "11px 7 avr. 2026",
+    "11px ★★★★",
+    "11px 1 avr. 2026",
+    "11px ★★★★★",
+    "11px 26 mars 2026",
+    "11px ★★★★",
+    "11px 20 mars 2026",
+    "11px ★★★",
+    "11px 14 mars 2026",
+    "11px À l'aveugle",
+    "11px ★★★",
+    "11px 8 mars 2026",
+    "11px ★★★★",
+    "11px 2 mars 2026",
+    "11px ★★★★★",
+    "11px 24 févr. 2026",
+    "11px ★★★★★",
+    "11px 18 févr. 2026",
+    "11px ★★★",
+    "11px 12 févr. 2026",
+    "11px ★★★★",
+    "11px 6 févr. 2026",
+    "11px ★★★★",
+    "11px 31 janv. 2026",
+    "11px À l'aveugle",
+    "11px ★★★★★",
+    "11px 25 janv. 2026",
+    "11px ★★★",
+    "11px 19 janv. 2026",
+    "11px ★★★★",
+    "11px 13 janv. 2026",
+    "11px ★★★★",
+    "11px 7 janv. 2026",
+    "11px ★★★★",
+    "11px 1 janv. 2026",
+    "11px ★★★★★"
+   ],
+   "smallTargets": [
+    {
+     "label": "À l'aveugle",
+     "w": 102,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Mémoire",
+     "w": 88,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Coups de cœur",
+     "w": 130,
+     "h": 36,
+     "cls": "chip "
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 13,
+   "name": "aveugle-depart",
+   "parcours": "Aveugle",
+   "url": "#/sleep",
+   "height": 844,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "Avant de découvrir ce vin…"
+   ],
+   "words": 107,
+   "middots": 0,
+   "upperTexts": [],
+   "fontSizes": [
+    [
+     "15px",
+     20
+    ],
+    [
+     "13px",
+     7
+    ],
+    [
+     "17px",
+     3
+    ],
+    [
+     "24px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     23
+    ],
+    [
+     "600",
+     8
+    ]
+   ],
+   "radii": [
+    [
+     "10px",
+     5
+    ],
+    [
+     "999px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 7,
+   "lowContrast": [],
+   "tiny": [],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 14,
+   "name": "aveugle-type",
+   "parcours": "Aveugle",
+   "url": "#/tasting/71e1da34-9056-4cd6-bb89-0455264bd74d",
+   "height": 844,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "Dégustation à l'aveugle"
+   ],
+   "words": 25,
+   "middots": 0,
+   "upperTexts": [],
+   "fontSizes": [
+    [
+     "15px",
+     29
+    ],
+    [
+     "17px",
+     1
+    ],
+    [
+     "20px",
+     1
+    ],
+    [
+     "13px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "500",
+     14
+    ],
+    [
+     "400",
+     13
+    ],
+    [
+     "600",
+     5
+    ]
+   ],
+   "radii": [
+    [
+     "10px",
+     8
+    ],
+    [
+     "999px",
+     7
+    ],
+    [
+     "6px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 9,
+   "lowContrast": [],
+   "tiny": [],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 15,
+   "name": "aveugle-etape-1",
+   "parcours": "Aveugle",
+   "url": "#/tasting/71e1da34-9056-4cd6-bb89-0455264bd74d",
+   "height": 1027,
+   "screens": 1.2,
+   "title": "MyWine",
+   "h1": [
+    "Perception"
+   ],
+   "words": 48,
+   "middots": 0,
+   "upperTexts": [
+    "Étape 1 / 3"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     72
+    ],
+    [
+     "11px",
+     33
+    ],
+    [
+     "13px",
+     8
+    ],
+    [
+     "17px",
+     1
+    ],
+    [
+     "16px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     84
+    ],
+    [
+     "500",
+     22
+    ],
+    [
+     "600",
+     9
+    ]
+   ],
+   "radii": [
+    [
+     "10px",
+     8
+    ],
+    [
+     "6px",
+     2
+    ],
+    [
+     "999px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 21,
+   "lowContrast": [
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "Discret",
+     "size": 11,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": ""
+    },
+    {
+     "t": "Expressif",
+     "size": 11,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": ""
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    }
+   ],
+   "tiny": [
+    "11px Étape 1 / 3",
+    "11px Rubis clair",
+    "11px Rubis",
+    "11px Grenat",
+    "11px Pourpre",
+    "11px Tuilé",
+    "11px Brun",
+    "11px Discret",
+    "11px Expressif",
+    "11px Fruits",
+    "11px noirs",
+    "11px Fruits",
+    "11px rouges",
+    "11px Floral",
+    "11px Épices",
+    "11px Terreux",
+    "11px Animal",
+    "11px Végétal",
+    "11px Boisé",
+    "11px Balsamique",
+    "11px Oxydatif",
+    "11px Touche"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 16,
+   "name": "aveugle-etape-2",
+   "parcours": "Aveugle",
+   "url": "#/tasting/71e1da34-9056-4cd6-bb89-0455264bd74d",
+   "height": 1079,
+   "screens": 1.3,
+   "title": "MyWine",
+   "h1": [
+    "Structure"
+   ],
+   "words": 55,
+   "middots": 0,
+   "upperTexts": [
+    "Étape 2 / 3"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     107
+    ],
+    [
+     "11px",
+     19
+    ],
+    [
+     "13px",
+     17
+    ],
+    [
+     "17px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     133
+    ],
+    [
+     "600",
+     11
+    ]
+   ],
+   "radii": [
+    [
+     "6px",
+     23
+    ],
+    [
+     "999px",
+     5
+    ],
+    [
+     "10px",
+     2
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 34,
+   "lowContrast": [
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    }
+   ],
+   "tiny": [
+    "11px Étape 2 / 3",
+    "11px Quasi absents",
+    "11px Très marqués",
+    "11px Léger",
+    "11px Ample",
+    "11px Faible",
+    "11px Vive",
+    "11px Légère",
+    "11px Brûlante",
+    "11px Courte",
+    "11px Longue",
+    "11px Sec",
+    "11px Doux"
+   ],
+   "smallTargets": [
+    {
+     "label": "Aide : Tanins",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn "
+    },
+    {
+     "label": "Fruit frais",
+     "w": 92,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Fruit mûr",
+     "w": 89,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Fruit cuit/confit",
+     "w": 127,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Tertiaire dominant",
+     "w": 145,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Aide : Corps",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn "
+    },
+    {
+     "label": "Aide : Chaleur (alcool)",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn "
+    },
+    {
+     "label": "Aide : Longueur",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn "
+    },
+    {
+     "label": "Aide : Sucrosité",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn "
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 17,
+   "name": "aveugle-etape-3",
+   "parcours": "Aveugle",
+   "url": "#/tasting/71e1da34-9056-4cd6-bb89-0455264bd74d",
+   "height": 1865,
+   "screens": 2.2,
+   "title": "MyWine",
+   "h1": [
+    "Hypothèses"
+   ],
+   "words": 242,
+   "middots": 13,
+   "upperTexts": [
+    "Étape 3 / 3"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     75
+    ],
+    [
+     "13px",
+     38
+    ],
+    [
+     "11px",
+     5
+    ],
+    [
+     "17px",
+     1
+    ],
+    [
+     "16px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     100
+    ],
+    [
+     "600",
+     20
+    ]
+   ],
+   "radii": [
+    [
+     "999px",
+     12
+    ],
+    [
+     "10px",
+     12
+    ],
+    [
+     "6px",
+     6
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 31,
+   "lowContrast": [
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "Pas du tout",
+     "size": 11,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": ""
+    },
+    {
+     "t": "Certain",
+     "size": 11,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": ""
+    }
+   ],
+   "tiny": [
+    "11px Étape 3 / 3",
+    "11px Plusieurs choix possibles : beaucoup de vins sont des assemb",
+    "11px Pas du tout",
+    "11px Certain"
+   ],
+   "smallTargets": [
+    {
+     "label": "Aide : D'où vient-il ?",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn "
+    },
+    {
+     "label": "Aide : 1 · Un climat frais ou chaud ?",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn active"
+    },
+    {
+     "label": "Frais",
+     "w": 64,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Tempéré",
+     "w": 88,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Chaud",
+     "w": 74,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Aide : 2 · Quel style de vin ?",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn active"
+    },
+    {
+     "label": "Léger et fruité",
+     "w": 121,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Rond et souple",
+     "w": 126,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Structuré, tannique",
+     "w": 152,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Puissant et épicé",
+     "w": 139,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Aide : 3 · Quel cépage ?",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn active"
+    },
+    {
+     "label": "Aide : Quel âge ?",
+     "w": 26,
+     "h": 26,
+     "cls": "hint-btn "
+    },
+    {
+     "label": "2024 ou plus récent",
+     "w": 158,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "2021 à 2023",
+     "w": 110,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "2016 à 2020",
+     "w": 110,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "2015 ou plus ancien",
+     "w": 156,
+     "h": 36,
+     "cls": "chip "
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 18,
+   "name": "aveugle-verite",
+   "parcours": "Aveugle",
+   "url": "#/reveal/71e1da34-9056-4cd6-bb89-0455264bd74d",
+   "height": 844,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "Le moment de vérité"
+   ],
+   "words": 51,
+   "middots": 0,
+   "upperTexts": [],
+   "fontSizes": [
+    [
+     "15px",
+     27
+    ],
+    [
+     "13px",
+     5
+    ],
+    [
+     "17px",
+     4
+    ],
+    [
+     "24px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     31
+    ],
+    [
+     "600",
+     6
+    ]
+   ],
+   "radii": [
+    [
+     "10px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 8,
+   "lowContrast": [
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.14,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    }
+   ],
+   "tiny": [],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 19,
+   "name": "revelation",
+   "parcours": "Aveugle",
+   "url": "#/comparison/d-aveugle",
+   "height": 844,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "Le moment de vérité"
+   ],
+   "words": 20,
+   "middots": 0,
+   "upperTexts": [
+    "Type"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     29
+    ],
+    [
+     "17px",
+     4
+    ],
+    [
+     "13px",
+     2
+    ],
+    [
+     "24px",
+     1
+    ],
+    [
+     "11px",
+     1
+    ],
+    [
+     "30px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     31
+    ],
+    [
+     "600",
+     6
+    ],
+    [
+     "700",
+     1
+    ]
+   ],
+   "radii": [
+    [
+     "14px",
+     1
+    ],
+    [
+     "10px",
+     1
+    ]
+   ],
+   "shadows": [
+    [
+     "rgba(28, 21, 18, 0.06) 0px 1px 3px 0px",
+     1
+    ]
+   ],
+   "cards": 0,
+   "buttons": 2,
+   "lowContrast": [],
+   "tiny": [
+    "11px Type"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 20,
+   "name": "revelation-fin",
+   "parcours": "Aveugle",
+   "url": "#/comparison/d-aveugle",
+   "height": 1104,
+   "screens": 1.3,
+   "title": "MyWine",
+   "h1": [
+    "Le moment de vérité"
+   ],
+   "words": 60,
+   "middots": 1,
+   "upperTexts": [
+    "Type",
+    "Juste",
+    "Pays",
+    "Région",
+    "Juste",
+    "Appellation",
+    "Cépage(s)",
+    "À revoir",
+    "Millésime"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     37
+    ],
+    [
+     "20px",
+     12
+    ],
+    [
+     "11px",
+     9
+    ],
+    [
+     "13px",
+     7
+    ],
+    [
+     "17px",
+     3
+    ],
+    [
+     "24px",
+     2
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     44
+    ],
+    [
+     "600",
+     25
+    ],
+    [
+     "700",
+     1
+    ]
+   ],
+   "radii": [
+    [
+     "14px",
+     7
+    ],
+    [
+     "4px",
+     3
+    ],
+    [
+     "10px",
+     1
+    ]
+   ],
+   "shadows": [
+    [
+     "rgba(28, 21, 18, 0.06) 0px 1px 3px 0px",
+     7
+    ]
+   ],
+   "cards": 0,
+   "buttons": 1,
+   "lowContrast": [],
+   "tiny": [
+    "11px Type",
+    "11px Juste",
+    "11px Pays",
+    "11px Région",
+    "11px Juste",
+    "11px Appellation",
+    "11px Cépage(s)",
+    "11px À revoir",
+    "11px Millésime"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 21,
+   "name": "comparaison",
+   "parcours": "Aveugle",
+   "url": "#/comparison/d-aveugle",
+   "height": 2578,
+   "screens": 3.1,
+   "title": "MyWine",
+   "h1": [
+    "Comparaison"
+   ],
+   "words": 249,
+   "middots": 3,
+   "upperTexts": [
+    "Tes hypothèses vs la réalité",
+    "←",
+    "Ample",
+    "↑",
+    "↓",
+    "Mes hypothèses",
+    "La réalité",
+    "Juste",
+    "À revoir",
+    "Juste"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     298
+    ],
+    [
+     "13px",
+     43
+    ],
+    [
+     "11px",
+     32
+    ],
+    [
+     "17px",
+     2
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     329
+    ],
+    [
+     "600",
+     42
+    ],
+    [
+     "700",
+     4
+    ]
+   ],
+   "radii": [
+    [
+     "999px",
+     22
+    ],
+    [
+     "10px",
+     10
+    ],
+    [
+     "4px",
+     3
+    ]
+   ],
+   "shadows": [
+    [
+     "rgba(28, 21, 18, 0.06) 0px 1px 3px 0px",
+     2
+    ]
+   ],
+   "cards": 6,
+   "buttons": 5,
+   "lowContrast": [
+    {
+     "t": "—",
+     "size": 15,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "comp-missing"
+    },
+    {
+     "t": "—",
+     "size": 15,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "comp-missing"
+    }
+   ],
+   "tiny": [
+    "11px Tes hypothèses vs la réalité",
+    "11px Léger",
+    "11px Ample",
+    "11px Faible",
+    "11px Vive",
+    "11px ←",
+    "11px Ample",
+    "11px ↑",
+    "11px ↓",
+    "11px Chardonnay",
+    "11px Sémillon",
+    "11px Grenache Blanc",
+    "11px Pinot Gris",
+    "11px Riesling",
+    "11px Toi",
+    "11px Deux cépages proches sur la carte se ressemblent en bouche. ",
+    "11px Mes hypothèses",
+    "11px La réalité",
+    "11px Type",
+    "11px Juste",
+    "11px Cépage(s)",
+    "11px À revoir",
+    "11px Pays",
+    "11px Région",
+    "11px Juste",
+    "11px Appellation",
+    "11px Millésime",
+    "11px Loire",
+    "11px Repères généraux : chaque vin a le droit de s'en écarter."
+   ],
+   "smallTargets": [
+    {
+     "label": "Chenin Blanc",
+     "w": 83,
+     "h": 20,
+     "cls": "text-link strong"
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 22,
+   "name": "cepage",
+   "parcours": "Apprendre",
+   "url": "#/grape/Chenin%20Blanc",
+   "height": 1801,
+   "screens": 2.1,
+   "title": "MyWine",
+   "h1": [
+    "Chenin Blanc"
+   ],
+   "words": 125,
+   "middots": 1,
+   "upperTexts": [
+    "Cépage blanc · Vif et tendu",
+    "←",
+    "Ample",
+    "↑",
+    "↓"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     259
+    ],
+    [
+     "13px",
+     27
+    ],
+    [
+     "11px",
+     19
+    ],
+    [
+     "17px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     291
+    ],
+    [
+     "600",
+     13
+    ],
+    [
+     "700",
+     2
+    ]
+   ],
+   "radii": [
+    [
+     "999px",
+     18
+    ],
+    [
+     "10px",
+     6
+    ],
+    [
+     "6px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 4,
+   "buttons": 6,
+   "lowContrast": [],
+   "tiny": [
+    "11px Cépage blanc · Vif et tendu",
+    "11px Léger",
+    "11px Ample",
+    "11px Faible",
+    "11px Vive",
+    "11px Repères généraux : chaque vin a le droit de s'en écarter.",
+    "11px ←",
+    "11px Ample",
+    "11px ↑",
+    "11px ↓",
+    "11px Chardonnay",
+    "11px Sauvignon Blanc",
+    "11px Riesling",
+    "11px Sémillon",
+    "11px Grenache Blanc",
+    "11px Pinot Gris",
+    "11px Loire"
+   ],
+   "smallTargets": [
+    {
+     "label": "Chardonnay",
+     "w": 75,
+     "h": 20,
+     "cls": "text-link"
+    },
+    {
+     "label": "Sauvignon Blanc",
+     "w": 103,
+     "h": 20,
+     "cls": "text-link"
+    },
+    {
+     "label": "Riesling",
+     "w": 48,
+     "h": 20,
+     "cls": "text-link"
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 23,
+   "name": "quiz",
+   "parcours": "Apprendre",
+   "url": "#/quiz",
+   "height": 844,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "Quel cépage ?"
+   ],
+   "words": 32,
+   "middots": 0,
+   "upperTexts": [
+    "Entraînement"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     49
+    ],
+    [
+     "11px",
+     7
+    ],
+    [
+     "13px",
+     6
+    ],
+    [
+     "17px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     51
+    ],
+    [
+     "600",
+     12
+    ]
+   ],
+   "radii": [
+    [
+     "999px",
+     12
+    ],
+    [
+     "10px",
+     6
+    ],
+    [
+     "6px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 1,
+   "buttons": 6,
+   "lowContrast": [],
+   "tiny": [
+    "11px Entraînement",
+    "11px Léger",
+    "11px Ample",
+    "11px Faible",
+    "11px Vive"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 24,
+   "name": "plusieurs-accueil",
+   "parcours": "À plusieurs",
+   "url": "#/group",
+   "height": 844,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "Dégustation à plusieurs",
+    "Qui a la bouteille ?"
+   ],
+   "words": 47,
+   "middots": 0,
+   "upperTexts": [],
+   "fontSizes": [
+    [
+     "15px",
+     20
+    ],
+    [
+     "13px",
+     2
+    ],
+    [
+     "17px",
+     1
+    ],
+    [
+     "24px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     20
+    ],
+    [
+     "600",
+     4
+    ]
+   ],
+   "radii": [
+    [
+     "10px",
+     2
+    ],
+    [
+     "6px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 3,
+   "lowContrast": [],
+   "tiny": [],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 25,
+   "name": "hote-nouvelle",
+   "parcours": "À plusieurs",
+   "url": "#/host/new",
+   "height": 1312,
+   "screens": 1.6,
+   "title": "MyWine",
+   "h1": [
+    "La bouteille à faire deviner"
+   ],
+   "words": 68,
+   "middots": 0,
+   "upperTexts": [
+    "Dégustation à plusieurs"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     41
+    ],
+    [
+     "13px",
+     33
+    ],
+    [
+     "16px",
+     5
+    ],
+    [
+     "11px",
+     2
+    ],
+    [
+     "17px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     65
+    ],
+    [
+     "600",
+     17
+    ]
+   ],
+   "radii": [
+    [
+     "999px",
+     14
+    ],
+    [
+     "6px",
+     7
+    ],
+    [
+     "10px",
+     5
+    ]
+   ],
+   "shadows": [],
+   "cards": 3,
+   "buttons": 15,
+   "lowContrast": [
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    },
+    {
+     "t": "• optionnel",
+     "size": 13,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "field-optional"
+    }
+   ],
+   "tiny": [
+    "11px Dégustation à plusieurs",
+    "11px 0"
+   ],
+   "smallTargets": [
+    {
+     "label": "Rouge",
+     "w": 93,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Blanc",
+     "w": 88,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Rosé",
+     "w": 84,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Pétillant",
+     "w": 103,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Orange",
+     "w": 99,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Clairet",
+     "w": 94,
+     "h": 36,
+     "cls": "chip "
+    },
+    {
+     "label": "Autre",
+     "w": 87,
+     "h": 36,
+     "cls": "chip "
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 26,
+   "name": "rejoindre-scan",
+   "parcours": "À plusieurs",
+   "url": "#/join",
+   "height": 844,
+   "screens": 1,
+   "title": "MyWine",
+   "h1": [
+    "Rejoindre une dégustation"
+   ],
+   "words": 35,
+   "middots": 0,
+   "upperTexts": [
+    "Dégustation à plusieurs"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     15
+    ],
+    [
+     "13px",
+     3
+    ],
+    [
+     "11px",
+     1
+    ],
+    [
+     "17px",
+     1
+    ],
+    [
+     "16px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     16
+    ],
+    [
+     "600",
+     5
+    ]
+   ],
+   "radii": [
+    [
+     "6px",
+     3
+    ],
+    [
+     "10px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 0,
+   "buttons": 3,
+   "lowContrast": [],
+   "tiny": [
+    "11px Dégustation à plusieurs"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 27,
+   "name": "invite-resultat",
+   "parcours": "À plusieurs",
+   "url": "#/comparison/d-lea",
+   "height": 3443,
+   "screens": 4.1,
+   "title": "MyWine",
+   "h1": [
+    "Comparaison"
+   ],
+   "words": 254,
+   "middots": 2,
+   "upperTexts": [
+    "Hôte : Camille",
+    "←",
+    "Puissant",
+    "↑",
+    "↓",
+    "Mes hypothèses",
+    "La réalité",
+    "Juste",
+    "Juste",
+    "Juste"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     291
+    ],
+    [
+     "13px",
+     47
+    ],
+    [
+     "11px",
+     36
+    ],
+    [
+     "17px",
+     2
+    ],
+    [
+     "16px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     331
+    ],
+    [
+     "600",
+     43
+    ],
+    [
+     "700",
+     3
+    ]
+   ],
+   "radii": [
+    [
+     "999px",
+     25
+    ],
+    [
+     "10px",
+     12
+    ],
+    [
+     "4px",
+     3
+    ],
+    [
+     "6px",
+     2
+    ]
+   ],
+   "shadows": [
+    [
+     "rgba(28, 21, 18, 0.06) 0px 1px 3px 0px",
+     2
+    ]
+   ],
+   "cards": 7,
+   "buttons": 10,
+   "lowContrast": [
+    {
+     "t": "—",
+     "size": 15,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "comp-missing"
+    },
+    {
+     "t": "—",
+     "size": 15,
+     "weight": 400,
+     "ratio": 2.27,
+     "need": 4.5,
+     "upper": false,
+     "tag": "span",
+     "cls": "comp-missing"
+    }
+   ],
+   "tiny": [
+    "11px Hôte : Camille",
+    "11px Camille",
+    "11px Discrets",
+    "11px Marqués",
+    "11px Léger",
+    "11px Ample",
+    "11px Faible",
+    "11px Vive",
+    "11px ←",
+    "11px Puissant",
+    "11px ↑",
+    "11px ↓",
+    "11px Grenache",
+    "11px Merlot",
+    "11px Pinot Noir",
+    "11px Cabernet Sauvignon",
+    "11px Cabernet Franc",
+    "11px Gamay",
+    "11px Deux cépages proches sur la carte se ressemblent en bouche. ",
+    "11px Mes hypothèses",
+    "11px La réalité",
+    "11px Type",
+    "11px Juste",
+    "11px Cépage(s)",
+    "11px Juste",
+    "11px Pays",
+    "11px Région",
+    "11px Juste",
+    "11px Appellation",
+    "11px Millésime",
+    "11px Rhône",
+    "11px Repères généraux : chaque vin a le droit de s'en écarter."
+   ],
+   "smallTargets": [
+    {
+     "label": "Ton prénom",
+     "w": 324,
+     "h": 16,
+     "cls": "field-label"
+    },
+    {
+     "label": "Syrah",
+     "w": 37,
+     "h": 20,
+     "cls": "text-link strong"
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 28,
+   "name": "hote-invitation",
+   "parcours": "À plusieurs",
+   "url": "#/host/d-hote",
+   "height": 1346,
+   "screens": 1.6,
+   "title": "MyWine",
+   "h1": [
+    "Saint-Joseph"
+   ],
+   "words": 135,
+   "middots": 4,
+   "upperTexts": [
+    "Dégustation à plusieurs"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     40
+    ],
+    [
+     "13px",
+     8
+    ],
+    [
+     "11px",
+     2
+    ],
+    [
+     "17px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     29
+    ],
+    [
+     "600",
+     22
+    ]
+   ],
+   "radii": [
+    [
+     "10px",
+     8
+    ],
+    [
+     "6px",
+     2
+    ]
+   ],
+   "shadows": [],
+   "cards": 4,
+   "buttons": 5,
+   "lowContrast": [],
+   "tiny": [
+    "11px Dégustation à plusieurs",
+    "11px Si le QR code a du mal à passer, monte la luminosité ou part"
+   ],
+   "smallTargets": [],
+   "horizontalOverflow": 0,
+   "images": []
+  },
+  {
+   "n": 29,
+   "name": "palais",
+   "parcours": "Mon palais",
+   "url": "#/palate",
+   "height": 2725,
+   "screens": 3.2,
+   "title": "MyWine",
+   "h1": [
+    "Mon palais"
+   ],
+   "words": 318,
+   "middots": 10,
+   "upperTexts": [
+    "50 vins au journal",
+    "←",
+    "Puissant",
+    "↑",
+    "↓",
+    "←",
+    "Ample",
+    "↑",
+    "↓"
+   ],
+   "fontSizes": [
+    [
+     "15px",
+     458
+    ],
+    [
+     "13px",
+     138
+    ],
+    [
+     "11px",
+     42
+    ],
+    [
+     "17px",
+     1
+    ]
+   ],
+   "fontWeights": [
+    [
+     "400",
+     603
+    ],
+    [
+     "600",
+     32
+    ],
+    [
+     "700",
+     4
+    ]
+   ],
+   "radii": [
+    [
+     "999px",
+     45
+    ],
+    [
+     "10px",
+     5
+    ],
+    [
+     "6px",
+     1
+    ]
+   ],
+   "shadows": [],
+   "cards": 4,
+   "buttons": 8,
+   "lowContrast": [],
+   "tiny": [
+    "11px 50 vins au journal",
+    "11px ←",
+    "11px Puissant",
+    "11px ↑",
+    "11px ↓",
+    "11px Dolcetto",
+    "11px Bobal",
+    "11px Sciaccarellu",
+    "11px Grenache",
+    "11px Merlot",
+    "11px Pinot Noir",
+    "11px Cabernet Sauvignon",
+    "11px Syrah",
+    "11px Cabernet Franc",
+    "11px ←",
+    "11px Ample",
+    "11px ↑",
+    "11px ↓",
+    "11px Romorantin",
+    "11px Grüner Veltliner",
+    "11px Chardonnay",
+    "11px Sauvignon Blanc",
+    "11px Sémillon",
+    "11px Grenache Blanc",
+    "11px Pinot Gris",
+    "11px Riesling",
+    "11px 2 vins à bulles aimés",
+    "11px 1 rosé aimé",
+    "11px 5",
+    "11px Sur",
+    "11px Après trois dégustations à l'aveugle, tu verras ici si tu pe",
+    "11px Alsace",
+    "11px Champagne",
+    "11px Bourgogne",
+    "11px Jura",
+    "11px Beaujolais",
+    "11px Loire",
+    "11px Bordeaux",
+    "11px Sud-Ouest",
+    "11px Rhône",
+    "11px Provence",
+    "11px 10 régions goûtées sur 14"
+   ],
+   "smallTargets": [
+    {
+     "label": "Dolcetto",
+     "w": 53,
+     "h": 19,
+     "cls": "text-link strong"
+    },
+    {
+     "label": "Bobal",
+     "w": 36,
+     "h": 19,
+     "cls": "text-link strong"
+    },
+    {
+     "label": "Sciaccarellu",
+     "w": 77,
+     "h": 19,
+     "cls": "text-link strong"
+    },
+    {
+     "label": "Romorantin",
+     "w": 72,
+     "h": 19,
+     "cls": "text-link strong"
+    },
+    {
+     "label": "Grüner Veltliner",
+     "w": 99,
+     "h": 19,
+     "cls": "text-link strong"
+    },
+    {
+     "label": "Greco",
+     "w": 38,
+     "h": 19,
+     "cls": "text-link strong"
+    }
+   ],
+   "horizontalOverflow": 0,
+   "images": []
+  }
+ ]
+}
