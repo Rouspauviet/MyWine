@@ -936,3 +936,24 @@ button.banner { text-align: left; width: 100%; }
 .nuance .swatch-color { width: 34px; height: 34px; }
 .nuance:active { transform: scale(0.94); }
 .nuance:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* ─── La table à plusieurs : ce que la table regarde, sur le champ ─── */
+.host-stage { align-items: center; text-align: center; }
+.qr-plate { display: block; width: min(var(--qr-plate), 100%); aspect-ratio: 1; padding: var(--s-3); background: var(--surface); border-radius: var(--r-xl); }
+.qr-plate.empty { background: var(--surface); opacity: 0.5; }
+.host-code { font-family: var(--font-display); font-size: var(--f-display); letter-spacing: 0.12em; text-indent: 0.12em; color: var(--on-field); padding: var(--s-6) 0 var(--s-2); }
+.join-stage { flex-direction: row; align-items: flex-end; gap: var(--s-4); }
+.join-stage .home-bottle { position: static; width: var(--join-bottle); flex-shrink: 0; height: auto; }
+.join-stage .land-say.big { padding-bottom: var(--s-2); text-wrap: balance; }
+
+/* ─── Lot 5 : plus d'accent terre cuite sur la feuille (règle : la couleur est un champ entier).
+   Ce qu'on choisit et les actions secondaires passent à l'encre ; la terre cuite reste le champ. ─── */
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+.chip.active { background: var(--ink); border-color: var(--ink); color: var(--on-field); }
+.swatch.active { background: var(--surface); border-color: var(--ink); }
+.swatch.active .stain-rim { stroke: var(--ink); }
+.swatch.active .swatch-name { color: var(--ink); }
+.gauge-step.on { border-color: var(--border-strong); background: var(--surface); }
+.gauge-step.on .gauge-bar { background: var(--ink); }
+.gauge-value { color: var(--ink); }
+.progress-fill { background: var(--ink); }

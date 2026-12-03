@@ -2,8 +2,8 @@
 // La vraie bouteille reste chiffrée dans la fiche jusqu'à la saisie du code de révélation.
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { EyeOff, Play } from 'lucide-react'
-import { Screen, Body, Footer, Loading } from '../components/Layout'
+import { Screen, Header, Body, Footer, Loading } from '../components/Layout'
+import { MaskedBottle } from '../components/HomeArt'
 import LevelPicker from '../components/LevelPicker'
 import * as db from '../db/db'
 import { readInvitation, isSessionSupported } from '../utils/session'
@@ -80,24 +80,23 @@ export default function Join() {
 
   return (
     <Screen>
-      <Body className="centered">
-        <div className="hero">
-          <EyeOff size={32} className="hero-icon" />
-          <h1 className="hero-title">{invitation.host} t'invite à déguster à l'aveugle</h1>
-          <p className="hero-text">
-            {'Ne regarde pas la bouteille.\nGoûte, note ce que tu perçois, fais tes hypothèses.'}
-          </p>
-          <p className="hero-note">○ {invitation.host} révèlera la bouteille à la fin</p>
+      {/* Le paysage et la feuille : la bouteille masquée sur le champ, le niveau sur la feuille */}
+      <div className="landscape join-field">
+        <Header title="Une invitation" />
+        <div className="land-body join-stage">
+          <MaskedBottle />
+          <p className="land-say big">{invitation.host} t'invite à déguster à l'aveugle</p>
         </div>
+      </div>
+      <Body className="sheet-body-field ritual">
+        <p className="ritual-text">Ne regarde pas la bouteille. Goûte, note ce que tu perçois, fais tes hypothèses : {invitation.host} la révélera à la fin.</p>
         <LevelPicker value={level} onChange={setLevel} />
       </Body>
-      <Footer className="column bare">
-        <button className="btn btn-primary btn-large block" onClick={start}>
-          <Play size={22} /> Commencer la dégustation
-        </button>
+      <Footer className="column">
+        <button className="btn btn-primary block" onClick={start}>Commencer la dégustation</button>
         {/* Dans le navigateur, la fiche n'ira pas dans le journal de l'app installée : on le dit avant de commencer */}
         {!isInstalledApp() && (
-          <p className="muted">Tu as déjà MyWine sur ton écran d'accueil ? Ouvre plutôt l'app, puis Dégustation à plusieurs → Rejoindre : ta fiche ira dans ton journal.</p>
+          <p className="muted">Tu as déjà MyWine sur ton écran d'accueil ? Ouvre plutôt l'app, puis À plusieurs, « Quelqu'un d'autre l'apporte » : ta fiche ira dans ton journal.</p>
         )}
       </Footer>
     </Screen>

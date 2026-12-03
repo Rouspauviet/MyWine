@@ -1,5 +1,7 @@
 // Dégustation à plusieurs — côté hôte : QR code d'invitation à montrer, code de révélation à annoncer, puis les
-// résultats de la table à réunir (décision 2026-12-06-la-table)
+// résultats de la table à réunir (décision 2026-12-06-la-table). Un téléphone par personne.
+// Le paysage et la feuille : le champ porte ce que la table regarde (le QR code, puis le code de révélation en grand) ;
+// la feuille, les étapes de l'hôte.
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import QRCode from 'qrcode'
@@ -51,12 +53,25 @@ export default function HostSession() {
 
   return (
     <Screen>
-      <Header title={recordTitle(record)} label="Dégustation à plusieurs" onBack={() => navigate('/', { replace: true })} />
-      <Body>
+      <div className="landscape host-field">
+        <Header title="La table" onBack={() => navigate('/', { replace: true })} />
+        <div className="land-body host-stage" aria-live="polite">
+          {showCode ? (
+            <>
+              <p className="host-code" aria-label="Code de révélation">{session.code}</p>
+              <p className="land-say">Annonce ce code : chacun le saisit pour découvrir la bouteille.</p>
+            </>
+          ) : (
+            <>
+              {qr ? <img className="qr-plate" src={qr} alt="QR code d'invitation" /> : <span className="qr-plate empty" />}
+              <p className="land-say">Scanne pour goûter {recordTitle(record) === 'Vin inconnu' ? 'ce vin' : 'la bouteille'} à l'aveugle avec {session.hostName}.</p>
+            </>
+          )}
+        </div>
+      </div>
+      <Body className="sheet-body-field">
         <Card title="1. Invite tes convives">
-          <p className="step-text">Chacun scanne ce QR code avec l'appareil photo de son téléphone, ou ouvre le lien que tu partages.</p>
-          {qr ? <img className="qr" src={qr} alt="QR code d'invitation" /> : <p className="muted">Génération du QR code…</p>}
-          <p className="muted">Si le QR code a du mal à passer, monte la luminosité ou partage le lien.</p>
+          <p className="step-text">Chacun scanne le QR code avec l'appareil photo de son téléphone, ou ouvre le lien que tu partages. S'il a du mal à passer, monte la luminosité.</p>
           <button className="btn btn-secondary block" onClick={share}>
             <Share2 size={18} /> {copied ? 'Lien copié' : 'Partager le lien'}
           </button>
@@ -68,9 +83,8 @@ export default function HostSession() {
 
         <Card title="3. Révèle la bouteille">
           <p className="step-text">Quand tout le monde a terminé, annonce ce code. Chacun le saisit pour découvrir la bouteille et sa comparaison.</p>
-          {showCode && <p className="reveal-code" aria-label="Code de révélation">{session.code}</p>}
           <button className="btn btn-primary block" onClick={() => setShowCode(v => !v)}>
-            {showCode ? <><EyeOff size={18} /> Masquer le code</> : <><Eye size={18} /> Afficher le code de révélation</>}
+            {showCode ? <><EyeOff size={18} /> Revenir au QR code</> : <><Eye size={18} /> Afficher le code de révélation</>}
           </button>
         </Card>
 

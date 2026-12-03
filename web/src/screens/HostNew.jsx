@@ -54,7 +54,7 @@ export default function HostNew() {
 
   return (
     <Screen>
-      <Header title="La bouteille à faire deviner" label="Dégustation à plusieurs" onBack={() => navigate(-1)} />
+      <Header title="La bouteille à faire deviner" onBack={() => navigate(-1)} />
       <Body>
         {!supported && (
           <p className="banner error">La dégustation à plusieurs nécessite la version en ligne de l'app (HTTPS). Elle ne fonctionne pas sur cette adresse de test.</p>

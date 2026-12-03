@@ -103,7 +103,11 @@ basiques. Ordre validé par l'utilisateur, à faire **dans cet ordre**, chaque p
    (le téléphone au milieu, ou qui circule).
    *Fait le 2026-12-03* : la longueur au geste (décision 2026-12-10-longueur-au-geste) et le nuancier
    (décision 2026-12-10-nuancier-mon-palais), avec frontend-design. Au passage, plus aucun point médian affiché.
-   Reste : la table à plusieurs, à trancher avec l'utilisateur (téléphone au milieu, ou qui circule).
+   La table à plusieurs : **un téléphone par personne** (tranché par l'utilisateur le 2026-12-03, le modèle existant).
+   Fait : chez l'hôte, le champ porte le QR code sur une plaque de lin, puis le code de révélation en grand ; chez
+   l'invité, la bouteille masquée et l'invitation. Audit redesign-existing-projects (libellés au-dessus des titres,
+   icône centrée, « ○ », « → » retirés). Au passage, lot 5 : boutons secondaires, pastilles, robes et jauges
+   choisies passent à l'encre ; la terre cuite ne reste qu'en champ.
 
 **Retour utilisateur sur le prototype « paysage et feuille »** : sur le fond terre cuite, **la carte ne se voit pas**.
 À régler avant de poser d'autres cartes sur un champ (révélation, journal).
