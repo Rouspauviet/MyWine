@@ -94,3 +94,6 @@ réflexe ?
 - 2026-12-03 — **Le pourquoi est tranché** : voir [pourquoi.md](pourquoi.md) (oser, déguster, se parler, travailler son
   palais, se connaître). Phrase et cinq principes proposés, à valider. Toute la suite (atelier, directions, parcours)
   part de ce texte, plus des usages.
+- 2026-12-03 — Atelier rempli. Synthèse : [atelier-synthese.md](atelier-synthese.md) (« élégance canaille », Gloock,
+  papier et lin, dessins à l'encre produits par nous). Palettes recadrées : papier + encre + une touche (section 9).
+  **Ensuite** : vote des touches, puis 3 pistes sur un seul écran, du plus « maison » au plus « canaille ».

@@ -33,3 +33,5 @@ Direction qui se dessine : **l'élégance canaille**. Le savoir-faire et la cult
 on prend le vin au sérieux, jamais soi-même. Sert le pourquoi (oser : le rire désamorce l'intimidation ; se parler :
 un dessin drôle se montre à table).
 Question ouverte : qui dessine (illustrateur, ou style que l'on peut produire nous-mêmes).
+Tranché : **dessins produits par nous** (traits simples, hachures, taches d'encre), pas d'illustrateur pour l'instant.
+Conséquence sur les palettes : papier + encre + **une seule touche** de couleur ; section 9 de l'atelier (7 touches).
