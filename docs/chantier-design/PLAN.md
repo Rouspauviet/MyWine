@@ -86,3 +86,8 @@ réflexe ?
 - 2026-12-03 — **Phase 2 : planches livrées.** Trois directions (`directions.md`) × quatre écrans témoins (Accueil,
   Dégustation, Révélation, Journal), page « Directions » du canevas (DA*, DB*, DC*). Polices de texte embarquées
   proposées dans le budget de 120 Ko. **En attente** : choix de l'utilisateur (une direction, ou un mélange) avant la phase 3.
+- 2026-12-03 — **Pas de recul demandé par l'utilisateur** (« j'ai du mal » face aux trois directions). On revient à l'étape
+  de cadrage d'un designer : atelier à remplir (cadre, curseurs de personnalité, paires « ceci ou cela », planches de
+  polices, couleurs, matières, références) : https://claude.ai/artifact/HCwBubeogpDXTEpPHptAAC (réponses dans sa base,
+  document `atelier/reponses`). **Ensuite** : lire les réponses, rédiger 3 à 5 principes de design à faire valider,
+  puis seulement refaire des pistes. Les directions A, B, C restent sur le canevas comme matière à réagir.
