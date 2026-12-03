@@ -97,3 +97,7 @@ réflexe ?
 - 2026-12-03 — Atelier rempli. Synthèse : [atelier-synthese.md](atelier-synthese.md) (« élégance canaille », Gloock,
   papier et lin, dessins à l'encre produits par nous). Palettes recadrées : papier + encre + une touche (section 9).
   **Ensuite** : vote des touches, puis 3 pistes sur un seul écran, du plus « maison » au plus « canaille ».
+- 2026-12-03 — Nom **Gumi** retenu (décision 2026-12-08), personnage **Bok** le crapaud. Palettes non figées : terre
+  cuite et lin, sanguine sur papier, tabac et lie-de-vin restent ouvertes. Planche de personnage (6 poses + 2 logos +
+  icône) : https://claude.ai/artifact/GDMDbGorYa1cTWRVXnq8UU (source dans le scratchpad, à verser dans le dépôt quand
+  le style sera validé). **Ensuite** : retours sur Bok, puis 3 pistes sur un écran.
