@@ -122,3 +122,8 @@ réflexe ?
   https://claude.ai/artifact/N5FCWYBcih8cf6if3P8yDv. **En attente** : choix du fil rouge et des idées à pousser.
 - 2026-12-03 — Idée « le verre qui se remplit » (et les deux verres côte à côte) **écartée** : prototype en shader essayé
   (verre de dégustation sans pied), jugé loin du niveau de qualité attendu. Dix idées restent sur la page d'idées.
+- 2026-12-03 — **Fil rouge proposé, tiré du pourquoi : « Explorer ton goût »** (candidats écartés : tes mots, le miroir,
+  la table). La carte des saveurs en est l'objet : déguster = situer son vin, révéler = découvrir où il était,
+  Mon palais = une carte sous brouillard que chaque verre lève, avec « à essayer » au bord. Trois écrans avec les vraies
+  positions des 48 cépages rouges de la base : https://claude.ai/artifact/FdPqV1BZW3prAKvEar3pfr.
+  **En attente** : validation du fil rouge.
