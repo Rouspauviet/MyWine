@@ -157,7 +157,7 @@ async function main() {
   check('Structure d\'un rouge : chaleur avant longueur, sucrosité ensuite', /Chaleur \(alcool\)[\s\S]*Longueur[\s\S]*Sucrosité/.test(mouth))
 
   // Explorer ce que tu dégustes : à l'étape Structure, la carte suit les notes (Amateur) — décision 2026-12-09
-  check('Structure : « Où est ton vin ? » invite à noter la matière', /Où est ton vin \?/.test(mouth) && /Note la matière et l'acidité/.test(mouth))
+  check('Structure : le champ invite à noter la matière', /Note la matière et l'acidité/.test(mouth))
   await page.evaluate(async (rec) => {
     await new Promise((ok, ko) => {
       const q = indexedDB.open('mywine', 1)
@@ -169,13 +169,13 @@ async function main() {
   await go('/tasting/test-en-cours')
   const where = await text()
   check('Structure : ton vin sur la carte, trois cépages proches nommés, rien de la bouteille',
-    /Plutôt léger et vif/.test(where) && /Proche de/.test(where) && await page.locator('.where svg.flavor .flavor-you').count() === 1 && !/Saint-Joseph|Domaine de test/.test(where))
+    /Plutôt léger et vif/.test(where) && /Proche de/.test(where) && await page.locator('.landscape svg.flavor .flavor-you').count() === 1 && !/Saint-Joseph|Domaine de test/.test(where))
   // Confirmé : la carte et son point, sans cépages proches (aucun indice) ; Expert : pas de carte
   for (const [level, expected] of [['confirme', true], ['expert', false]]) {
     await page.evaluate(async (lv) => new Promise((ok) => { const q = indexedDB.open('mywine', 1); q.onsuccess = () => { const st = q.result.transaction('records', 'readwrite').objectStore('records'); st.get('test-en-cours').onsuccess = (e) => { st.put({ ...e.target.result, level: lv }).onsuccess = ok } } }), level)
     await go('/home'); await go('/tasting/test-en-cours')
-    const shown = await page.locator('.where svg.flavor .flavor-you').count() === 1
-    check(`Structure (${level}) : ${expected ? 'la carte sans cépages proches' : 'pas de carte'}`, expected ? shown && !/Proche de/.test(await text()) && /Plutôt léger et vif/.test(await text()) : !shown && !/Où est ton vin/.test(await text()))
+    const shown = await page.locator('.landscape svg.flavor .flavor-you').count() === 1
+    check(`Structure (${level}) : ${expected ? 'la carte sans cépages proches' : 'tes mots, sans carte'}`, expected ? shown && !/Proche de/.test(await text()) && /Plutôt léger et vif/.test(await text()) : !shown && /Plutôt léger et vif/.test(await text()))
   }
   await page.evaluate(() => new Promise(ok => { const q = indexedDB.open('mywine', 1); q.onsuccess = () => { const tx = q.result.transaction('records', 'readwrite'); tx.objectStore('records').delete('test-en-cours'); tx.oncomplete = ok } }))
 

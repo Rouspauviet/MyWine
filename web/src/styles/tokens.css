@@ -149,6 +149,15 @@
   --reveal-photo: 180px;
   --t-reveal: 420ms;  /* ouverture d'une carte de révélation */
   --t-lit: 900ms;     /* la tache du vrai cépage s'allume sur la carte (révélation) */
+  /* Le champ (règle tranchée : la couleur est un champ entier, jamais un accent) */
+  --field: #A4532F;          /* terre cuite en aplat : ce qu'on explore */
+  --on-field: #FBF4EC;       /* texte et traits sur le champ (5:1) */
+  --field-line: rgba(251, 244, 236, 0.32);
+  --field-faint: rgba(251, 244, 236, 0.5);
+  --ink: #2E211A;            /* l'action principale, sur la feuille */
+  --ink-press: #4A3529;
+  --r-sheet: 22px;           /* bord de la feuille qui recouvre le champ */
+  --field-map-h: 34dvh;      /* hauteur de la carte dans le champ */
   --fog-opacity: 0.86; /* brouillard de Mon palais : ce qui n'a pas encore été goûté */
   --o-faded: 0.18;    /* trace très pâle (journal vide) */
 

@@ -4,7 +4,6 @@
 // Règle anti-révélation : aucune information réelle sur la bouteille n'apparaît ici.
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowRight, Check } from 'lucide-react'
 import { Screen, Header, Body, Footer, ConfirmModal, Loading } from '../components/Layout'
 import { Field, TextField, ChipGroup, Slider } from '../components/Inputs'
 import * as db from '../db/db'
@@ -15,8 +14,9 @@ import { buildClues, focusFor } from '../utils/session'
 import { reason } from '../utils/reasoning'
 import StepHypotheses from '../components/Hypotheses'
 import FlavorMap, { nearestGrapes } from '../components/FlavorMap'
+import { toggleGrape } from '../components/Reasoning'
 import { FLAVOR_AXES } from '../utils/profile'
-import { RobePicker, AromaWheel, Gauge } from '../components/Sensory'
+import { RobePicker, AromaWheel, Gauge, RobeStain } from '../components/Sensory'
 import { aromasOf } from '../data/vues'
 import { recordTitle } from '../utils/text'
 import { Lightbulb, Sparkles } from 'lucide-react'
@@ -149,7 +149,7 @@ export default function Tasting() {
         </Body>
         <Footer>
           <button className="btn btn-primary grow" disabled={!rec.wineType} onClick={goNext}>
-            Continuer <ArrowRight size={18} />
+            Continuer
           </button>
         </Footer>
         <ConfirmModal
@@ -169,16 +169,20 @@ export default function Tasting() {
 
   return (
     <Screen>
-      <Header title={info.label} label={`Étape ${step} / ${TOTAL_STEPS}`} onBack={goBack} progress={step / TOTAL_STEPS} />
-      <Body innerRef={bodyRef}>
+      {/* Le paysage et la feuille (plan lot 5) : en haut, le champ de ce que tu explores ; dessous, la feuille où tu notes */}
+      <div className="landscape">
+        <Header title={info.label} actions={<span className="land-count">{step} sur {TOTAL_STEPS}</span>} onBack={goBack} />
+        <TastingField step={step} rec={rec} level={level} reasoning={reason(rec)}
+          onPick={step === 3 && !rec.session && (level === 'debutant' || level === 'amateur')
+            ? (name) => section('hypotheses')(h => ({ ...h, grapes: toggleGrape(h.grapes ?? [], name, true) }))
+            : undefined} />
+      </div>
+      <Body innerRef={bodyRef} className="sheet-body-field">
         <p className="step-subtitle">{info.subtitle}</p>
         {/* Piste d'attention préparée par l'assistant de l'hôte : affichée pendant qu'on regarde et qu'on goûte */}
         {focus && step <= 2 && <p className="banner focus"><Sparkles size={14} /> {focus}</p>}
         {step === 1 && <StepPerception wineType={rec.wineType} level={level} value={rec.perception} onChange={section('perception')} />}
         {step === 2 && <StepStructure wineType={rec.wineType} level={level} data={structureData} onChange={onStructureChange} history={history} />}
-        {/* Explorer ce que tu dégustes : la carte suit tes notes (Débutant, Amateur ; le Confirmé déguste sans guidage) */}
-        {/* La carte pour tous sauf l'Expert ; au Confirmé, la carte seule, sans cépages proches (aucun indice) */}
-        {step === 2 && level !== 'expert' && <WhereIsYourWine reasoning={reason(rec)} hints={level !== 'confirme'} />}
         {/* Indices à la demande : pour tous sauf l'Expert, qui déguste sans aide */}
         {step === 3 && clues.length > 0 && level !== 'expert' && (
           <ClueBox clues={clues} shown={shownClues.length} onAsk={() => update(r => ({ cluesUsed: (r.cluesUsed ?? 0) + 1 }))} />
@@ -197,9 +201,9 @@ export default function Tasting() {
         )}
       </Body>
       <Footer>
-        <button className="btn btn-ghost" onClick={() => setConfirmAbandon(true)}>Abandonner</button>
+        <button className="link-btn abandon" onClick={() => setConfirmAbandon(true)}>Abandonner</button>
         <button className="btn btn-primary grow" onClick={goNext}>
-          {step < TOTAL_STEPS ? <>Suivant <ArrowRight size={18} /></> : <>Terminer <Check size={18} /></>}
+          {step < TOTAL_STEPS ? 'Suivant' : 'Terminer'}
         </button>
       </Footer>
       <ConfirmModal
@@ -353,27 +357,36 @@ function ClueBox({ clues, shown, onAsk }) {
 
 // ─── « Où est ton vin ? » — la carte des saveurs suit les notes de bouche ─────
 // Ne montre que la base et les notes du dégustateur : rien sur la vraie bouteille (règle 5).
-function WhereIsYourWine({ reasoning, hints }) {
+// Le champ de la dégustation : ce que tu explores, à partir de tes seules notes (règle 5).
+//   étape 1 : la robe choisie (la couleur du vin lui-même) et les familles d'arômes, posées sur le champ
+//   étapes 2 et 3 : ta place sur la carte des saveurs ; cépages proches au Débutant et à l'Amateur, carte seule au
+//   Confirmé, tes mots seuls à l'Expert ; à l'étape 3, tes cépages choisis y sont marqués (touchables en solo guidé)
+function TastingField({ step, rec, level, reasoning, onPick }) {
   const { color, point } = reasoning
   const axes = FLAVOR_AXES[color]
-  if (!axes) return null
-  const near = point && hints ? nearestGrapes(color, point, 3) : []
   const side = (v, [low, high], mid) => v < 2.5 ? low.toLowerCase() : v > 3.5 ? high.toLowerCase() : mid
+  const words = point && axes ? `Plutôt ${side(point.x, axes.x, 'de corps moyen')} et ${side(point.y, axes.y, 'équilibré')}.` : null
+  if (step === 1) {
+    const robe = rec.perception?.robe?.[0]
+    const families = rec.perception?.aromaFamilies ?? []
+    return (
+      <div className="land-body land-nose" aria-live="polite">
+        {robe ? <RobeStain name={robe} /> : <span className="land-stain-empty" aria-hidden="true" />}
+        <p className="land-say">{robe || families.length ? [robe, ...families].filter(Boolean).join(', ') : 'Regarde la robe, puis sens le vin.'}</p>
+      </div>
+    )
+  }
+  if (!axes || level === 'expert') {
+    return <div className="land-body"><p className="land-say big">{words ?? 'Note la matière et l\'acidité.'}</p></div>
+  }
+  const hints = level !== 'confirme'
+  const chosen = step === 3 ? (rec.hypotheses?.grapes ?? []) : []
+  const near = point && hints ? [...new Set([...chosen, ...nearestGrapes(color, point, 3)])] : chosen
   return (
-    <section className="where" aria-live="polite">
-      <h3 className="where-title">Où est ton vin ?</h3>
-      {point ? (
-        <>
-          <FlavorMap color={color} you={point} near={near} />
-          <p className="where-say">
-            Plutôt <b>{side(point.x, axes.x, 'de corps moyen')}</b> et <b>{side(point.y, axes.y, 'équilibré')}</b>.{near.length > 0 && <> Proche de {near.map((n, i) => (
-              <span key={n}>{i ? (i === near.length - 1 ? ' et ' : ', ') : ''}<span className="grape">{n}</span></span>
-            ))}.</>}
-          </p>
-        </>
-      ) : (
-        <p className="where-say">Note la matière et l'acidité : ton vin apparaîtra sur la carte, parmi les cépages qui lui ressemblent.</p>
-      )}
-    </section>
+    <div className="land-body" aria-live="polite">
+      {point ? <FlavorMap color={color} you={point} near={near} onPick={onPick} />
+        : <p className="land-say big">Note la matière et l'acidité : ton vin apparaîtra ici, sur la carte des saveurs.</p>}
+      {point && <p className="land-say">{words}{hints && step === 2 && near.length > 0 && ` Proche de ${near.slice(0, -1).join(', ')} et ${near.at(-1)}.`}{onPick && ' Touche un cépage pour le choisir.'}</p>}
+    </div>
   )
 }

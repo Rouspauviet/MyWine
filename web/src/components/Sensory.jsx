@@ -15,7 +15,7 @@ const toggleIn = (list, value) => {
 
 // Une robe = une goutte de ce vin séchée sur le papier du carnet (décision 2026-12-03-gouttes-de-robe) :
 // plate, un peu irrégulière, le bord plus soutenu que le centre comme une vraie tache. Même esprit que le logogramme.
-function RobeStain({ name }) {
+export function RobeStain({ name }) {
   const color = `var(${robeToken(name) ?? '--surface-alt'})`
   const d = stainPath(name)
   return (

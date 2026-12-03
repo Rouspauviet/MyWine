@@ -812,3 +812,41 @@ button.banner { text-align: left; width: 100%; }
 .choice-main { flex: 1; display: flex; flex-direction: column; gap: var(--s-1); }
 .choice-title { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.2; color: var(--text); }
 .choice-text { font-size: var(--f-sm); line-height: 1.5; max-width: 36ch; }
+
+/* ─── Le paysage et la feuille (plan lot 5, règle « couleur en champ ») ───────────────────────────────────
+   En haut, le champ terre cuite : ce que tu explores. Dessous, la feuille de lin qui le recouvre : ce que tu notes. */
+.screen:has(> .landscape) { background: var(--field); }
+.landscape { flex-shrink: 0; color: var(--on-field); padding-bottom: calc(var(--s-4) + var(--r-sheet)); }
+.landscape .header { background: transparent; border-bottom: none; color: var(--on-field); }
+.landscape .header-title { font-family: var(--font-display); font-weight: 400; font-size: var(--f-2xl); }
+.landscape .icon-btn.soft { background: rgba(251, 244, 236, 0.14); color: var(--on-field); }
+.land-count { font-size: var(--f-sm); color: var(--on-field); padding-right: var(--s-1); white-space: nowrap; }
+.land-body { padding: 0 var(--s-4); display: flex; flex-direction: column; gap: var(--s-2); }
+.land-say { font-size: var(--f-base); line-height: 1.45; color: var(--on-field); text-wrap: pretty; }
+.land-say.big { font-family: var(--font-display); font-size: var(--f-2xl); line-height: 1.15; padding: var(--s-4) 0 var(--s-2); }
+.land-nose { flex-direction: row; align-items: center; gap: var(--s-4); padding-top: var(--s-2); }
+.land-nose .swatch-color { width: 72px; height: 72px; flex-shrink: 0; }
+.land-nose .land-say { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.2; }
+.land-stain-empty { width: 72px; height: 72px; flex-shrink: 0; border-radius: 50%; border: 1.5px dashed var(--field-faint); }
+.screen:has(> .landscape) > .body { background: var(--bg); border-radius: var(--r-sheet) var(--r-sheet) 0 0; margin-top: calc(-1 * var(--r-sheet)); position: relative; }
+.screen:has(> .landscape) > .footer { background: var(--bg); }
+
+/* La carte posée sur le champ : traits de lin, pas de cadre */
+.landscape svg.flavor { display: block; width: 100%; max-height: var(--field-map-h); margin: 0 auto; }
+.landscape .flavor-frame { fill: none; stroke: var(--field-line); }
+.landscape .flavor-contour { stroke: var(--on-field); stroke-opacity: 0.22; }
+.landscape .flavor-contour.c1, .landscape .flavor-contour.c3, .landscape .flavor-contour.c5 { stroke-opacity: 0.34; }
+.landscape .flavor-end { fill: var(--on-field); }
+.landscape .flavor-dot, .landscape .flavor-grape.skin-blanc .flavor-dot { fill: var(--field-faint); stroke: none; }
+.landscape .flavor-grape.key .flavor-dot { fill: var(--on-field); stroke: var(--on-field); }
+.landscape .flavor-name, .landscape .flavor-name.near, .landscape .flavor-name.landmark { fill: var(--on-field); stroke: var(--field); }
+.landscape .flavor-name.landmark { fill-opacity: 0.75; }
+.landscape .zone-near { stroke: var(--on-field); stroke-opacity: 0.55; }
+.landscape .flavor-leader { stroke: var(--on-field); }
+.landscape .flavor-you circle { fill: var(--ink); stroke: var(--on-field); stroke-width: 2; }
+.landscape .flavor-you .you-halo { fill: var(--on-field); fill-opacity: 0.22; stroke: none; }
+.landscape .flavor-you text { fill: var(--on-field); stroke: var(--field); }
+
+/* L'action principale est à l'encre, sur la feuille : la terre cuite reste un champ */
+.btn-primary { background: var(--ink); color: var(--on-field); }
+.btn-primary:active { background: var(--ink-press); }

@@ -8,7 +8,6 @@ import { Field, ChipGroup } from './Inputs'
 import { CLIMATE_OPTIONS } from '../data/wineData'
 import { STYLE_LABELS, findGrape } from '../data/vues'
 import { listInWords } from '../utils/reasoning'
-import FlavorMap from './FlavorMap'
 
 const SOLO_CHOICES = 4 // en solo, nombre de cépages proposés d'abord (les plus compatibles avec les notes)
 
@@ -88,13 +87,8 @@ export function GuidedGrape({ reasoning, grapeOptions, moreOptions = null, fallb
             ? `Le cépage est la variété de raisin. Classés d'après tes notes (robe, bouche, arômes) et ce qu'on trouve en ${typical.place}.`
             : 'Le cépage est la variété de raisin. Voici ceux qui collent le mieux avec ce que tu as noté.'
           : 'Le cépage est la variété de raisin. Une seule proposition est la bonne : regarde laquelle colle le mieux avec ce que tu as noté.'}>
-        {reasoning.point && (
-          <>
-            <Insight>Voici où tes notes te placent. Les cépages proches de toi sont de bonnes pistes{solo ? ' : touche-en un sur la carte pour le choisir' : ''}.</Insight>
-            <FlavorMap color={color} you={reasoning.point} near={names}
-              onPick={solo ? (name) => { if (!chosen.includes(name)) set({ grapes: toggleGrape(chosen, name, true) }) } : undefined} />
-          </>
-        )}
+        {/* la carte est en haut de l'écran, dans le champ de la dégustation */}
+        {reasoning.point && <Insight>La carte en haut montre où tes notes te placent : les cépages proches de toi sont de bonnes pistes{solo ? ', touche-en un pour le choisir' : ''}.</Insight>}
         <p className="muted left">{solo || !moreOptions
           ? 'Plusieurs choix possibles : beaucoup de vins sont des assemblages.'
           : 'Commence par le cépage principal ; si tu penses à un assemblage, d\'autres propositions apparaissent.'}</p>
