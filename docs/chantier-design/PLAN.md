@@ -86,12 +86,17 @@ basiques. Ordre validé par l'utilisateur, à faire **dans cet ordre**, chaque p
    un nez *discret* de *fruits rouges*… ») ; on touche un trou, les mots s'offrent en bas ; chaque mot déplace ton
    point sur la carte du champ. Le formulaire disparaît. Adaptée aux 4 niveaux et aux 6 types de vin.
    Décision écrite d'abord (règle 8).
+   *Mis de côté le 2026-12-03 après un essai* : la phrase à trous contraint trop (avis de l'utilisateur). Code
+   retiré, rien de livré.
 2. **La révélation** : on arrache les bandes de la bouteille, du pays jusqu'au nom ; puis la carte zoome jusqu'au
    vrai lieu, ton idée épinglée et reliée par un trait.
 3. **Le journal** : le champ du haut devient la carte de tes vins (un point par région) ; la liste numérotée reste
    sur la feuille, avec la recherche.
 4. **Ensuite** : la longueur au geste (doigt posé), le nuancier des robes dans Mon palais, puis la table à plusieurs
    (le téléphone au milieu, ou qui circule).
+
+**Retour utilisateur sur le prototype « paysage et feuille »** : sur le fond terre cuite, **la carte ne se voit pas**.
+À régler avant de poser d'autres cartes sur un champ (révélation, journal).
 
 Structure de tous les écrans : **le paysage et la feuille** (champ terre cuite en haut, feuille de lin dessous,
 action à l'encre). Prototype en place sur la dégustation (commit 45ad59f).
