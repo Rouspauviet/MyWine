@@ -40,3 +40,6 @@ Conséquence sur les palettes : papier + encre + **une seule touche** de couleur
 Verre de vin, tache de vin (sauf dans le logo existant). Piste ouverte : **un animal**, en premier lieu **le crapaud**
 (joyau caché dans la tête = ne pas juger un vin à son étiquette ; chante fort sans être beau = oser ; chœur = la
 tablée ; habitant des caves et des vignes vivantes ; peau à pois = pointillé facile à dessiner).
+Validé : le crapaud est le personnage ; le renard garde un écran ou une communication ponctuelle.
+Noms coréens proposés (à trancher) : crapaud « Bok » (복, la chance ; en Corée le crapaud protège la maison), « Doubi »
+(de 두꺼비), « Bori », « Mandu » ; renard « Gumi » (구미 : l'appétit, le goût ; et le renard à neuf queues des contes).
