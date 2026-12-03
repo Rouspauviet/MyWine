@@ -115,3 +115,8 @@ réflexe ?
   (double filet, N° du vin dans le journal, petit mot puis grand nom, ligne rouge). Les choix sont des verbes. Vignette :
   un château au trait (recommandé) ou rien, à trancher. **Ensuite** : appliquer la piste à une étape de dégustation,
   à la révélation et au journal.
+- 2026-12-03 — **Recul demandé** : on ne décline pas d'écrans tant que le thème n'est pas choisi. « La maison » n'était
+  qu'un nom de travail (la piste la plus calme) : la direction s'appelle **terre cuite et lin**. Accueil : « Me souvenir »
+  sur une ligne, château retenu, « Prendre une photo de l'étiquette ». Douze idées d'expérience croquées, par moment
+  (déguster sans formulaire, révéler, garder, à plusieurs) et deux fils rouges (la carte, l'étiquette) :
+  https://claude.ai/artifact/N5FCWYBcih8cf6if3P8yDv. **En attente** : choix du fil rouge et des idées à pousser.
