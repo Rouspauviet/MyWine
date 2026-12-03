@@ -3,7 +3,7 @@
 > Tranché par l'utilisateur le 2026-12-03. Ce texte passe avant toute direction graphique ou tout parcours :
 > une proposition qui ne le sert pas est écartée.
 
-## La phrase (proposition, à valider)
+## La phrase (validée)
 
 **Oser déguster, en parler, et apprendre à se connaître, un verre après l'autre.**
 
@@ -17,9 +17,9 @@
 
 Les usages (Aveugle, Mémoire, À plusieurs, Mon palais) sont le *quoi* : ils servent ces cinq temps.
 
-## Principes de design qui en découlent (brouillon, à valider)
+## Principes de design qui en découlent (validés dans l'idée)
 
-1. **Personne n'est nul ici.** On propose les mots sans les exiger ; aucune réponse n'est ridicule ; jamais de note
+1. **Ce que tu sens compte.** On offre les mots sans les exiger ; chaque réponse a sa valeur ; jamais de note
    globale ni de classement.
 2. **Le rythme du verre.** Une seule chose à la fois, au rythme de la dégustation ; l'app ralentit au lieu de faire remplir.
 3. **La table d'abord.** L'écran se montre, se lit à voix haute, relance la conversation ; il ne la remplace pas.
