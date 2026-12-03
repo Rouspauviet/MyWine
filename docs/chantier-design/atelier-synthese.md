@@ -43,3 +43,9 @@ tablée ; habitant des caves et des vignes vivantes ; peau à pois = pointillé 
 Validé : le crapaud est le personnage ; le renard garde un écran ou une communication ponctuelle.
 Noms coréens proposés (à trancher) : crapaud « Bok » (복, la chance ; en Corée le crapaud protège la maison), « Doubi »
 (de 두꺼비), « Bori », « Mandu » ; renard « Gumi » (구미 : l'appétit, le goût ; et le renard à neuf queues des contes).
+
+## Bok, recadré (2026-12-03)
+Pas mignon, pas cartoon : un crapaud **presque statue**, réaliste et serein, l'ancien de la maison, sommelier et
+sachant (dans l'esprit d'un vieux maître). Il bouge à peine : seul son regard change (paupière lourde, fermée,
+ouverte). Attribut : un **tastevin** au ruban (la touche de couleur) ; le joyau à la révélation.
+Technique : volume sculpté par carte de hauteurs, rendu au pointillé d'encre (fait maison, reproductible).
