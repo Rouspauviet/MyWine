@@ -29,8 +29,8 @@ export function Header({ title, label, onBack, actions, progress }) {
   )
 }
 
-export function Body({ children, className = '', innerRef }) {
-  return <main ref={innerRef} className={`body ${className}`}>{children}</main>
+export function Body({ children, className = '', innerRef, onScroll }) {
+  return <main ref={innerRef} className={`body ${className}`} onScroll={onScroll}>{children}</main>
 }
 
 export function Footer({ children, className = '' }) {

@@ -42,7 +42,7 @@ export default function Quiz() {
 
   return (
     <Screen>
-      <Header title="Quel cépage ?" label="Entraînement" onBack={() => navigate(-1)} />
+      <Header title="Quel cépage ?" onBack={() => navigate(-1)} />
       <Body>
         <Card title={grape.color === 'rouge' ? 'Un rouge qui ressemble à ça' : 'Un blanc qui ressemble à ça'}>
           <ProfileChart solo profile={{ axes: typicalAxes(grape) }} />

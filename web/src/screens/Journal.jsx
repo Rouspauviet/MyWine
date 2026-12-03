@@ -52,13 +52,14 @@ export default function Journal() {
   const placed = Object.values(counts).reduce((a, b) => a + b, 0)
   const elsewhere = (records ?? []).length - placed
 
+  const [folded, setFolded] = useState(false)  // la carte repliée pendant qu'on parcourt la liste
   const filtered = (records ?? []).filter(r => matchesSearch(r, search) && matchesFilter(r, filter) && (!region || regionOf(r) === region))
   // le numéro de chaque vin : son rang d'arrivée au journal (le premier est le N° 1)
   const numbers = new Map([...(records ?? [])].sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? '')).map((r, i) => [r.id, i + 1]))
 
   return (
     <Screen>
-      <div className="landscape journal-field">
+      <div className={`landscape journal-field ${folded ? 'folded' : ''}`}>
         <Header title="Journal" onBack={() => navigate('/', { replace: true })}
           actions={records?.length > 0 && <button className="land-link" onClick={() => navigate('/palate')}>Mon palais</button>} />
         {records !== undefined && (
@@ -99,7 +100,12 @@ export default function Journal() {
           <p className="empty-text">Aucune fiche ne correspond à ta recherche.</p>
         </div>
       ) : (
-        <Body className="journal-sheet">
+        <Body className="journal-sheet" onScroll={e => {
+          // La carte se replie quand on descend dans la liste, et revient en haut de la liste
+          const y = e.currentTarget.scrollTop
+          if (y > 24 && !folded) setFolded(true)
+          else if (y <= 0 && folded) setFolded(false)
+        }}>
           <div className="list">
             {filtered.map(record => {
               const rating = record.style?.rating

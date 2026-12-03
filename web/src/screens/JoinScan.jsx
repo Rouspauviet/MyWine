@@ -33,7 +33,7 @@ export default function JoinScan() {
 
   return (
     <Screen>
-      <Header title="Rejoindre une dégustation" label="Dégustation à plusieurs" onBack={() => navigate(-1)} />
+      <Header title="Rejoindre une dégustation" onBack={() => navigate(-1)} />
       <Body>
         <p className="step-subtitle">Vise le QR code affiché sur le téléphone de l'hôte.</p>
         <QrScanner onRead={onRead} />

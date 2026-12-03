@@ -56,8 +56,8 @@ export default function Palate() {
             <Card key={t.type} title={`Tes ${many}`}>
               <p className="lesson-text">
                 {t.zone
-                  ? <><strong>{t.sentence}</strong>{t.likedGrapes.length > 0 && ` Tes vins aimés : ${t.likedGrapes.join(', ')}.`}</>
-                  : <>Chaque bouteille lève un peu de brouillard. {t.liked ? `${t.liked} ${t.liked > 1 ? `${many} aimés` : `${one} aimé`}` : `Aucun ${one} aimé pour l'instant`} : encore {t.missing} pour dessiner tes {many} préférés.</>}
+                  ? <><strong>{t.sentence}</strong>{t.likedGrapes.length > 0 && ` Tes vins aimés : ${t.likedGrapes.join(', ')}.`}</>
+                  : <>Chaque bouteille lève un peu de brouillard. {t.liked ? `${t.liked} ${t.liked > 1 ? `${many} aimés` : `${one} aimé`}` : `Aucun ${one} aimé pour l'instant`} : encore {t.missing} pour dessiner tes {many} préférés.</>}
               </p>
               <FlavorMap color={t.type} fog likedZone={t.zone ?? null} mine={t.mine} named={t.toTry} onPick={name => navigate(grapePath(name))} />
               <div className={`legend zone-colors type-${t.type}`}>
@@ -78,7 +78,7 @@ export default function Palate() {
         {(!palate.tastes.length || palate.likedRegions.length > 0 || palate.favorites > 0) && (
           <Card title="Ce que tu aimes">
             {!palate.tastes.length && (
-              <p className="muted left">Note tes vins (4 ou 5 étoiles, ou coup de cœur) : dès trois vins aimés d'un même type, tu verras ici le style que tu préfères.</p>
+              <p className="muted left">Note tes vins (4 ou 5 étoiles, ou coup de cœur) : dès trois vins aimés d'un même type, tu verras ici le style que tu préfères.</p>
             )}
             {palate.likedRegions.length > 0 && (
               <>

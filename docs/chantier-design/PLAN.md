@@ -73,6 +73,7 @@ réflexe ?
 
 - Rapport d'audit (privé) : https://claude.ai/artifact/1xxfZz4JnQQtwLh6GpPUzj — source et mesures dans `docs/chantier-design/audit/`.
 - Canevas design (privé) : https://claude.ai/artifact/GCSyxdcv2DectQB5QxpLwd — captures + écrans modifiables.
+- Compte rendu de la journée du 2026-12-03 (changements, décisions, erreurs) : [journee-2026-12-03.md](journee-2026-12-03.md).
 - Scripts de capture utilisés jusqu'ici : hors dépôt (scratchpad de session) ; les nouveaux outils d'audit vivent dans
   `docs/chantier-design/outils/`.
 
@@ -228,3 +229,9 @@ captures, accord, décision écrite, code, puis canevas mis à jour. Le parcours
   **Reste** : les tailles sont en px, la grande taille de texte d'iOS ne s'applique donc pas (à décider) ; la liste du
   journal n'a que le bas de l'écran ; un deux-points orphelin dans Mon palais ; un libellé au-dessus du titre sur
   l'écran Cépage et « M'entraîner ».
+- 2026-12-03 — **Les restes du lot 5 faits** (skill `ui-ux-pro-max`, vérification en 375 px à 17, 23 et 28 px de
+  texte). Le texte suit la taille choisie sur le téléphone (décision 2026-12-10-grande-taille-de-texte) ; la carte du
+  journal se replie quand on parcourt la liste ; deux-points tenus par une espace insécable ; plus aucun libellé
+  au-dessus d'un titre (Cépage passé au paysage et à la feuille). `test:ecrans` 49/49. Compte rendu de la journée :
+  [journee-2026-12-03.md](journee-2026-12-03.md).
+  **Ensuite** : le parcours Mémoire, le canevas à remettre à jour, puis la revue (phase 5).

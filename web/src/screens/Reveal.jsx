@@ -156,7 +156,7 @@ export default function Reveal() {
 
   return (
     <Screen>
-      <Header title="La réalité" label="Révélation" onBack={() => setPhase('choice')} />
+      <Header title="La réalité" onBack={() => setPhase('choice')} />
       <Body>
         {error && <p className="banner error">{error}</p>}
         <BottleForm value={reality} onChange={setReality} photoDraft={photoDraft} />

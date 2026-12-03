@@ -42,8 +42,14 @@ export default function Grape() {
 
   return (
     <Screen>
-      <Header title={grape.name} label={`${grape.color === 'rouge' ? 'Cépage rouge' : 'Cépage blanc'}, ${STYLE_LABELS[grape.style]}`} onBack={back} />
-      <Body>
+      {/* Le paysage et la feuille : le nom du cépage dans le champ, sa couleur et son style dessous, en phrase */}
+      <div className="landscape">
+        <Header title={grape.name} onBack={back} />
+        <div className="land-body">
+          <p className="land-say">{`${grape.color === 'rouge' ? 'Un cépage rouge' : 'Un cépage blanc'}${STYLE_LABELS[grape.style] ? `, ${STYLE_LABELS[grape.style].toLowerCase()}` : ''}.`}</p>
+        </div>
+      </div>
+      <Body className="sheet-body-field">
         <Card title="Son profil typique">
           <p className="lesson-text">{grape.about}</p>
           <ProfileChart solo profile={{ axes: typicalAxes(grape) }} />

@@ -168,7 +168,7 @@ export default function Entry() {
             {summary && (
               <section className="card summary">
                 <p className="summary-main">{summary}</p>
-                <p className="summary-sub">Confiance annoncée : {record.hypotheses?.confidence}/5</p>
+                <p className="summary-sub">Confiance annoncée : {record.hypotheses?.confidence}/5</p>
               </section>
             )}
             <ComparisonTable record={record} />

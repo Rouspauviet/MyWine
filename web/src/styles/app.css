@@ -3,7 +3,10 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body, #root { height: 100%; }
-html { background: var(--bg); }
+html { background: var(--bg); font-size: var(--f-root); }
+/* Grande taille de texte : sur iPhone, la police « corps » du système porte la taille choisie dans Réglages,
+   Affichage et luminosité ; on n'en garde que la taille, la famille reste celle de l'app (body). */
+@supports (font: -apple-system-body) { html { font: -apple-system-body; line-height: normal; } }
 
 body {
   font-family: var(--font);
@@ -818,7 +821,7 @@ button.banner { text-align: left; width: 100%; }
 .screen:has(> .landscape) { background: var(--field); }
 .landscape { flex-shrink: 0; color: var(--on-field); padding-bottom: calc(var(--s-4) + var(--r-sheet)); }
 .landscape .header { background: transparent; border-bottom: none; color: var(--on-field); }
-.landscape .header-title { font-family: var(--font-display); font-weight: 400; font-size: var(--f-2xl); }
+.landscape .header-title { font-family: var(--font-display); font-weight: 400; font-size: var(--f-header); white-space: normal; text-overflow: clip; line-height: 1.1; }
 .landscape .icon-btn.soft { background: rgba(251, 244, 236, 0.14); color: var(--on-field); }
 .land-count { font-size: var(--f-sm); color: var(--on-field); padding-right: var(--s-1); white-space: nowrap; }
 .land-body { padding: 0 var(--s-4); display: flex; flex-direction: column; gap: var(--s-2); }
@@ -968,3 +971,14 @@ button.banner { text-align: left; width: 100%; }
 /* La terre cuite reste un champ : sur la feuille, les actions des réglages s'écrivent à l'encre */
 .action-row { color: var(--ink); }
 .action-row.danger { color: var(--error); }
+
+/* Grande taille de texte (réglage du téléphone) : rien ne se coupe, les rangées passent à la ligne */
+.stars { flex-wrap: wrap; }
+.info-label { width: auto; flex: 0 0 38%; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.level-seg { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5em), 1fr)); }
+.level-seg button { padding: var(--s-1) var(--s-2); overflow-wrap: anywhere; }
+/* Journal : la carte se replie pendant qu'on parcourt la liste, qui prend alors presque tout l'écran */
+.journal-field.folded svg.map { display: none; }
+.journal-field.folded .land-say { padding-top: 0; }
+/* Le lien d'en-tête du champ grandit peu, pour laisser au titre sa place aux grandes tailles de texte */
+.land-link { font-size: min(var(--f-sm), 17px); }

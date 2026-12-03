@@ -330,7 +330,7 @@ export default function Comparison() {
           <p className="land-say big">{summary || (known ? 'Rien à comparer' : 'Comparaison impossible')}</p>
           <p className="land-say">
             {known
-              ? (summary ? `Confiance annoncée : ${record.hypotheses.confidence}/5${helpUsed(record) ? `, ${helpUsed(record)}` : ''}${record.session ? `. Chez ${record.session.hostName}.` : '.'}` : 'Aucune de tes hypothèses ne porte sur un champ renseigné.')
+              ? (summary ? `Confiance annoncée : ${record.hypotheses.confidence}/5${helpUsed(record) ? `, ${helpUsed(record)}` : ''}${record.session ? `. Chez ${record.session.hostName}.` : '.'}` : 'Aucune de tes hypothèses ne porte sur un champ renseigné.')
               : 'Complète la fiche plus tard pour comparer tes hypothèses.'}
           </p>
         </div>

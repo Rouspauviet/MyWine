@@ -69,6 +69,7 @@ Qu'est-ce qui a été décidé ?
 | [2026-12-10-journal-carte-de-tes-vins.md](2026-12-10-journal-carte-de-tes-vins.md) | Journal : la carte de tes vins en haut (un point par région, toucher filtre), la liste sur la feuille | ✅ En vigueur |
 | [2026-12-10-longueur-au-geste.md](2026-12-10-longueur-au-geste.md) | La longueur se mesure doigt posé : la durée donne courte, moyenne ou longue | ✅ En vigueur |
 | [2026-12-10-nuancier-mon-palais.md](2026-12-10-nuancier-mon-palais.md) | Mon palais s'ouvre sur le nuancier des robes de tes vins | ✅ En vigueur |
+| [2026-12-10-grande-taille-de-texte.md](2026-12-10-grande-taille-de-texte.md) | Le texte suit la taille choisie sur le téléphone ; la carte du journal se replie quand on parcourt la liste | ✅ En vigueur |
 
 ## Décisions fondatrices UX (février 2026)
 

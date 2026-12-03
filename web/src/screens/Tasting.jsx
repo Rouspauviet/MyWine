@@ -127,7 +127,7 @@ export default function Tasting() {
   if (step === 0) {
     return (
       <Screen>
-        <Header title="Dégustation à l'aveugle" label={rec.session ? `Organisée par ${rec.session.hostName}` : undefined} onBack={goBack} />
+        <Header title={rec.session ? `Chez ${rec.session.hostName}` : "Dégustation à l'aveugle"} onBack={goBack} />
         <Body>
           <div>
             <h2 className="step-title">Quel type de vin ?</h2>
