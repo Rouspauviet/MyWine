@@ -1,87 +1,139 @@
-// Révélation mise en scène — les réponses se dévoilent une à une, de la plus large à la plus précise,
-// puis la bouteille elle-même. Le dégustateur avance au toucher ; "Tout révéler" saute la séquence.
-// Jouée une seule fois, à la sortie de l'écran Révélation.
-import { useEffect, useRef, useState } from 'react'
-import { Eye, ArrowRight, Wine } from 'lucide-react'
-import { Screen, Body, Footer } from './Layout'
+// Révélation (décision 2026-12-10-revelation-bandes-et-zoom) : on arrache les bandes de la bouteille masquée, du
+// plus large au plus précis. Sous chaque bande, la vraie réponse s'écrit sur l'étiquette ; sur la feuille, elle
+// s'ajoute en tête avec ce que tu pensais. La carte de France zoome sur la région, la carte des saveurs s'allume
+// au cépage. Rien de réel n'est rendu avant que sa bande soit arrachée (règle 5).
+// Jouée une seule fois, à la sortie de l'écran Révélation ; « Tout révéler » saute la séquence.
+import { useEffect, useState } from 'react'
+import { Screen, Header, Body, Footer } from './Layout'
 import FlavorMap from './FlavorMap'
+import FranceMap from './FranceMap'
+import { MAP_REGIONS } from '../data/franceMap'
 import { matchBadge } from '../utils/comparison'
-import { recordTitle, recordSubtitle } from '../utils/text'
+import { recordTitle, normalize } from '../utils/text'
 
-// Du plus large au plus précis : chaque réponse resserre le champ
-const ORDER = ['type', 'country', 'region', 'appellation', 'grapes', 'vintage', 'producer']
+// Ordre d'arrachage, et nom de la bande (ce qu'elle cache)
+const TEAR = [
+  { key: 'country', tape: 'Le pays' },
+  { key: 'region', tape: 'La région' },
+  { key: 'appellation', tape: 'L\'appellation' },
+  { key: 'grapes', tape: 'Le cépage' },
+  { key: 'vintage', tape: 'Le millésime' },
+  { key: 'producer', tape: 'Le producteur' },
+]
+// Place sur l'étiquette, de haut en bas, comme une vraie étiquette
+const ON_LABEL = ['name', 'appellation', 'region', 'country', 'grapes', 'vintage', 'producer']
+const TEAR_MS = 460
 
 export default function RevealSequence({ record, map, fields, photo, onDone }) {
-  const steps = ORDER
-    .map(key => fields.find(f => f.key === key))
-    .filter(Boolean)
-    .map(f => ({ key: f.key, label: f.label, hypo: f.hypo(record) || null, real: f.real(record) || null }))
-    .filter(s => s.real)
-  const [shown, setShown] = useState(0)
-  const lastRef = useRef(null)
-  const bottleShown = shown > steps.length
+  const name = recordTitle(record)
+  const steps = [
+    ...TEAR.map(t => ({ ...t, field: fields.find(f => f.key === t.key) }))
+      .filter(t => t.field && t.field.real(record))
+      .map(t => ({ key: t.key, tape: t.tape, label: t.field.label, hypo: t.field.hypo(record) || null, real: t.field.real(record) })),
+    { key: 'name', tape: 'Le nom', label: 'La bouteille', real: name, hypo: null },
+  ]
+    // Le nom dit déjà le producteur ; s'il n'est que l'appellation, l'appellation devient le nom de l'étiquette
+    .filter(s => s.key !== 'producer' || normalize(s.real) !== normalize(name))
+    .filter((s, _, all) => s.key !== 'name' || !all.some(o => o.key === 'appellation' && normalize(o.real) === normalize(name)))
+  const [shown, setShown] = useState(0)        // bandes arrachées
+  const [tearing, setTearing] = useState(null) // la bande qui s'envole
+  const done = shown >= steps.length
   const matches = record.comparison?.matches ?? {}
-  // Sur la carte : toi et ta piste dès le début ; le vrai cépage s'allume quand il est révélé
-  const grapeAt = steps.findIndex(s => s.key === 'grapes')
-  const grapeShown = map && (bottleShown || (grapeAt >= 0 && shown > grapeAt))
+  const revealed = (key) => steps.findIndex(s => s.key === key) < shown && steps.some(s => s.key === key)
 
-  // La carte qui vient de s'ouvrir, ou la suivante à ouvrir, reste visible
-  useEffect(() => { lastRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' }) }, [shown])
+  const tear = () => {
+    if (done) return  // une bande encore en vol s'efface d'un coup si l'on va vite
+    setTearing(steps[shown].key)
+    setShown(n => n + 1)
+  }
+  useEffect(() => {
+    if (!tearing) return
+    const t = setTimeout(() => setTearing(null), TEAR_MS)
+    return () => clearTimeout(t)
+  }, [tearing])
+
+  // Carte de France : dès que la région est révélée, si elle y figure
+  const onMap = (n) => MAP_REGIONS.some(r => normalize(r.name) === normalize(n ?? ''))
+  const region = record.reality?.region
+  const showFrance = revealed('region') && onMap(region)
+  const guessRegion = record.hypotheses?.region && normalize(record.hypotheses.region) !== normalize(region) ? record.hypotheses.region : null
+  const grapeShown = map && revealed('grapes')
+  const answers = steps.slice(0, shown).filter(s => s.key !== 'name').reverse()
+
+  const ordered = ON_LABEL.map(k => steps.find(s => s.key === k)).filter(Boolean)
+  const next = steps[shown]
 
   return (
     <Screen>
-      <Body>
-        <div className="hero compact">
-          <h1 className="hero-title">Le moment de vérité</h1>
-          <p className="hero-text">Une réponse à la fois.</p>
+      <div className="landscape reveal-field">
+        <Header title="La révélation" />
+        <div className="rv-stage">
+          <div className="rv-bottle">
+            <svg className="rv-glass" viewBox="0 0 220 360" aria-hidden="true">
+              <path d="M92 0h36v70c0 26 72 40 72 92v198H20V162c0-52 72-66 72-92z" />
+              <path className="rv-neck" d="M92 0h36v18H92z" />
+            </svg>
+            <ol className="rv-label">
+              {ordered.map(s => {
+                const i = steps.indexOf(s)
+                const open = i < shown
+                const isNext = i === shown
+                return (
+                  <li key={s.key} className={`rv-line ${s.real === name ? 'name' : ''}`}>
+                    {open && <span className="rv-real">{s.real}</span>}
+                    {(!open || tearing === s.key) && (
+                      <button type="button" className={`rv-tape ${isNext ? 'next' : ''} ${tearing === s.key ? 'torn' : ''}`}
+                        disabled={!isNext} onClick={tear} aria-label={isNext ? `Arracher la bande : ${s.tape.toLowerCase()}` : s.tape}>
+                        {s.tape}
+                      </button>
+                    )}
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
         </div>
-        {map && (map.you || map.guess) && (
+      </div>
+      <Body className="sheet-body-field rv-sheet">
+        {shown === 0 && <p className="rv-invite">Arrache les bandes une à une, du pays jusqu'au nom.</p>}
+        {done && <h2 className="rv-name">{name}</h2>}
+        {done && photo && <img className="rv-photo" src={photo} alt="Étiquette de la bouteille" />}
+        {answers.length > 0 && <Answer step={answers[0]} matches={matches} />}
+        {showFrance && (
+          <div className="rv-france">
+            <FranceMap real={region} guess={guessRegion} zoom />
+            {guessRegion && <p className="rv-map-say">Tu pensais {guessRegion}. Le trait relie ton idée au vrai lieu.</p>}
+          </div>
+        )}
+        {map && (map.you || map.guess) && revealed('grapes') && (
           <div className={`reveal-map ${grapeShown ? 'lit' : ''}`}>
             <FlavorMap color={map.type} you={map.you} guess={map.guess} real={grapeShown ? map.grape : null} />
           </div>
         )}
-        <div className="reveal-list">
-          {steps.slice(0, shown + 1).map((step, i) => {
-            const open = i < shown
-            const badge = open && step.hypo ? matchBadge(matches[step.key]) : null
-            return (
-              <div key={step.key} ref={i === Math.min(shown, steps.length - 1) ? lastRef : null} className={`reveal-card ${open ? 'open' : 'closed'}`}>
-                <span className="reveal-label">{step.label}</span>
-                <span className="reveal-hypo">{step.hypo ? `Tu pensais : ${step.hypo}` : 'Tu n\'avais rien proposé'}</span>
-                {open ? (
-                  <span className="reveal-real">
-                    <span>{step.real}</span>
-                    {badge && <span className={`badge ${badge.color}`}>{badge.label}</span>}
-                  </span>
-                ) : (
-                  <span className="reveal-mystery" aria-label="Pas encore révélé">?</span>
-                )}
-              </div>
-            )
-          })}
-          {bottleShown && (
-            <div ref={lastRef} className="reveal-card open bottle">
-              {photo ? <img src={photo} alt="Étiquette de la bouteille" /> : <Wine size={32} />}
-              <span className="reveal-bottle-name">{recordTitle(record)}</span>
-              <span className="reveal-hypo">{recordSubtitle(record)}</span>
-            </div>
-          )}
-        </div>
+        {answers.slice(1).map(s => <Answer key={s.key} step={s} matches={matches} />)}
       </Body>
-      <Footer className="column">
-        {bottleShown ? (
-          <button className="btn btn-primary btn-large block" onClick={onDone}>
-            Voir ce que ça m'apprend <ArrowRight size={20} />
-          </button>
+      <Footer>
+        {done ? (
+          <button className="btn btn-primary grow" onClick={onDone}>Voir ce que ça m'apprend</button>
         ) : (
           <>
-            <button className="btn btn-primary btn-large block" onClick={() => setShown(n => n + 1)}>
-              <Eye size={22} /> {shown < steps.length ? `Révéler : ${steps[shown].label.toLowerCase()}` : 'Révéler la bouteille'}
-            </button>
             <button className="link-btn" onClick={onDone}>Tout révéler</button>
+            <button className="btn btn-primary grow" onClick={tear}>Arracher : {next.tape.toLowerCase()}</button>
           </>
         )}
       </Footer>
     </Screen>
+  )
+}
+
+// Une réponse révélée : la vraie valeur, ce que tu pensais, et juste, proche ou à revoir
+function Answer({ step, matches }) {
+  const badge = step.hypo ? matchBadge(matches[step.key]) : null
+  return (
+    <div className="rv-answer" aria-live="polite">
+      <span className="rv-answer-real">{step.real}</span>
+      <span className="rv-answer-hypo">{step.hypo ? `${step.label} : tu pensais ${step.hypo}` : `${step.label} : tu n'avais rien proposé`}</span>
+      {badge && <span className={`badge ${badge.color}`}>{badge.label}</span>}
+    </div>
   )
 }

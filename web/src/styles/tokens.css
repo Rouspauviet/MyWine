@@ -170,6 +170,10 @@
   --bottle-neck:    #5E2A15;
   --tape:           #F4EDE4;  /* bandes de papier qui masquent l'étiquette */
   --tape-edge:      #C9B79F;
+  --rv-bottle-h:    min(36dvh, 300px);  /* la bouteille masquée de la révélation */
+  --rv-map-h:       34dvh;              /* la carte de France qui zoome, sur la feuille */
+  --t-tear:         460ms;              /* une bande arrachée s'envole */
+  --tape-shadow:    rgba(94, 42, 21, 0.28);
   --weave-light:    rgba(255, 255, 255, 0.13);  /* trame de lin */
   --weave-dark:     rgba(0, 0, 0, 0.05);
   --r-field:        26px;     /* coins d'un champ de l'accueil */

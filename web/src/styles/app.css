@@ -837,3 +837,52 @@ button.banner { text-align: left; width: 100%; }
 /* L'action principale est à l'encre, sur la feuille : la terre cuite reste un champ */
 .btn-primary { background: var(--ink); color: var(--on-field); }
 .btn-primary:active { background: var(--ink-press); }
+
+/* ─── Révélation : la bouteille masquée dont on arrache les bandes (décision 2026-12-10) ─── */
+.reveal-field { padding-bottom: calc(var(--s-6) + var(--r-sheet)); }
+.rv-stage { display: flex; justify-content: center; padding: var(--s-2) var(--s-4) 0; }
+.rv-bottle { position: relative; height: var(--rv-bottle-h); aspect-ratio: 220 / 360; }
+.rv-glass { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rv-glass path { fill: var(--bottle); }
+.rv-glass .rv-neck { fill: var(--bottle-neck); }
+.rv-label {
+  position: absolute; left: 13%; right: 13%; top: 43%; bottom: 4%;
+  list-style: none; margin: 0; padding: 6% 5%;
+  background: var(--label-paper); color: var(--label-ink);
+  display: flex; flex-direction: column; justify-content: space-around; text-align: center;
+  box-shadow: inset 0 0 0 1px var(--label-paper), inset 0 0 0 3px var(--label-red);
+}
+.rv-line { position: relative; min-height: 1.4em; display: flex; align-items: center; justify-content: center; }
+.rv-real { font-size: var(--f-xs); line-height: 1.15; animation: rv-ink var(--t-tear) ease-out both; overflow-wrap: anywhere; }
+.rv-line.name .rv-real { font-family: var(--font-display); font-size: var(--f-lg); }
+@keyframes rv-ink { from { opacity: 0; } }
+.rv-tape {
+  position: absolute; left: -16%; right: -16%; top: 50%; height: 26px; translate: 0 -50%;
+  font: inherit; font-size: var(--f-xs); color: var(--label-ink);
+  background: var(--tape); border: none; border-top: 1px solid var(--tape-edge);
+  rotate: -1.5deg; cursor: default;
+}
+.rv-line:nth-child(even) .rv-tape { rotate: 1.2deg; }
+.rv-tape.next { cursor: pointer; rotate: -3deg; translate: 6px -50%; box-shadow: 0 3px 8px var(--tape-shadow); font-weight: var(--w-semibold); }
+.rv-tape.next::before { content: ''; position: absolute; inset: -10px -4px; }  /* cible tactile plus haute que la bande */
+.rv-tape:disabled { color: var(--label-ink); opacity: 1; }
+.rv-tape.torn { animation: rv-tear var(--t-tear) cubic-bezier(.4, 0, .7, .2) forwards; pointer-events: none; }
+@keyframes rv-tear { to { translate: 140% -60px; rotate: 22deg; opacity: 0; } }
+.rv-tape:focus-visible { outline: 2px solid var(--on-field); outline-offset: 2px; }
+
+.rv-sheet { gap: var(--s-4); }
+.rv-invite { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.3; color: var(--ink); }
+.rv-name { font-family: var(--font-display); font-weight: 400; font-size: var(--f-3xl); line-height: 1.1; color: var(--ink); }
+.rv-photo { max-height: var(--reveal-photo); align-self: flex-start; border-radius: var(--r-lg); }
+.rv-france .map { max-width: 100%; max-height: var(--rv-map-h); }
+.rv-france .map.zoom .map-land, .rv-france .map.zoom .map-link, .rv-france .map.zoom .map-dot { vector-effect: non-scaling-stroke; }
+.map.zoom .map-name { font-size: calc(var(--f-sm) * var(--u)); stroke-width: calc(3px * var(--u)); }
+.rv-map-say { font-size: var(--f-sm); color: var(--text-secondary); margin-top: var(--s-2); }
+.rv-answer { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s-3); align-items: center; padding: var(--s-3) 0; border-bottom: 1px solid var(--border); animation: rv-ink var(--t-reveal) ease-out both; }
+.rv-answer-real { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.2; }
+.rv-answer-hypo { grid-column: 1; font-size: var(--f-sm); color: var(--text-secondary); }
+.rv-answer .badge { grid-column: 2; grid-row: 1 / span 2; }
+@media (prefers-reduced-motion: reduce) {
+  .rv-tape.torn { animation: none; opacity: 0; }
+  .rv-real, .rv-answer { animation: none; }
+}

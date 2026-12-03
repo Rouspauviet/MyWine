@@ -90,6 +90,10 @@ basiques. Ordre validé par l'utilisateur, à faire **dans cet ordre**, chaque p
    retiré, rien de livré.
 2. **La révélation** : on arrache les bandes de la bouteille, du pays jusqu'au nom ; puis la carte zoome jusqu'au
    vrai lieu, ton idée épinglée et reliée par un trait.
+   *Fait le 2026-12-03* (décision 2026-12-10-revelation-bandes-et-zoom) : bouteille masquée sur le champ, bandes
+   arrachées une à une, carte de France qui se cadre sur la région avec ton idée reliée par un trait. Skill
+   frontend-design : plan, puis critique sur captures (doublon nom/appellation retiré, zoom élargi pour garder la
+   France autour, la dernière réponse avant la carte, bouteille réduite pour laisser voir la feuille).
 3. **Le journal** : le champ du haut devient la carte de tes vins (un point par région) ; la liste numérotée reste
    sur la feuille, avec la recherche.
 4. **Ensuite** : la longueur au geste (doigt posé), le nuancier des robes dans Mon palais, puis la table à plusieurs

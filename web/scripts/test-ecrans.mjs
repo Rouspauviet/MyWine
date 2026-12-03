@@ -182,7 +182,10 @@ async function main() {
   // Révélation : toi sur la carte dès le départ, le vrai cépage s'y allume une fois révélé ; Grenache / Garnacha compte comme juste
   await page.evaluate(() => window.history.replaceState({ usr: { reveal: true }, key: 'test', idx: 0 }, '', '#/comparison/test-aveugle'))
   await page.reload(); await page.waitForTimeout(800)
-  check('Révélation : la carte montre ce que tu as perçu, sans le cépage', await page.locator('.reveal-map .flavor-you').count() === 1 && await page.locator('.reveal-map.lit, .reveal-map .zone-real').count() === 0)
+  // Décision 2026-12-10 : on arrache les bandes de la bouteille ; rien de réel dans la page avant sa bande
+  check('Révélation : la bouteille masquée, rien de réel avant la première bande', await page.locator('.rv-tape.next').count() === 1 && !/Saint-Joseph|Syrah|Domaine de test/.test(await text()))
+  await page.locator('.rv-tape.next').click(); await page.waitForTimeout(300)
+  check('Révélation : la bande arrachée écrit le pays sur l\'étiquette', /France/.test(await page.locator('.rv-label').innerText()) && !/Saint-Joseph/.test(await text()))
   for (let i = 0; i < 10; i++) {
     const button = page.locator('.btn-primary').first()
     if (/apprend/.test(await button.innerText())) break

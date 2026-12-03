@@ -65,6 +65,7 @@ Qu'est-ce qui a été décidé ?
 | [2026-12-03-regles-reecrites.md](2026-12-03-regles-reecrites.md) | Les règles non négociables réécrites (12 règles par thème + conventions) ; correspondance avec l'ancienne numérotation | ✅ En vigueur |
 | [2026-12-03-logogramme.md](2026-12-03-logogramme.md) | Le logogramme (rond de verre ouvert comme une question) : icône, accueil, révélation, journal | ✅ En vigueur |
 | [2026-12-03-base-en-fichiers-et-sommaire.md](2026-12-03-base-en-fichiers-et-sommaire.md) | Un fichier d'appellations par région et par pays ; sommaire `INDEX.md` généré | ✅ En vigueur |
+| [2026-12-10-revelation-bandes-et-zoom.md](2026-12-10-revelation-bandes-et-zoom.md) | Révélation : on arrache les bandes de la bouteille masquée, la carte de France zoome sur le vrai lieu | ✅ En vigueur |
 
 ## Décisions fondatrices UX (février 2026)
 
