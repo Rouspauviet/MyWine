@@ -146,3 +146,9 @@ réflexe ?
   sans jugement (« Tu l'as trouvé plus puissant que la plupart des Gamay : chaque vin a le droit de s'en écarter »).
   Libellés en capitales retirés (en-têtes, badges, tableau, révélation). `test:ecrans` 44/44.
   **Ensuite** : lot 4, Mon palais sous brouillard.
+- 2026-12-03 — **Lot 4 : Mon palais sous brouillard.** Une carte par type de vin bu, dès la première bouteille : un
+  brouillard couvre les cépages, chaque bouteille en dégage les alentours. Seuls les cépages bus sont nommés ;
+  « à essayer » au cœur de ce que tu aimes (dès trois vins aimés), sinon au bord du brouillard (cépages jamais goûtés,
+  proches de ceux bus). « Tu as goûté 4 cépages sur les 48 de cette carte » : un état d'exploration, pas une note.
+  Prototypes `?vue=` de Mon palais retirés (`PalateProto`, `palateViews`). `test:ecrans` 45/45.
+  **Ensuite** : lot 5, journal, souvenir, à plusieurs, réglages et écran d'avant dégustation.

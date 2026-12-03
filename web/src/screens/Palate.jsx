@@ -1,7 +1,8 @@
 // Mon palais — ce que tu aimes (et pourquoi), ton palais à l'aveugle, ce que tu bois — décision
 // 2026-12-06-mon-palais-ce-que-tu-aimes. Un portrait, pas un bulletin : ni score, ni niveau, ni comparaison avec d'autres.
+// Design, lot 4 : une carte par type de vin, sous un brouillard que chaque bouteille lève ; « à essayer » à son bord.
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { Lightbulb, GraduationCap } from 'lucide-react'
 import { Screen, Header, Body, Footer, Card, Loading, useAsync } from '../components/Layout'
 import { StackBar, BarList } from '../components/Charts'
@@ -10,7 +11,6 @@ import * as db from '../db/db'
 import { buildPalate } from '../utils/palate'
 import FlavorMap from '../components/FlavorMap'
 import { grapePath } from './Grape'
-import PalateProto, { PROTO_NAMES } from '../components/PalateProto'   // PROTOTYPES (2026-12-02), à retirer
 
 // Noms des types de vin, au singulier et au pluriel
 const WINE_WORDS = { rouge: ['rouge', 'rouges'], blanc: ['blanc', 'blancs'], rose: ['rosé', 'rosés'], petillant: ['vin à bulles', 'vins à bulles'] }
@@ -20,7 +20,6 @@ export default function Palate() {
   const navigate = useNavigate()
   const { data: records } = useAsync(() => db.listRecords(), [])
   const [region, setRegion] = useState(null)
-  const vue = useSearchParams()[0].get('vue')   // PROTOTYPES : ?vue=tache|constellation|taches|familles
 
   if (records === undefined) return <Loading />
   const palate = buildPalate(records)
@@ -40,52 +39,50 @@ export default function Palate() {
   }
 
   const regionNames = Object.keys(palate.regionCounts)
-  // Ce que tu aimes, par type : complet dès trois vins aimés, sinon ce qu'il manque
-  const complete = palate.tastes.filter(t => t.zone)
-  const partial = palate.tastes.filter(t => !t.zone && t.count > 0)
 
   return (
     <Screen>
       <Header title="Mon palais" label={`${palate.total} ${palate.total > 1 ? 'vins' : 'vin'} au journal`} onBack={back} />
       <Body>
-        <Card title="Ce que tu aimes">
-          {vue === 'tache' && <p className="proto-banner">Prototype — {PROTO_NAMES.tache}</p>}
-          {PROTO_NAMES[vue] && vue !== 'tache' ? <PalateProto view={vue} records={records} /> : complete.map(t => (
-            <div key={t.type} className="chart-block">
-              <p className="lesson-text"><strong>{t.sentence}</strong>{t.likedGrapes.length > 0 && ` Tes vins aimés : ${t.likedGrapes.join(', ')}.`}</p>
-              <FlavorMap color={t.type} likedZone={t.zone} mine={t.mine} named={t.toTry} onPick={name => navigate(grapePath(name))} />
+        {palate.tastes.map(t => {
+          const [one, many] = WINE_WORDS[t.type]
+          return (
+            <Card key={t.type} title={`Tes ${many}`}>
+              <p className="lesson-text">
+                {t.zone
+                  ? <><strong>{t.sentence}</strong>{t.likedGrapes.length > 0 && ` Tes vins aimés : ${t.likedGrapes.join(', ')}.`}</>
+                  : <>Chaque bouteille lève un peu de brouillard. {t.liked ? `${t.liked} ${t.liked > 1 ? `${many} aimés` : `${one} aimé`}` : `Aucun ${one} aimé pour l'instant`} : encore {t.missing} pour dessiner tes {many} préférés.</>}
+              </p>
+              <FlavorMap color={t.type} fog likedZone={t.zone ?? null} mine={t.mine} named={t.toTry} onPick={name => navigate(grapePath(name))} />
               <div className={`legend zone-colors type-${t.type}`}>
-                <span><span className="legend-mark zone" /> Ce que tu aimes</span>
-                <span><span className="legend-mark you-map" /> Tes bouteilles aimées</span>
+                {t.zone && <span><span className="legend-mark zone" /> Ce que tu aimes</span>}
+                {t.mine.some(b => b.liked) && <span><span className="legend-mark you-map" /> Tes bouteilles aimées</span>}
                 {t.mine.some(b => !b.liked) && <span><span className="legend-mark mine-other" /> les autres</span>}
               </div>
               {t.toTry.length > 0 && (
-                <p className="insight"><Lightbulb size={16} /><span>À essayer, au cœur de ce que tu aimes :{' '}
+                <p className="insight"><Lightbulb size={16} /><span>À essayer, {t.edge ? 'au bord de ce que tu connais' : 'au cœur de ce que tu aimes'} :{' '}
                   {t.toTry.map((g, i) => <span key={g}>{i > 0 && ', '}<button type="button" className="text-link strong" onClick={() => navigate(grapePath(g))}>{g}</button></span>)}.
                 </span></p>
               )}
-              {t.feels.length > 0 && <p className="muted left">Tes mots pour ces vins : {t.feels.join(', ')}.</p>}
-            </div>
-          ))}
-          {partial.map(t => {
-            const [one, many] = WINE_WORDS[t.type]
-            return (
-              <p key={t.type} className="muted left">
-                {t.liked ? `${t.liked} ${t.liked > 1 ? `${many} aimés` : `${one} aimé`}` : `Aucun ${one} aimé pour l'instant`} : encore {t.missing} pour dessiner tes {many} préférés.
-              </p>
-            )
-          })}
-          {!complete.length && !partial.length && (
-            <p className="muted left">Note tes vins (4 ou 5 étoiles, ou coup de cœur) : dès trois vins aimés d'un même type, tu verras ici le style que tu préfères.</p>
-          )}
-          {palate.likedRegions.length > 0 && (
-            <>
-              <p className="chart-title">Régions les mieux notées</p>
-              <BarList items={palate.likedRegions.map(r => ({ ...r, note: stars(r.value) }))} />
-            </>
-          )}
-          {palate.favorites > 0 && <p className="muted left">{palate.favorites} {palate.favorites > 1 ? 'coups de cœur' : 'coup de cœur'} au journal.</p>}
-        </Card>
+              <p className="muted left">Tu as goûté {t.explored} {t.explored > 1 ? 'cépages' : 'cépage'} sur les {t.onMap} de cette carte.{t.feels?.length > 0 && ` Tes mots pour tes préférés : ${t.feels.join(', ')}.`}</p>
+            </Card>
+          )
+        })}
+
+        {(!palate.tastes.length || palate.likedRegions.length > 0 || palate.favorites > 0) && (
+          <Card title="Ce que tu aimes">
+            {!palate.tastes.length && (
+              <p className="muted left">Note tes vins (4 ou 5 étoiles, ou coup de cœur) : dès trois vins aimés d'un même type, tu verras ici le style que tu préfères.</p>
+            )}
+            {palate.likedRegions.length > 0 && (
+              <>
+                <p className="chart-title">Régions les mieux notées</p>
+                <BarList items={palate.likedRegions.map(r => ({ ...r, note: stars(r.value) }))} />
+              </>
+            )}
+            {palate.favorites > 0 && <p className="muted left">{palate.favorites} {palate.favorites > 1 ? 'coups de cœur' : 'coup de cœur'} au journal.</p>}
+          </Card>
+        )}
 
         <Card title="Ton palais à l'aveugle">
           {palate.blind.length > 0 ? (

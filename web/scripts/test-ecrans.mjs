@@ -273,6 +273,7 @@ async function main() {
   check('Mon palais : trois rouges aimés → « plutôt légers et vifs », la tache et des cépages à essayer',
     /Tes rouges préférés sont plutôt légers et vifs/.test(await text()) && /À essayer/.test(await text()) && /Ce que tu aimes/.test(await page.locator('svg.flavor').first().innerHTML()))
   check('Mon palais : noms de la carte dans le cadre, sans chevauchement', await mapFits())
+  check('Mon palais : la carte sous brouillard, levé par les bouteilles bues', await page.locator('svg.flavor .flavor-fog').count() > 0 && /Tu as goûté \d+ cépages? sur les \d+ de cette carte/.test(await text()))
 
   // Écrans chargés à la demande
   for (const [route, expected] of [['/grape/Garnacha', /Grenache/], ['/quiz', /Quel cépage/], ['/palate', /Mon palais/], ['/settings', /Réglages|Assistant/], ['/group', /plusieurs/i]]) {

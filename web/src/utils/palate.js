@@ -113,6 +113,7 @@ const MIN_LIKED = 3
 const FLOOR = 0.45            // étendue minimale de la tache, comme celle d'un cépage
 const LEAN = 0.3              // écart au centre de la carte à partir duquel on nomme un penchant
 const TRY_RADIUS = 1.2        // « à essayer » : un cépage au cœur de la tache (en étendues)
+const EDGE = [0.15, 1.1]      // « à essayer » au bord du brouillard : ni sur une bouteille bue, ni trop loin (unités de la carte)
 const TASTE_TYPES = [
   { type: 'rouge', noun: 'rouges', fem: false },
   { type: 'blanc', noun: 'blancs', fem: false },
@@ -154,7 +155,17 @@ function tastesOf(done) {
     }
     const liked = mine.filter(p => p.liked)
     if (!liked.length && !mine.length) return null
-    if (liked.length < MIN_LIKED) return { type, noun, count: mine.length, liked: liked.length, missing: MIN_LIKED - liked.length }
+    const explored = new Set(mine.map(p => p.grape)).size
+    // Au bord du brouillard : les cépages jamais goûtés les plus proches de ceux qu'on a bus (décision lot 4)
+    const edge = grapes
+      .filter(g => !tasted.has(g.name))
+      .map(g => ({ name: g.name, d: Math.min(...mine.map(p => Math.hypot(g.x - p.x, g.y - p.y))) }))
+      .filter(g => g.d >= EDGE[0] && g.d <= EDGE[1])
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 3)
+      .map(g => g.name)
+    const base = { type, noun, count: mine.length, liked: liked.length, mine, explored, onMap: grapes.length }
+    if (liked.length < MIN_LIKED) return { ...base, missing: MIN_LIKED - liked.length, toTry: edge, edge: true }
     const x = average(liked.map(p => p.x)), y = average(liked.map(p => p.y))
     const zone = { x, y, sx: spread(liked.map(p => p.x), x), sy: spread(liked.map(p => p.y), y) }
     // les mots du penchant, par rapport au centre de la carte (la moyenne des cépages du type)
@@ -175,7 +186,7 @@ function tastesOf(done) {
     const counts = new Map()
     liked.forEach(p => counts.set(p.grape, (counts.get(p.grape) ?? 0) + 1))
     return {
-      type, noun, count: mine.length, liked: liked.length, zone, mine, sentence, toTry,
+      ...base, zone, sentence, toTry: toTry.length ? toTry : edge, edge: !toTry.length,
       likedGrapes: [...counts].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([name]) => name),
       feels: [...feels].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([v]) => FEEL_OPTIONS.find(o => o.value === v)?.label ?? v),
     }

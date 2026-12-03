@@ -8,6 +8,7 @@
 //   likedZone : { x, y, sx, sy } « Ce que tu aimes » — la tache pleine, nommée, à la place d'un cépage
 //   mine  : [{ x, y, liked }] tes bouteilles — points d'encre (pleins : aimées)
 //   named : cépages nommés sans tache (« à essayer »), si la place le permet
+//   fog   : la carte sous brouillard ; chaque bouteille de `mine` en dégage les alentours, seuls ces cépages sont nommés
 // Une tache = un cépage nommé ; les autres cépages sont de petits points, seuls les plus courants sont nommés.
 // Ne montre que la base de connaissances : rien ici ne peut révéler la bouteille d'une dégustation (règle 5).
 import { useId, useMemo } from 'react'
@@ -25,6 +26,7 @@ const CORE = 1             // contour de la tache : le cœur (1 écart-type, « 
 const GLOW = 1.6           // le dégradé s'éteint juste après
 const CHAR = { big: 9.6, small: 8 }   // largeur moyenne d'une lettre en Gloock (mesurée : jusqu'à 10,7 et 7,9), pour estimer la place d'un nom
 const LINE = 15
+const HOLE = 44            // rayon dégagé autour d'une bouteille bue (px), bord adouci
 // Où essayer de poser un nom autour de son point : au-dessus, en dessous, à droite, à gauche, plus loin
 const SPOTS = [[0, -8, 'middle'], [0, 15, 'middle'], [7, 4, 'start'], [-7, 4, 'end'], [0, -19, 'middle'], [0, 26, 'middle']]
 // Pour un nom qui doit figurer (proche, piste, bouteille) : plus loin, tout autour, relié à son point par un trait
@@ -99,7 +101,7 @@ export function placeLabels(items, blocked) {
   return out
 }
 
-export default function FlavorMap({ color, you, real, guess, near = [], likedZone = null, mine = [], named = [], onPick }) {
+export default function FlavorMap({ color, you, real, guess, near = [], likedZone = null, mine = [], named = [], fog = false, onPick }) {
   const id = useId().replace(/:/g, '')
   const frame = frameOf(color)
   const realName = grapeNamed(real)?.nom ?? real
@@ -117,11 +119,14 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
       // le nom de la tache se pose au-dessus d'elle : son centre reste aux bouteilles et aux cépages à essayer
       zoneAt && { ...zoneAt, y: zoneAt.y - Math.max(zoneAt.ry, 6), kind: 'real', big: true, force: true },
       ...nearNames.filter(n => n !== realName && n !== guessName && by.get(n)).map(n => ({ ...by.get(n), kind: 'near', force: true })),
-      ...namedNames.filter(n => by.get(n)).map(n => ({ ...by.get(n), kind: 'near' })),   // posés seulement s'il y a la place (listés sous la carte)
-      ...frame.grapes.slice(0, LANDMARKS).filter(g => ![realName, guessName, ...nearNames, ...namedNames].includes(g.name)).map(g => ({ ...g, kind: 'landmark' })),
+      // sous le brouillard : les cépages des bouteilles bues d'abord
+      ...(fog ? [...new Set(mine.map(b => b.grape).filter(n => by.get(n) && !namedNames.includes(n)))].map(n => ({ ...by.get(n), kind: 'near', force: true })) : []),
+      ...namedNames.filter(n => by.get(n)).map(n => ({ ...by.get(n), kind: fog ? 'try' : 'near' })),   // posés s'il y a la place (listés sous la carte)
+      // sous le brouillard, pas d'autres repères : on ne nomme que ce qu'on a bu et ce qui est à essayer
+      ...(fog ? [] : frame.grapes.slice(0, LANDMARKS)).filter(g => ![realName, guessName, ...nearNames, ...namedNames].includes(g.name)).map(g => ({ ...g, kind: 'landmark' })),
     ].filter(Boolean)
     return placeLabels(items, youAt ? [[youAt[0] - 19, youAt[1] - 19, youAt[0] + 19, youAt[1] + 27]] : [])
-  }, [frame, realName, guessName, nearNames.join('|'), namedNames.join('|'), likedZone?.x, likedZone?.y, you?.x, you?.y])
+  }, [frame, realName, guessName, nearNames.join('|'), namedNames.join('|'), likedZone?.x, likedZone?.y, you?.x, you?.y, fog, mine.map(b => b.grape).join('|')])
   if (!frame) return null
 
   const axes = FLAVOR_AXES[color]
@@ -149,10 +154,6 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
         <clipPath id={`frame${id}`}><rect x={PAD.left} y={PAD.top} width={WIDTH - PAD.left - PAD.right} height={HEIGHT - PAD.top - PAD.bottom} rx="12" /></clipPath>
       </defs>
       <rect className="flavor-frame" x={PAD.left} y={PAD.top} width={WIDTH - PAD.left - PAD.right} height={HEIGHT - PAD.top - PAD.bottom} rx="12" />
-      <text className="flavor-end" x={PAD.left} y={HEIGHT - 6}>{axes.x[0]}</text>
-      <text className="flavor-end" x={WIDTH - PAD.right} y={HEIGHT - 6} textAnchor="end">{axes.x[1]}</text>
-      <text className="flavor-end" x={PAD.left} y={14}>{axes.y[1]}</text>
-      <text className="flavor-end" x={PAD.left + 8} y={HEIGHT - PAD.bottom - 8}>{axes.y[0]}</text>
 
       <g clipPath={`url(#frame${id})`}>
         {frame.levels.map(l => <path key={l.k} className={`flavor-contour c${l.k}`} d={l.d} />)}
@@ -167,6 +168,19 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
           <circle className="flavor-dot" cx={g.x} cy={g.y} r={keyNames.has(g.name) ? 3.6 : 2.4} />
         </g>
       ))}
+      {fog && (
+        <g clipPath={`url(#frame${id})`}>
+          <defs>
+            {/* masque : blanc = brouillard ; chaque bouteille le creuse (noir au centre, transparent au bord : les trous s'additionnent) */}
+            <radialGradient id={`hole${id}`}><stop offset="0" stopColor="black" /><stop offset="0.5" stopColor="black" /><stop offset="1" stopColor="black" stopOpacity="0" /></radialGradient>
+            <mask id={`fog${id}`}>
+              <rect x="0" y="0" width={WIDTH} height={HEIGHT} fill="white" />
+              {mine.map((b, i) => <circle key={i} cx={frame.px(b.x)} cy={frame.py(b.y)} r={HOLE} fill={`url(#hole${id})`} />)}
+            </mask>
+          </defs>
+          <rect className="flavor-fog" x={PAD.left} y={PAD.top} width={WIDTH - PAD.left - PAD.right} height={HEIGHT - PAD.top - PAD.bottom} mask={`url(#fog${id})`} />
+        </g>
+      )}
       {mine.map((b, i) => (
         <circle key={i} className={`mine-dot ${b.liked ? 'liked' : ''}`} cx={frame.px(b.x) + jitter(i).dx} cy={frame.py(b.y) + jitter(i).dy} r={b.liked ? 3.2 : 2.6} />
       ))}
@@ -181,6 +195,10 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
         <text key={l.name} className={`flavor-name ${l.kind}`} x={l.lx} y={l.ly} textAnchor={l.anchor}
           onClick={onPick && l.name !== zoneAt?.name ? () => onPick(l.name) : undefined}>{l.name}</text>
       ))}
+      <text className="flavor-end" x={PAD.left} y={HEIGHT - 6}>{axes.x[0]}</text>
+      <text className="flavor-end" x={WIDTH - PAD.right} y={HEIGHT - 6} textAnchor="end">{axes.x[1]}</text>
+      <text className="flavor-end" x={PAD.left} y={14}>{axes.y[1]}</text>
+      <text className="flavor-end" x={PAD.left + 8} y={HEIGHT - PAD.bottom - 8}>{axes.y[0]}</text>
       {youAt && (
         <g className="flavor-you">
           <circle className="you-halo" cx={youAt.x} cy={youAt.y} r="18" />

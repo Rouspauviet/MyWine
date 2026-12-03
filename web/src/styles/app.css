@@ -674,6 +674,8 @@ button.banner { text-align: left; width: 100%; }
 .flavor-name.near { fill: var(--text); font-size: var(--f-base); }
 .mine-dot { fill: var(--surface); stroke: var(--text); stroke-width: 1.2; }
 .mine-dot.liked { fill: var(--text); }
+.flavor-name.try { fill: var(--primary); }
+.flavor-fog { fill: var(--surface); opacity: var(--fog-opacity); pointer-events: none; }
 .flavor-you circle { fill: var(--primary); stroke: var(--surface); stroke-width: var(--stroke); }
 .flavor-you .you-halo { fill: var(--primary); fill-opacity: 0.14; stroke: none; }
 .flavor-you text { font-size: var(--f-sm); font-weight: var(--w-semibold); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4; stroke-linejoin: round; }
@@ -712,29 +714,6 @@ button.banner { text-align: left; width: 100%; }
   background: var(--primary-subtle); color: var(--primary); font-size: var(--f-sm); text-align: left;
 }
 
-/* ─── PROTOTYPES Mon palais (2026-12-02) — retirés une fois l'option choisie ─── */
-.proto-banner { font-size: var(--f-xs); font-weight: var(--w-semibold); color: var(--close); background: var(--close-subtle); border-radius: var(--r-full); padding: var(--s-1) var(--s-3); align-self: flex-start; margin: 0 0 var(--s-2); }
-.proto-landmark { fill: var(--text-secondary); opacity: 0.35; }
-.proto-bubble { stroke: var(--zone-ink); stroke-width: 1.2; }
-.proto-bubble.love { fill: var(--zone); fill-opacity: 0.85; }
-.proto-bubble.like { fill: var(--zone); fill-opacity: 0.35; }
-.proto-bubble.meh { fill: var(--surface); fill-opacity: 0.7; stroke: var(--text-secondary); stroke-opacity: 0.6; }
-.proto-bubble.unrated { fill: none; stroke: var(--text-secondary); stroke-dasharray: 2 2; }
-.legend-mark.proto-bubble.love { background: color-mix(in srgb, var(--zone) 85%, transparent); border: var(--stroke) solid var(--zone-ink); }
-.legend-mark.proto-bubble.like { background: color-mix(in srgb, var(--zone) 35%, transparent); border: var(--stroke) solid var(--zone-ink); }
-.legend-mark.proto-bubble.meh { background: var(--surface); border: var(--stroke) solid var(--text-secondary); }
-.proto-style { padding: var(--s-2) 0; border-top: var(--stroke) solid var(--border); }
-.proto-style-title { margin: 0; font-weight: var(--w-semibold); color: var(--text); }
-.proto-style-grapes { margin: var(--s-1) 0 0; color: var(--text-secondary); font-size: var(--f-sm); }
-.proto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
-.proto-cell { border-radius: var(--r-md); padding: var(--s-3); background: var(--surface-sunken); border: var(--stroke) solid var(--border); --zone: var(--wine-rouge); --zone-ink: var(--wine-rouge-ink); }
-.proto-cell.type-blanc, .proto-cell.type-petillant { --zone: var(--wine-blanc); --zone-ink: var(--wine-blanc-ink); }
-.proto-cell.type-rose { --zone: var(--wine-rose); --zone-ink: var(--wine-rose-ink); }
-.proto-cell.love { background: color-mix(in srgb, var(--zone) 22%, var(--surface)); border-color: var(--zone-ink); }
-.proto-cell.like { background: color-mix(in srgb, var(--zone) 10%, var(--surface)); }
-.proto-cell-title { margin: 0; font-weight: var(--w-semibold); color: var(--text); font-size: var(--f-sm); }
-.proto-cell-score { margin: var(--s-1) 0; color: var(--zone-ink); font-weight: var(--w-semibold); font-size: var(--f-sm); }
-.proto-cell-grapes { margin: 0; color: var(--text-secondary); font-size: var(--f-xs); line-height: 1.4; }
 
 /* ── Accueil (décision 2026-12-09-explorer-ce-que-tu-degustes) ──────────────── */
 
