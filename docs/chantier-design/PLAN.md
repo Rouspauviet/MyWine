@@ -101,3 +101,9 @@ réflexe ?
   cuite et lin, sanguine sur papier, tabac et lie-de-vin restent ouvertes. Planche de personnage (6 poses + 2 logos +
   icône) : https://claude.ai/artifact/GDMDbGorYa1cTWRVXnq8UU (source dans le scratchpad, à verser dans le dépôt quand
   le style sera validé). **Ensuite** : retours sur Bok, puis 3 pistes sur un écran.
+- 2026-12-03 — Bok : silhouette validée de face (proportions, pierre, paupières), mais nos rendus (crayon généré,
+  trait vectoriel) ne sont ni réalistes ni engageants. **Le dessin est confié à un illustrateur** ; brief dans
+  [atelier-synthese.md](atelier-synthese.md). Palettes retenues à l'atelier : terre cuite et lin, sanguine, tabac et
+  lie-de-vin. **Trois pistes sur l'accueil**, de la maison à la canaille (place de Bok réservée) :
+  https://claude.ai/artifact/RhbW4AHkf2Vvq9yDsQnCb3. **Ensuite** : choix d'une piste (ou mélange), puis l'appliquer
+  à une étape de dégustation, la révélation et le journal.

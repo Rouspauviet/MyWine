@@ -49,3 +49,20 @@ Pas mignon, pas cartoon : un crapaud **presque statue**, réaliste et serein, l'
 sachant (dans l'esprit d'un vieux maître). Il bouge à peine : seul son regard change (paupière lourde, fermée,
 ouverte). Attribut : un **tastevin** au ruban (la touche de couleur) ; le joyau à la révélation.
 Technique : volume sculpté par carte de hauteurs, rendu au pointillé d'encre (fait maison, reproductible).
+
+### Brief pour un illustrateur (2026-12-03)
+Nos essais (dessin vectoriel, pointillé, crayon généré) n'ont pas atteint un rendu réaliste et engageant : le dessin
+de Bok est confié à un illustrateur. Ce qui est validé ou appris en chemin :
+- **Pose** : surtout **de face**, légèrement redressé sur ses pattes avant, le buste visible ; un trois-quarts face
+  dressé (menton haut, ventre granuleux) est une bonne variante. Profil en second.
+- **Proportions** : plus large que haut ; tête large et plate ; bras trapus, coudes ouverts ; cuisses repliées sur
+  les flancs, longs doigts des pieds qui dépassent.
+- **Anatomie à respecter** : glandes parotoïdes = bourrelets derrière les yeux, jamais une forme détachée (ça se lit
+  comme une oreille) ; yeux en dôme sur les coins du crâne, pupille horizontale ; museau plat et anguleux, pas rond ;
+  bouche longue et droite, sans sourire ; pustules sur le dos, les épaules, les cuisses, jamais sur le museau ;
+  ventre en petits grains.
+- **Matière** : pierre (statue de jardin), sans couleur dans l'œil ; un reflet dans l'œil peut l'animer.
+- **Manière** : trait fin et net, peu d'ombre, beaucoup de blanc, taches claires cernées sur la peau ; lisible en
+  petit (48 px). Serein, sachant, jamais mignon ni goofy.
+- **À ne pas faire** : copier un dessin existant (références montrées : coloriages, étiquettes Tapon, photos de
+  statues ; aucune n'est versée au dépôt).
