@@ -35,3 +35,8 @@ un dessin drôle se montre à table).
 Question ouverte : qui dessine (illustrateur, ou style que l'on peut produire nous-mêmes).
 Tranché : **dessins produits par nous** (traits simples, hachures, taches d'encre), pas d'illustrateur pour l'instant.
 Conséquence sur les palettes : papier + encre + **une seule touche** de couleur ; section 9 de l'atelier (7 touches).
+
+## Clichés écartés par l'utilisateur
+Verre de vin, tache de vin (sauf dans le logo existant). Piste ouverte : **un animal**, en premier lieu **le crapaud**
+(joyau caché dans la tête = ne pas juger un vin à son étiquette ; chante fort sans être beau = oser ; chœur = la
+tablée ; habitant des caves et des vignes vivantes ; peau à pois = pointillé facile à dessiner).
