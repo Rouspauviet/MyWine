@@ -929,3 +929,10 @@ button.banner { text-align: left; width: 100%; }
 .finish-disc:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .finish-say { font-size: var(--f-sm); line-height: 1.45; color: var(--text-secondary); text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .finish-disc { transition: none; } }
+
+/* ─── Mon palais : le nuancier des robes, sur une plaque de lin dans le champ ─── */
+.nuancier { display: flex; flex-wrap: wrap; gap: var(--s-1); padding: var(--s-3); background: var(--surface); border-radius: var(--r-xl); max-height: var(--journal-map-h); overflow-y: auto; }
+.nuance { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; transition: transform var(--t-press); }
+.nuance .swatch-color { width: 34px; height: 34px; }
+.nuance:active { transform: scale(0.94); }
+.nuance:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }

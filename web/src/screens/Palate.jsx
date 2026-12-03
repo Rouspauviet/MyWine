@@ -10,6 +10,9 @@ import FranceMap from '../components/FranceMap'
 import * as db from '../db/db'
 import { buildPalate } from '../utils/palate'
 import FlavorMap from '../components/FlavorMap'
+import { RobeStain } from '../components/Sensory'
+import { ROBE_OPTIONS_BY_TYPE } from '../data/wineData'
+import { recordTitle } from '../utils/text'
 import { grapePath } from './Grape'
 
 // Noms des types de vin, au singulier et au pluriel
@@ -42,8 +45,11 @@ export default function Palate() {
 
   return (
     <Screen>
-      <Header title="Mon palais" label={`${palate.total} ${palate.total > 1 ? 'vins' : 'vin'} au journal`} onBack={back} />
-      <Body>
+      <div className="landscape">
+        <Header title="Mon palais" onBack={back} />
+        <Nuancier records={records} total={palate.total} onOpen={id => navigate(`/entry/${id}`)} />
+      </div>
+      <Body className="sheet-body-field">
         {palate.tastes.map(t => {
           const [one, many] = WINE_WORDS[t.type]
           return (
@@ -159,3 +165,33 @@ export default function Palate() {
     </Screen>
   )
 }
+
+// Le nuancier (point 4 du plan du chantier design) : une goutte par vin dont tu as noté la robe, rangées par type
+// puis du plus clair au plus évolué ; toucher une goutte ouvre sa fiche. Sur une plaque de lin : les robes sombres
+// ne se liraient pas sur la terre cuite.
+const TYPE_ORDER = ['blanc', 'orange', 'petillant', 'rose', 'clairet', 'rouge']
+function Nuancier({ records, total, onOpen }) {
+  const drops = records
+    .map(r => ({ r, type: r.reality?.type || r.wineType, robe: r.perception?.robe?.[0] }))
+    .filter(d => d.robe)
+    .map(d => ({ ...d, rank: [TYPE_ORDER.indexOf(d.type), (ROBE_OPTIONS_BY_TYPE[d.type] ?? []).indexOf(d.robe)] }))
+    .sort((a, b) => a.rank[0] - b.rank[0] || a.rank[1] - b.rank[1])
+  const wines = `${total} ${total > 1 ? 'vins' : 'vin'} au journal`
+  return (
+    <div className="land-body">
+      {drops.length > 0 && (
+        <div className="nuancier" role="list" aria-label="Les robes de tes vins">
+          {drops.map(({ r, robe }) => (
+            <button type="button" role="listitem" key={r.id} className="nuance" onClick={() => onOpen(r.id)} aria-label={`${recordTitle(r)}, robe ${robe.toLowerCase()}`}>
+              <RobeStain name={robe} />
+            </button>
+          ))}
+        </div>
+      )}
+      <p className="land-say">
+        {drops.length ? `${wines}, ${drops.length} ${drops.length > 1 ? 'robes notées' : 'robe notée'}, de ${drops[0].robe.toLowerCase()} à ${drops.at(-1).robe.toLowerCase()}.` : `${wines}. Note la robe à ta prochaine dégustation : elle viendra se ranger ici.`}
+      </p>
+    </div>
+  )
+}
+

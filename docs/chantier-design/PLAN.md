@@ -101,6 +101,9 @@ basiques. Ordre validé par l'utilisateur, à faire **dans cet ordre**, chaque p
    carte), puis critique sur captures (plaque recadrée sur la France). Reste : la liste n'a que le bas de l'écran.
 4. **Ensuite** : la longueur au geste (doigt posé), le nuancier des robes dans Mon palais, puis la table à plusieurs
    (le téléphone au milieu, ou qui circule).
+   *Fait le 2026-12-03* : la longueur au geste (décision 2026-12-10-longueur-au-geste) et le nuancier
+   (décision 2026-12-10-nuancier-mon-palais), avec frontend-design. Au passage, plus aucun point médian affiché.
+   Reste : la table à plusieurs, à trancher avec l'utilisateur (téléphone au milieu, ou qui circule).
 
 **Retour utilisateur sur le prototype « paysage et feuille »** : sur le fond terre cuite, **la carte ne se voit pas**.
 À régler avant de poser d'autres cartes sur un champ (révélation, journal).

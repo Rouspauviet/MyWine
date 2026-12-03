@@ -68,6 +68,7 @@ Qu'est-ce qui a été décidé ?
 | [2026-12-10-revelation-bandes-et-zoom.md](2026-12-10-revelation-bandes-et-zoom.md) | Révélation : on arrache les bandes de la bouteille masquée, la carte de France zoome sur le vrai lieu | ✅ En vigueur |
 | [2026-12-10-journal-carte-de-tes-vins.md](2026-12-10-journal-carte-de-tes-vins.md) | Journal : la carte de tes vins en haut (un point par région, toucher filtre), la liste sur la feuille | ✅ En vigueur |
 | [2026-12-10-longueur-au-geste.md](2026-12-10-longueur-au-geste.md) | La longueur se mesure doigt posé : la durée donne courte, moyenne ou longue | ✅ En vigueur |
+| [2026-12-10-nuancier-mon-palais.md](2026-12-10-nuancier-mon-palais.md) | Mon palais s'ouvre sur le nuancier des robes de tes vins | ✅ En vigueur |
 
 ## Décisions fondatrices UX (février 2026)
 
