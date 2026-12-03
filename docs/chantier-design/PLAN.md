@@ -58,6 +58,14 @@ réflexe ?
 3. Formulaire de dégustation : peut-on supprimer/fusionner des étapes, ou seulement réorganiser ?
 4. Ordre des parcours (proposé : Aveugle → Mémoire → À plusieurs → Mon palais).
 
+## Code ou canevas : qui fait quoi
+
+- **Le code (branche `design`) fait foi.** L'audit mesure l'app réelle.
+- **Le canevas sert à explorer** (phases 2 et 3) : directions côte à côte, avant/après des parcours, retouches
+  possibles par un designer. On ne code pas trois directions pour en jeter deux.
+- **Phase 4 : le code d'abord**, le canevas remis à jour à chaque jalon (un parcours terminé), pas en continu.
+- **Le rapport d'audit** est une page à part (artifact privé), pas une rangée du canevas.
+
 ## Ressources
 
 - Canevas design (privé) : https://claude.ai/artifact/GCSyxdcv2DectQB5QxpLwd — captures + écrans modifiables.
