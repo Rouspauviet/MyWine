@@ -13,7 +13,7 @@ Réponses brutes dans l'artefact atelier (document `atelier/reponses`). Lecture 
   (section 8 de l'atelier, 11 palettes chaudes autour de Gloock).
 - **Matières** : papier, lin, formes rondes oui ; liège, verre non.
 - **Références aimées** : Hermès (trois fois) ; la culture, la connaissance ; la fiche de dégustation ; les tablées ;
-  les étiquettes dessinées (domaines de Catherine Papon-Nouvel, Saint-Émilion).
+  les étiquettes et affiches dessinées des Tapon (Saint-Émilion : Château Raymond Tapon, Domaine Nicole Tapon) ; visuels à fournir par l'utilisateur.
 - **Rejeté** : notes sur 100, étoiles, prix, jargon ; quiz à chrono et classement, comptes, menus à rallonge, écran
   qui isole.
 
