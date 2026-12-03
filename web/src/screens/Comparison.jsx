@@ -54,7 +54,7 @@ export function summarize(matches) {
   if (count('exact')) parts.push(`${count('exact')} juste${count('exact') > 1 ? 's' : ''}`)
   if (count('close')) parts.push(`${count('close')} proche${count('close') > 1 ? 's' : ''}`)
   if (count('miss')) parts.push(`${count('miss')} à revoir`)
-  return parts.join(' · ')
+  return parts.join(', ')
 }
 
 // Résumé texte à partager dans la messagerie du groupe (dégustation à plusieurs)
@@ -69,7 +69,7 @@ export function shareText(record) {
   const clues = helpUsed(record)
   return [
     `Ma dégustation à l'aveugle — ${recordTitle(record)}`,
-    [summarize(matches), level && `niveau ${level}`, clues].filter(Boolean).join(' · '),
+    [summarize(matches), level && `niveau ${level}`, clues].filter(Boolean).join(', '),
     ...lines,
   ].filter(Boolean).join('\n')
 }
@@ -84,7 +84,7 @@ export function ShareResultButton({ record }) {
       const blob = await buildShareImage(record, {
         rows: COMPARISON_FIELDS.filter(f => matches[f.key]).map(f => ({ label: f.label, hypo: f.hypo(record), match: matches[f.key] })),
         summary: summarize(matches),
-        footer: [labelOf(LEVELS, record.level) && `Niveau ${labelOf(LEVELS, record.level)}`, helpUsed(record)].filter(Boolean).join(' · '),
+        footer: [labelOf(LEVELS, record.level) && `Niveau ${labelOf(LEVELS, record.level)}`, helpUsed(record)].filter(Boolean).join(', '),
       })
       const file = blob && new File([blob], 'mywine-resultat.png', { type: 'image/png' })
       if (file && navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file] })
@@ -335,7 +335,7 @@ export default function Comparison() {
           </p>
           <p className="summary-sub">
             {known
-              ? (summary ? `Confiance annoncée : ${record.hypotheses.confidence}/5${helpUsed(record) ? ` · ${helpUsed(record)}` : ''}` : 'Aucune de tes hypothèses ne porte sur un champ renseigné.')
+              ? (summary ? `Confiance annoncée : ${record.hypotheses.confidence}/5${helpUsed(record) ? `, ${helpUsed(record)}` : ''}` : 'Aucune de tes hypothèses ne porte sur un champ renseigné.')
               : 'Complète la fiche plus tard pour comparer tes hypothèses.'}
           </p>
         </section>

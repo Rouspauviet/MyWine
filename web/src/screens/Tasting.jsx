@@ -16,7 +16,7 @@ import StepHypotheses from '../components/Hypotheses'
 import FlavorMap, { nearestGrapes } from '../components/FlavorMap'
 import { toggleGrape } from '../components/Reasoning'
 import { FLAVOR_AXES } from '../utils/profile'
-import { RobePicker, AromaWheel, Gauge, RobeStain } from '../components/Sensory'
+import { RobePicker, AromaWheel, Gauge, RobeStain, FinishHold } from '../components/Sensory'
 import { aromasOf } from '../data/vues'
 import { recordTitle } from '../utils/text'
 import { Lightbulb, Sparkles } from 'lucide-react'
@@ -323,6 +323,7 @@ function StepStructure({ wineType, level, data, onChange, history = [] }) {
     .map(f => (
       // Débutant : les aides sont affichées d'office
       <Field key={f.key} label={f.label} optional={f.optional} hint={f.hint} hintOpen={beginner}>
+        {f.key === 'finish' && <FinishHold options={f.options} value={data.finish} onChange={v => set('finish', v)} />}
         {f.scale
           ? <Gauge options={f.options} value={data[f.key]} onChange={v => set(f.key, v)} />
           : <ChipGroup options={f.options} value={data[f.key]} onChange={v => set(f.key, v)} multi={f.multi} />}

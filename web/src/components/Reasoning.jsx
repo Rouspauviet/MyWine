@@ -29,7 +29,7 @@ export function GrapeChoice({ name, fit, typicalOf, selected, onPick, multi = fa
     <button type="button" role={multi ? 'checkbox' : 'radio'} aria-checked={selected} className={`level-card ${selected ? 'active' : ''}`} onClick={onPick}>
       <span className="level-label">{name}</span>
       {typicalOf && <span className="level-desc fit">Fréquent en {typicalOf}</span>}
-      {grape && <span className="level-desc">{STYLE_LABELS[grape.style]} · {grape.aromas.slice(0, 2).join(', ').toLowerCase()}</span>}
+      {grape && <span className="level-desc">{STYLE_LABELS[grape.style]}, {grape.aromas.slice(0, 2).join(', ').toLowerCase()}</span>}
       {fit?.fits.length > 0 && <span className="level-desc fit"><Check size={14} /> Colle avec tes notes : {fit.fits.join(', ')}</span>}
       {fit?.gaps.length > 0 && <span className="level-desc">S'en écarte : {fit.gaps.join(', ')}</span>}
     </button>
@@ -69,19 +69,19 @@ export function GuidedGrape({ reasoning, grapeOptions, moreOptions = null, fallb
           <Insight>Tes notes penchaient vers un climat {climate.label}, alors que {knownClimate.from} est plutôt {CLIMATE_OPTIONS.find(c => c.value === knownClimate.value)?.label.toLowerCase()} : un vin peut s'écarter de sa région.</Insight>
         )
       ) : (
-        <Field label="1 · Un climat frais ou chaud ?" optional hintOpen
+        <Field label="1. Un climat frais ou chaud ?" optional hintOpen
           hint="Au frais, le raisin mûrit lentement : le vin est léger et fait saliver. Au soleil, il est plus ample, plus rond, plus chaleureux.">
           {climate && <Insight>Tes notes penchent vers un climat {climate.label} ({listInWords(climate.reasons)}).</Insight>}
           <ChipGroup options={CLIMATE_OPTIONS} value={value.climate} onChange={v => set({ climate: v, deduced: (value.deduced ?? []).filter(d => d !== 'climate') })} />
         </Field>
       )}
 
-      <Field label={`${knownClimate ? 1 : 2} · Quel style de vin ?`} optional hintOpen hint="Oublie les noms : comment décrirais-tu ce vin à un ami ?">
+      <Field label={`${knownClimate ? 1 : 2}. Quel style de vin ?`} optional hintOpen hint="Oublie les noms : comment décrirais-tu ce vin à un ami ?">
         {styles.length > 0 && <Insight>Tes notes font penser à un vin {listInWords(styles.map(s => STYLE_LABELS[s].toLowerCase()))}.</Insight>}
         <ChipGroup options={styleOptions} value={value.styleGuess ?? null} onChange={v => set({ styleGuess: v })} />
       </Field>
 
-      <Field label={`${knownClimate ? 2 : 3} · Quel cépage ?`} optional hintOpen
+      <Field label={`${knownClimate ? 2 : 3}. Quel cépage ?`} optional hintOpen
         hint={solo
           ? typical
             ? `Le cépage est la variété de raisin. Classés d'après tes notes (robe, bouche, arômes) et ce qu'on trouve en ${typical.place}.`

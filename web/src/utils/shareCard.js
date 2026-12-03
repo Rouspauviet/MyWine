@@ -91,7 +91,7 @@ export async function buildShareImage(record, { rows, summary, footer }) {
   }
 
   set(400, 32, '--text-secondary')
-  c.fillText([footer, formatDate(record.tastedAt || record.createdAt)].filter(Boolean).join(' · '), MARGIN, HEIGHT - 72)
+  c.fillText([footer, formatDate(record.tastedAt || record.createdAt)].filter(Boolean).join(', '), MARGIN, HEIGHT - 72)
 
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'))
 }

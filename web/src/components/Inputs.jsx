@@ -14,7 +14,7 @@ export function Field({ label, optional, hint, hintOpen = false, children }) {
       <div className="field-header">
         <span className="field-label">
           {label}
-          {optional && <span className="field-optional"> • optionnel</span>}
+          {optional && <span className="field-optional">, facultatif</span>}
         </span>
         {hint && (
           <button

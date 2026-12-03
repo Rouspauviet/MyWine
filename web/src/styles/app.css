@@ -912,3 +912,20 @@ button.banner { text-align: left; width: 100%; }
 .screen:has(> .landscape) > .landscape + * ~ .body { margin-top: 0; border-radius: 0; }
 .toolbar.sheet-top { background: var(--bg); border-bottom: 1px solid var(--border); padding-top: var(--s-5); }
 .journal-field .land-say { padding-top: var(--s-2); }
+
+/* ─── La longueur au geste : un rond d'encre où l'on garde le doigt posé ─── */
+.finish-hold { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-3); }
+.finish-disc {
+  position: relative; flex-shrink: 0; width: var(--finish-disc); height: var(--finish-disc); border-radius: 50%;
+  background: var(--ink); color: var(--on-field); display: grid; place-items: center;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transition: transform var(--t-press);
+}
+.finish-disc.holding { transform: scale(0.96); }
+.finish-disc svg { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); rotate: -90deg; }
+.finish-track { fill: none; stroke: var(--field-line); stroke-width: 3; }
+.finish-ring { fill: none; stroke: var(--on-field); stroke-width: 3; stroke-linecap: round; }
+.finish-sec { position: relative; font-family: var(--font-display); font-size: var(--f-2xl); }
+.finish-disc:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.finish-say { font-size: var(--f-sm); line-height: 1.45; color: var(--text-secondary); text-wrap: pretty; }
+@media (prefers-reduced-motion: reduce) { .finish-disc { transition: none; } }

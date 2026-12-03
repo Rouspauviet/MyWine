@@ -53,7 +53,7 @@ export default function HostSession() {
     <Screen>
       <Header title={recordTitle(record)} label="Dégustation à plusieurs" onBack={() => navigate('/', { replace: true })} />
       <Body>
-        <Card title="1 · Invite tes convives">
+        <Card title="1. Invite tes convives">
           <p className="step-text">Chacun scanne ce QR code avec l'appareil photo de son téléphone, ou ouvre le lien que tu partages.</p>
           {qr ? <img className="qr" src={qr} alt="QR code d'invitation" /> : <p className="muted">Génération du QR code…</p>}
           <p className="muted">Si le QR code a du mal à passer, monte la luminosité ou partage le lien.</p>
@@ -62,11 +62,11 @@ export default function HostSession() {
           </button>
         </Card>
 
-        <Card title="2 · Laisse-les déguster">
+        <Card title="2. Laisse-les déguster">
           <p className="step-text">Sers le vin sans montrer la bouteille. Chacun choisit son niveau et remplit sa dégustation sur son téléphone.</p>
         </Card>
 
-        <Card title="3 · Révèle la bouteille">
+        <Card title="3. Révèle la bouteille">
           <p className="step-text">Quand tout le monde a terminé, annonce ce code. Chacun le saisit pour découvrir la bouteille et sa comparaison.</p>
           {showCode && <p className="reveal-code" aria-label="Code de révélation">{session.code}</p>}
           <button className="btn btn-primary block" onClick={() => setShowCode(v => !v)}>
@@ -74,7 +74,7 @@ export default function HostSession() {
           </button>
         </Card>
 
-        <Card title="4 · La table">
+        <Card title="4. La table">
           <TableScan record={record} onSave={async (next) => { await db.saveRecord(next); reload() }} />
         </Card>
         <TableRecap record={record} />

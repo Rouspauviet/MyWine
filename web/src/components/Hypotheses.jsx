@@ -71,7 +71,7 @@ function Deduced({ value, onChange }) {
   return (
     <div className="deduced">
       <p className="deduced-line">
-        <Check size={14} /> {parts.join(' · ')} <span className="muted">— déduit de {origin}</span>
+        <Check size={14} /> {parts.join(', ')} <span className="muted">— déduit de {origin}</span>
         <button type="button" className="text-link" onClick={() => setEditing(v => !v)}>{editing ? 'OK' : 'Corriger'}</button>
       </p>
       {editing && (
@@ -106,7 +106,7 @@ function OriginSearch({ value, onChange, label = 'D\'où vient-il ?', hint }) {
         onLeave={() => { if (text.trim() !== originOf(value)) commit(text) }}
         getSuggestions={searchOrigins}
         onPick={o => commit(o.name)}
-        renderSuggestion={o => <>{o.name} <small>· {o.kind === 'region' ? 'France' : 'pays'}</small></>}
+        renderSuggestion={o => <>{o.name} <small>({o.kind === 'region' ? 'France' : 'pays'})</small></>}
         placeholder="Une région ou un pays : Bordeaux, Loire, Italie…"
       />
     </Field>
@@ -151,7 +151,7 @@ function Pistes({ title, items, onPick, picked }) {
       <p className="pistes-title"><Compass size={14} /> {title}</p>
       {items.map((item, index) => (
         <button type="button" key={item.name} className={`piste ${picked === item.name ? 'active' : ''}`} onClick={() => onPick?.(item.name)}>
-          <span className="piste-name">{item.name} <small>· {strength(item.share, index === 0)}</small></span>
+          <span className="piste-name">{item.name} <small>, {strength(item.share, index === 0)}</small></span>
           {item.fits.length > 0 && <span className="piste-why">{item.fits.slice(0, 3).map(f => `${f.text} (${f.word})`).join(', ')}</span>}
         </button>
       ))}
@@ -184,7 +184,7 @@ function OriginPistes({ items, onPick, picked }) {
           {group.map((g, i) => <span key={g.name} className={`piste-bar-part p${i}`} style={{ flexGrow: g.share }} />)}
           <span className="piste-bar-rest" style={{ flexGrow: Math.max(0, 1 - total) }} />
         </span>
-        <span className="piste-why">{names.length > 1 ? 'Ensemble, à' : 'À'} peu près {Math.max(1, Math.round(total * 10))} chances sur 10 d'après tes notes{open ? '' : ' · toucher pour choisir'}</span>
+        <span className="piste-why">{names.length > 1 ? 'Ensemble, à' : 'À'} peu près {Math.max(1, Math.round(total * 10))} chances sur 10 d'après tes notes{open ? '' : '. Touche pour choisir'}</span>
       </button>
       {open && <Pistes title="Choisir :" items={items} onPick={onPick} picked={picked} />}
     </div>
@@ -274,7 +274,7 @@ function Beginner({ wineType, mcq, removedGrapes, reasoning, value, onChange, re
 
       {lesson && (
         <div className="lesson-box">
-          <p className="lesson-title"><GraduationCap size={16} /> Le petit cours · {lesson.region}</p>
+          <p className="lesson-title"><GraduationCap size={16} /> Le petit cours : {lesson.region}</p>
           <p>{lesson.note}</p>
         </div>
       )}

@@ -42,7 +42,7 @@ export default function Grape() {
 
   return (
     <Screen>
-      <Header title={grape.name} label={`${grape.color === 'rouge' ? 'Cépage rouge' : 'Cépage blanc'} · ${STYLE_LABELS[grape.style]}`} onBack={back} />
+      <Header title={grape.name} label={`${grape.color === 'rouge' ? 'Cépage rouge' : 'Cépage blanc'}, ${STYLE_LABELS[grape.style]}`} onBack={back} />
       <Body>
         <Card title="Son profil typique">
           <p className="lesson-text">{grape.about}</p>

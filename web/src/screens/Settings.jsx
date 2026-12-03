@@ -62,12 +62,12 @@ function AssistantShare({ apiKey, model }) {
       <p className="banner error">
         Ton ami utilisera ta clé : ce qu'il consomme est facturé sur ton compte, et tu ne pourras lui retirer l'accès qu'en révoquant la clé chez Anthropic. Ne partage qu'avec des personnes de confiance.
       </p>
-      <p className="step-text">1 · Il scanne ce QR code, ou ouvre le lien que tu lui envoies.</p>
+      <p className="step-text">1. Il scanne ce QR code, ou ouvre le lien que tu lui envoies.</p>
       {share.qr && <img className="qr" src={share.qr} alt="QR code de partage de l'assistant" />}
       <button className="btn btn-secondary block" onClick={send}>
         <Share2 size={18} /> {copied ? 'Lien copié' : 'Envoyer le lien'}
       </button>
-      <p className="step-text">2 · Donne-lui ce code de vive voix, pas dans le même message que le lien.</p>
+      <p className="step-text">2. Donne-lui ce code de vive voix, pas dans le même message que le lien.</p>
       <p className="reveal-code long" aria-label="Code de partage">{share.code.match(/.{1,4}/g).join(" ")}</p>
       <p className="muted left">
         Conseil : crée une clé réservée à MyWine dans un espace de travail de la console Anthropic, avec un plafond de dépense mensuel.
@@ -243,7 +243,7 @@ export default function Settings() {
           </button>
         </Card>
 
-        <p className="muted">MyWine v{__APP_VERSION__} · aucune donnée n'est envoyée sur Internet{savedKey ? ', sauf à l\'assistant IA quand tu l\'utilises' : ''}</p>
+        <p className="muted">MyWine v{__APP_VERSION__}. Aucune donnée n'est envoyée sur Internet{savedKey ? ', sauf à l\'assistant IA quand tu l\'utilises' : ''}</p>
       </Body>
 
       <ConfirmModal

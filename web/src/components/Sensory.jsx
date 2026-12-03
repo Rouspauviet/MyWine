@@ -3,6 +3,7 @@
 //   AromaWheel : roue des arômes, une part par famille
 //   Gauge      : jauge pour une échelle ordonnée (tanins, acidité, corps, longueur…)
 // Les valeurs renvoyées sont les mêmes que celles des pastilles de texte : le modèle de données ne change pas.
+import { useEffect, useRef, useState } from 'react'
 import { robeToken, aromaToken } from '../data/sensory'
 import { stainPath } from '../utils/ink'
 
@@ -146,6 +147,73 @@ export function Gauge({ options, value, onChange }) {
         <span className="gauge-value">{index >= 0 ? options[index].label : ''}</span>
         <span>{options[options.length - 1].label}</span>
       </div>
+    </div>
+  )
+}
+
+// ─── La longueur au geste (décision 2026-12-10-longueur-au-geste) ──────────────
+// Garde le doigt posé tant que le goût reste en bouche, lâche quand il s'efface : la durée donne la longueur,
+// comme on compte les caudalies. Moins de 4 s : courte ; 4 à 8 s : moyenne ; au-delà : longue.
+// Au clavier : garder la barre d'espace enfoncée. La jauge reste en dessous pour choisir directement.
+
+const SHORT_UNDER = 4
+const LONG_FROM = 8
+const RING_FULL = 12   // secondes pour un tour complet de l'anneau
+const R = 46
+const CIRC = 2 * Math.PI * R
+
+export const finishFromSeconds = (s) => s < SHORT_UNDER ? 'courte' : s < LONG_FROM ? 'moyenne' : 'longue'
+
+export function FinishHold({ options, value, onChange }) {
+  const [held, setHeld] = useState(null)      // secondes pendant l'appui
+  const [last, setLast] = useState(null)      // secondes du dernier appui
+  const start = useRef(null)
+  const raf = useRef(null)
+
+  const tick = () => {
+    setHeld((performance.now() - start.current) / 1000)
+    raf.current = requestAnimationFrame(tick)
+  }
+  const down = (e) => {
+    if (start.current != null) return
+    e.preventDefault?.()
+    start.current = performance.now()
+    setHeld(0)
+    raf.current = requestAnimationFrame(tick)
+  }
+  const up = () => {
+    if (start.current == null) return
+    cancelAnimationFrame(raf.current)
+    const s = (performance.now() - start.current) / 1000
+    start.current = null
+    setHeld(null)
+    if (s < 0.4) return  // un simple toucher ne compte pas
+    setLast(s)
+    onChange(finishFromSeconds(s))
+  }
+  useEffect(() => () => cancelAnimationFrame(raf.current), [])
+
+  const seconds = held ?? last
+  const label = options.find(o => o.value === (held != null ? finishFromSeconds(held) : value))?.label
+  const fill = Math.min((seconds ?? 0) / RING_FULL, 1)
+  return (
+    <div className="finish-hold">
+      <button type="button" className={`finish-disc ${held != null ? 'holding' : ''}`}
+        onPointerDown={down} onPointerUp={up} onPointerLeave={up} onPointerCancel={up}
+        onKeyDown={e => { if (e.key === ' ' && !e.repeat) down(e) }} onKeyUp={e => { if (e.key === ' ') up() }}
+        onContextMenu={e => e.preventDefault()}
+        aria-label="Garde le doigt posé tant que le goût reste en bouche, lâche quand il s'efface">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle className="finish-track" cx="50" cy="50" r={R} />
+          <circle className="finish-ring" cx="50" cy="50" r={R} strokeDasharray={CIRC} strokeDashoffset={CIRC * (1 - fill)} />
+        </svg>
+        <span className="finish-sec">{seconds != null ? `${Math.floor(seconds)} s` : 'Pose'}</span>
+      </button>
+      <p className="finish-say" aria-live="polite">
+        {held != null ? `${label}… lâche quand le goût s'efface.`
+          : last != null ? `${Math.round(last)} secondes : ${label?.toLowerCase()}.`
+          : 'Avale, puis garde le doigt posé tant que le goût reste.'}
+      </p>
     </div>
   )
 }

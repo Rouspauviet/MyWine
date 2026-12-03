@@ -24,7 +24,7 @@ function AxisTrack({ label, ends, you, dist, axis, place }) {
   const verdict = place ? VERDICT[place.zone](place.side) : null
   return (
     <div className="track-row" role="img" aria-label={`${label} : ${verdict ?? 'répartition typique'}`}>
-      <span className="track-label">{label}{verdict && <span className={`track-verdict ${place.zone}`}> · {verdict}</span>}</span>
+      <span className="track-label">{label}{verdict && <span className={`track-verdict ${place.zone}`}> : {verdict}</span>}</span>
       <div className="track wave">
         <svg className="track-wave" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
           <path className="wave-area" d={wave.area} />

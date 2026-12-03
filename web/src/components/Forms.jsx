@@ -20,7 +20,7 @@ export function AppellationInput({ value, onChange, onPickAppellation, placehold
       onChange={onChange}
       getSuggestions={searchAppellations}
       onPick={onPickAppellation}
-      renderSuggestion={a => <>{a.exact && <Check size={14} />} {a.name} <small>· {a.type === 'VSIG' ? 'hors appellation : précise la région à la main' : a.exact ? `appellation reconnue (${a.region})` : a.region}</small></>}
+      renderSuggestion={a => <>{a.exact && <Check size={14} />} {a.name} <small>, {a.type === 'VSIG' ? 'hors appellation : précise la région à la main' : a.exact ? `appellation reconnue (${a.region})` : a.region}</small></>}
       placeholder={placeholder}
     />
   )
@@ -252,7 +252,7 @@ export function BottleForm({ value, onChange, photoDraft, quick = false, essenti
       {photoDraft.photos.length === 0 && (
         <Field label="Ou son nom">
           <SuggestInput value={name} onChange={typeName} getSuggestions={searchAppellations} onPick={pickName}
-            renderSuggestion={a => <>{a.name} <small>· {a.region}</small></>}
+            renderSuggestion={a => <>{a.name} <small>, {a.region}</small></>}
             placeholder="Domaine, cuvée ou appellation" />
         </Field>
       )}
