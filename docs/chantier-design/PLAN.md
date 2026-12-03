@@ -51,12 +51,15 @@ réflexe ?
    `npm run test:ecrans` + captures mobiles à chaque lot ; canevas mis à jour.
 5. **Revue** : critique frontend-design + tics, mesures avant/après, bilan, fusion vers `dev` sur accord.
 
-## À trancher avant la phase 2
+## Tranché par l'utilisateur (2026-12-03)
 
-1. Police embarquée (~50–150 Ko) ou police système ?
-2. Mode sombre dans le périmètre ?
-3. Formulaire de dégustation : peut-on supprimer/fusionner des étapes, ou seulement réorganiser ?
-4. Ordre des parcours (proposé : Aveugle → Mémoire → À plusieurs → Mon palais).
+1. **Police embarquée : oui, 120 Ko maximum** (total des fichiers de police).
+2. **Mode sombre : non**, pas prioritaire.
+3. **Formulaire de dégustation : carte blanche**, jusqu'à abandonner la forme « formulaire ».
+4. **Ordre : Aveugle → Mémoire → À plusieurs → Mon palais** ; Aveugle et Mémoire sont les deux parcours principaux.
+5. Écrans témoins de la phase 2 : Accueil, une étape Aveugle, Révélation → Comparaison, **Journal**.
+6. **Les recommandations ignorent la technologie** (React, JS) : seules comptent les contraintes produit
+   (hors ligne, données locales, iPhone / Safari) ; une limite de Safari est signalée au cas par cas.
 
 ## Code ou canevas : qui fait quoi
 
@@ -79,4 +82,7 @@ réflexe ?
 - 2026-12-03 — **Phase 1 terminée.** Outil `outils/audit.cjs` (29 écrans, 0 erreur). 3 P0 mesurés (contraste du gris
   « désactivé » sur du texte utile ; cibles < 44 px : aides 26 px, croix 14 px, puces 36 px ; 325 textes en 11 px),
   9 P1 visuels/parcours, 3 P2. Proposé : ajouter le Journal aux écrans témoins de la phase 2.
-  **En attente** : réponses aux 4 questions « À trancher » (+ écrans témoins) avant la phase 2.
+  Réponses reçues (section « Tranché par l'utilisateur »).
+- 2026-12-03 — **Phase 2 : planches livrées.** Trois directions (`directions.md`) × quatre écrans témoins (Accueil,
+  Dégustation, Révélation, Journal), page « Directions » du canevas (DA*, DB*, DC*). Polices de texte embarquées
+  proposées dans le budget de 120 Ko. **En attente** : choix de l'utilisateur (une direction, ou un mélange) avant la phase 3.
