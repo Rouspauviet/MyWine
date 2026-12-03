@@ -841,12 +841,21 @@ button.banner { text-align: left; width: 100%; }
 /* ─── Révélation : la bouteille masquée dont on arrache les bandes (décision 2026-12-10) ─── */
 .reveal-field { padding-bottom: calc(var(--s-6) + var(--r-sheet)); }
 .rv-stage { display: flex; justify-content: center; padding: var(--s-2) var(--s-4) 0; }
-.rv-bottle { position: relative; height: var(--rv-bottle-h); aspect-ratio: 220 / 360; }
+.rv-bottle { position: relative; height: var(--rv-bottle-h); aspect-ratio: 160 / 410; transition: height var(--t-stand) cubic-bezier(.2, .8, .2, 1); }
+.rv-bottle.done { height: var(--rv-bottle-h-done); }
 .rv-glass { position: absolute; inset: 0; width: 100%; height: 100%; }
-.rv-glass path { fill: var(--bottle); }
-.rv-glass .rv-neck { fill: var(--bottle-neck); }
+.rv-glass { overflow: visible; }
+.rv-glass .rv-body { fill: var(--bottle); }
+.rv-glass .rv-body-shade { fill: url(#rv-glass-shade); }
+.rv-shade-edge { stop-color: var(--glass-dark); }
+.rv-shade-mid { stop-color: var(--glass-dark); stop-opacity: 0; }
+.rv-glint { fill: var(--glass-light); }
+.rv-glint.soft { opacity: 0.6; }
+.rv-ground { fill: var(--bottle-ground); }
+.rv-capsule, .rv-capsule-lip { fill: var(--capsule); }
+.rv-capsule-line { stroke: var(--glass-light); stroke-width: 1; }
 .rv-label {
-  position: absolute; left: 13%; right: 13%; top: 43%; bottom: 4%;
+  position: absolute; left: 14%; right: 14%; top: 50%; bottom: 10%;
   list-style: none; margin: 0; padding: 6% 5%;
   background: var(--label-paper); color: var(--label-ink);
   display: flex; flex-direction: column; justify-content: space-around; text-align: center;
@@ -886,3 +895,10 @@ button.banner { text-align: left; width: 100%; }
   .rv-tape.torn { animation: none; opacity: 0; }
   .rv-real, .rv-answer { animation: none; }
 }
+
+/* La bouteille révélée : l'étiquette se compose comme une vraie (nom en grand, filet, millésime) */
+.rv-bottle.done .rv-label { justify-content: center; gap: 2px; padding: 8% 6%; }
+.rv-bottle.done .rv-line.name { order: -1; margin-bottom: var(--s-1); padding-bottom: var(--s-2); border-bottom: 1px solid var(--label-red); }
+.rv-bottle.done .rv-line.name .rv-real { font-size: var(--f-xl); line-height: 1.05; }
+.rv-bottle.done .rv-line:last-child .rv-real { font-family: var(--font-display); font-size: var(--f-base); }
+@media (prefers-reduced-motion: reduce) { .rv-bottle { transition: none; } }

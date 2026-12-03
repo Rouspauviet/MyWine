@@ -3,7 +3,7 @@
 // s'ajoute en tête avec ce que tu pensais. La carte de France zoome sur la région, la carte des saveurs s'allume
 // au cépage. Rien de réel n'est rendu avant que sa bande soit arrachée (règle 5).
 // Jouée une seule fois, à la sortie de l'écran Révélation ; « Tout révéler » saute la séquence.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Screen, Header, Body, Footer } from './Layout'
 import FlavorMap from './FlavorMap'
 import FranceMap from './FranceMap'
@@ -38,6 +38,9 @@ export default function RevealSequence({ record, map, fields, photo, onDone }) {
   const [shown, setShown] = useState(0)        // bandes arrachées
   const [tearing, setTearing] = useState(null) // la bande qui s'envole
   const done = shown >= steps.length
+  const sheetRef = useRef(null)
+  // À la fin, la feuille remonte : le nom de la bouteille d'abord
+  useEffect(() => { if (done) sheetRef.current?.scrollTo({ top: 0, behavior: 'smooth' }) }, [done])
   const matches = record.comparison?.matches ?? {}
   const revealed = (key) => steps.findIndex(s => s.key === key) < shown && steps.some(s => s.key === key)
 
@@ -65,14 +68,11 @@ export default function RevealSequence({ record, map, fields, photo, onDone }) {
 
   return (
     <Screen>
-      <div className="landscape reveal-field">
+      <div className={`landscape reveal-field ${done ? 'done' : ''}`}>
         <Header title="La révélation" />
         <div className="rv-stage">
-          <div className="rv-bottle">
-            <svg className="rv-glass" viewBox="0 0 220 360" aria-hidden="true">
-              <path d="M92 0h36v70c0 26 72 40 72 92v198H20V162c0-52 72-66 72-92z" />
-              <path className="rv-neck" d="M92 0h36v18H92z" />
-            </svg>
+          <div className={`rv-bottle ${done ? 'done' : ''}`}>
+            <BottleGlass />
             <ol className="rv-label">
               {ordered.map(s => {
                 const i = steps.indexOf(s)
@@ -94,7 +94,7 @@ export default function RevealSequence({ record, map, fields, photo, onDone }) {
           </div>
         </div>
       </div>
-      <Body className="sheet-body-field rv-sheet">
+      <Body innerRef={sheetRef} className="sheet-body-field rv-sheet">
         {shown === 0 && <p className="rv-invite">Arrache les bandes une à une, du pays jusqu'au nom.</p>}
         {done && <h2 className="rv-name">{name}</h2>}
         {done && photo && <img className="rv-photo" src={photo} alt="Étiquette de la bouteille" />}
@@ -137,3 +137,28 @@ function Answer({ step, matches }) {
     </div>
   )
 }
+
+// La bouteille, façon bordelaise : col long et capsule, épaules franches, un reflet de verre, son ombre au sol.
+// L'étiquette (HTML, posée par-dessus) occupe le corps : de 50 % à 90 % de la hauteur, 14 % de marge de chaque côté.
+function BottleGlass() {
+  return (
+    <svg className="rv-glass" viewBox="0 0 160 410" aria-hidden="true">
+      <defs>
+        <linearGradient id="rv-glass-shade" x1="0" x2="1">
+          <stop offset="0" className="rv-shade-edge" />
+          <stop offset="0.3" className="rv-shade-mid" />
+          <stop offset="1" className="rv-shade-edge" />
+        </linearGradient>
+      </defs>
+      <ellipse className="rv-ground" cx="80" cy="398" rx="70" ry="8" />
+      <path className="rv-body" d="M67 8h26v104c0 30 53 36 53 62v210c0 6-4 10-10 10H24c-6 0-10-4-10-10V174c0-26 53-32 53-62z" />
+      <path className="rv-body-shade" d="M67 8h26v104c0 30 53 36 53 62v210c0 6-4 10-10 10H24c-6 0-10-4-10-10V174c0-26 53-32 53-62z" />
+      <path className="rv-glint" d="M24 186c0-10 8-16 16-20v214c-8 0-16-2-16-8z" />
+      <path className="rv-glint soft" d="M71 20h4v88c0 8-2 14-4 18z" />
+      <path className="rv-capsule" d="M65 0h30v74H65z" />
+      <path className="rv-capsule-lip" d="M63 70h34v6H63z" />
+      <path className="rv-capsule-line" d="M65 12h30" />
+    </svg>
+  )
+}
+

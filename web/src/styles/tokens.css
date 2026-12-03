@@ -170,7 +170,13 @@
   --bottle-neck:    #5E2A15;
   --tape:           #F4EDE4;  /* bandes de papier qui masquent l'étiquette */
   --tape-edge:      #C9B79F;
-  --rv-bottle-h:    min(36dvh, 300px);  /* la bouteille masquée de la révélation */
+  --rv-bottle-h:    min(40dvh, 320px);  /* la bouteille masquée de la révélation */
+  --rv-bottle-h-done: min(54dvh, 430px); /* la bouteille révélée se dresse */
+  --t-stand:        700ms;
+  --capsule:        #3B1A0E;            /* capsule de la bouteille */
+  --glass-light:    rgba(251, 244, 236, 0.22);  /* reflet sur le verre */
+  --glass-dark:     rgba(46, 20, 10, 0.38);     /* bords du verre, plus sombres */
+  --bottle-ground:  rgba(70, 30, 14, 0.32);     /* ombre de la bouteille sur le champ */
   --rv-map-h:       34dvh;              /* la carte de France qui zoome, sur la feuille */
   --t-tear:         460ms;              /* une bande arrachée s'envole */
   --tape-shadow:    rgba(94, 42, 21, 0.28);
