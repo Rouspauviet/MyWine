@@ -76,6 +76,43 @@ réflexe ?
 - Scripts de capture utilisés jusqu'ici : hors dépôt (scratchpad de session) ; les nouveaux outils d'audit vivent dans
   `docs/chantier-design/outils/`.
 
+## Plan en cours (validé le 2026-12-03 après-midi) : reprendre les idées d'expérience
+
+Constat : on a gardé la carte comme fil rouge, mais pas les trois idées recommandées dans la page
+« Idées d'expérience » (https://claude.ai/artifact/N5FCWYBcih8cf6if3P8yDv). D'où la crainte de retomber dans des écrans
+basiques. Ordre validé par l'utilisateur, à faire **dans cet ordre**, chaque point avec les skills (voir `CLAUDE.md`) :
+
+1. **La note qui s'écrit**, sur la feuille de la dégustation. Une phrase de dégustation à trous (« Une robe *rubis*,
+   un nez *discret* de *fruits rouges*… ») ; on touche un trou, les mots s'offrent en bas ; chaque mot déplace ton
+   point sur la carte du champ. Le formulaire disparaît. Adaptée aux 4 niveaux et aux 6 types de vin.
+   Décision écrite d'abord (règle 8).
+2. **La révélation** : on arrache les bandes de la bouteille, du pays jusqu'au nom ; puis la carte zoome jusqu'au
+   vrai lieu, ton idée épinglée et reliée par un trait.
+3. **Le journal** : le champ du haut devient la carte de tes vins (un point par région) ; la liste numérotée reste
+   sur la feuille, avec la recherche.
+4. **Ensuite** : la longueur au geste (doigt posé), le nuancier des robes dans Mon palais, puis la table à plusieurs
+   (le téléphone au milieu, ou qui circule).
+
+Structure de tous les écrans : **le paysage et la feuille** (champ terre cuite en haut, feuille de lin dessous,
+action à l'encre). Prototype en place sur la dégustation (commit 45ad59f).
+
+### L'ancien plan (phases 1 à 5) : ce qui a été suivi, ce qui a été sauté
+
+- Phase 1, audit : **suivie**.
+- Phase 2, directions sur 4 écrans témoins (Accueil, une étape Aveugle, Révélation → Comparaison, Journal) :
+  **à moitié**. Trois pistes faites sur l'accueil seulement ; les trois autres écrans témoins n'ont jamais eu de
+  direction posée ni choisie.
+- Phase 3, parcours proposés avant/après sur le canevas, une décision et une validation par parcours :
+  **sautée**. Une seule décision (le fil rouge), puis du code lot par lot, sans validation par parcours.
+  Le tranché n° 3 (« carte blanche, jusqu'à abandonner la forme formulaire ») n'avait pas été exercé.
+- Ordre des parcours (Aveugle → Mémoire → À plusieurs → Mon palais) : **pas tenu**. Mon palais a été fait avant
+  Mémoire, et le parcours Mémoire n'a pas été repris.
+- Phase 4, canevas mis à jour à chaque jalon : **pas fait** depuis le choix de l'accueil.
+- Phase 5, revue avant/après : à venir.
+
+Pour la suite : chaque point ci-dessus est un parcours. Il passe par la phase 3 en version courte : proposition en
+captures, accord, décision écrite, code, puis canevas mis à jour. Le parcours Mémoire vient après le point 3.
+
 ## Journal d'avancement
 
 - 2026-12-03 — Branche `design` créée, skills installés (031936d), plan validé. **Phase 1 lancée.**
