@@ -145,8 +145,10 @@ export default function Settings() {
 
   return (
     <Screen>
-      <Header title="Réglages" onBack={() => navigate('/', { replace: true })} />
-      <Body>
+      <div className="landscape">
+        <Header title="Réglages" onBack={() => navigate('/', { replace: true })} />
+      </div>
+      <Body className="sheet-body-field">
         {message && <p className={`banner ${message.kind}`}>{message.text}</p>}
 
         <Card title="Journal" tight>

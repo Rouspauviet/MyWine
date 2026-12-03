@@ -957,3 +957,14 @@ button.banner { text-align: left; width: 100%; }
 .gauge-step.on .gauge-bar { background: var(--ink); }
 .gauge-value { color: var(--ink); }
 .progress-fill { background: var(--ink); }
+
+/* Check-list ui-ux-pro-max à 375 px : toutes les cibles à 44 px au moins */
+.chip { min-height: var(--tap); }
+.hint-btn { position: relative; }
+.hint-btn::before { content: ''; position: absolute; inset: -9px; }  /* zone de toucher de 44 px autour du « ? » */
+.hint-btn.active { color: var(--ink); }
+.star { flex-shrink: 0; }
+.stars { gap: 0; }
+/* La terre cuite reste un champ : sur la feuille, les actions des réglages s'écrivent à l'encre */
+.action-row { color: var(--ink); }
+.action-row.danger { color: var(--error); }

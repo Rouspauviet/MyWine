@@ -219,3 +219,12 @@ captures, accord, décision écrite, code, puis canevas mis à jour. Le parcours
   Confirmé sans cépages proches (demande utilisateur). `test:ecrans` 47/47.
   **Reste** : en-tête N° de la fiche, Souvenir, Rejoindre ; audit des lots 2 à 4 avec `redesign-existing-projects`
   et `ui-ux-pro-max`.
+- 2026-12-03 — **Lot 5, fin (skills `redesign-existing-projects` pour l'audit, `ui-ux-pro-max` pour la recherche
+  et la check-list `pro-rules.md`).** Le paysage et la feuille gagnent la fiche (le N° du vin en titre, son nom en
+  grand dans le champ), la comparaison (le bilan juste/proche/à revoir dans le champ, plus de carte « résumé »),
+  le souvenir et les réglages. Actions des réglages à l'encre. Check-list en 375 px : aucun débordement, aucun texte
+  sous 12 px, aucune erreur ; pastilles portées à 44 px, zone de toucher de 44 px autour des « ? », étoiles non
+  écrasées. `test:ecrans` 49/49.
+  **Reste** : les tailles sont en px, la grande taille de texte d'iOS ne s'applique donc pas (à décider) ; la liste du
+  journal n'a que le bas de l'écran ; un deux-points orphelin dans Mon palais ; un libellé au-dessus du titre sur
+  l'écran Cépage et « M'entraîner ».

@@ -323,22 +323,23 @@ export default function Comparison() {
 
   return (
     <Screen>
-      <Header title="Comparaison" label={record.session ? `Hôte : ${record.session.hostName}` : known ? 'Tes hypothèses vs la réalité' : 'Bouteille inconnue'} />
-      <Body>
+      {/* Le paysage et la feuille (lot 5) : le champ porte le verdict ; la feuille, ce que ça t'apprend */}
+      <div className="landscape">
+        <Header title={recordTitle(record)} />
+        <div className="land-body">
+          <p className="land-say big">{summary || (known ? 'Rien à comparer' : 'Comparaison impossible')}</p>
+          <p className="land-say">
+            {known
+              ? (summary ? `Confiance annoncée : ${record.hypotheses.confidence}/5${helpUsed(record) ? `, ${helpUsed(record)}` : ''}${record.session ? `. Chez ${record.session.hostName}.` : '.'}` : 'Aucune de tes hypothèses ne porte sur un champ renseigné.')
+              : 'Complète la fiche plus tard pour comparer tes hypothèses.'}
+          </p>
+        </div>
+      </div>
+      <Body className="sheet-body-field">
         <HostNote record={record} />
         {known && <TableShare record={record} />}
         <FlavorCard record={lesson} />
         <TasteCard record={lesson} />
-        <section className="card summary">
-          <p className="summary-main">
-            {summary || (known ? 'Rien à comparer' : 'Comparaison impossible')}
-          </p>
-          <p className="summary-sub">
-            {known
-              ? (summary ? `Confiance annoncée : ${record.hypotheses.confidence}/5${helpUsed(record) ? `, ${helpUsed(record)}` : ''}` : 'Aucune de tes hypothèses ne porte sur un champ renseigné.')
-              : 'Complète la fiche plus tard pour comparer tes hypothèses.'}
-          </p>
-        </section>
         <ComparisonTable record={record} />
         <OriginMap record={record} />
         <Lesson record={lesson} />

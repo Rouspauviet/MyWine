@@ -6,6 +6,7 @@ import { BookOpen } from 'lucide-react'
 import { Screen, Header, Body, Footer, Loading } from '../components/Layout'
 import { ImpressionForm } from '../components/Forms'
 import * as db from '../db/db'
+import { recordTitle } from '../utils/text'
 
 export default function Souvenir() {
   const navigate = useNavigate()
@@ -37,9 +38,14 @@ export default function Souvenir() {
 
   return (
     <Screen>
-      <Header title="Ton souvenir" label="Pour ton journal" onBack={() => navigate(-1)} />
-      <Body>
-        <p className="step-subtitle">Ici, pas de bonne réponse : note ce que tu veux retenir de ce vin.</p>
+      <div className="landscape">
+        <Header title="Ton souvenir" onBack={() => navigate(-1)} />
+        <div className="land-body">
+          <p className="land-say big">{recordTitle(rec)}</p>
+          <p className="land-say">Ici, pas de bonne réponse : note ce que tu veux retenir de ce vin.</p>
+        </div>
+      </div>
+      <Body className="sheet-body-field">
         {error && <p className="banner error">{error}</p>}
         <ImpressionForm
           title="Ce que tu en gardes"

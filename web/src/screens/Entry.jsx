@@ -11,7 +11,7 @@ import { TableShare, TableRecap } from '../components/Table'
 import { LEVELS } from '../data/levels'
 import * as db from '../db/db'
 import { usePhotoUrls } from '../utils/photos'
-import { formatDate, formatPrice, labelOf, labelsOf, recordTitle, hasReality } from '../utils/text'
+import { formatDate, formatPrice, labelOf, labelsOf, recordTitle, recordSubtitle, hasReality } from '../utils/text'
 import { WINE_TYPES, STYLE_OPTIONS, FEEL_OPTIONS, BODY_3, FINISH_3 } from '../data/wineData'
 import { STRUCTURE } from '../data/formulaire'
 
@@ -43,6 +43,8 @@ export default function Entry() {
   const endOfFlow = !!useLocation().state?.endOfFlow
   const { id } = useParams()
   const { data: record, reload } = useAsync(() => db.getRecord(id), [id])
+  // Le N° du vin : son rang d'arrivée au journal, comme dans la liste
+  const { data: all } = useAsync(() => db.listRecords(), [id])
   // La lecture d'une étiquette peut finir après l'enregistrement (RecordEdit) : la fiche se recharge
   useEffect(() => {
     const onRecord = (e) => { if (e.detail === id) reload() }
@@ -67,6 +69,7 @@ export default function Entry() {
   const style = record.style || {}
   const perc = record.perception || {}
   const isBlind = record.mode === 'blind'
+  const number = all && [...all].sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? '')).findIndex(x => x.id === id) + 1
   const known = hasReality(r)
   const summary = summarize(record.comparison?.matches)
   const lesson = lessonRecord(record)
@@ -78,16 +81,22 @@ export default function Entry() {
 
   return (
     <Screen>
-      <Header
-        title={recordTitle(record)}
-        label={record.session?.role === 'guest' ? `Dégustation chez ${record.session.hostName}` : isBlind ? 'Dégustation à l\'aveugle' : 'Souvenir'}
-        onBack={() => navigate('/journal', { replace: true })}
-        actions={<>
-          <button className="icon-btn" onClick={() => navigate(`/entry/${id}/edit`)} aria-label="Modifier"><Pencil size={20} /></button>
-          <button className="icon-btn danger" onClick={() => setConfirmDelete(true)} aria-label="Supprimer"><Trash2 size={20} /></button>
-        </>}
-      />
-      <Body>
+      {/* Le paysage et la feuille (lot 5) : le champ porte le N° et le nom, comme une étiquette ; la feuille, la fiche */}
+      <div className="landscape entry-field">
+        <Header
+          title={number ? `N° ${number}` : 'Fiche'}
+          onBack={() => navigate('/journal', { replace: true })}
+          actions={<>
+            <button className="icon-btn soft" onClick={() => navigate(`/entry/${id}/edit`)} aria-label="Modifier"><Pencil size={20} /></button>
+            <button className="icon-btn soft" onClick={() => setConfirmDelete(true)} aria-label="Supprimer"><Trash2 size={20} /></button>
+          </>}
+        />
+        <div className="land-body">
+          <p className="land-say big entry-name">{recordTitle(record)}</p>
+          <p className="land-say">{[recordSubtitle(record), record.session?.role === 'guest' ? `goûté à l'aveugle chez ${record.session.hostName}` : isBlind ? 'goûté à l\'aveugle' : 'un souvenir'].filter(Boolean).join(', ')}</p>
+        </div>
+      </div>
+      <Body className="sheet-body-field">
         {photos.length > 0 && (
           <div className="photo-gallery">
             {photos.map(url => <img key={url} src={url} alt="Photo de la bouteille" onClick={() => setZoom(url)} />)}
