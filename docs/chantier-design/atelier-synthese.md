@@ -20,3 +20,16 @@ Réponses brutes dans l'artefact atelier (document `atelier/reponses`). Lecture 
 Hypothèse de direction : **une maison** (au sens d'Hermès) : savoir-faire, culture partagée avec élégance et humour,
 matières chaudes (papier, lin, terre cuite), une grande serif contrastée, des dessins comme sur une étiquette ou un
 carré de soie, des formes douces. Contemporain, jamais muséal.
+
+## Le style « canaille » (références Tapon montrées par l'utilisateur, à ne pas copier)
+
+Images non versionnées (droits des auteurs). Ce qu'on en retient, comme esprit seulement :
+- dessin à l'encre façon gravure (hachures, pointillé), d'une grande finesse ;
+- des sujets avec une attitude : animaux qui rient, rugissent, personnages qui dansent ; humour et un brin de provocation ;
+- papier blanc, encre noire, une seule touche de rouge ;
+- lettres tracées à la main, texte posé librement (vertical, autour du dessin), légendes qui font sourire.
+
+Direction qui se dessine : **l'élégance canaille**. Le savoir-faire et la culture d'une maison, avec un sourire en coin :
+on prend le vin au sérieux, jamais soi-même. Sert le pourquoi (oser : le rire désamorce l'intimidation ; se parler :
+un dessin drôle se montre à table).
+Question ouverte : qui dessine (illustrateur, ou style que l'on peut produire nous-mêmes).
