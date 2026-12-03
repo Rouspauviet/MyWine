@@ -90,8 +90,9 @@ export function GuidedGrape({ reasoning, grapeOptions, moreOptions = null, fallb
           : 'Le cépage est la variété de raisin. Une seule proposition est la bonne : regarde laquelle colle le mieux avec ce que tu as noté.'}>
         {reasoning.point && (
           <>
-            <Insight>Voici où tes notes te placent. Les cépages proches de toi sont de bonnes pistes.</Insight>
-            <FlavorMap color={color} you={reasoning.point} near={names} />
+            <Insight>Voici où tes notes te placent. Les cépages proches de toi sont de bonnes pistes{solo ? ' : touche-en un sur la carte pour le choisir' : ''}.</Insight>
+            <FlavorMap color={color} you={reasoning.point} near={names}
+              onPick={solo ? (name) => { if (!chosen.includes(name)) set({ grapes: toggleGrape(chosen, name, true) }) } : undefined} />
           </>
         )}
         <p className="muted left">{solo || !moreOptions

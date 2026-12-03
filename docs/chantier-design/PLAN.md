@@ -133,3 +133,10 @@ réflexe ?
   échelle de texte relevée (13 px minimum, P0 de l'audit), nouvel accueil (bouteille masquée, étiquette au château,
   « Me souvenir », Journal, Mon palais), « À plusieurs » depuis l'écran qui précède la dégustation.
   `test:ecrans` 42/42. **Ensuite** : lot 2, la carte des saveurs au cœur de la dégustation (« Où est ton vin ? »).
+- 2026-12-03 — **Lot 2 : la carte des saveurs suit la dégustation.** À l'étape Structure (Débutant, Amateur), une
+  section « Où est ton vin ? » place le point « Toi » sur la carte des cépages du type dégusté, dès que la matière et
+  l'acidité sont notées, et nomme en clair les trois cépages les plus proches (rien de la bouteille, règle 5). Aux
+  Hypothèses, toucher un cépage de la carte le choisit (en solo). Carte redessinée : courbes de niveau où les cépages
+  se tassent (dépendance `d3-contour`, calcul local, hors ligne), noms en Gloock, placement des noms sans chevauchement
+  (positions éloignées reliées par un trait). `test:ecrans` 44/44.
+  **Ensuite** : lot 3, la révélation sur la carte (le vrai cépage, ta piste, toi).

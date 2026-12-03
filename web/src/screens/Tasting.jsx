@@ -14,6 +14,8 @@ import { DEFAULT_LEVEL } from '../data/levels'
 import { buildClues, focusFor } from '../utils/session'
 import { reason } from '../utils/reasoning'
 import StepHypotheses from '../components/Hypotheses'
+import FlavorMap, { nearestGrapes } from '../components/FlavorMap'
+import { FLAVOR_AXES } from '../utils/profile'
 import { RobePicker, AromaWheel, Gauge } from '../components/Sensory'
 import { aromasOf } from '../data/vues'
 import { recordTitle } from '../utils/text'
@@ -174,6 +176,8 @@ export default function Tasting() {
         {focus && step <= 2 && <p className="banner focus"><Sparkles size={14} /> {focus}</p>}
         {step === 1 && <StepPerception wineType={rec.wineType} level={level} value={rec.perception} onChange={section('perception')} />}
         {step === 2 && <StepStructure wineType={rec.wineType} level={level} data={structureData} onChange={onStructureChange} history={history} />}
+        {/* Explorer ce que tu dégustes : la carte suit tes notes (Débutant, Amateur ; le Confirmé déguste sans guidage) */}
+        {step === 2 && (level === 'debutant' || level === 'amateur') && <WhereIsYourWine reasoning={reason(rec)} />}
         {/* Indices à la demande : pour tous sauf l'Expert, qui déguste sans aide */}
         {step === 3 && clues.length > 0 && level !== 'expert' && (
           <ClueBox clues={clues} shown={shownClues.length} onAsk={() => update(r => ({ cluesUsed: (r.cluesUsed ?? 0) + 1 }))} />
@@ -343,5 +347,32 @@ function ClueBox({ clues, shown, onAsk }) {
         </button>
       )}
     </div>
+  )
+}
+
+// ─── « Où est ton vin ? » — la carte des saveurs suit les notes de bouche ─────
+// Ne montre que la base et les notes du dégustateur : rien sur la vraie bouteille (règle 5).
+function WhereIsYourWine({ reasoning }) {
+  const { color, point } = reasoning
+  const axes = FLAVOR_AXES[color]
+  if (!axes) return null
+  const near = point ? nearestGrapes(color, point, 3) : []
+  const side = (v, [low, high], mid) => v < 2.5 ? low.toLowerCase() : v > 3.5 ? high.toLowerCase() : mid
+  return (
+    <section className="where" aria-live="polite">
+      <h3 className="where-title">Où est ton vin ?</h3>
+      {point ? (
+        <>
+          <FlavorMap color={color} you={point} near={near} />
+          <p className="where-say">
+            Plutôt <b>{side(point.x, axes.x, 'de corps moyen')}</b> et <b>{side(point.y, axes.y, 'équilibré')}</b>. Proche de {near.map((n, i) => (
+              <span key={n}>{i ? (i === near.length - 1 ? ' et ' : ', ') : ''}<span className="grape">{n}</span></span>
+            ))}.
+          </p>
+        </>
+      ) : (
+        <p className="where-say">Note la matière et l'acidité : ton vin apparaîtra sur la carte, parmi les cépages qui lui ressemblent.</p>
+      )}
+    </section>
   )
 }

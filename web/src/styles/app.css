@@ -649,9 +649,11 @@ button.banner { text-align: left; width: 100%; }
 
 /* ── Carte des saveurs ── */
 .flavor { display: block; width: 100%; max-width: var(--map-max); margin: 0 auto; height: auto; }
-.flavor-frame { fill: var(--surface-sunken); stroke: var(--border); stroke-width: 1; }
+.flavor-frame { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; }
+.flavor-contour { fill: none; stroke: var(--text); stroke-opacity: 0.16; stroke-width: 0.7; }
+.flavor-contour.c1, .flavor-contour.c3, .flavor-contour.c5 { stroke-opacity: 0.24; stroke-width: 0.9; }
 .flavor-axis { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
-.flavor-end { font-size: var(--f-xs); fill: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; }
+.flavor-end { font-size: var(--f-xs); font-weight: var(--w-medium); fill: var(--text-secondary); }
 .flavor, .zone-colors { --zone: var(--wine-rouge); --zone-ink: var(--wine-rouge-ink); }
 .type-blanc, .type-petillant { --zone: var(--wine-blanc); --zone-ink: var(--wine-blanc-ink); }
 .type-rose { --zone: var(--wine-rose); --zone-ink: var(--wine-rose-ink); }
@@ -666,14 +668,16 @@ button.banner { text-align: left; width: 100%; }
 .flavor-grape.skin-blanc .flavor-dot { fill: var(--surface-sunken); }
 .flavor-grape.key .flavor-dot { stroke: var(--text); }
 .flavor-grape.key.skin-rouge .flavor-dot { fill: var(--text); }
-.flavor-name { font-size: var(--f-xs); fill: var(--text-secondary); paint-order: stroke; stroke: var(--surface-sunken); stroke-width: 3; stroke-linejoin: round; }
-.flavor-name.real { fill: var(--zone-ink); font-size: var(--f-sm); font-weight: var(--w-bold); }
-.flavor-name.guess { fill: var(--text); font-size: var(--f-sm); font-weight: var(--w-semibold); }
-.flavor-name.near { fill: var(--text); }
+.flavor-name { font-family: var(--font-display); font-size: var(--f-sm); fill: var(--text-secondary); paint-order: stroke; stroke: var(--surface); stroke-width: 4; stroke-linejoin: round; }
+.flavor-leader { stroke: var(--text-secondary); stroke-width: 0.8; opacity: .55; }
+.flavor-name.real { fill: var(--zone-ink); font-size: var(--f-base); }
+.flavor-name.guess { fill: var(--text); font-size: var(--f-base); }
+.flavor-name.near { fill: var(--text); font-size: var(--f-base); }
 .mine-dot { fill: var(--surface); stroke: var(--text); stroke-width: 1.2; }
 .mine-dot.liked { fill: var(--text); }
-.flavor-you circle { fill: var(--text); stroke: var(--surface); stroke-width: var(--stroke); }
-.flavor-you text { font-size: var(--f-xs); font-weight: var(--w-bold); fill: var(--text); paint-order: stroke; stroke: var(--surface-sunken); stroke-width: 3; }
+.flavor-you circle { fill: var(--primary); stroke: var(--surface); stroke-width: var(--stroke); }
+.flavor-you .you-halo { fill: var(--primary); fill-opacity: 0.14; stroke: none; }
+.flavor-you text { font-size: var(--f-sm); font-weight: var(--w-semibold); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4; stroke-linejoin: round; }
 .legend-mark.zone { width: var(--s-5); height: var(--s-3); border-radius: var(--r-full); border: var(--stroke) solid var(--zone-ink); background: color-mix(in srgb, var(--zone) 35%, transparent); }
 .legend-mark.zone-guess { width: var(--s-5); height: var(--s-3); border-radius: var(--r-full); border: var(--stroke) dashed var(--text); }
 .legend-mark.skin-rouge { width: var(--s-2); height: var(--s-2); background: var(--border-strong); }
@@ -795,3 +799,9 @@ button.banner { text-align: left; width: 100%; }
 
 .home-nav { flex-shrink: 0; display: flex; justify-content: space-between; padding: 0 var(--s-2) calc(var(--s-3) + env(safe-area-inset-bottom)); }
 .home-nav button { min-height: var(--tap); padding: 0 var(--s-3); font-size: var(--f-lg); font-weight: var(--w-medium); }
+
+/* « Où est ton vin ? » : la carte suit les notes pendant la dégustation (décision 2026-12-09-explorer-ce-que-tu-degustes) */
+.where { display: flex; flex-direction: column; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--border); }
+.where-title { font-family: var(--font-display); font-weight: 400; font-size: var(--f-2xl); line-height: 1.1; }
+.where-say { font-size: var(--f-base); line-height: 1.45; }
+.where-say .grape { font-family: var(--font-display); font-size: var(--f-lg); }

@@ -11,6 +11,7 @@
 // Une tache = un cépage nommé ; les autres cépages sont de petits points, seuls les plus courants sont nommés.
 // Ne montre que la base de connaissances : rien ici ne peut révéler la bouteille d'une dégustation (règle 5).
 import { useId, useMemo } from 'react'
+import { contours as d3contours } from 'd3-contour'
 import { FLAVOR_AXES } from '../utils/profile'
 import { grapesOf, grapeSplat } from '../utils/distribution'
 import { grapeNamed } from '../data/knowledgeBase'
@@ -22,10 +23,15 @@ const MARGIN = 0.6         // marge autour des cépages : chaque carte est cadr�
 const LANDMARKS = 7        // cépages repères nommés, parmi les plus présents
 const CORE = 1             // contour de la tache : le cœur (1 écart-type, « la plupart de ces vins »)
 const GLOW = 1.6           // le dégradé s'éteint juste après
-const CHAR = { big: 7.4, small: 6.4 }   // largeur d'un caractère (mesurée : jusqu'à 7 et 6,3), pour estimer la place d'un nom
-const LINE = 13
+const CHAR = { big: 9.6, small: 8 }   // largeur moyenne d'une lettre en Gloock (mesurée : jusqu'à 10,7 et 7,9), pour estimer la place d'un nom
+const LINE = 15
 // Où essayer de poser un nom autour de son point : au-dessus, en dessous, à droite, à gauche, plus loin
 const SPOTS = [[0, -8, 'middle'], [0, 15, 'middle'], [7, 4, 'start'], [-7, 4, 'end'], [0, -19, 'middle'], [0, 26, 'middle']]
+// Pour un nom qui doit figurer (proche, piste, bouteille) : plus loin, tout autour, relié à son point par un trait
+const RING = [22, 34, 48, 64].flatMap(r => [-90, 90, 0, 180, -45, -135, 45, 135, -65, -115, 65, 115].map(a => {
+  const dx = Math.round(Math.cos(a * Math.PI / 180) * r), dy = Math.round(Math.sin(a * Math.PI / 180) * r * 0.8)
+  return [dx, dy + 4, Math.abs(dx) < 6 ? 'middle' : dx > 0 ? 'start' : 'end', true]
+}))
 
 // Plusieurs bouteilles du même cépage sont au même endroit : on les écarte un peu, en spirale, pour les compter
 const jitter = (i) => ({ dx: i ? Math.cos(i * 2.4) * Math.sqrt(i) * 3 : 0, dy: i ? Math.sin(i * 2.4) * Math.sqrt(i) * 3 : 0 })
@@ -42,8 +48,24 @@ export function frameOf(type) {
     const sx = (WIDTH - PAD.left - PAD.right) / (x1 - x0), sy = (HEIGHT - PAD.top - PAD.bottom) / (y1 - y0)
     const px = (v) => PAD.left + (v - x0) * sx
     const py = (v) => HEIGHT - PAD.bottom - (v - y0) * sy
+    // Courbes de niveau : là où les cépages de ce type se tassent (densité des taches, pondérée par leur place)
+    const NX = 64, NY = 60, W0 = PAD.left, H0 = PAD.top, WW = WIDTH - PAD.left - PAD.right, HH = HEIGHT - PAD.top - PAD.bottom
+    const values = new Float64Array(NX * NY)
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+      const X = x0 + (i + 0.5) / NX * (x1 - x0), Y = y1 - (j + 0.5) / NY * (y1 - y0)
+      let sum = 0
+      for (const g of grapes) {
+        const dx = (X - g.x) / (g.sx * 0.85), dy = (Y - g.y) / (g.sy * 0.85)
+        sum += Math.sqrt((g.dist.weight ?? 1) + 1) * Math.exp(-0.5 * (dx * dx + dy * dy))
+      }
+      values[j * NX + i] = sum
+    }
+    const top = Math.max(...values)
+    const toPath = (rings) => rings.map(ring => 'M' + ring.map(([i, j]) => `${(W0 + i / NX * WW).toFixed(1)} ${(H0 + j / NY * HH).toFixed(1)}`).join('L') + 'Z').join('')
+    const levels = d3contours().size([NX, NY]).smooth(true).thresholds([1, 2, 3, 4, 5, 6, 7].map(k => top * k / 8))(values)
+      .map((c, k) => ({ k, d: c.coordinates.map(toPath).join('') }))
     FRAMES.set(type, {
-      px, py,
+      px, py, levels,
       grapes: grapes.map(g => ({ name: g.dist.name, skin: g.skin, x: px(g.x), y: py(g.y), rx: g.sx * sx, ry: g.sy * sy, angle: -g.angle })),
     })
   }
@@ -58,10 +80,10 @@ export function placeLabels(items, blocked) {
   const free = (b) => boxes.every(o => b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3])
   const out = []
   for (const it of items) {
-    const w = it.name.length * (it.big ? CHAR.big : CHAR.small)
-    const tries = SPOTS.map(([dx, dy, anchor]) => {
+    const w = it.name.length * (it.big || it.kind === 'near' ? CHAR.big : CHAR.small)
+    const tries = (it.force ? [...SPOTS, ...RING] : SPOTS).map(([dx, dy, anchor, leader]) => {
       const left = it.x + dx - (anchor === 'middle' ? w / 2 : anchor === 'end' ? w : 0)
-      return { x: it.x + dx, y: it.y + dy, anchor, box: [left - 1, it.y + dy - LINE + 2, left + w + 1, it.y + dy + 3] }
+      return { x: it.x + dx, y: it.y + dy, anchor, leader, box: [left - 2, it.y + dy - LINE + 2, left + w + 2, it.y + dy + 4] }
     })
     let spot = tries.find(t => inside(t.box) && free(t.box))
     if (!spot && it.force) {
@@ -72,7 +94,7 @@ export function placeLabels(items, blocked) {
     }
     if (!spot) continue
     boxes.push(spot.box)
-    out.push({ ...it, lx: spot.x, ly: spot.y, anchor: spot.anchor })
+    out.push({ ...it, lx: spot.x, ly: spot.y, anchor: spot.anchor, leader: spot.leader })
   }
   return out
 }
@@ -98,7 +120,7 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
       ...namedNames.filter(n => by.get(n)).map(n => ({ ...by.get(n), kind: 'near' })),   // posés seulement s'il y a la place (listés sous la carte)
       ...frame.grapes.slice(0, LANDMARKS).filter(g => ![realName, guessName, ...nearNames, ...namedNames].includes(g.name)).map(g => ({ ...g, kind: 'landmark' })),
     ].filter(Boolean)
-    return placeLabels(items, youAt ? [[youAt[0] - 9, youAt[1] - 9, youAt[0] + 9, youAt[1] + 24]] : [])
+    return placeLabels(items, youAt ? [[youAt[0] - 19, youAt[1] - 19, youAt[0] + 19, youAt[1] + 27]] : [])
   }, [frame, realName, guessName, nearNames.join('|'), namedNames.join('|'), likedZone?.x, likedZone?.y, you?.x, you?.y])
   if (!frame) return null
 
@@ -127,14 +149,13 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
         <clipPath id={`frame${id}`}><rect x={PAD.left} y={PAD.top} width={WIDTH - PAD.left - PAD.right} height={HEIGHT - PAD.top - PAD.bottom} rx="12" /></clipPath>
       </defs>
       <rect className="flavor-frame" x={PAD.left} y={PAD.top} width={WIDTH - PAD.left - PAD.right} height={HEIGHT - PAD.top - PAD.bottom} rx="12" />
-      <line className="flavor-axis" x1={frame.px(3)} y1={PAD.top} x2={frame.px(3)} y2={HEIGHT - PAD.bottom} />
-      <line className="flavor-axis" x1={PAD.left} y1={frame.py(3)} x2={WIDTH - PAD.right} y2={frame.py(3)} />
-      <text className="flavor-end" x={PAD.left} y={HEIGHT - 7}>← {axes.x[0]}</text>
-      <text className="flavor-end" x={WIDTH - PAD.right} y={HEIGHT - 7} textAnchor="end">{axes.x[1]} →</text>
-      <text className="flavor-end" x={PAD.left} y={13}>↑ {axes.y[1]}</text>
-      <text className="flavor-end" x={PAD.left + 7} y={HEIGHT - PAD.bottom - 7}>↓ {axes.y[0]}</text>
+      <text className="flavor-end" x={PAD.left} y={HEIGHT - 6}>{axes.x[0]}</text>
+      <text className="flavor-end" x={WIDTH - PAD.right} y={HEIGHT - 6} textAnchor="end">{axes.x[1]}</text>
+      <text className="flavor-end" x={PAD.left} y={14}>{axes.y[1]}</text>
+      <text className="flavor-end" x={PAD.left + 8} y={HEIGHT - PAD.bottom - 8}>{axes.y[0]}</text>
 
       <g clipPath={`url(#frame${id})`}>
+        {frame.levels.map(l => <path key={l.k} className={`flavor-contour c${l.k}`} d={l.d} />)}
         {nearGrapes.map(g => <g key={g.name}>{zone(g, CORE, { className: 'zone-near' })}</g>)}
         {guessGrape && zone(guessGrape, CORE, { className: 'zone-guess' })}
         {realGrape && <g>{zone(realGrape, GLOW, { fill: `url(#glow${id})` })}{zone(realGrape, CORE, { className: 'zone-real' })}</g>}
@@ -149,16 +170,33 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
       {mine.map((b, i) => (
         <circle key={i} className={`mine-dot ${b.liked ? 'liked' : ''}`} cx={frame.px(b.x) + jitter(i).dx} cy={frame.py(b.y) + jitter(i).dy} r={b.liked ? 3.2 : 2.6} />
       ))}
+      {labels.filter(l => l.leader).map(l => {
+        // le trait part du point et s'arrête au bord du nom
+        const ex = l.anchor === 'start' ? l.lx - 3 : l.anchor === 'end' ? l.lx + 3 : l.lx
+        const ey = l.anchor !== 'middle' ? l.ly - 4 : l.ly < l.y ? l.ly + 3 : l.ly - 13
+        const d = Math.hypot(ex - l.x, ey - l.y) || 1
+        return <line key={`t${l.name}`} className="flavor-leader" x1={l.x + (ex - l.x) / d * 5} y1={l.y + (ey - l.y) / d * 5} x2={ex} y2={ey} />
+      })}
       {labels.map(l => (
         <text key={l.name} className={`flavor-name ${l.kind}`} x={l.lx} y={l.ly} textAnchor={l.anchor}
           onClick={onPick && l.name !== zoneAt?.name ? () => onPick(l.name) : undefined}>{l.name}</text>
       ))}
       {youAt && (
         <g className="flavor-you">
-          <circle cx={youAt.x} cy={youAt.y} r="6.5" />
-          <text x={youAt.x} y={youAt.y + 19} textAnchor={youAt.x > WIDTH - 30 ? 'end' : youAt.x < 30 ? 'start' : 'middle'}>Toi</text>
+          <circle className="you-halo" cx={youAt.x} cy={youAt.y} r="18" />
+          <circle cx={youAt.x} cy={youAt.y} r="7" />
+          <text x={youAt.x} y={youAt.y + 22} textAnchor={youAt.x > WIDTH - 30 ? 'end' : youAt.x < 30 ? 'start' : 'middle'}>Toi</text>
         </g>
       )}
     </svg>
   )
+}
+
+// Les cépages les plus proches d'un point de la carte (ce que le dégustateur perçoit) : ses pistes.
+// Ne lit que la base et les notes : rien sur la bouteille (règle 5).
+export function nearestGrapes(color, point, n = 3) {
+  const frame = frameOf(color)
+  if (!frame || !point) return []
+  const x = frame.px(point.x), y = frame.py(point.y)
+  return [...frame.grapes].sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y)).slice(0, n).map(g => g.name)
 }

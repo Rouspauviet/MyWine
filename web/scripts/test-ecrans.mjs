@@ -156,6 +156,22 @@ async function main() {
   const mouth = await text()
   check('Structure d\'un rouge : chaleur avant longueur, sucrosité ensuite', /Chaleur \(alcool\)[\s\S]*Longueur[\s\S]*Sucrosité/.test(mouth))
 
+  // Explorer ce que tu dégustes : à l'étape Structure, la carte suit les notes (Amateur) — décision 2026-12-09
+  check('Structure : « Où est ton vin ? » invite à noter la matière', /Où est ton vin \?/.test(mouth) && /Note la matière et l'acidité/.test(mouth))
+  await page.evaluate(async (rec) => {
+    await new Promise((ok, ko) => {
+      const q = indexedDB.open('mywine', 1)
+      q.onsuccess = () => { const tx = q.result.transaction('records', 'readwrite'); tx.objectStore('records').put(rec); tx.oncomplete = ok; tx.onerror = ko }
+      q.onerror = ko
+    })
+  }, { ...FIXTURES[0], id: 'test-en-cours', mode: 'blind', status: 'draft', step: 2, session: null, level: 'amateur', wineType: 'rouge',
+       structure: { v: 2, wineType: 'rouge', data: { taninIntensity: 't2', body: 'leger', acidity: 'fraiche' } } })
+  await go('/tasting/test-en-cours')
+  const where = await text()
+  check('Structure : ton vin sur la carte, trois cépages proches nommés, rien de la bouteille',
+    /Plutôt léger et vif/.test(where) && /Proche de/.test(where) && await page.locator('.where svg.flavor .flavor-you').count() === 1 && !/Saint-Joseph|Domaine de test/.test(where))
+  await page.evaluate(() => new Promise(ok => { const q = indexedDB.open('mywine', 1); q.onsuccess = () => { const tx = q.result.transaction('records', 'readwrite'); tx.objectStore('records').delete('test-en-cours'); tx.oncomplete = ok } }))
+
   // Révélation : le rond se trace puis se ferme ; Grenache / Garnacha compte comme juste
   await page.evaluate(() => window.history.replaceState({ usr: { reveal: true }, key: 'test', idx: 0 }, '', '#/comparison/test-aveugle'))
   await page.reload(); await page.waitForTimeout(800)
