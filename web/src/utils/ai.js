@@ -165,7 +165,7 @@ export async function askClaude({ apiKey, model, content, schema }) {
   } catch (err) {
     if (err instanceof Anthropic.AuthenticationError) {
       markKeyRefused(apiKey)
-      throw new AiError('Ta clé d\'API n\'est plus valide (expirée ou supprimée). Tu peux la changer dans les Paramètres.')
+      throw new AiError('Ta clé d\'API n\'est plus valide (expirée ou supprimée). Tu peux la changer dans les Réglages.')
     }
     if (err instanceof Anthropic.PermissionDeniedError) throw new AiError('Cette clé n\'a pas accès à ce modèle. Essaie un autre modèle dans les paramètres.')
     if (err instanceof Anthropic.RateLimitError) throw new AiError('Limite d\'utilisation atteinte pour cette clé. Réessaie dans un moment.')

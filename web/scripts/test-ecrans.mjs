@@ -101,7 +101,7 @@ async function main() {
   check('Accueil : l\'étiquette porte le numéro du prochain vin', /N° 1\b/.test(await text()))
   check('Accueil : les deux choix tiennent dans l\'écran', await page.evaluate(() => [...document.querySelectorAll('.home-field')].every(el => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.height >= 120 })))
   await go('/journal')
-  check('Journal vide : message', /Aucun vin pour l'instant/.test(await text()))
+  check('Journal vide : une invitation à agir (déguster, se souvenir)', /Ton journal commence au premier vin/.test(await text()) && await page.locator('.empty-actions button').count() === 2)
 
   // Les fiches de test
   await page.evaluate(async (records) => {
@@ -112,7 +112,7 @@ async function main() {
     })
   }, FIXTURES)
   await go('/journal')
-  check('Journal : une trace de verre par vin sans photo', await page.locator('.record-thumb .logogram').count() === FIXTURES.length)
+  check('Journal : chaque vin a son numéro, comme une étiquette', await page.locator('.record-row .record-no').count() === FIXTURES.length && /N° 1\b/.test(await text()))
 
   // Mémoriser un vin, rapide (décision 2026-12-06-memoire-rapide) : tient sans défiler, un nom suffit
   await go('/memory/new')
@@ -170,6 +170,13 @@ async function main() {
   const where = await text()
   check('Structure : ton vin sur la carte, trois cépages proches nommés, rien de la bouteille',
     /Plutôt léger et vif/.test(where) && /Proche de/.test(where) && await page.locator('.where svg.flavor .flavor-you').count() === 1 && !/Saint-Joseph|Domaine de test/.test(where))
+  // Confirmé : la carte et son point, sans cépages proches (aucun indice) ; Expert : pas de carte
+  for (const [level, expected] of [['confirme', true], ['expert', false]]) {
+    await page.evaluate(async (lv) => new Promise((ok) => { const q = indexedDB.open('mywine', 1); q.onsuccess = () => { const st = q.result.transaction('records', 'readwrite').objectStore('records'); st.get('test-en-cours').onsuccess = (e) => { st.put({ ...e.target.result, level: lv }).onsuccess = ok } } }), level)
+    await go('/home'); await go('/tasting/test-en-cours')
+    const shown = await page.locator('.where svg.flavor .flavor-you').count() === 1
+    check(`Structure (${level}) : ${expected ? 'la carte sans cépages proches' : 'pas de carte'}`, expected ? shown && !/Proche de/.test(await text()) && /Plutôt léger et vif/.test(await text()) : !shown && !/Où est ton vin/.test(await text()))
+  }
   await page.evaluate(() => new Promise(ok => { const q = indexedDB.open('mywine', 1); q.onsuccess = () => { const tx = q.result.transaction('records', 'readwrite'); tx.objectStore('records').delete('test-en-cours'); tx.oncomplete = ok } }))
 
   // Révélation : toi sur la carte dès le départ, le vrai cépage s'y allume une fois révélé ; Grenache / Garnacha compte comme juste
@@ -210,7 +217,7 @@ async function main() {
 
   // Comparaison : la leçon de goût d'abord ; le cépage d'une appellation à cépage unique, au Débutant et à l'Amateur
   await go('/comparison/test-morgon-amateur')
-  const order = await page.evaluate(() => [...document.querySelectorAll('.card-title, .card h2, .card h3')].map(e => e.innerText).join('|'))
+  const order = await page.evaluate(() => [...document.querySelectorAll('.sheet-title, .card-title, .card h2, .card h3')].map(e => e.innerText).join('|'))
   check('Comparaison : la carte puis « Ce que tu as goûté », avant le tableau', /carte des saveurs[\s\S]*Ce que tu as goûté/i.test(order) && (await text()).search(/Ce que tu as goûté/i) < (await text()).search(/Mes hypothèses/i), order)
   check('Comparaison (Amateur) : Morgon sans cépage noté → repère Gamay', /se fait presque toujours avec le Gamay/.test(await text()) && /Gamay/.test(await page.locator('svg.flavor').innerHTML()))
   await go('/comparison/test-morgon-expert')

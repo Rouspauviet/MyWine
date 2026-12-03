@@ -1,4 +1,4 @@
-// Paramètres — sauvegarde, restauration, effacement
+// Réglages — sauvegarde, restauration, effacement
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import QRCode from 'qrcode'
@@ -145,7 +145,7 @@ export default function Settings() {
 
   return (
     <Screen>
-      <Header title="Paramètres" onBack={() => navigate('/', { replace: true })} />
+      <Header title="Réglages" onBack={() => navigate('/', { replace: true })} />
       <Body>
         {message && <p className={`banner ${message.kind}`}>{message.text}</p>}
 

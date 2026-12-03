@@ -54,9 +54,10 @@ export function ExitButtons() {
 
 export function Card({ title, children, tight }) {
   return (
-    <section className="card">
-      {title && <h2 className="card-title">{title}</h2>}
-      <div className={`card-body ${tight ? 'tight' : ''}`}>{children}</div>
+    // une section de page, pas une boîte (lot 5 : fin du kit de cartes identiques) — un titre, puis le contenu
+    <section className="sheet">
+      {title && <h2 className="sheet-title">{title}</h2>}
+      <div className={`sheet-body ${tight ? 'tight' : ''}`}>{children}</div>
     </section>
   )
 }

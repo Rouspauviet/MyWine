@@ -1,9 +1,8 @@
-// Écran "En sommeil" — rituel de transition avant la dégustation à l'aveugle (solo)
-// Le brouillon n'est créé qu'au clic sur "Commencer" (pas de brouillon orphelin).
+// Avant de goûter — le rituel qui précède la dégustation à l'aveugle (solo), et l'entrée « À plusieurs ».
+// Le brouillon n'est créé qu'au clic sur « Commencer » (pas de brouillon orphelin).
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { EyeOff, Play } from 'lucide-react'
-import { Screen, Body, Footer } from '../components/Layout'
+import { Screen, Header, Body, Footer } from '../components/Layout'
 import LevelPicker from '../components/LevelPicker'
 import * as db from '../db/db'
 import { getPreferredLevel, setPreferredLevel } from '../data/levels'
@@ -20,28 +19,18 @@ export default function Sleep() {
 
   return (
     <Screen>
-      <Body className="centered">
-        <div className="hero">
-          <EyeOff size={32} className="hero-icon" />
-          <h1 className="hero-title">Avant de découvrir ce vin…</h1>
-          <p className="hero-text">
-            {'Ne regarde pas l\'étiquette.\nPrends quelques minutes pour explorer ce vin par tes propres sens et faire tes hypothèses.'}
-          </p>
-          <p className="hero-note">○ Tu regarderas la bouteille à la fin</p>
-        </div>
+      <Header title="" onBack={() => navigate('/', { replace: true })} />
+      <Body className="ritual">
+        <h1 className="ritual-title">Avant de goûter</h1>
+        <p className="ritual-text">Ne regarde pas l'étiquette. Explore ce vin avec tes sens, place-le sur la carte des saveurs, fais tes hypothèses : tu découvriras la bouteille à la fin.</p>
         <LevelPicker value={level} onChange={setLevel} />
+        <div className="ritual-more">
+          <button className="text-link" onClick={() => navigate('/group', { replace: true })}>À plusieurs : organiser ou rejoindre une dégustation</button>
+          <button className="text-link" onClick={() => navigate('/memory/new', { replace: true })}>Tu connais déjà ce vin ? Garde-le en souvenir</button>
+        </div>
       </Body>
-      <Footer className="column bare">
-        <button className="btn btn-primary btn-large block" onClick={start}>
-          <Play size={22} /> Commencer la dégustation
-        </button>
-        <button className="btn btn-secondary block" onClick={() => navigate('/group', { replace: true })}>
-          À plusieurs : organiser ou rejoindre une dégustation
-        </button>
-        <button className="link-btn" onClick={() => navigate('/memory/new', { replace: true })}>
-          Tu connais déjà ce vin ? Garde-le en souvenir
-        </button>
-        <button className="link-btn" onClick={() => navigate('/', { replace: true })}>Retour</button>
+      <Footer>
+        <button className="btn btn-primary btn-large grow" onClick={start}>Commencer la dégustation</button>
       </Footer>
     </Screen>
   )

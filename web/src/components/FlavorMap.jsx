@@ -26,6 +26,7 @@ const CORE = 1             // contour de la tache : le cœur (1 écart-type, « 
 const GLOW = 1.6           // le dégradé s'éteint juste après
 const CHAR = { big: 9.6, small: 8 }   // largeur moyenne d'une lettre en Gloock (mesurée : jusqu'à 10,7 et 7,9), pour estimer la place d'un nom
 const LINE = 15
+const TAP = 26             // rayon de toucher autour d'un cépage (unités de la carte, ≈ 50 px à l'écran)
 const HOLE = 44            // rayon dégagé autour d'une bouteille bue (px), bord adouci
 // Où essayer de poser un nom autour de son point : au-dessus, en dessous, à droite, à gauche, plus loin
 const SPOTS = [[0, -8, 'middle'], [0, 15, 'middle'], [7, 4, 'start'], [-7, 4, 'end'], [0, -19, 'middle'], [0, 26, 'middle']]
@@ -163,8 +164,7 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
         {zoneAt && <g>{zone(zoneAt, GLOW, { fill: `url(#glow${id})` })}{zone(zoneAt, CORE, { className: 'zone-real' })}</g>}
       </g>
       {frame.grapes.map(g => (
-        <g key={g.name} className={`flavor-grape skin-${g.skin} ${keyNames.has(g.name) ? 'key' : ''}`} onClick={onPick ? () => onPick(g.name) : undefined}>
-          {onPick && <circle className="map-hit" cx={g.x} cy={g.y} r="14" />}
+        <g key={g.name} className={`flavor-grape skin-${g.skin} ${keyNames.has(g.name) ? 'key' : ''}`}>
           <circle className="flavor-dot" cx={g.x} cy={g.y} r={keyNames.has(g.name) ? 3.6 : 2.4} />
         </g>
       ))}
@@ -193,12 +193,29 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
       })}
       {labels.map(l => (
         <text key={l.name} className={`flavor-name ${l.kind}`} x={l.lx} y={l.ly} textAnchor={l.anchor}
-          onClick={onPick && l.name !== zoneAt?.name ? () => onPick(l.name) : undefined}>{l.name}</text>
+          >{l.name}</text>
       ))}
       <text className="flavor-end" x={PAD.left} y={HEIGHT - 6}>{axes.x[0]}</text>
       <text className="flavor-end" x={WIDTH - PAD.right} y={HEIGHT - 6} textAnchor="end">{axes.x[1]}</text>
       <text className="flavor-end" x={PAD.left} y={14}>{axes.y[1]}</text>
       <text className="flavor-end" x={PAD.left + 8} y={HEIGHT - PAD.bottom - 8}>{axes.y[0]}</text>
+      {onPick && (
+        // toute la carte se touche : le cépage le plus proche du doigt est choisi (cible bien plus grande qu'un point)
+        <rect className="map-hit" x={PAD.left} y={PAD.top} width={WIDTH - PAD.left - PAD.right} height={HEIGHT - PAD.top - PAD.bottom}
+          onClick={(e) => {
+            const m = e.currentTarget.getScreenCTM()
+            if (!m) return
+            const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse())
+            // un nom touché désigne son cépage, même posé loin de son point
+            const hit = labels.find(l => {
+              const w = l.name.length * (l.big || l.kind === 'near' ? CHAR.big : CHAR.small), left = l.lx - (l.anchor === 'middle' ? w / 2 : l.anchor === 'end' ? w : 0)
+              return l.name !== zoneAt?.name && pt.x >= left - 4 && pt.x <= left + w + 4 && pt.y >= l.ly - LINE - 2 && pt.y <= l.ly + 6
+            })
+            if (hit) return onPick(hit.name)
+            const best = frame.grapes.reduce((a, g) => { const d = Math.hypot(g.x - pt.x, g.y - pt.y); return d < a.d ? { g, d } : a }, { g: null, d: TAP })
+            if (best.g) onPick(best.g.name)
+          }} />
+      )}
       {youAt && (
         <g className="flavor-you">
           <circle className="you-halo" cx={youAt.x} cy={youAt.y} r="18" />

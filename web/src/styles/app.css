@@ -257,15 +257,16 @@ input, textarea { font: inherit; color: inherit; }
   overflow: hidden;
   flex-shrink: 0;
 }
-.card-title {
-  font-size: var(--f-sm);
-  font-weight: var(--w-semibold);
-  padding: var(--s-3) var(--s-4);
-  background: var(--surface-alt);
-  border-bottom: 1px solid var(--border);
-}
 .card-body { padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-4); }
 .card-body.tight { gap: 0; padding: 0 var(--s-4); }
+.card-title { font-family: var(--font); font-size: var(--f-sm); font-weight: var(--w-semibold); padding: var(--s-3) var(--s-4) 0; }
+
+/* Section de page (composant Card) : pas de boîte, un titre en Gloock, l'espace pour séparer */
+.sheet { flex-shrink: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+.sheet + .sheet, .card + .sheet, .sheet + .card { margin-top: var(--s-3); }
+.sheet-title { font-family: var(--font-display); font-size: var(--f-xl); font-weight: 400; line-height: 1.2; }
+.sheet-body { display: flex; flex-direction: column; gap: var(--s-4); }
+.sheet-body.tight { gap: 0; border-top: 1px solid var(--border); }
 
 .info-row { display: flex; gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--border); align-items: baseline; }
 .info-row:last-child { border-bottom: none; }
@@ -376,7 +377,6 @@ input, textarea { font: inherit; color: inherit; }
 .search-bar input:focus { outline: none; }
 .toolbar { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-3) var(--s-4); background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
 .list { display: flex; flex-direction: column; gap: var(--s-3); }
-.record-card { display: flex; gap: var(--s-3); padding: var(--s-3); width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
 .record-thumb { width: var(--thumb); height: var(--thumb); flex-shrink: 0; border-radius: var(--r-md); overflow: hidden; background: var(--surface-alt); display: flex; align-items: center; justify-content: center; color: var(--text-disabled); }
 .record-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .record-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -388,7 +388,8 @@ input, textarea { font: inherit; color: inherit; }
 .rating-text { color: var(--close); letter-spacing: 1px; }
 .fav { color: var(--error); flex-shrink: 0; }
 .empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--s-3); padding: var(--s-8) var(--s-4); }
-.empty-title { font-size: var(--f-lg); font-weight: var(--w-semibold); }
+.empty-title { font-family: var(--font-display); font-size: var(--f-2xl); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+.empty-actions { display: flex; flex-direction: column; gap: var(--s-2); width: 100%; max-width: 320px; margin-top: var(--s-2); }
 .empty-text { font-size: var(--f-sm); color: var(--text-secondary); line-height: 1.5; }
 
 /* ── Comparaison ───────────────────────────────────────────────────────────── */
@@ -602,7 +603,8 @@ button.banner { text-align: left; width: 100%; }
 .map { display: block; width: 100%; max-width: var(--map-max); margin: 0 auto; height: auto; }
 .map-land { fill: var(--surface-alt); stroke: var(--border-strong); stroke-width: 1; stroke-linejoin: round; }
 .map-link { stroke: var(--close); stroke-width: var(--stroke); stroke-dasharray: 4 4; }
-.map-hit { fill: transparent; }
+.map-hit { fill: transparent; cursor: pointer; }
+.flavor-you { pointer-events: none; }
 .map-dot { fill: var(--border-strong); }
 .map-region.real .map-dot { fill: var(--primary); }
 .map-region.visited .map-dot { fill: var(--primary-mid); fill-opacity: 0.75; }
@@ -694,18 +696,6 @@ button.banner { text-align: left; width: 100%; }
 .level-card.wrong { background: var(--miss-subtle); border-color: var(--border-strong); }
 .level-card:disabled { cursor: default; }
 
-/* ─── Logogramme (décision 2026-12-03-logogramme) ─── */
-.logogram { display: block; flex-shrink: 0; overflow: visible; }
-.logogram.faded { opacity: var(--o-faded); }
-.logogram-trace { transition: stroke-dashoffset var(--t-trace) ease-out; }
-.logogram-join { opacity: 0; transition: opacity var(--t-drop) ease-in calc(var(--t-drop) / 2); }
-.logogram.closed .logogram-join { opacity: 1; }
-.logogram-drop { transform-box: fill-box; transform-origin: center; transition: transform var(--t-drop) ease-in, opacity var(--t-drop) ease-in; }
-.logogram.closed .logogram-drop { transform: translate(-12%, 70%) scale(0.4); opacity: 0; }
-.record-thumb .logogram { width: 80%; height: 80%; }
-@media (prefers-reduced-motion: reduce) {
-  .logogram-trace, .logogram-join, .logogram-drop { transition: none; }
-}
 
 /* ─── Nouvelle version prête (accueil) ─── */
 .update-banner {
@@ -791,3 +781,34 @@ button.banner { text-align: left; width: 100%; }
 .reveal-map.lit .flavor-name.real { animation: lit-name var(--t-lit) ease-out both; }
 @keyframes lit-name { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .reveal-map.lit * { animation: none !important; } }
+
+/* ─── Avant de goûter (lot 5) : aligné à gauche, une échelle de niveaux, une seule action en bas ─── */
+.body.ritual { gap: var(--s-4); }
+.ritual-title { font-family: var(--font-display); font-size: var(--f-display); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+.ritual-text { font-size: var(--f-base); line-height: 1.55; color: var(--text-secondary); max-width: 34ch; text-wrap: pretty; }
+.level-picker { display: flex; flex-direction: column; gap: var(--s-2); margin-top: var(--s-4); }
+.level-picker-title { font-size: var(--f-sm); font-weight: var(--w-semibold); color: var(--text); }
+.level-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 3px; background: var(--surface-sunken); border: 1px solid var(--border); border-radius: var(--r-md); }
+.level-seg button { min-height: 44px; border-radius: calc(var(--r-md) - 3px); font-size: var(--f-sm); font-weight: var(--w-medium); color: var(--text-secondary); transition: background var(--t-press) ease-out, color var(--t-press) ease-out; }
+.level-seg button.on { background: var(--surface); color: var(--primary); font-weight: var(--w-semibold); box-shadow: 0 0 0 1px var(--primary-border); }
+.level-seg button:active { transform: scale(0.97); }
+.level-picker-desc { font-size: var(--f-sm); line-height: 1.5; color: var(--text-secondary); min-height: calc(3 * 1.5em); }
+.ritual-more { display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; padding-top: var(--s-4); }
+.ritual-more .text-link { min-height: 44px; display: inline-flex; align-items: center; text-align: left; font-size: var(--f-sm); }
+
+/* ─── Journal (lot 5) : un livre de cave, une rangée par vin, numérotée comme une étiquette ─── */
+.list:has(.record-row) { gap: 0; }
+.record-row { display: grid; grid-template-columns: 3.4em 1fr auto; align-items: start; gap: var(--s-3); width: 100%; padding: var(--s-4) 0; text-align: left; border-bottom: 1px solid var(--border); }
+.record-row:active { background: var(--surface-sunken); }
+.record-no { font-family: var(--font-display); font-size: var(--f-lg); line-height: 1.25; color: var(--label-ink); padding-bottom: var(--s-1); box-shadow: inset 0 -3px 0 var(--wine-tone); justify-self: start; }
+.record-row .record-title { font-family: var(--font-display); font-size: var(--f-lg); font-weight: 400; line-height: 1.25; }
+.record-row .record-meta { gap: var(--s-2); }
+.record-row .rating-text { margin-left: auto; color: var(--primary); letter-spacing: 1px; }
+.record-row .record-thumb { width: 52px; height: 52px; }
+/* Choix en rangées (À plusieurs) : pas de cartes, un trait entre les choix */
+.choice-rows { display: flex; flex-direction: column; margin-top: var(--s-4); border-top: 1px solid var(--border); }
+.choice-row { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 44px; padding: var(--s-5) 0; text-align: left; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+.choice-row:active { background: var(--surface-sunken); }
+.choice-main { flex: 1; display: flex; flex-direction: column; gap: var(--s-1); }
+.choice-title { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.2; color: var(--text); }
+.choice-text { font-size: var(--f-sm); line-height: 1.5; max-width: 36ch; }

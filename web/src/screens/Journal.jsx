@@ -2,7 +2,6 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Search, X, Heart, ChartNoAxesColumn } from 'lucide-react'
-import Logogram from '../components/Logogram'
 import { Screen, Header, Body, useAsync } from '../components/Layout'
 import { ChipGroup } from '../components/Inputs'
 import * as db from '../db/db'
@@ -41,10 +40,12 @@ export default function Journal() {
   const [filter, setFilter] = useState(null)
 
   const filtered = (records ?? []).filter(r => matchesSearch(r, search) && matchesFilter(r, filter))
+  // le numéro de chaque vin : son rang d'arrivée au journal (le premier est le N° 1)
+  const numbers = new Map([...(records ?? [])].sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? '')).map((r, i) => [r.id, i + 1]))
 
   return (
     <Screen>
-      <Header title="Journal" label={records ? `${records.length} ${records.length > 1 ? 'vins' : 'vin'}` : undefined} onBack={() => navigate('/', { replace: true })}
+      <Header title="Journal" label={records?.length ? `${records.length} ${records.length > 1 ? 'vins' : 'vin'}` : undefined} onBack={() => navigate('/', { replace: true })}
         actions={records?.length > 0 && (
           <button className="icon-btn" onClick={() => navigate('/palate')} aria-label="Mon palais"><ChartNoAxesColumn size={20} /></button>
         )}
@@ -67,10 +68,12 @@ export default function Journal() {
         <div className="loading">Chargement…</div>
       ) : records.length === 0 ? (
         <div className="empty">
-          <Logogram size="var(--logo-empty)" faded ink />
-          <p className="empty-title">Aucun vin pour l'instant</p>
-          <p className="empty-text">Lance ta première dégustation ou mémorise un vin depuis l'accueil.</p>
-          <button className="btn btn-primary" onClick={() => navigate('/', { replace: true })}>Retour à l'accueil</button>
+          <p className="empty-title">Ton journal commence au premier vin</p>
+          <p className="empty-text">Chaque bouteille, goûtée à l'aveugle ou gardée en souvenir, prend ici son numéro.</p>
+          <div className="empty-actions">
+            <button className="btn btn-primary block" onClick={() => navigate('/sleep')}>Déguster à l'aveugle</button>
+            <button className="btn btn-secondary block" onClick={() => navigate('/memory/new')}>Me souvenir d'un vin</button>
+          </div>
         </div>
       ) : filtered.length === 0 ? (
         <div className="empty">
@@ -84,26 +87,22 @@ export default function Journal() {
               const rating = record.style?.rating
               const price = formatPrice(record.reality?.price)
               return (
-                <button key={record.id} className="record-card" onClick={() => navigate(`/entry/${record.id}`)}>
-                  <span className="record-thumb">
-                    {/* sans photo : sa propre trace de verre, fermée — la dégustation est devenue un souvenir */}
-                    {record.thumb ? <img src={record.thumb} alt="" /> : <Logogram seed={record.id} color={`var(--wine-${record.reality?.type || record.wineType || 'autre'})`} closed drop={false} splash={1} lining={false} />}
-                  </span>
+                // une rangée du livre de cave : le numéro du vin, son nom, ce qu'on en garde ; la photo à droite si elle existe
+                <button key={record.id} className="record-row" onClick={() => navigate(`/entry/${record.id}`)}
+                  style={{ '--wine-tone': `var(--wine-${record.reality?.type || record.wineType || 'autre'})` }}>
+                  <span className="record-no">N° {numbers.get(record.id)}</span>
                   <span className="record-main">
                     <span className="record-top">
-                      {record.reality?.type && <span className={`dot ${record.reality.type}`} />}
                       <span className="record-title">{recordTitle(record)}</span>
-                      {record.style?.favorite && <Heart size={14} className="fav" fill="currentColor" />}
+                      {record.style?.favorite && <Heart size={14} className="fav" fill="currentColor" aria-label="Coup de cœur" />}
                     </span>
-                    <span className="record-sub">{recordSubtitle(record)}</span>
+                    {recordSubtitle(record) && <span className="record-sub">{recordSubtitle(record)}</span>}
                     <span className="record-meta">
-                      <span>{formatDate(record.tastedAt || record.createdAt)}</span>
-                      {price && <span>· {price}</span>}
-                      <span className="spacer" />
-                      {record.mode === 'blind' && <span className="badge blind">À l'aveugle</span>}
-                      {rating ? <span className="rating-text">{'★'.repeat(rating)}</span> : null}
+                      {[formatDate(record.tastedAt || record.createdAt), price, record.mode === 'blind' && 'à l\'aveugle'].filter(Boolean).join(', ')}
+                      {rating ? <span className="rating-text" aria-label={`${rating} sur 5`}>{'★'.repeat(rating)}</span> : null}
                     </span>
                   </span>
+                  {record.thumb && <span className="record-thumb"><img src={record.thumb} alt="" /></span>}
                 </button>
               )
             })}

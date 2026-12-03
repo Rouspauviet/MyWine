@@ -62,9 +62,11 @@ export function recordTitle(record) {
 
 export function recordSubtitle(record) {
   const r = record.reality || {}
-  const first = r.cuvee && r.producer ? r.producer : (r.appellation || r.region)
-  const parts = [first, r.cuvee && r.producer ? r.appellation : null, r.vintage].filter(Boolean)
-  return parts.join(' · ') || 'Informations non renseignées'
+  // ce que le titre ne dit pas déjà (un vin titré par son appellation se situe par sa région), séparé par des virgules
+  const title = recordTitle(record)
+  const parts = [r.cuvee ? r.producer : null, r.appellation, r.appellation === title ? r.region : null, r.vintage]
+    .filter((v, i, all) => v && v !== title && all.indexOf(v) === i)
+  return parts.join(', ') || 'Informations non renseignées'
 }
 
 // Une réalité est "renseignée" dès qu'un champ a une valeur

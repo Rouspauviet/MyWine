@@ -177,7 +177,8 @@ export default function Tasting() {
         {step === 1 && <StepPerception wineType={rec.wineType} level={level} value={rec.perception} onChange={section('perception')} />}
         {step === 2 && <StepStructure wineType={rec.wineType} level={level} data={structureData} onChange={onStructureChange} history={history} />}
         {/* Explorer ce que tu dégustes : la carte suit tes notes (Débutant, Amateur ; le Confirmé déguste sans guidage) */}
-        {step === 2 && (level === 'debutant' || level === 'amateur') && <WhereIsYourWine reasoning={reason(rec)} />}
+        {/* La carte pour tous sauf l'Expert ; au Confirmé, la carte seule, sans cépages proches (aucun indice) */}
+        {step === 2 && level !== 'expert' && <WhereIsYourWine reasoning={reason(rec)} hints={level !== 'confirme'} />}
         {/* Indices à la demande : pour tous sauf l'Expert, qui déguste sans aide */}
         {step === 3 && clues.length > 0 && level !== 'expert' && (
           <ClueBox clues={clues} shown={shownClues.length} onAsk={() => update(r => ({ cluesUsed: (r.cluesUsed ?? 0) + 1 }))} />
@@ -352,11 +353,11 @@ function ClueBox({ clues, shown, onAsk }) {
 
 // ─── « Où est ton vin ? » — la carte des saveurs suit les notes de bouche ─────
 // Ne montre que la base et les notes du dégustateur : rien sur la vraie bouteille (règle 5).
-function WhereIsYourWine({ reasoning }) {
+function WhereIsYourWine({ reasoning, hints }) {
   const { color, point } = reasoning
   const axes = FLAVOR_AXES[color]
   if (!axes) return null
-  const near = point ? nearestGrapes(color, point, 3) : []
+  const near = point && hints ? nearestGrapes(color, point, 3) : []
   const side = (v, [low, high], mid) => v < 2.5 ? low.toLowerCase() : v > 3.5 ? high.toLowerCase() : mid
   return (
     <section className="where" aria-live="polite">
@@ -365,9 +366,9 @@ function WhereIsYourWine({ reasoning }) {
         <>
           <FlavorMap color={color} you={point} near={near} />
           <p className="where-say">
-            Plutôt <b>{side(point.x, axes.x, 'de corps moyen')}</b> et <b>{side(point.y, axes.y, 'équilibré')}</b>. Proche de {near.map((n, i) => (
+            Plutôt <b>{side(point.x, axes.x, 'de corps moyen')}</b> et <b>{side(point.y, axes.y, 'équilibré')}</b>.{near.length > 0 && <> Proche de {near.map((n, i) => (
               <span key={n}>{i ? (i === near.length - 1 ? ' et ' : ', ') : ''}<span className="grape">{n}</span></span>
-            ))}.
+            ))}.</>}
           </p>
         </>
       ) : (
