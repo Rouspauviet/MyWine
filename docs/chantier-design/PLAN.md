@@ -91,3 +91,6 @@ réflexe ?
   polices, couleurs, matières, références) : https://claude.ai/artifact/HCwBubeogpDXTEpPHptAAC (réponses dans sa base,
   document `atelier/reponses`). **Ensuite** : lire les réponses, rédiger 3 à 5 principes de design à faire valider,
   puis seulement refaire des pistes. Les directions A, B, C restent sur le canevas comme matière à réagir.
+- 2026-12-03 — **Le pourquoi est tranché** : voir [pourquoi.md](pourquoi.md) (oser, déguster, se parler, travailler son
+  palais, se connaître). Phrase et cinq principes proposés, à valider. Toute la suite (atelier, directions, parcours)
+  part de ce texte, plus des usages.
