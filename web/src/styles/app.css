@@ -831,21 +831,8 @@ button.banner { text-align: left; width: 100%; }
 .screen:has(> .landscape) > .body { background: var(--bg); border-radius: var(--r-sheet) var(--r-sheet) 0 0; margin-top: calc(-1 * var(--r-sheet)); position: relative; }
 .screen:has(> .landscape) > .footer { background: var(--bg); }
 
-/* La carte posée sur le champ : traits de lin, pas de cadre */
-.landscape svg.flavor { display: block; width: 100%; max-height: var(--field-map-h); margin: 0 auto; }
-.landscape .flavor-frame { fill: none; stroke: var(--field-line); }
-.landscape .flavor-contour { stroke: var(--on-field); stroke-opacity: 0.22; }
-.landscape .flavor-contour.c1, .landscape .flavor-contour.c3, .landscape .flavor-contour.c5 { stroke-opacity: 0.34; }
-.landscape .flavor-end { fill: var(--on-field); }
-.landscape .flavor-dot, .landscape .flavor-grape.skin-blanc .flavor-dot { fill: var(--field-faint); stroke: none; }
-.landscape .flavor-grape.key .flavor-dot { fill: var(--on-field); stroke: var(--on-field); }
-.landscape .flavor-name, .landscape .flavor-name.near, .landscape .flavor-name.landmark { fill: var(--on-field); stroke: var(--field); }
-.landscape .flavor-name.landmark { fill-opacity: 0.75; }
-.landscape .zone-near { stroke: var(--on-field); stroke-opacity: 0.55; }
-.landscape .flavor-leader { stroke: var(--on-field); }
-.landscape .flavor-you circle { fill: var(--ink); stroke: var(--on-field); stroke-width: 2; }
-.landscape .flavor-you .you-halo { fill: var(--on-field); fill-opacity: 0.22; stroke: none; }
-.landscape .flavor-you text { fill: var(--on-field); stroke: var(--field); }
+/* La carte posée sur le champ, sur une plaque de lin */
+.landscape svg.flavor { display: block; width: 100%; max-height: var(--field-map-h); margin: 0 auto; background: var(--surface); border-radius: var(--r-xl); }  /* la carte sur une plaque de lin, aux traits d'encre : sur la terre cuite elle ne se lisait pas */
 
 /* L'action principale est à l'encre, sur la feuille : la terre cuite reste un champ */
 .btn-primary { background: var(--ink); color: var(--on-field); }
