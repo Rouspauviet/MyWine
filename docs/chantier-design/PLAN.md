@@ -235,3 +235,8 @@ captures, accord, décision écrite, code, puis canevas mis à jour. Le parcours
   au-dessus d'un titre (Cépage passé au paysage et à la feuille). `test:ecrans` 49/49. Compte rendu de la journée :
   [journee-2026-12-03.md](journee-2026-12-03.md).
   **Ensuite** : le parcours Mémoire, le canevas à remettre à jour, puis la revue (phase 5).
+- 2026-12-04 — **Pas de recul : audit `main` contre `design`** ([audit-main-contre-design.md](audit-main-contre-design.md)),
+  skills `redesign-existing-projects`, `minimalist-ui`, `frontend-design`. Constat : la terre cuite couvre 11 à 30 %
+  de chaque écran (0 à 7 % pour le bordeaux de `main`), cartes et robes enfermées dans des plaques, Mon palais et la
+  comparaison moins lisibles. Recommandation : couleur rare (révélation, accueil), lin partout, rien dans des cadres.
+  **En attente** : choix de l'utilisateur.
