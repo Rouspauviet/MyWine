@@ -102,7 +102,8 @@ export function placeLabels(items, blocked) {
   return out
 }
 
-export default function FlavorMap({ color, you, real, guess, near = [], likedZone = null, mine = [], named = [], fog = false, onPick }) {
+// onPlace(point, final) : on glisse son point sur la carte (décision 2026-12-10-la-page-du-verre) ; point en unités 1 à 5
+export default function FlavorMap({ color, you, real, guess, near = [], likedZone = null, mine = [], named = [], fog = false, onPick, onPlace }) {
   const id = useId().replace(/:/g, '')
   const frame = frameOf(color)
   const realName = grapeNamed(real)?.nom ?? real
@@ -216,6 +217,7 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
             if (best.g) onPick(best.g.name)
           }} />
       )}
+      {onPlace && <PlaceLayer frame={frame} onPlace={onPlace} />}
       {youAt && (
         <g className="flavor-you">
           <circle className="you-halo" cx={youAt.x} cy={youAt.y} r="18" />
@@ -224,6 +226,26 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
         </g>
       )}
     </svg>
+  )
+}
+
+// La surface où l'on glisse son point : le doigt donne la place, en unités de la carte (1 à 5), à chaque mouvement
+// puis une dernière fois en levant le doigt (final), pour enregistrer
+function PlaceLayer({ frame, onPlace }) {
+  const toPoint = (e) => {
+    const m = e.currentTarget.getScreenCTM()
+    if (!m) return null
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse())
+    const ux = frame.px(1) - frame.px(0), uy = frame.py(1) - frame.py(0)
+    const clamp = (v) => Math.min(5, Math.max(1, v))
+    return { x: clamp(1 + (pt.x - frame.px(1)) / ux), y: clamp(1 + (pt.y - frame.py(1)) / uy) }
+  }
+  const move = (e, final) => { const p = toPoint(e); if (p) onPlace(p, final) }
+  return (
+    <rect className="map-drag" x={PAD.left} y={PAD.top} width={WIDTH - PAD.left - PAD.right} height={HEIGHT - PAD.top - PAD.bottom}
+      onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e, false) }}
+      onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e, false) }}
+      onPointerUp={(e) => move(e, true)} />
   )
 }
 

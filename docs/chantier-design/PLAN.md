@@ -95,6 +95,13 @@ skills (plan frontend-design, critique sur captures, check-list ui-ux-pro-max), 
 2. **La page pendant la dégustation** : la page en haut (tache, mots, point, longueur, idée), une seule question en
    bas ; à la Structure, on glisse son point sur la carte, le détail se précise ensuite si on veut. Tous niveaux,
    tous types (doux et oxydatifs : le formulaire reste).
+   *Fait le 2026-12-04* : `components/GlassPage.jsx` (la page : date, tache, mots, point, mots de la bouche,
+   longueur, ton mot) ; `Tasting.jsx` pose une question à la fois (robe, il sent fort, le nez, plus précisément,
+   un mot à toi ; tanins, ton point glissé sur la carte, préciser, la longueur). La carte accepte `onPlace` ; le
+   point vaut aussi pour rosés et bulles. Le N° du vin dans l'en-tête. Vérifié en captures pour les 4 niveaux et
+   6 types. Skills : redesign-existing-projects (audit : l'étape était une pile de champs ; doublon d'en-tête et de
+   date, aide de la longueur dite deux fois), frontend-design (critique sur captures : pétillant, bulles avant la
+   carte), ui-ux-pro-max (cibles de 44 px, flèches au clavier sur la carte, mouvement réduit).
 3. **Ta page face au vin** : la comparaison relit tes mots un par un (juste, proche, à revoir), puis le tableau.
 4. **À plusieurs** : chacun sa page et son énigme ; rien des autres n'influe sur ta page ni ton énigme.
 5. **Mon palais et le journal** : tes mots qui reviennent, tes pages superposées ; le journal comme un carnet.
@@ -273,3 +280,4 @@ captures, accord, décision écrite, code, puis canevas mis à jour. Le parcours
 
 - **2026-12-04, vérification sur captures** : révélation parcourue bande par bande, écrans non couverts capturés ; étiquette qui débordait, « Toi » à l'encre, cadre de la carte, zoom coupé en carré et derniers tics corrigés. Détail : [audit](audit-main-contre-design.md#vérification-sur-captures-après-la--couleur-rare--2026-12-04).
 - **2026-12-04, page du verre, lot 1 (l'énigme)** : la bouteille aux bandes remplacée par une énigme composée depuis la base ; « Toi » revenu à l'encre. 49/49, base sans erreur.
+- **2026-12-04, page du verre, lot 2** : la dégustation devient une page qui se remplit, une question à la fois ; ton point se glisse sur la carte. 52/52, base sans erreur.

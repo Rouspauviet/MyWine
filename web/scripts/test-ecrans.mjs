@@ -152,13 +152,20 @@ async function main() {
     await swatches.nth(0).click(); await swatches.nth(1).click(); await page.waitForTimeout(200)
     check('Dégustation : une seule robe choisie à la fois', await page.locator('.swatch.active').count() === 1)
   } else check('Dégustation : nuancier de robe affiché', false, 'pas de nuancier trouvé')
-  // Bouche d'un rouge : la chaleur de l'alcool avant la longueur, la sucrosité en dernier
-  await page.getByRole('button', { name: /Suivant/ }).click(); await page.waitForTimeout(500)
-  const mouth = await text()
-  check('Structure d\'un rouge : chaleur avant longueur, sucrosité ensuite', /Chaleur \(alcool\)[\s\S]*Longueur[\s\S]*Sucrosité/.test(mouth))
+  // La page du verre (décision 2026-12-10-la-page-du-verre) : une question à la fois, chaque réponse sur ta page
+  check('Page du verre : la robe choisie se pose sur ta page', await page.locator('.glass-page .swatch-color').count() === 1)
+  const titles = []
+  for (let i = 0; i < 12; i++) {
+    const title = await page.locator('.ask-title').innerText().catch(() => null)
+    if (!title) break
+    titles.push(title)
+    if (/Préciser/.test(title)) check('Bouche d\'un rouge : chaleur, puis sucrosité, dans « préciser »', /Chaleur \(alcool\)[\s\S]*Sucrosité/.test(await page.locator('.glass-ask').innerText()))
+    if (/Où est-il/.test(title)) check('Bouche : la carte invite à poser son point', /Touche la carte là où tu le sens/.test(await page.locator('.glass-ask').innerText()))
+    await page.locator('.footer .btn-primary').click(); await page.waitForTimeout(300)
+  }
+  check('Page du verre : regarder, sentir, puis les tanins, ton point, préciser, la longueur en dernier',
+    titles.join('|').includes('Regarde la robe') && /Tanins\|Où est-il, en bouche \?\|Préciser, si tu veux\|Combien de temps il reste \?$/.test(titles.join('|')), titles.join(' / '))
 
-  // Explorer ce que tu dégustes : à l'étape Structure, la carte suit les notes (Amateur) — décision 2026-12-09
-  check('Structure : le champ invite à noter la matière', /Note la matière et l'acidité/.test(mouth))
   await page.evaluate(async (rec) => {
     await new Promise((ok, ko) => {
       const q = indexedDB.open('mywine', 1)
@@ -167,16 +174,23 @@ async function main() {
     })
   }, { ...FIXTURES[0], id: 'test-en-cours', mode: 'blind', status: 'draft', step: 2, session: null, level: 'amateur', wineType: 'rouge',
        structure: { v: 2, wineType: 'rouge', data: { taninIntensity: 't2', body: 'leger', acidity: 'fraiche' } } })
-  await go('/tasting/test-en-cours')
+  const toMap = async () => { for (let i = 0; i < 4 && !/Où est-il/.test(await page.locator('.ask-title').innerText().catch(() => '')); i++) { await page.locator('.footer .btn-primary').click(); await page.waitForTimeout(300) } }
+  await go('/tasting/test-en-cours'); await toMap()
   const where = await text()
-  check('Structure : ton vin sur la carte, trois cépages proches nommés, rien de la bouteille',
-    /Plutôt léger et vif/.test(where) && /Proche de/.test(where) && await page.locator('.landscape svg.flavor .flavor-you').count() === 1 && !/Saint-Joseph|Domaine de test/.test(where))
-  // Confirmé : la carte et son point, sans cépages proches (aucun indice) ; Expert : pas de carte
+  check('Bouche : ton point sur la carte, deux cépages proches nommés, rien de la bouteille',
+    /Proche de/.test(where) && await page.locator('.ask-map svg.flavor .flavor-you').count() === 1 && !/Saint-Joseph|Domaine de test/.test(where))
+  // On glisse son point vers « puissant » et « vif » : le corps et l'acidité notés suivent
+  const box = await page.locator('.ask-map svg.flavor').boundingBox()
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.7); await page.mouse.down()
+  await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.2, { steps: 5 }); await page.mouse.up(); await page.waitForTimeout(600)
+  const moved = await page.evaluate(() => new Promise(ok => { const q = indexedDB.open('mywine', 1); q.onsuccess = () => { q.result.transaction('records').objectStore('records').get('test-en-cours').onsuccess = (e) => ok(e.target.result.structure.data) } }))
+  check('Bouche : glisser son point note un corps plus ample et une acidité plus vive', moved.body !== 'leger' && moved.acidity === 'vive', JSON.stringify(moved))
+  // Confirmé : la carte et son point, sans cépages proches (aucun indice) ; Expert : pas de carte, les jauges
   for (const [level, expected] of [['confirme', true], ['expert', false]]) {
     await page.evaluate(async (lv) => new Promise((ok) => { const q = indexedDB.open('mywine', 1); q.onsuccess = () => { const st = q.result.transaction('records', 'readwrite').objectStore('records'); st.get('test-en-cours').onsuccess = (e) => { st.put({ ...e.target.result, level: lv }).onsuccess = ok } } }), level)
-    await go('/home'); await go('/tasting/test-en-cours')
-    const shown = await page.locator('.landscape svg.flavor .flavor-you').count() === 1
-    check(`Structure (${level}) : ${expected ? 'la carte sans cépages proches' : 'tes mots, sans carte'}`, expected ? shown && !/Proche de/.test(await text()) && /Plutôt léger et vif/.test(await text()) : !shown && /Plutôt léger et vif/.test(await text()))
+    await go('/home'); await go('/tasting/test-en-cours'); await toMap()
+    const shown = await page.locator('.ask-map svg.flavor .flavor-you').count() === 1
+    check(`Bouche (${level}) : ${expected ? 'la carte sans cépages proches' : 'pas de carte, les jauges'}`, expected ? shown && !/Proche de/.test(await text()) : !shown)
   }
   await page.evaluate(() => new Promise(ok => { const q = indexedDB.open('mywine', 1); q.onsuccess = () => { const tx = q.result.transaction('records', 'readwrite'); tx.objectStore('records').delete('test-en-cours'); tx.oncomplete = ok } }))
 

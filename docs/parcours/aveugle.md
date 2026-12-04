@@ -1,5 +1,12 @@
 # Parcours Aveugle
 
+> **La page du verre** ([décision](../decisions/2026-12-10-la-page-du-verre.md), branche `design`) : aux étapes 1 et 2,
+> l'écran montre en haut ta page (la tache de la robe, tes mots, ton point, la longueur, ton mot à toi) et en bas une
+> seule question. Bouche : les tanins (rouge), puis **ton point qu'on glisse sur la carte des saveurs** (il note le
+> corps et l'acidité ou la vivacité ; pas de carte à l'Expert ni pour l'orange), puis « préciser, si tu veux »
+> (une question par champ au Débutant), puis la longueur au doigt posé. Pour un pétillant, les bulles avant la carte.
+> La révélation est une énigme composée depuis la base (un toucher par indice).
+
 *Source de vérité du parcours "Dégustation à l'aveugle". Implémentation : `web/src/screens/` (Sleep, Tasting, Reveal, Comparison).*
 
 > Intention : "Je veux déguster sans savoir ce que je bois, puis découvrir si j'ai deviné juste."
@@ -8,7 +15,7 @@
 Accueil
   → /sleep                 rituel de transition
   → /tasting/:id  étape 0  type de vin (hypothèse)
-  → /tasting/:id  étapes 1-3  Perception · Structure · Hypothèses
+  → /tasting/:id  étapes 1-3  Perception, Structure, Hypothèses : la page du verre, une question à la fois
   → /reveal/:id            moment de vérité : « Tu as aimé ? » (étiquette encore cachée), puis saisie de la bouteille
   → /comparison/:id        hypothèses vs réalité
   → /souvenir/:id          ton souvenir : coup de cœur, impression, ressenti, occasion, accords

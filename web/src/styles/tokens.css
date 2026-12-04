@@ -179,6 +179,11 @@
   --weave-dark:     rgba(0, 0, 0, 0.05);
   --r-field:        26px;     /* coins d'un champ de l'accueil */
   --home-field-ratio: 1.35;   /* le champ « aveugle » est plus grand que celui du souvenir */
+  --gp-stain:       88px;               /* la tache de la robe sur ta page */
+  --gp-stain-sm:    44px;
+  --gp-map:         240px;              /* ton point dans le goût, sur ta page */
+  --ask-map:        300px;              /* la carte où l'on glisse son point */
+  --ask-max:        58dvh;              /* la question en bas : jamais plus de la moitié de l'écran, ou presque */
   --t-ink:          1100ms;             /* un indice de l'énigme s'écrit, l'encre monte du doigt */
   --t-press:        120ms;
 }

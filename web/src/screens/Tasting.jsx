@@ -8,15 +8,16 @@ import { Screen, Header, Body, Footer, ConfirmModal, Loading } from '../componen
 import { Field, TextField, ChipGroup, Slider } from '../components/Inputs'
 import * as db from '../db/db'
 import { WINE_TYPES, ROBE_OPTIONS_BY_TYPE, AROMA_FAMILIES_BY_TYPE, BODY_3, FINISH_3, TEXTURE_WHITE } from '../data/wineData'
-import { STRUCTURE } from '../data/formulaire'
+import { STRUCTURE, AXES_BY_TYPE } from '../data/formulaire'
 import { DEFAULT_LEVEL } from '../data/levels'
 import { buildClues, focusFor } from '../utils/session'
 import { reason } from '../utils/reasoning'
 import StepHypotheses from '../components/Hypotheses'
 import FlavorMap, { nearestGrapes } from '../components/FlavorMap'
 import { toggleGrape } from '../components/Reasoning'
-import { FLAVOR_AXES } from '../utils/profile'
-import { RobePicker, AromaWheel, Gauge, RobeStain, FinishHold } from '../components/Sensory'
+import { FLAVOR_AXES, flavorPoint, perceivedOf } from '../utils/profile'
+import { RobePicker, AromaWheel, Gauge, FinishHold } from '../components/Sensory'
+import GlassPage from '../components/GlassPage'
 import { aromasOf } from '../data/vues'
 import { recordTitle } from '../utils/text'
 import { Lightbulb, Sparkles } from 'lucide-react'
@@ -38,9 +39,18 @@ export default function Tasting() {
   const bodyRef = useRef(null)
   const dirty = useRef(false)
   const [history, setHistory] = useState([])
+  const [q, setQ] = useState(0)              // la question en cours dans l'étape ('last' : la dernière, en revenant)
+  const [drag, setDrag] = useState(null)     // le point pendant qu'on le glisse sur la carte
+  const [number, setNumber] = useState(null) // le N° que le vin prendra au journal
 
   // Dégustations à l'aveugle déjà terminées : elles servent de repère au Débutant ("plus léger que…")
-  useEffect(() => { db.listRecords().then(all => setHistory(all.filter(r => r.mode === 'blind' && r.status === 'done'))) }, [])
+  useEffect(() => {
+    db.listRecords().then(all => {
+      setHistory(all.filter(r => r.mode === 'blind' && r.status === 'done'))
+      // le brouillon n'est pas encore au journal : il y entrera à la suite des vins déjà rangés
+      setNumber(all.length + 1)
+    })
+  }, [id])
 
   useEffect(() => {
     db.getRecord(id).then(r => {
@@ -61,6 +71,7 @@ export default function Tasting() {
   // Les brouillons d'avant le passage à 3 étapes peuvent être restés sur l'ancienne étape 4
   const step = Math.min(rec?.step ?? 0, TOTAL_STEPS)
   useEffect(() => { bodyRef.current?.scrollTo(0, 0) }, [step])
+  useEffect(() => { setDrag(null) }, [step, q])
 
   if (!rec) return <Loading />
 
@@ -164,46 +175,50 @@ export default function Tasting() {
     )
   }
 
-  // ─── Étapes 1-3 ────────────────────────────────────────────────────────────
-  const info = STEPS[step - 1]
+  // ─── Étapes 1-3 : la page du verre (décision 2026-12-10-la-page-du-verre) ─────
+  // En haut, ta page (ce que tu as déposé) ; en bas, une seule question à la fois. Les hypothèses gardent leur écran.
+  const reasoning = reason(rec)
+  const questions = step < 3 ? questionsFor(step, rec, level, history) : []
+  const qi = q === 'last' ? questions.length - 1 : Math.min(q, Math.max(questions.length - 1, 0))
+  const question = questions[qi]
+  const next = () => (step < 3 && qi < questions.length - 1 ? setQ(qi + 1) : (setQ(0), goNext()))
+  const back = () => (step < 3 && qi > 0 ? setQ(qi - 1) : (setQ('last'), goBack()))
+  const answered = question?.answered?.(rec, structureData)
+  const ctx = { rec, level, structureData, onStructureChange, section, history, update }
+  const placed = drag ?? pointOf(rec)
 
   return (
-    <Screen>
-      {/* Le paysage et la feuille (plan lot 5) : en haut, le champ de ce que tu explores ; dessous, la feuille où tu notes */}
-      <div className="landscape">
-        <Header title={info.label} actions={<span className="land-count">{step} sur {TOTAL_STEPS}</span>} onBack={goBack} />
-        <TastingField step={step} rec={rec} level={level} reasoning={reason(rec)}
-          onPick={step === 3 && !rec.session && (level === 'debutant' || level === 'amateur')
-            ? (name) => section('hypotheses')(h => ({ ...h, grapes: toggleGrape(h.grapes ?? [], name, true) }))
-            : undefined} />
-      </div>
-      <Body innerRef={bodyRef} className="sheet-body-field">
-        <p className="step-subtitle">{info.subtitle}</p>
-        {/* Piste d'attention préparée par l'assistant de l'hôte : affichée pendant qu'on regarde et qu'on goûte */}
-        {focus && step <= 2 && <p className="banner focus"><Sparkles size={14} /> {focus}</p>}
-        {step === 1 && <StepPerception wineType={rec.wineType} level={level} value={rec.perception} onChange={section('perception')} />}
-        {step === 2 && <StepStructure wineType={rec.wineType} level={level} data={structureData} onChange={onStructureChange} history={history} />}
-        {/* Indices à la demande : pour tous sauf l'Expert, qui déguste sans aide */}
-        {step === 3 && clues.length > 0 && level !== 'expert' && (
-          <ClueBox clues={clues} shown={shownClues.length} onAsk={() => update(r => ({ cluesUsed: (r.cluesUsed ?? 0) + 1 }))} />
-        )}
+    <Screen className="glass">
+      <Header title={number ? `N° ${number}` : 'À l\'aveugle'}
+        actions={<span className="land-count">{step} sur {TOTAL_STEPS}</span>} onBack={back} />
+      <Body innerRef={bodyRef} className={`glass-body ${step === 3 ? 'hypo' : ''}`}>
+        <GlassPage rec={rec} point={placed} compact={step === 3} />
         {step === 3 && (
-          <StepHypotheses
-            wineType={rec.wineType}
-            level={level}
-            mcq={mcq}
-            removedGrapes={removedGrapes}
-            reasoning={reason(rec)}
-            record={rec}
-            value={rec.hypotheses}
-            onChange={section('hypotheses')}
-          />
+          <>
+            <TastingField rec={rec} level={level} reasoning={reasoning}
+              onPick={!rec.session && (level === 'debutant' || level === 'amateur')
+                ? (name) => section('hypotheses')(h => ({ ...h, grapes: toggleGrape(h.grapes ?? [], name, true) }))
+                : undefined} />
+            {clues.length > 0 && level !== 'expert' && (
+              <ClueBox clues={clues} shown={shownClues.length} onAsk={() => update(r => ({ cluesUsed: (r.cluesUsed ?? 0) + 1 }))} />
+            )}
+            <StepHypotheses wineType={rec.wineType} level={level} mcq={mcq} removedGrapes={removedGrapes}
+              reasoning={reasoning} record={rec} value={rec.hypotheses} onChange={section('hypotheses')} />
+          </>
         )}
       </Body>
+      {question && (
+        <section className="glass-ask" key={`${step}-${question.id}`} aria-label="La question">
+          {focus && <p className="banner focus"><Sparkles size={14} /> {focus}</p>}
+          <h2 className="ask-title">{question.title}</h2>
+          {question.hint && <p className="ask-hint">{question.hint}</p>}
+          {question.render({ ...ctx, drag, setDrag })}
+        </section>
+      )}
       <Footer>
         <button className="link-btn abandon" onClick={() => setConfirmAbandon(true)}>Abandonner</button>
-        <button className="btn btn-primary grow" onClick={goNext}>
-          {step < TOTAL_STEPS ? 'Suivant' : 'Terminer'}
+        <button className="btn btn-primary grow" onClick={next}>
+          {step === 3 ? 'Terminer' : question?.optional && !answered ? 'Passer' : 'Suivant'}
         </button>
       </Footer>
       <ConfirmModal
@@ -219,49 +234,156 @@ export default function Tasting() {
   )
 }
 
-// ─── Étape 1 — Perception (selon le type) ────────────────────────────────────
+// ─── Les questions de la page, une à la fois ─────────────────────────────────
+// Chaque question : id, title, hint, optional, answered(rec, data), render(ctx). Les champs et leurs aides viennent
+// de data/formulaire.js (seul endroit) ; l'ordre suit le verre : regarder, sentir, puis la bouche.
+const MAP_KEYS = ['body', 'texture', 'acidity', 'vivacity']
+// Ton point sur la carte, pour tous les types qui en ont une (le raisonnement, lui, ne vaut que rouges et blancs)
+const pointOf = (rec) => flavorPoint(perceivedOf(rec), rec.wineType)
 
-function StepPerception({ wineType, level, value, onChange }) {
-  const set = (key, val) => onChange(prev => ({ ...prev, [key]: val }))
+function perceptionQuestions(rec, level) {
+  const wineType = rec.wineType
+  const beginner = level === 'debutant'
+  const precise = level === 'confirme' || level === 'expert'
   const robeOptions = ROBE_OPTIONS_BY_TYPE[wineType] ?? []
   const aromaOptions = AROMA_FAMILIES_BY_TYPE[wineType] ?? []
-  const beginner = level === 'debutant'
-  // Arômes précis : proposés au Confirmé et à l'Expert, sous les familles qu'ils ont touchées
-  const precise = level === 'confirme' || level === 'expert'
-  const details = precise ? (value.aromaFamilies ?? []).flatMap(family => aromasOf(family, wineType)) : []
-  // Retirer une famille retire aussi ses arômes précis
-  const setFamilies = (families) => onChange(prev => ({
-    ...prev,
-    aromaFamilies: families,
-    aromaNotes: (prev.aromaNotes ?? []).filter(note => families.some(family => aromasOf(family, wineType).includes(note))),
-  }))
+  const perception = (ctx) => ctx.section('perception')
+  const qs = []
+  if (robeOptions.length) qs.push({
+    id: 'robe', title: 'Regarde la robe', optional: true,
+    hint: 'Penche le verre au-dessus de quelque chose de blanc et regarde le cœur du vin.',
+    answered: r => r.perception?.robe?.length > 0,
+    render: (ctx) => <RobePicker options={robeOptions} value={ctx.rec.perception.robe} onChange={v => perception(ctx)(p => ({ ...p, robe: v }))} />,
+  })
+  if (!beginner) qs.push({
+    id: 'intensity', title: 'Il sent fort ?',
+    hint: 'Approche le nez sans faire tourner le vin.',
+    answered: () => true,
+    render: (ctx) => <Slider value={ctx.rec.perception.aromaIntensity} onChange={v => perception(ctx)(p => ({ ...p, aromaIntensity: v }))} minLabel="Discret" maxLabel="Expressif" />,
+  })
+  if (aromaOptions.length) qs.push({
+    id: 'nose', title: 'Qu\'est-ce que tu sens ?', optional: true,
+    hint: 'Fais tourner le vin dans le verre, puis sens. Touche ce qui te vient : aucun mot n\'est faux.',
+    answered: r => r.perception?.aromaFamilies?.length > 0,
+    render: (ctx) => <AromaWheel options={aromaOptions} value={ctx.rec.perception.aromaFamilies}
+      onChange={families => perception(ctx)(p => ({ ...p, aromaFamilies: families,
+        // retirer une famille retire aussi ses arômes précis
+        aromaNotes: (p.aromaNotes ?? []).filter(note => families.some(f => aromasOf(f, wineType).includes(note))) }))} />,
+  })
+  if (precise) qs.push({
+    id: 'precise', title: 'Plus précisément ?', optional: true,
+    hint: 'Les arômes des familles que tu as touchées.',
+    skip: r => !(r.perception?.aromaFamilies ?? []).length,
+    answered: r => r.perception?.aromaNotes?.length > 0,
+    render: (ctx) => {
+      const details = [...new Set((ctx.rec.perception.aromaFamilies ?? []).flatMap(f => aromasOf(f, wineType)))]
+      return <ChipGroup options={asOptions(details)} value={ctx.rec.perception.aromaNotes ?? []} onChange={v => perception(ctx)(p => ({ ...p, aromaNotes: v }))} multi />
+    },
+  })
+  qs.push({
+    id: 'own', title: 'Un mot à toi ?', optional: true,
+    hint: 'Une image, un souvenir, ce que tu veux garder sur ta page.',
+    answered: r => !!r.perception?.notes?.trim(),
+    render: (ctx) => <TextField label="Tes mots" optional multiline value={ctx.rec.perception.notes} onChange={v => perception(ctx)(p => ({ ...p, notes: v }))} placeholder="Ça me rappelle…" />,
+  })
+  return qs
+}
 
+function structureQuestions(rec, level, history) {
+  const wineType = rec.wineType
+  const beginner = level === 'debutant'
+  const fields = STRUCTURE_FIELDS[wineType]
+  const set = (ctx, key, val) => ctx.onStructureChange({ ...ctx.structureData, [key]: val })
+  // Clairet, Autre : pas de grammaire dédiée, une seule question libre
+  if (!fields) return [{
+    id: 'free', title: 'En bouche', optional: true, answered: () => false,
+    render: (ctx) => <StepStructure wineType={wineType} level={level} data={ctx.structureData} onChange={ctx.onStructureChange} />,
+  }]
+  const visible = (data) => fields.filter(f => (!beginner || f.beginner) && (!f.showIf || f.showIf(data)))
+  const onMap = level !== 'expert' && !!FLAVOR_AXES[wineType]
+  const one = (f) => ({
+    id: f.key, title: f.label, hint: f.hint, optional: f.optional,
+    answered: (r, data) => data[f.key] != null && (!Array.isArray(data[f.key]) || data[f.key].length > 0),
+    render: (ctx) => f.key === 'finish'
+      ? <><FinishHold options={f.options} value={ctx.structureData.finish} onChange={v => set(ctx, 'finish', v)} />
+          <Gauge options={f.options} value={ctx.structureData.finish} onChange={v => set(ctx, 'finish', v)} /></>
+      : f.scale ? <Gauge options={f.options} value={ctx.structureData[f.key]} onChange={v => set(ctx, f.key, v)} />
+      : <ChipGroup options={f.options} value={ctx.structureData[f.key]} onChange={v => set(ctx, f.key, v)} multi={f.multi} />,
+  })
+  const qs = []
+  if (beginner && COMPARE_FIELD[wineType] && history.length) qs.push({
+    id: 'compare', title: 'Par rapport au dernier', optional: true, answered: () => false,
+    skip: () => !compareReference(wineType, history),
+    render: (ctx) => <CompareHint wineType={wineType} data={ctx.structureData} onChange={ctx.onStructureChange} history={history} />,
+  })
+  const tannin = fields.find(f => f.key === 'taninIntensity')
+  if (tannin) qs.push(one(tannin))
+  const map = onMap && {
+    id: 'map', title: 'Où est-il, en bouche ?', optional: true,
+    hint: `Glisse ton point : vers «\u00a0${FLAVOR_AXES[wineType].x[1].toLowerCase()}\u00a0» s'il a du corps, vers «\u00a0${FLAVOR_AXES[wineType].y[1].toLowerCase()}\u00a0» s'il fait saliver.`,
+    answered: (r) => !!pointOf(r),
+    render: (ctx) => <MapQuestion {...ctx} />,
+  }
+  // les bulles se sentent avant le corps : pour un pétillant, la carte vient après elles
+  const bubblesFirst = wineType === 'petillant'
+  if (map && !bubblesFirst) qs.push(map)
+  // le reste, dans l'ordre de la bouche : une question par champ au Débutant ; « préciser » d'un coup sinon
+  const rest = (data) => visible(data).filter(f => f.key !== 'taninIntensity' && f.key !== 'finish' && !(onMap && MAP_KEYS.includes(f.key)))
+  if (beginner) rest(rec.structure?.data ?? {}).forEach(f => qs.push(one(f)))
+  else qs.push({
+    id: 'detail', title: 'Préciser, si tu veux', optional: true,
+    hint: 'Ce que tu ne notes pas reste vide, et c\'est très bien.',
+    answered: (r, data) => rest(data).some(f => data[f.key] != null),
+    render: (ctx) => rest(ctx.structureData).map(f => (
+      <Field key={f.key} label={f.label} optional={f.optional} hint={f.hint}>
+        {f.scale ? <Gauge options={f.options} value={ctx.structureData[f.key]} onChange={v => set(ctx, f.key, v)} />
+          : <ChipGroup options={f.options} value={ctx.structureData[f.key]} onChange={v => set(ctx, f.key, v)} multi={f.multi} />}
+      </Field>
+    )),
+  })
+  if (map && bubblesFirst) qs.push(map)
+  const finish = visible(rec.structure?.data ?? {}).find(f => f.key === 'finish')
+  if (finish) qs.push({ ...one(finish), title: 'Combien de temps il reste ?', hint: null })
+  return qs
+}
+
+function questionsFor(step, rec, level, history) {
+  const qs = step === 1 ? perceptionQuestions(rec, level) : structureQuestions(rec, level, history)
+  return qs.filter(q => !q.skip?.(rec))
+}
+
+// « Où est-il, en bouche ? » : on glisse son point ; à la levée du doigt, le corps et l'acidité les plus proches
+// sont notés (pour un rouge, le corps tient compte des tanins déjà notés : le point reste sous le doigt)
+function MapQuestion({ rec, level, structureData, onStructureChange, drag, setDrag }) {
+  const color = rec.wineType
+  const axes = AXES_BY_TYPE[color] ?? {}
+  const committed = pointOf(rec)
+  const point = drag ?? committed
+  const near = point && level !== 'confirme' ? nearestGrapes(color, point, 2) : []
+  const nearest = (values, target) => Object.entries(values).reduce((a, b) => Math.abs(b[1] - target) < Math.abs(a[1] - target) ? b : a)[0]
+  const place = (p) => {
+    const data = { ...structureData }
+    if (axes.body) {
+      const t = color === 'rouge' && axes.tannin ? axes.tannin.values[data[axes.tannin.key]] : undefined
+      data[axes.body.key] = nearest(axes.body.values, t != null ? 2 * p.x - t : p.x)
+    }
+    if (axes.acidity) data[axes.acidity.key] = nearest(axes.acidity.values, p.y)
+    onStructureChange(data)
+  }
+  const onKey = (e) => {
+    const step = { ArrowLeft: [-0.75, 0], ArrowRight: [0.75, 0], ArrowUp: [0, 0.75], ArrowDown: [0, -0.75] }[e.key]
+    if (!step) return
+    e.preventDefault()
+    const from = committed ?? { x: 3, y: 3 }
+    place({ x: Math.min(5, Math.max(1, from.x + step[0])), y: Math.min(5, Math.max(1, from.y + step[1])) })
+  }
   return (
-    <>
-      {robeOptions.length > 0 && (
-        <Field label={beginner ? 'Sa couleur' : 'Robe'} optional hintOpen={beginner}
-          hint={beginner ? 'Penche le verre au-dessus de quelque chose de blanc et regarde le bord du vin.' : undefined}>
-          <RobePicker options={robeOptions} value={value.robe} onChange={v => set('robe', v)} />
-        </Field>
-      )}
-      {!beginner && (
-        <Field label={`Intensité aromatique : ${value.aromaIntensity} sur 5`}>
-          <Slider value={value.aromaIntensity} onChange={v => set('aromaIntensity', v)} minLabel="Discret" maxLabel="Expressif" />
-        </Field>
-      )}
-      {aromaOptions.length > 0 && (
-        <Field label={beginner ? 'Ce que tu sens' : 'Familles aromatiques'} optional hintOpen={beginner}
-          hint={beginner ? 'Fais tourner le vin dans le verre, puis sens. Coche tout ce qui te vient, sans chercher le mot juste.' : undefined}>
-          <AromaWheel options={aromaOptions} value={value.aromaFamilies} onChange={setFamilies} />
-        </Field>
-      )}
-      {details.length > 0 && (
-        <Field label="Plus précisément" optional>
-          <ChipGroup options={asOptions([...new Set(details)])} value={value.aromaNotes ?? []} onChange={v => set('aromaNotes', v)} multi />
-        </Field>
-      )}
-      <TextField label="Autres notes" optional multiline value={value.notes} onChange={v => set('notes', v)} placeholder="Notes libres, impressions…" />
-    </>
+    <div className="ask-map" tabIndex={0} onKeyDown={onKey} role="group" aria-label="Ton vin sur la carte des saveurs : glisse ton point, ou utilise les flèches">
+      <FlavorMap color={color} you={point} near={near} onPlace={(p, final) => { if (final) { setDrag(null); place(p) } else setDrag(p) }} />
+      <p className="ask-say" aria-live="polite">
+        {!point ? 'Touche la carte là où tu le sens.' : near.length ? `Proche de ${near.join(' et de ')}.` : 'Ton point est posé.'}
+      </p>
+    </div>
   )
 }
 
@@ -276,9 +398,14 @@ const STRUCTURE_FIELDS = STRUCTURE
 // Le Débutant peut placer le corps du vin par rapport à sa dernière dégustation du même type.
 const COMPARE_FIELD = { rouge: { key: 'body', options: BODY_3, words: ['Plus léger', 'Pareil', 'Plus ample'] }, blanc: { key: 'texture', options: TEXTURE_WHITE, words: ['Plus léger', 'Pareil', 'Plus rond'] } }
 
+const compareReference = (wineType, history) => {
+  const field = COMPARE_FIELD[wineType]
+  return field && history.find(r => r.wineType === wineType && r.reality?.type === wineType && r.structure?.data?.[field.key] && recordTitle(r) !== 'Vin inconnu')
+}
+
 function CompareHint({ wineType, data, onChange, history }) {
   const field = COMPARE_FIELD[wineType]
-  const reference = field && history.find(r => r.wineType === wineType && r.reality?.type === wineType && r.structure?.data?.[field.key] && recordTitle(r) !== 'Vin inconnu')
+  const reference = compareReference(wineType, history)
   if (!reference) return null
   const refIndex = field.options.findIndex(o => o.value === reference.structure.data[field.key])
   const index = field.options.findIndex(o => o.value === data[field.key])
@@ -356,38 +483,19 @@ function ClueBox({ clues, shown, onAsk }) {
   )
 }
 
-// ─── « Où est ton vin ? » — la carte des saveurs suit les notes de bouche ─────
-// Ne montre que la base et les notes du dégustateur : rien sur la vraie bouteille (règle 5).
-// Le champ de la dégustation : ce que tu explores, à partir de tes seules notes (règle 5).
-//   étape 1 : la robe choisie (la couleur du vin lui-même) et les familles d'arômes, posées sur le champ
-//   étapes 2 et 3 : ta place sur la carte des saveurs ; cépages proches au Débutant et à l'Amateur, carte seule au
-//   Confirmé, tes mots seuls à l'Expert ; à l'étape 3, tes cépages choisis y sont marqués (touchables en solo guidé)
-function TastingField({ step, rec, level, reasoning, onPick }) {
+// ─── Aux hypothèses : ton point sur la carte, tes cépages choisis marqués ─────
+// Ne montre que la base et tes notes : rien sur la vraie bouteille (règle 5). Cépages proches au Débutant et à
+// l'Amateur (touchables pour les choisir en solo), carte seule au Confirmé, rien à l'Expert.
+function TastingField({ rec, level, reasoning, onPick }) {
   const { color, point } = reasoning
-  const axes = FLAVOR_AXES[color]
-  const side = (v, [low, high], mid) => v < 2.5 ? low.toLowerCase() : v > 3.5 ? high.toLowerCase() : mid
-  const words = point && axes ? `Plutôt ${side(point.x, axes.x, 'de corps moyen')} et ${side(point.y, axes.y, 'équilibré')}.` : null
-  if (step === 1) {
-    const robe = rec.perception?.robe?.[0]
-    const families = rec.perception?.aromaFamilies ?? []
-    return (
-      <div className="land-body land-nose" aria-live="polite">
-        {robe ? <RobeStain name={robe} /> : <span className="land-stain-empty" aria-hidden="true" />}
-        <p className="land-say">{robe || families.length ? [robe, ...families].filter(Boolean).join(', ') : 'Regarde la robe, puis sens le vin.'}</p>
-      </div>
-    )
-  }
-  if (!axes || level === 'expert') {
-    return <div className="land-body"><p className="land-say">{words ?? 'Note la matière et l\'acidité.'}</p></div>
-  }
+  if (!point || !FLAVOR_AXES[color] || level === 'expert') return null
   const hints = level !== 'confirme'
-  const chosen = step === 3 ? (rec.hypotheses?.grapes ?? []) : []
-  const near = point && hints ? [...new Set([...chosen, ...nearestGrapes(color, point, 3)])] : chosen
+  const chosen = rec.hypotheses?.grapes ?? []
+  const near = hints ? [...new Set([...chosen, ...nearestGrapes(color, point, 3)])] : chosen
   return (
-    <div className="land-body" aria-live="polite">
-      {point ? <FlavorMap color={color} you={point} near={near} onPick={onPick} />
-        : <p className="land-say">Note la matière et l'acidité : ton vin se placera sur la carte des saveurs.</p>}
-      {point && <p className="land-say">{words}{hints && step === 2 && near.length > 0 && ` Proche de ${near.slice(0, -1).join(', ')} et ${near.at(-1)}.`}{onPick && ' Touche un cépage pour le choisir.'}</p>}
+    <div className="hypo-map" aria-live="polite">
+      <FlavorMap color={color} you={point} near={near} onPick={onPick} />
+      {onPick && <p className="ask-say">Touche un cépage pour le choisir.</p>}
     </div>
   )
 }
