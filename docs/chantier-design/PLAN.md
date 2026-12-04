@@ -123,7 +123,7 @@ skills (plan frontend-design, critique sur captures, check-list ui-ux-pro-max), 
    phrase dit lequel revient le plus. Tes points sur les cartes restaient déjà superposés (lot 4 précédent). Le journal
    devient un carnet : chaque rangée porte la trace de sa page (petite tache de robe, robe et premiers mots du nez).
    Skills : frontend-design (plan : refus du nuage de mots tourné en tous sens, une page qui court à la place ;
-   critique sur captures), redesign-existing-projects (audit du journal : rangées sans trace de la dégustation).
+   critique sur captures : la couleur de la tache ne porte pas seule le sens, son nom l'accompagne).
 
 Retenu de l'utilisateur (2026-12-04) : « au plus simple, avec un degré de *nice* » (exemple : appuyer aussi
 longtemps que la longueur en bouche) ; texte des énigmes composé automatiquement depuis la base d'abord.
