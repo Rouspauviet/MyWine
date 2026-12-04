@@ -24,7 +24,7 @@ Trois usages : **déguster à l'aveugle** avec un formulaire adapté à son nive
 >   au-dessus d'un titre, pas de cartes identiques en série.
 > - L'écran ne montre que ce qu'il faut pour agir : pas de nom d'app ni de phrase de présentation.
 >
-> **Plan en cours** : section « Plan en cours » de `docs/chantier-design/PLAN.md` (4 points, dans l'ordre). La relire
+> **Plan en cours** : section « Plan en cours » de `docs/chantier-design/PLAN.md` (la page du verre, 5 lots, dans l'ordre). La relire
 > avant tout travail de design.
 
 ## Où trouver quoi (ne lire que ce dont la tâche a besoin)

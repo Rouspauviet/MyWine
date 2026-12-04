@@ -77,7 +77,26 @@ réflexe ?
 - Scripts de capture utilisés jusqu'ici : hors dépôt (scratchpad de session) ; les nouveaux outils d'audit vivent dans
   `docs/chantier-design/outils/`.
 
-## Plan en cours (validé le 2026-12-03 après-midi) : reprendre les idées d'expérience
+## Plan en cours (2026-12-04) : la page du verre
+
+Décision : [2026-12-10-la-page-du-verre](../decisions/2026-12-10-la-page-du-verre.md). Maquette :
+https://claude.ai/artifact/QfquViGq2ehRqxjL7XKfhB. Le fil rouge n'est ni le vin ni une carte : c'est **ta
+dégustation**, une page à toi qui se remplit geste après geste. À faire **dans cet ordre**, chaque lot avec les
+skills (plan frontend-design, critique sur captures, check-list ui-ux-pro-max), testé, commité, noté au journal.
+
+1. **L'énigme** remplace la bouteille aux bandes : champ terre cuite, un toucher par indice, encre qui monte,
+   indices composés depuis la base, le nom en dernier ; sous chaque indice, ce que tu pensais. « Toi » à l'encre.
+2. **La page pendant la dégustation** : la page en haut (tache, mots, point, longueur, idée), une seule question en
+   bas ; à la Structure, on glisse son point sur la carte, le détail se précise ensuite si on veut. Tous niveaux,
+   tous types (doux et oxydatifs : le formulaire reste).
+3. **Ta page face au vin** : la comparaison relit tes mots un par un (juste, proche, à revoir), puis le tableau.
+4. **À plusieurs** : chacun sa page et son énigme ; rien des autres n'influe sur ta page ni ton énigme.
+5. **Mon palais et le journal** : tes mots qui reviennent, tes pages superposées ; le journal comme un carnet.
+
+Retenu de l'utilisateur (2026-12-04) : « au plus simple, avec un degré de *nice* » (exemple : appuyer aussi
+longtemps que la longueur en bouche) ; texte des énigmes composé automatiquement depuis la base d'abord.
+
+## Plan précédent (validé le 2026-12-03 après-midi, terminé) : reprendre les idées d'expérience
 
 Constat : on a gardé la carte comme fil rouge, mais pas les trois idées recommandées dans la page
 « Idées d'expérience » (https://claude.ai/artifact/N5FCWYBcih8cf6if3P8yDv). D'où la crainte de retomber dans des écrans

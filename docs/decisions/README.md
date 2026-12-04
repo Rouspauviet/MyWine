@@ -65,7 +65,8 @@ Qu'est-ce qui a été décidé ?
 | [2026-12-03-regles-reecrites.md](2026-12-03-regles-reecrites.md) | Les règles non négociables réécrites (12 règles par thème + conventions) ; correspondance avec l'ancienne numérotation | ✅ En vigueur |
 | [2026-12-03-logogramme.md](2026-12-03-logogramme.md) | Le logogramme (rond de verre ouvert comme une question) : icône, accueil, révélation, journal | ✅ En vigueur |
 | [2026-12-03-base-en-fichiers-et-sommaire.md](2026-12-03-base-en-fichiers-et-sommaire.md) | Un fichier d'appellations par région et par pays ; sommaire `INDEX.md` généré | ✅ En vigueur |
-| [2026-12-10-revelation-bandes-et-zoom.md](2026-12-10-revelation-bandes-et-zoom.md) | Révélation : on arrache les bandes de la bouteille masquée, la carte de France zoome sur le vrai lieu | ✅ En vigueur |
+| [2026-12-10-revelation-bandes-et-zoom.md](2026-12-10-revelation-bandes-et-zoom.md) | Révélation : on arrache les bandes de la bouteille masquée, la carte de France zoome sur le vrai lieu | ♻️ Remplacée par 2026-12-10-la-page-du-verre |
+| [2026-12-10-la-page-du-verre.md](2026-12-10-la-page-du-verre.md) | La page du verre : le fil rouge est ta dégustation, la révélation devient une énigme | ✅ En vigueur (par lots sur `design`) |
 | [2026-12-10-journal-carte-de-tes-vins.md](2026-12-10-journal-carte-de-tes-vins.md) | Journal : la carte de tes vins en haut (un point par région, toucher filtre), la liste sur la feuille | ✅ En vigueur |
 | [2026-12-10-longueur-au-geste.md](2026-12-10-longueur-au-geste.md) | La longueur se mesure doigt posé : la durée donne courte, moyenne ou longue | ✅ En vigueur |
 | [2026-12-10-nuancier-mon-palais.md](2026-12-10-nuancier-mon-palais.md) | Mon palais s'ouvre sur le nuancier des robes de tes vins | ✅ En vigueur |
