@@ -2,7 +2,7 @@
 // Les leurres sont les cépages qu'on confond vraiment avec lui. Ni score ni série : on apprend, on ne compte pas.
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { Screen, Header, Body, Footer, Card } from '../components/Layout'
 import { ProfileChart } from '../components/Charts'
 import { GRAPES, findGrape } from '../data/vues'
@@ -73,7 +73,7 @@ export default function Quiz() {
       </Body>
       <Footer>
         <button className="btn btn-primary grow" disabled={!picked} onClick={next}>
-          Un autre <ArrowRight size={18} />
+          Un autre
         </button>
       </Footer>
     </Screen>

@@ -245,3 +245,5 @@ captures, accord, décision écrite, code, puis canevas mis à jour. Le parcours
   de l'accueil, plus de plaques, tableau d'abord à la comparaison, « Ce que tu bois » d'abord dans Mon palais,
   consigne de dégustation en une ligne, « DÉGUSTER » en capitales retiré, niveaux de nouveau sur une ligne.
   `test:ecrans` 49/49.
+
+- **2026-12-04, vérification sur captures** : révélation parcourue bande par bande, écrans non couverts capturés ; étiquette qui débordait, « Toi » à l'encre, cadre de la carte, zoom coupé en carré et derniers tics corrigés. Détail : [audit](audit-main-contre-design.md#vérification-sur-captures-après-la--couleur-rare--2026-12-04).

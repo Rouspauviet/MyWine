@@ -3,7 +3,6 @@
 // de celui de l'app installée : passer par ici range la fiche dans le bon journal.
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
 import { Screen, Header, Body, Footer } from '../components/Layout'
 import { Field } from '../components/Inputs'
 import QrScanner from '../components/QrScanner'
@@ -56,7 +55,7 @@ export default function JoinScan() {
       </Body>
       <Footer>
         <button className="btn btn-primary grow" disabled={!pasted} onClick={() => navigate(pasted, { replace: true })}>
-          Ouvrir l'invitation <ArrowRight size={18} />
+          Ouvrir l'invitation
         </button>
       </Footer>
     </Screen>

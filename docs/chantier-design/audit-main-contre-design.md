@@ -80,3 +80,23 @@ Garder la typographie, l'encre, le livre de cave, la fiche sans boîtes et les g
 - **Mon palais** : d'abord ce qui se lit (ce que je bois, mes cépages), la carte ensuite, sans noms superposés.
 - **Dégustation** : la consigne en une ligne de texte courant, pas un titre.
 - Corriger tout de suite : « DÉGUSTER » en capitales, les liens terre cuite, les niveaux sur deux lignes.
+
+## Vérification sur captures, après la « couleur rare » (2026-12-04)
+
+Parcours capturé en 375 px : révélation (début, pays, milieu, fin), comparaison qui suit, étapes 1 à 3, journal
+vide, entraînement, souvenir, rejoindre, à plusieurs. Erreurs trouvées et corrigées :
+
+- **Étiquette de la révélation** : à mi-parcours, « Saint-Joseph » passait sur deux lignes et chevauchait « Rhône »
+  (la ligne pouvait rétrécir sous son texte). Les lignes ne rétrécissent plus, le nom est plus petit tant que
+  l'étiquette n'est pas complète.
+- **« Toi » à l'encre** depuis que `--primary` est l'encre : il se confondait avec les points des cépages. « Toi »
+  porte maintenant la terre cuite partout (carte, glissières, légendes) : la seule couleur hors révélation, et
+  elle te désigne.
+- **La carte des saveurs gardait son cadre** (fond et filet) : elle est posée sur le lin, sans cadre.
+- **Le zoom de la carte de France** à la révélation se coupait en rectangle : il se fond dans le lin.
+- **Tics restants** : « → » dans « Un autre » et « Ouvrir l'invitation », le libellé « Mémoriser un vin » au-dessus
+  du titre, le tiret dans « Intensité aromatique — 3/5 ». Retirés.
+
+Constaté sans correction (à trancher) : la comparaison empile cinq actions en bas (près de 40 % de l'écran) ; les
+noms de cépages se tassent autour de « Toi » quand trois voisins sont proches ; les en-têtes secondaires
+(Rejoindre, À plusieurs, Souvenir) restent en petit texte alors que les principaux sont en Gloock.

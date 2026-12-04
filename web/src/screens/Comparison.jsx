@@ -235,7 +235,7 @@ export function FlavorCard({ record }) {
       <div className={`legend zone-colors type-${type}`}>
         <span><span className="legend-mark zone" /> La plupart des {grape}</span>
         {blind && guess && <span><span className="legend-mark zone-guess" /> Ta piste</span>}
-        {you && <span><span className="legend-mark you-map" /> Ce que tu as perçu</span>}
+        {you && <span><span className="legend-mark you" /> Ce que tu as perçu</span>}
         {mixed && <span><span className="legend-mark skin-rouge" /> raisin noir <span className="legend-mark skin-blanc" /> raisin blanc</span>}
       </div>
       <p className="muted left">Deux cépages proches sur la carte se ressemblent en bouche. Touche un cépage pour ouvrir sa fiche.</p>

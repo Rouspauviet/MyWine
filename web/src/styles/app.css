@@ -552,7 +552,8 @@ button.banner { text-align: left; width: 100%; }
 .legend { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); font-size: var(--f-sm); color: var(--text-secondary); }
 .legend > span { display: inline-flex; align-items: center; gap: var(--s-2); }
 .legend-mark { width: var(--s-3); height: var(--s-3); border-radius: var(--r-full); flex-shrink: 0; box-sizing: border-box; }
-.legend-mark.you, .legend-mark.real { background: var(--primary); }
+.legend-mark.real { background: var(--primary); }
+.legend-mark.you { background: var(--field); }  /* « Toi » porte la terre cuite partout : la couleur te désigne */
 .legend-mark.wave { border-radius: var(--r-full) var(--r-full) 0 0; background: var(--primary-subtle); border-bottom: var(--stroke) solid var(--primary); }
 .legend-mark.guess { border: var(--stroke) solid var(--close); background: var(--close-subtle); }
 .chart-title { font-size: var(--f-sm); font-weight: var(--w-semibold); color: var(--text); }
@@ -566,7 +567,7 @@ button.banner { text-align: left; width: 100%; }
 .track-line { position: absolute; left: 0; right: 0; top: 50%; height: var(--stroke); background: var(--border-strong); transform: translateY(-50%); }
 .track-stop { position: absolute; top: 50%; width: var(--s-2); height: var(--s-2); border-radius: var(--r-full); background: var(--border-strong); transform: translate(-50%, -50%); }
 .track-mark { position: absolute; top: 50%; border-radius: var(--r-full); transform: translate(-50%, -50%); box-sizing: border-box; }
-.track-mark.you { width: var(--mark); height: var(--mark); background: var(--primary); box-shadow: var(--shadow-sm); }
+.track-mark.you { width: var(--mark); height: var(--mark); background: var(--field); box-shadow: var(--shadow-sm); }
 .track-mark.you.same { width: var(--s-3); height: var(--s-3); background: var(--match); }
 .track.wave { height: var(--s-12); }
 .track.wave .track-line, .track.wave .track-stop, .track.wave .track-mark { top: 75%; }
@@ -653,7 +654,7 @@ button.banner { text-align: left; width: 100%; }
 
 /* ── Carte des saveurs ── */
 .flavor { display: block; width: 100%; max-width: var(--map-max); margin: 0 auto; height: auto; }
-.flavor-frame { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; }
+.flavor-frame { fill: none; stroke: none; }  /* la carte posée sur le lin, sans cadre (décision couleur-rare) */
 .flavor-contour { fill: none; stroke: var(--text); stroke-opacity: 0.16; stroke-width: 0.7; }
 .flavor-contour.c1, .flavor-contour.c3, .flavor-contour.c5 { stroke-opacity: 0.24; stroke-width: 0.9; }
 .flavor-axis { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
@@ -681,8 +682,8 @@ button.banner { text-align: left; width: 100%; }
 .mine-dot.liked { fill: var(--text); }
 .flavor-name.try { fill: var(--primary); }
 .flavor-fog { fill: var(--surface); opacity: var(--fog-opacity); pointer-events: none; }
-.flavor-you circle { fill: var(--primary); stroke: var(--surface); stroke-width: var(--stroke); }
-.flavor-you .you-halo { fill: var(--primary); fill-opacity: 0.14; stroke: none; }
+.flavor-you circle { fill: var(--field); stroke: var(--surface); stroke-width: var(--stroke); }
+.flavor-you .you-halo { fill: var(--field); fill-opacity: 0.14; stroke: none; }
 .flavor-you text { font-size: var(--f-sm); font-weight: var(--w-semibold); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4; stroke-linejoin: round; }
 .legend-mark.zone { width: var(--s-5); height: var(--s-3); border-radius: var(--r-full); border: var(--stroke) solid var(--zone-ink); background: color-mix(in srgb, var(--zone) 35%, transparent); }
 .legend-mark.zone-guess { width: var(--s-5); height: var(--s-3); border-radius: var(--r-full); border: var(--stroke) dashed var(--text); }
@@ -870,9 +871,9 @@ button.banner { text-align: left; width: 100%; }
   display: flex; flex-direction: column; justify-content: space-around; text-align: center;
   box-shadow: inset 0 0 0 1px var(--label-paper), inset 0 0 0 3px var(--label-red);
 }
-.rv-line { position: relative; min-height: 1.4em; display: flex; align-items: center; justify-content: center; }
+.rv-line { position: relative; flex-shrink: 0; min-height: 1.4em; display: flex; align-items: center; justify-content: center; }
 .rv-real { font-size: var(--f-xs); line-height: 1.15; animation: rv-ink var(--t-tear) ease-out both; overflow-wrap: anywhere; }
-.rv-line.name .rv-real { font-family: var(--font-display); font-size: var(--f-lg); }
+.rv-line.name .rv-real { font-family: var(--font-display); font-size: var(--f-base); line-height: 1.05; }
 @keyframes rv-ink { from { opacity: 0; } }
 .rv-tape {
   position: absolute; left: -16%; right: -16%; top: 50%; height: 26px; translate: 0 -50%;
@@ -893,6 +894,7 @@ button.banner { text-align: left; width: 100%; }
 .rv-name { font-family: var(--font-display); font-weight: 400; font-size: var(--f-3xl); line-height: 1.1; color: var(--ink); }
 .rv-photo { max-height: var(--reveal-photo); align-self: flex-start; border-radius: var(--r-lg); }
 .rv-france .map { max-width: 100%; max-height: var(--rv-map-h); }
+.rv-france .map.zoom { mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent); }  /* le zoom se fond dans le lin au lieu de se couper en carré */
 .rv-france .map.zoom .map-land, .rv-france .map.zoom .map-link, .rv-france .map.zoom .map-dot { vector-effect: non-scaling-stroke; }
 .map.zoom .map-name { font-size: calc(var(--f-sm) * var(--u)); stroke-width: calc(3px * var(--u)); }
 .rv-map-say { font-size: var(--f-sm); color: var(--text-secondary); margin-top: var(--s-2); }

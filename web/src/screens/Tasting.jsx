@@ -245,7 +245,7 @@ function StepPerception({ wineType, level, value, onChange }) {
         </Field>
       )}
       {!beginner && (
-        <Field label={`Intensité aromatique — ${value.aromaIntensity}/5`}>
+        <Field label={`Intensité aromatique : ${value.aromaIntensity} sur 5`}>
           <Slider value={value.aromaIntensity} onChange={v => set('aromaIntensity', v)} minLabel="Discret" maxLabel="Expressif" />
         </Field>
       )}

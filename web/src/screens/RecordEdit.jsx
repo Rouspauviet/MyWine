@@ -62,7 +62,6 @@ export default function RecordEdit() {
     <Screen>
       <Header
         title={isNew ? 'Infos & impression' : 'Modifier la fiche'}
-        label={isNew ? 'Mémoriser un vin' : undefined}
         onBack={() => navigate(-1)}
       />
       <Body>
