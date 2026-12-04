@@ -8,7 +8,7 @@ import { Screen, Header, Body, Footer, Card, Loading, useAsync } from '../compon
 import { StackBar, BarList } from '../components/Charts'
 import FranceMap from '../components/FranceMap'
 import * as db from '../db/db'
-import { buildPalate } from '../utils/palate'
+import { buildPalate, yourWords } from '../utils/palate'
 import FlavorMap from '../components/FlavorMap'
 import { RobeStain } from '../components/Sensory'
 import { ROBE_OPTIONS_BY_TYPE } from '../data/wineData'
@@ -42,6 +42,7 @@ export default function Palate() {
   }
 
   const regionNames = Object.keys(palate.regionCounts)
+  const mots = yourWords(records)
 
   return (
     <Screen>
@@ -50,6 +51,20 @@ export default function Palate() {
       </div>
       <Body className="sheet-body-field">
         {/* Ce qui se lit d'abord (audit main contre design) : ce que tu bois, tes robes, tes cépages ; les cartes ensuite */}
+        {/* Page du verre, lot 5 : tes pages superposées ; un mot grandit chaque fois qu'il revient */}
+        {mots.words.length > 0 && (
+          <Card title="Tes mots">
+            <p className="your-words">
+              {mots.words.map(w => <span key={w.word} className={`yw s${w.size}`}>{w.word}</span>)}
+            </p>
+            <p className="muted left">
+              {mots.top
+                ? `« ${mots.top.word.replace(/^« | »$/g, '')} » revient dans ${mots.top.count} de tes ${mots.pages} pages.`
+                : `Tes mots de ${mots.pages} ${mots.pages > 1 ? 'pages' : 'page'}. Ceux qui reviennent grandiront.`}
+            </p>
+          </Card>
+        )}
+
         <Card title="Ce que tu bois">
           <StackBar label="Répartition par type" segments={palate.types} />
           <Nuancier records={records} total={palate.total} onOpen={id => navigate(`/entry/${id}`)} />

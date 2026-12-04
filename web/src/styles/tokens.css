@@ -181,6 +181,7 @@
   --home-field-ratio: 1.35;   /* le champ « aveugle » est plus grand que celui du souvenir */
   --gp-stain:       88px;               /* la tache de la robe sur ta page */
   --gp-stain-sm:    44px;
+  --trace-stain:     18px;             /* la tache de robe sur une rangée du journal */
   --gp-map:         240px;              /* ton point dans le goût, sur ta page */
   --ask-map:        300px;              /* la carte où l'on glisse son point */
   --ask-max:        58dvh;              /* la question en bas : jamais plus de la moitié de l'écran, ou presque */

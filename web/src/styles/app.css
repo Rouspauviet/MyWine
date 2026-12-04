@@ -999,3 +999,13 @@ button.banner { text-align: left; width: 100%; }
 .sheet-action { padding: 0 var(--s-4); }
 .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-4); }
 @media (prefers-reduced-motion: reduce) { .face-row { animation: none; } }
+
+/* ─── Tes mots (page du verre, lot 5) : une page qui court, les mots qui reviennent plus grands ─── */
+.your-words { font-family: var(--font-display); line-height: 1.2; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); }
+.yw.s1 { font-size: var(--f-base); color: var(--text-secondary); }
+.yw.s2 { font-size: var(--f-lg); }
+.yw.s3 { font-size: var(--f-xl); }
+.yw.s4 { font-size: var(--f-2xl); }
+.record-trace { display: flex; align-items: center; gap: var(--s-2); font-family: var(--font-display); font-size: var(--f-sm); color: var(--text-secondary); min-width: 0; }
+.record-trace .swatch-color { width: var(--trace-stain); height: var(--trace-stain); flex-shrink: 0; }
+.record-trace .trace-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

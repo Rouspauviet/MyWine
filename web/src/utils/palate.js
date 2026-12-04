@@ -192,3 +192,33 @@ function tastesOf(done) {
     }
   }).filter(Boolean).sort((a, b) => b.liked - a.liked)
 }
+
+// ─── Tes mots (page du verre, lot 5) ─────────────────────────────────────────
+// Les mots notés au fil des dégustations : familles d'arômes, notes précises, et ton propre mot s'il est court.
+// Rangés dans l'ordre où tu les as trouvés la première fois (une page qui court), chacun compté une fois par vin.
+// size : 1 à 4, selon qu'il revient peu ou souvent. Rien n'est stocké.
+const OWN_MAX = 24  // un mot à toi plus long que ça est une phrase : il reste sur sa fiche
+export function yourWords(records, max = 28) {
+  const seen = new Map()
+  const pages = [...records].filter(r => r.status === 'done')
+    .sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? ''))
+  for (const r of pages) {
+    const p = r.perception ?? {}
+    const own = p.notes?.trim()
+    const words = [...(p.aromaFamilies ?? []), ...(p.aromaNotes ?? [])].map(w => w.toLowerCase())
+    if (own && own.length <= OWN_MAX) words.push(`« ${own} »`)
+    for (const w of new Set(words)) {
+      const k = normalize(w)
+      seen.set(k, seen.has(k) ? { ...seen.get(k), count: seen.get(k).count + 1 } : { word: w, count: 1, order: seen.size })
+    }
+  }
+  const all = [...seen.values()]
+  const kept = [...all].sort((a, b) => b.count - a.count || a.order - b.order).slice(0, max)
+  const top = kept[0]?.count ?? 0
+  const size = (n) => (top <= 1 ? 2 : 1 + Math.round(((n - 1) / (top - 1)) * 3))
+  return {
+    words: kept.sort((a, b) => a.order - b.order).map(w => ({ ...w, size: size(w.count) })),
+    pages: pages.filter(r => (r.perception?.aromaFamilies?.length || r.perception?.aromaNotes?.length || r.perception?.notes)).length,
+    top: kept.length && top > 1 ? [...kept].sort((a, b) => b.count - a.count)[0] : null,
+  }
+}

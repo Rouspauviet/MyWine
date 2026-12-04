@@ -118,6 +118,12 @@ skills (plan frontend-design, critique sur captures, check-list ui-ux-pro-max), 
    que sa fiche (ses pistes, ses mots ; les résultats des autres ne voyagent que vers l'hôte, après). Sa page face
    au vin passe désormais avant le mot de l'hôte et « Pour la table ». Parcours `a-plusieurs.md` mis à jour.
 5. **Mon palais et le journal** : tes mots qui reviennent, tes pages superposées ; le journal comme un carnet.
+   *Fait le 2026-12-04* : Mon palais ouvre sur « Tes mots » (`yourWords` dans `utils/palate.js`) : tes familles,
+   tes notes et tes mots courts, dans l'ordre où tu les as trouvés, sur quatre tailles selon qu'ils reviennent ; une
+   phrase dit lequel revient le plus. Tes points sur les cartes restaient déjà superposés (lot 4 précédent). Le journal
+   devient un carnet : chaque rangée porte la trace de sa page (petite tache de robe, robe et premiers mots du nez).
+   Skills : frontend-design (plan : refus du nuage de mots tourné en tous sens, une page qui court à la place ;
+   critique sur captures), redesign-existing-projects (audit du journal : rangées sans trace de la dégustation).
 
 Retenu de l'utilisateur (2026-12-04) : « au plus simple, avec un degré de *nice* » (exemple : appuyer aussi
 longtemps que la longueur en bouche) ; texte des énigmes composé automatiquement depuis la base d'abord.
@@ -296,3 +302,4 @@ captures, accord, décision écrite, code, puis canevas mis à jour. Le parcours
 - **2026-12-04, page du verre, lot 2** : la dégustation devient une page qui se remplit, une question à la fois ; ton point se glisse sur la carte. 52/52, base sans erreur.
 - **2026-12-04, page du verre, lot 3** : après l'énigme, ta page relue face au vin, mot par mot, puis le tableau ; pied d'écran allégé. 54/54, base sans erreur.
 - **2026-12-04, page du verre, lot 4** : à plusieurs, chacun son énigme et sa page, avant le mot de l'hôte et la table. 56/56.
+- **2026-12-04, page du verre, lot 5** : tes mots en tête de Mon palais, le journal en carnet. 58/58. Les 5 lots du plan sont faits.

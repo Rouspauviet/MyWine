@@ -78,6 +78,7 @@ const FIXTURES = [
   // deux autres blancs à l'aveugle, perçus au cœur : avec le premier, trois dégustations et aucun penchant net
   ...['2', '3'].map(n => record(`test-aveugle-blanc-${n}`, 'blanc', 'Savennières', {
     mode: 'blind', structure: { v: 2, data: { texture: 'onctueuse', acidity: 'vive' } },
+    perception: { robe: ['Jaune pâle'], aromaIntensity: 3, aromaFamilies: ['Fruits blancs', n === '2' ? 'Floral' : 'Minéral'], aromaNotes: [], notes: '' },
     comparison: { matches: { type: 'exact', grapes: 'exact', region: 'exact' }, insights: [] },
     reality: { type: 'blanc', cuvee: '', producer: 'Domaine de test', vignerons: '', vintage: '2020', grapes: ['Chenin Blanc'], appellation: 'Savennières', region: 'Loire', country: 'France', abv: '', price: '', purchasePlace: '' },
   })),
@@ -312,6 +313,11 @@ async function main() {
     /Tes rouges préférés sont plutôt légers et vifs/.test(await text()) && /À essayer/.test(await text()) && /Ce que tu aimes/.test(await page.locator('svg.flavor').first().innerHTML()))
   check('Mon palais : noms de la carte dans le cadre, sans chevauchement', await mapFits())
   check('Mon palais : la carte sous brouillard, levé par les bouteilles bues', await page.locator('svg.flavor .flavor-fog').count() > 0 && /Tu as goûté \d+ cépages? sur les \d+ de cette carte/.test(await text()))
+  // Page du verre, lot 5 : tes mots, plus grands quand ils reviennent ; le journal en carnet, chaque rangée avec sa trace
+  check('Mon palais : tes mots, « fruits blancs » plus grand que ceux qui ne reviennent pas', await page.locator('.your-words .yw').count() >= 3 && await page.locator('.your-words .yw', { hasText: 'fruits blancs' }).evaluate(e => e.className) !== 'yw s1' && /revient dans 2 de tes/.test(await text()))
+  await go('/journal')
+  check('Journal : un carnet, la trace de la page sur la rangée', /jaune pâle, fruits blancs/.test(await page.locator('.record-trace').first().innerText().catch(() => '') + (await text())))
+  await go('/palate')
 
   // Écrans chargés à la demande
   for (const [route, expected] of [['/grape/Garnacha', /Grenache/], ['/quiz', /Quel cépage/], ['/palate', /Mon palais/], ['/settings', /Réglages|Assistant/], ['/group', /plusieurs/i]]) {

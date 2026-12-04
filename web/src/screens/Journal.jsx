@@ -10,6 +10,7 @@ import { ChipGroup } from '../components/Inputs'
 import * as db from '../db/db'
 import FranceMap from '../components/FranceMap'
 import { MAP_REGIONS } from '../data/franceMap'
+import { RobeStain } from '../components/Sensory'
 import { normalize, formatDate, formatPrice, recordTitle, recordSubtitle } from '../utils/text'
 
 const FILTERS = [
@@ -121,6 +122,13 @@ export default function Journal() {
                       {record.style?.favorite && <Heart size={14} className="fav" fill="currentColor" aria-label="Coup de cœur" />}
                     </span>
                     {recordSubtitle(record) && <span className="record-sub">{recordSubtitle(record)}</span>}
+                    {/* Page du verre, lot 5 : le carnet ; chaque rangée garde la trace de sa page (la robe, tes premiers mots) */}
+                    {trace(record) && (
+                      <span className="record-trace">
+                        {record.perception?.robe?.[0] && <RobeStain name={record.perception.robe[0]} />}
+                        <span className="trace-text">{trace(record)}</span>
+                      </span>
+                    )}
                     <span className="record-meta">
                       {[formatDate(record.tastedAt || record.createdAt), price, record.mode === 'blind' && 'à l\'aveugle'].filter(Boolean).join(', ')}
                       {rating ? <span className="rating-text" aria-label={`${rating} sur 5`}>{'★'.repeat(rating)}</span> : null}
@@ -135,6 +143,13 @@ export default function Journal() {
       )}
     </Screen>
   )
+}
+
+// La trace de la page : la robe et les trois premiers mots du nez (« grenat, fruits noirs, épices »)
+function trace(record) {
+  const p = record.perception ?? {}
+  const words = [...(p.aromaNotes?.length ? p.aromaNotes : p.aromaFamilies ?? [])].slice(0, 3).map(w => w.toLowerCase())
+  return [p.robe?.[0]?.toLowerCase(), ...words].filter(Boolean).join(', ') || null
 }
 
 // Ce que dit la carte, sous elle : le compte, ou la région touchée
