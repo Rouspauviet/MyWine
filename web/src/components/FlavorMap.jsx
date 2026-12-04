@@ -26,12 +26,14 @@ const CORE = 1             // contour de la tache : le cœur (1 écart-type, « 
 const GLOW = 1.6           // le dégradé s'éteint juste après
 const CHAR = { big: 9.6, small: 8 }   // largeur moyenne d'une lettre en Gloock (mesurée : jusqu'à 10,7 et 7,9), pour estimer la place d'un nom
 const LINE = 15
+const YOU_CLEAR = 28       // l'air laissé autour de « Toi » (son halo et son nom) : aucun nom de cépage n'y entre
+const NEAR_RING = 24       // un repère peut s'éloigner jusqu'au 2e cercle (34) quand « Toi » est sur la carte
 const TAP = 26             // rayon de toucher autour d'un cépage (unités de la carte, ≈ 50 px à l'écran)
 const HOLE = 44            // rayon dégagé autour d'une bouteille bue (px), bord adouci
 // Où essayer de poser un nom autour de son point : au-dessus, en dessous, à droite, à gauche, plus loin
 const SPOTS = [[0, -8, 'middle'], [0, 15, 'middle'], [7, 4, 'start'], [-7, 4, 'end'], [0, -19, 'middle'], [0, 26, 'middle']]
 // Pour un nom qui doit figurer (proche, piste, bouteille) : plus loin, tout autour, relié à son point par un trait
-const RING = [22, 34, 48, 64].flatMap(r => [-90, 90, 0, 180, -45, -135, 45, 135, -65, -115, 65, 115].map(a => {
+const RING = [22, 34, 48, 64, 82, 100].flatMap(r => [-90, 90, 0, 180, -45, -135, 45, 135, -65, -115, 65, 115].map(a => {
   const dx = Math.round(Math.cos(a * Math.PI / 180) * r), dy = Math.round(Math.sin(a * Math.PI / 180) * r * 0.8)
   return [dx, dy + 4, Math.abs(dx) < 6 ? 'middle' : dx > 0 ? 'start' : 'end', true]
 }))
@@ -77,21 +79,28 @@ export function frameOf(type) {
 
 // Pose les noms un à un, dans l'ordre d'importance : jamais hors du cadre, jamais sur un autre nom ni sur « Toi ».
 // Un nom important (`force`) est posé quoi qu'il arrive ; un repère sans place est simplement omis.
+// `blocked[0]` est la place de « Toi » : quand il est là, chaque nom peut s'éloigner de son point (relié par un trait)
+// pour lui laisser de l'air ; un nom obligé ne le recouvre jamais, quitte à toucher un autre nom.
 export function placeLabels(items, blocked) {
   const boxes = [...blocked]
+  const you = blocked[0] ?? null
+  const clearOfYou = (b) => !you || b[2] < you[0] || b[0] > you[2] || b[3] < you[1] || b[1] > you[3]
   const inside = (b) => b[0] >= PAD.left + 3 && b[2] <= WIDTH - PAD.right - 3 && b[1] >= PAD.top + 3 && b[3] <= HEIGHT - PAD.bottom - 3
   const free = (b) => boxes.every(o => b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3])
   const out = []
   for (const it of items) {
     const w = it.name.length * (it.big || it.kind === 'near' ? CHAR.big : CHAR.small)
-    const tries = (it.force ? [...SPOTS, ...RING] : SPOTS).map(([dx, dy, anchor, leader]) => {
+    // un repère voisin de « Toi » peut s'écarter de son point ; les autres restent collés au leur
+    const byYou = you && Math.abs(it.x - (you[0] + you[2]) / 2) < 2 * YOU_CLEAR && Math.abs(it.y - (you[1] + you[3]) / 2) < 2 * YOU_CLEAR
+    const tries = (it.force ? [...SPOTS, ...RING] : byYou ? [...SPOTS, ...RING.slice(0, NEAR_RING)] : SPOTS).map(([dx, dy, anchor, leader]) => {
       const left = it.x + dx - (anchor === 'middle' ? w / 2 : anchor === 'end' ? w : 0)
-      return { x: it.x + dx, y: it.y + dy, anchor, leader, box: [left - 2, it.y + dy - LINE + 2, left + w + 2, it.y + dy + 4] }
+      const h = it.big || it.kind === 'near' ? LINE + 4 : LINE   // un grand nom monte plus haut que sa ligne
+      return { x: it.x + dx, y: it.y + dy, anchor, leader, box: [left - 2, it.y + dy - h + 2, left + w + 2, it.y + dy + 4] }
     })
     let spot = tries.find(t => inside(t.box) && free(t.box))
     if (!spot && it.force) {
       // dans le cadre à tout prix, quitte à toucher un autre nom
-      const t = tries[0]
+      const t = tries.find(x => inside(x.box) && clearOfYou(x.box)) ?? tries[0]
       const shift = Math.max(PAD.left + 3 - t.box[0], 0) - Math.max(t.box[2] - (WIDTH - PAD.right - 3), 0)
       spot = { ...t, x: t.x + shift, box: [t.box[0] + shift, t.box[1], t.box[2] + shift, t.box[3]] }
     }
@@ -127,7 +136,7 @@ export default function FlavorMap({ color, you, real, guess, near = [], likedZon
       // sous le brouillard, pas d'autres repères : on ne nomme que ce qu'on a bu et ce qui est à essayer
       ...(fog ? [] : frame.grapes.slice(0, LANDMARKS)).filter(g => ![realName, guessName, ...nearNames, ...namedNames].includes(g.name)).map(g => ({ ...g, kind: 'landmark' })),
     ].filter(Boolean)
-    return placeLabels(items, youAt ? [[youAt[0] - 19, youAt[1] - 19, youAt[0] + 19, youAt[1] + 27]] : [])
+    return placeLabels(items, youAt ? [[youAt[0] - YOU_CLEAR, youAt[1] - YOU_CLEAR, youAt[0] + YOU_CLEAR, youAt[1] + YOU_CLEAR + 8]] : [])
   }, [frame, realName, guessName, nearNames.join('|'), namedNames.join('|'), likedZone?.x, likedZone?.y, you?.x, you?.y, fog, mine.map(b => b.grape).join('|')])
   if (!frame) return null
 
