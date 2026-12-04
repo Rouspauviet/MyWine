@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Screen, Header, Body, Footer, Loading } from '../components/Layout'
-import { MaskedBottle } from '../components/HomeArt'
 import LevelPicker from '../components/LevelPicker'
 import * as db from '../db/db'
 import { readInvitation, isSessionSupported } from '../utils/session'
@@ -80,11 +79,10 @@ export default function Join() {
 
   return (
     <Screen>
-      {/* Le paysage et la feuille : la bouteille masquée sur le champ, le niveau sur la feuille */}
+      {/* Le paysage et la feuille : l'invitation, puis le niveau */}
       <div className="landscape join-field">
         <Header title="Une invitation" />
         <div className="land-body join-stage">
-          <MaskedBottle />
           <p className="land-say big">{invitation.host} t'invite à déguster à l'aveugle</p>
         </div>
       </div>

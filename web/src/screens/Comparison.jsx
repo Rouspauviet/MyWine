@@ -318,7 +318,7 @@ export default function Comparison() {
 
   if (revealing && known) {
     const done = () => { setRevealing(false); navigate(location.pathname, { replace: true }) }
-    return <RevealSequence record={record} map={flavorOf(lesson)} fields={COMPARISON_FIELDS} photo={photos[0] ?? null} onDone={done} />
+    return <RevealSequence record={record} fields={COMPARISON_FIELDS} photo={photos[0] ?? null} onDone={done} />
   }
 
   return (

@@ -155,7 +155,6 @@
   --stroke: 2px;      /* trait des graphiques */
   --reveal-photo: 180px;
   --t-reveal: 420ms;  /* ouverture d'une carte de révélation */
-  --t-lit: 900ms;     /* la tache du vrai cépage s'allume sur la carte (révélation) */
   /* Le champ (règle tranchée : la couleur est un champ entier, jamais un accent) */
   --field: #A4532F;          /* terre cuite en aplat : ce qu'on explore */
   --on-field: #FBF4EC;       /* texte et traits sur le champ (5:1) */
@@ -168,33 +167,19 @@
   --fog-opacity: 0.86; /* brouillard de Mon palais : ce qui n'a pas encore été goûté */
   --o-faded: 0.18;    /* trace très pâle (journal vide) */
 
-  /* ── Accueil : deux champs, la bouteille masquée et l'étiquette ── */
+  /* ── Accueil : le champ « déguster » et l'étiquette ── */
   --lin:            #E6D8C5;  /* champ « Me souvenir » */
   --label-paper:    #FBF6EE;  /* papier d'étiquette */
   --label-ink:      #2E211A;
   --label-red:      #A4532F;  /* filets et ligne rouge d'étiquette */
-  --bottle:         #7E3B20;  /* bouteille sur le champ terre cuite */
-  --bottle-neck:    #5E2A15;
-  --tape:           #F4EDE4;  /* bandes de papier qui masquent l'étiquette */
-  --tape-edge:      #C9B79F;
-  --rv-bottle-h:    min(40dvh, 320px);  /* la bouteille masquée de la révélation */
-  --rv-bottle-h-done: min(54dvh, 430px); /* la bouteille révélée se dresse */
-  --t-stand:        700ms;
-  --capsule:        #3B1A0E;            /* capsule de la bouteille */
-  --glass-light:    rgba(251, 244, 236, 0.22);  /* reflet sur le verre */
-  --glass-dark:     rgba(46, 20, 10, 0.38);     /* bords du verre, plus sombres */
-  --bottle-ground:  rgba(70, 30, 14, 0.32);     /* ombre de la bouteille sur le champ */
-  --rv-map-h:       34dvh;              /* la carte de France qui zoome, sur la feuille */
   --journal-map-h:  32dvh;              /* la carte de tes vins, en haut du journal */
   --finish-disc:    112px;              /* le rond où l'on garde le doigt posé (longueur) */
   --qr-plate:       236px;              /* le QR code d'invitation, sur sa plaque de lin */
-  --join-bottle:    64px;               /* la bouteille masquée sur le champ de l'invité */
-  --t-tear:         460ms;              /* une bande arrachée s'envole */
-  --tape-shadow:    rgba(94, 42, 21, 0.28);
   --weave-light:    rgba(255, 255, 255, 0.13);  /* trame de lin */
   --weave-dark:     rgba(0, 0, 0, 0.05);
   --r-field:        26px;     /* coins d'un champ de l'accueil */
   --home-field-ratio: 1.35;   /* le champ « aveugle » est plus grand que celui du souvenir */
+  --t-ink:          1100ms;             /* un indice de l'énigme s'écrit, l'encre monte du doigt */
   --t-press:        120ms;
 }
 

@@ -1,21 +1,6 @@
-// Dessins de l'accueil (décision 2026-12-09-explorer-ce-que-tu-degustes) : la bouteille dont l'étiquette est masquée
-// par des bandes de papier (déguster à l'aveugle) et l'étiquette de vin gardée (me souvenir).
+// Dessins de l'accueil (décision 2026-12-09-explorer-ce-que-tu-degustes) : l'étiquette de vin gardée (me souvenir).
+// La bouteille masquée a disparu avec la révélation en énigme (décision 2026-12-10-la-page-du-verre).
 // Couleurs : jetons de tokens.css, appliqués par les classes de app.css.
-
-export function MaskedBottle() {
-  return (
-    <svg className="home-bottle" viewBox="0 0 100 300" aria-hidden="true">
-      <path className="hb-glass" d="M40 0h20v62c0 22 26 32 26 64v174H14V126c0-32 26-42 26-64z" />
-      <path className="hb-neck" d="M40 0h20v14H40z" />
-      <rect className="hb-label" x="22" y="160" width="56" height="84" />
-      <rect className="hb-frame" x="25" y="163" width="50" height="78" />
-      <path className="hb-text" d="M34 214h32M30 200h40" />
-      <path className="hb-tape" d="M8 186 92 172 96 196 12 210z" />
-      <path className="hb-tape-edge" d="M8 186 92 172" />
-      <path className="hb-tape" d="M14 222 90 230 88 246 12 238z" />
-    </svg>
-  )
-}
 
 // Petit château gravé au trait : deux tours, un corps de logis, une porte, deux arbres
 function Chateau() {

@@ -86,6 +86,12 @@ skills (plan frontend-design, critique sur captures, check-list ui-ux-pro-max), 
 
 1. **L'énigme** remplace la bouteille aux bandes : champ terre cuite, un toucher par indice, encre qui monte,
    indices composés depuis la base, le nom en dernier ; sous chaque indice, ce que tu pensais. « Toi » à l'encre.
+   *Fait le 2026-12-04* : `utils/enigme.js` compose les indices (pays, région, le raisin décrit par la base, cépage,
+   millésime, appellation, producteur, nom) ; un toucher par indice, l'encre monte depuis le doigt (cercle qui
+   s'ouvre, flou qui se dissipe ; fondu simple en mouvement réduit). La bouteille masquée disparaît partout
+   (révélation, accueil, invitation) ; l'accueil pose « Qui suis-je ? ». Skills : frontend-design (critique sur
+   captures : tuile d'accueil vide sans la bouteille), ui-ux-pro-max (contrastes sur la terre cuite : l'opacité
+   0,85 des petites lignes tombait à 4,1:1, retirée).
 2. **La page pendant la dégustation** : la page en haut (tache, mots, point, longueur, idée), une seule question en
    bas ; à la Structure, on glisse son point sur la carte, le détail se précise ensuite si on veut. Tous niveaux,
    tous types (doux et oxydatifs : le formulaire reste).
@@ -266,3 +272,4 @@ captures, accord, décision écrite, code, puis canevas mis à jour. Le parcours
   `test:ecrans` 49/49.
 
 - **2026-12-04, vérification sur captures** : révélation parcourue bande par bande, écrans non couverts capturés ; étiquette qui débordait, « Toi » à l'encre, cadre de la carte, zoom coupé en carré et derniers tics corrigés. Détail : [audit](audit-main-contre-design.md#vérification-sur-captures-après-la--couleur-rare--2026-12-04).
+- **2026-12-04, page du verre, lot 1 (l'énigme)** : la bouteille aux bandes remplacée par une énigme composée depuis la base ; « Toi » revenu à l'encre. 49/49, base sans erreur.

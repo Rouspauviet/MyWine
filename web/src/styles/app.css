@@ -553,7 +553,7 @@ button.banner { text-align: left; width: 100%; }
 .legend > span { display: inline-flex; align-items: center; gap: var(--s-2); }
 .legend-mark { width: var(--s-3); height: var(--s-3); border-radius: var(--r-full); flex-shrink: 0; box-sizing: border-box; }
 .legend-mark.real { background: var(--primary); }
-.legend-mark.you { background: var(--field); }  /* « Toi » porte la terre cuite partout : la couleur te désigne */
+.legend-mark.you { background: var(--primary); }  /* « Toi » à l'encre : la page entière est à toi (décision 2026-12-10-la-page-du-verre) */
 .legend-mark.wave { border-radius: var(--r-full) var(--r-full) 0 0; background: var(--primary-subtle); border-bottom: var(--stroke) solid var(--primary); }
 .legend-mark.guess { border: var(--stroke) solid var(--close); background: var(--close-subtle); }
 .chart-title { font-size: var(--f-sm); font-weight: var(--w-semibold); color: var(--text); }
@@ -567,7 +567,7 @@ button.banner { text-align: left; width: 100%; }
 .track-line { position: absolute; left: 0; right: 0; top: 50%; height: var(--stroke); background: var(--border-strong); transform: translateY(-50%); }
 .track-stop { position: absolute; top: 50%; width: var(--s-2); height: var(--s-2); border-radius: var(--r-full); background: var(--border-strong); transform: translate(-50%, -50%); }
 .track-mark { position: absolute; top: 50%; border-radius: var(--r-full); transform: translate(-50%, -50%); box-sizing: border-box; }
-.track-mark.you { width: var(--mark); height: var(--mark); background: var(--field); box-shadow: var(--shadow-sm); }
+.track-mark.you { width: var(--mark); height: var(--mark); background: var(--primary); box-shadow: var(--shadow-sm); }
 .track-mark.you.same { width: var(--s-3); height: var(--s-3); background: var(--match); }
 .track.wave { height: var(--s-12); }
 .track.wave .track-line, .track.wave .track-stop, .track.wave .track-mark { top: 75%; }
@@ -682,8 +682,8 @@ button.banner { text-align: left; width: 100%; }
 .mine-dot.liked { fill: var(--text); }
 .flavor-name.try { fill: var(--primary); }
 .flavor-fog { fill: var(--surface); opacity: var(--fog-opacity); pointer-events: none; }
-.flavor-you circle { fill: var(--field); stroke: var(--surface); stroke-width: var(--stroke); }
-.flavor-you .you-halo { fill: var(--field); fill-opacity: 0.14; stroke: none; }
+.flavor-you circle { fill: var(--primary); stroke: var(--surface); stroke-width: var(--stroke); }
+.flavor-you .you-halo { fill: var(--primary); fill-opacity: 0.14; stroke: none; }
 .flavor-you text { font-size: var(--f-sm); font-weight: var(--w-semibold); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4; stroke-linejoin: round; }
 .legend-mark.zone { width: var(--s-5); height: var(--s-3); border-radius: var(--r-full); border: var(--stroke) solid var(--zone-ink); background: color-mix(in srgb, var(--zone) 35%, transparent); }
 .legend-mark.zone-guess { width: var(--s-5); height: var(--s-3); border-radius: var(--r-full); border: var(--stroke) dashed var(--text); }
@@ -737,17 +737,8 @@ button.banner { text-align: left; width: 100%; }
   flex: var(--home-field-ratio); justify-content: flex-start;
   padding: var(--s-6) var(--s-5); background: var(--field); color: var(--on-field);
 }
-.hf-pre { position: relative; font-family: var(--font-display); font-size: var(--f-lg); letter-spacing: 0.12em; text-transform: uppercase; }
 .hf-title { position: relative; font-family: var(--font-display); font-weight: 400; font-size: var(--f-display); line-height: 1; letter-spacing: -0.02em; margin-top: var(--s-1); }
 .hf-sub { position: relative; font-size: var(--f-base); margin-top: var(--s-2); }
-.home-bottle { position: absolute; right: var(--s-6); bottom: 0; height: 72%; width: auto; }
-.hb-glass { fill: var(--bottle); }
-.hb-neck { fill: var(--bottle-neck); }
-.hb-label { fill: var(--label-paper); }
-.hb-frame { fill: none; stroke: var(--label-red); stroke-width: 1; }
-.hb-text { stroke: var(--label-ink); stroke-width: 3; opacity: 0.5; }
-.hb-tape { fill: var(--tape); opacity: 0.94; }
-.hb-tape-edge { stroke: var(--tape-edge); stroke-width: 1; }
 
 .home-field.memory { flex: 1; align-items: center; justify-content: center; padding: var(--s-4); background: var(--lin); color: var(--label-ink); }
 .wine-label {
@@ -777,14 +768,6 @@ button.banner { text-align: left; width: 100%; }
 .where-title { font-family: var(--font-display); font-weight: 400; font-size: var(--f-2xl); line-height: 1.1; }
 .where-say { font-size: var(--f-base); line-height: 1.45; }
 .where-say .grape { font-family: var(--font-display); font-size: var(--f-lg); }
-
-/* Révélation (lot 3) : la carte reste en haut pendant que les réponses tombent ; le vrai cépage s'y allume */
-.reveal-map { position: sticky; top: calc(-1 * var(--s-4)); z-index: 1; background: var(--bg); padding-block: var(--s-2); margin-bottom: var(--s-3); }
-.reveal-map svg.flavor { display: block; width: 100%; max-width: 250px; margin-inline: auto; }
-.reveal-map.lit .zone-real, .reveal-map.lit [fill^="url(#glow"] { animation: lit-name var(--t-lit) ease-out both; }
-.reveal-map.lit .flavor-name.real { animation: lit-name var(--t-lit) ease-out both; }
-@keyframes lit-name { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .reveal-map.lit * { animation: none !important; } }
 
 /* ─── Avant de goûter (lot 5) : aligné à gauche, une échelle de niveaux, une seule action en bas ─── */
 .body.ritual { gap: var(--s-4); }
@@ -848,72 +831,6 @@ button.banner { text-align: left; width: 100%; }
 .btn-primary { background: var(--ink); color: var(--on-field); }
 .btn-primary:active { background: var(--ink-press); }
 
-/* ─── Révélation : la bouteille masquée dont on arrache les bandes (décision 2026-12-10) ─── */
-.reveal-field { padding-bottom: calc(var(--s-6) + var(--r-sheet)); }
-.rv-stage { display: flex; justify-content: center; padding: var(--s-2) var(--s-4) 0; }
-.rv-bottle { position: relative; height: var(--rv-bottle-h); aspect-ratio: 160 / 410; transition: height var(--t-stand) cubic-bezier(.2, .8, .2, 1); }
-.rv-bottle.done { height: var(--rv-bottle-h-done); }
-.rv-glass { position: absolute; inset: 0; width: 100%; height: 100%; }
-.rv-glass { overflow: visible; }
-.rv-glass .rv-body { fill: var(--bottle); }
-.rv-glass .rv-body-shade { fill: url(#rv-glass-shade); }
-.rv-shade-edge { stop-color: var(--glass-dark); }
-.rv-shade-mid { stop-color: var(--glass-dark); stop-opacity: 0; }
-.rv-glint { fill: var(--glass-light); }
-.rv-glint.soft { opacity: 0.6; }
-.rv-ground { fill: var(--bottle-ground); }
-.rv-capsule, .rv-capsule-lip { fill: var(--capsule); }
-.rv-capsule-line { stroke: var(--glass-light); stroke-width: 1; }
-.rv-label {
-  position: absolute; left: 14%; right: 14%; top: 50%; bottom: 10%;
-  list-style: none; margin: 0; padding: 6% 5%;
-  background: var(--label-paper); color: var(--label-ink);
-  display: flex; flex-direction: column; justify-content: space-around; text-align: center;
-  box-shadow: inset 0 0 0 1px var(--label-paper), inset 0 0 0 3px var(--label-red);
-}
-.rv-line { position: relative; flex-shrink: 0; min-height: 1.4em; display: flex; align-items: center; justify-content: center; }
-.rv-real { font-size: var(--f-xs); line-height: 1.15; animation: rv-ink var(--t-tear) ease-out both; overflow-wrap: anywhere; }
-.rv-line.name .rv-real { font-family: var(--font-display); font-size: var(--f-base); line-height: 1.05; }
-@keyframes rv-ink { from { opacity: 0; } }
-.rv-tape {
-  position: absolute; left: -16%; right: -16%; top: 50%; height: 26px; translate: 0 -50%;
-  font: inherit; font-size: var(--f-xs); color: var(--label-ink);
-  background: var(--tape); border: none; border-top: 1px solid var(--tape-edge);
-  rotate: -1.5deg; cursor: default;
-}
-.rv-line:nth-child(even) .rv-tape { rotate: 1.2deg; }
-.rv-tape.next { cursor: pointer; rotate: -3deg; translate: 6px -50%; box-shadow: 0 3px 8px var(--tape-shadow); font-weight: var(--w-semibold); }
-.rv-tape.next::before { content: ''; position: absolute; inset: -10px -4px; }  /* cible tactile plus haute que la bande */
-.rv-tape:disabled { color: var(--label-ink); opacity: 1; }
-.rv-tape.torn { animation: rv-tear var(--t-tear) cubic-bezier(.4, 0, .7, .2) forwards; pointer-events: none; }
-@keyframes rv-tear { to { translate: 140% -60px; rotate: 22deg; opacity: 0; } }
-.rv-tape:focus-visible { outline: 2px solid var(--on-field); outline-offset: 2px; }
-
-.rv-sheet { gap: var(--s-4); }
-.rv-invite { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.3; color: var(--ink); }
-.rv-name { font-family: var(--font-display); font-weight: 400; font-size: var(--f-3xl); line-height: 1.1; color: var(--ink); }
-.rv-photo { max-height: var(--reveal-photo); align-self: flex-start; border-radius: var(--r-lg); }
-.rv-france .map { max-width: 100%; max-height: var(--rv-map-h); }
-.rv-france .map.zoom { mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent); }  /* le zoom se fond dans le lin au lieu de se couper en carré */
-.rv-france .map.zoom .map-land, .rv-france .map.zoom .map-link, .rv-france .map.zoom .map-dot { vector-effect: non-scaling-stroke; }
-.map.zoom .map-name { font-size: calc(var(--f-sm) * var(--u)); stroke-width: calc(3px * var(--u)); }
-.rv-map-say { font-size: var(--f-sm); color: var(--text-secondary); margin-top: var(--s-2); }
-.rv-answer { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s-3); align-items: center; padding: var(--s-3) 0; border-bottom: 1px solid var(--border); animation: rv-ink var(--t-reveal) ease-out both; }
-.rv-answer-real { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.2; }
-.rv-answer-hypo { grid-column: 1; font-size: var(--f-sm); color: var(--text-secondary); }
-.rv-answer .badge { grid-column: 2; grid-row: 1 / span 2; }
-@media (prefers-reduced-motion: reduce) {
-  .rv-tape.torn { animation: none; opacity: 0; }
-  .rv-real, .rv-answer { animation: none; }
-}
-
-/* La bouteille révélée : l'étiquette se compose comme une vraie (nom en grand, filet, millésime) */
-.rv-bottle.done .rv-label { justify-content: center; gap: 2px; padding: 8% 6%; }
-.rv-bottle.done .rv-line.name { order: -1; margin-bottom: var(--s-1); padding-bottom: var(--s-2); border-bottom: 1px solid var(--label-red); }
-.rv-bottle.done .rv-line.name .rv-real { font-size: var(--f-xl); line-height: 1.05; }
-.rv-bottle.done .rv-line:last-child .rv-real { font-family: var(--font-display); font-size: var(--f-base); }
-@media (prefers-reduced-motion: reduce) { .rv-bottle { transition: none; } }
-
 /* ─── Journal : la carte de tes vins sur le champ, le livre de cave sur la feuille ─── */
 .landscape svg.map { height: var(--journal-map-h); width: auto; max-width: 100%; margin: 0 auto; }
 .land-link { min-height: 44px; padding: 0 var(--s-2); color: var(--text); font-size: var(--f-sm); font-weight: var(--w-semibold); text-decoration: underline; text-underline-offset: 3px; }
@@ -953,8 +870,7 @@ button.banner { text-align: left; width: 100%; }
 .qr-plate { display: block; width: min(var(--qr-plate), 100%); aspect-ratio: 1; padding: var(--s-3); background: var(--surface); border-radius: var(--r-xl); }
 .qr-plate.empty { background: var(--surface); opacity: 0.5; }
 .host-code { font-family: var(--font-display); font-size: var(--f-display); letter-spacing: 0.12em; text-indent: 0.12em; color: var(--text); padding: var(--s-6) 0 var(--s-2); }
-.join-stage { flex-direction: row; align-items: flex-end; gap: var(--s-4); }
-.join-stage .home-bottle { position: static; width: var(--join-bottle); flex-shrink: 0; height: auto; }
+.join-stage { gap: var(--s-2); }
 .join-stage .land-say.big { padding-bottom: var(--s-2); text-wrap: balance; }
 
 /* ─── Lot 5 : plus d'accent terre cuite sur la feuille (règle : la couleur est un champ entier).
@@ -1003,3 +919,34 @@ button.banner { text-align: left; width: 100%; }
 /* Mon palais : les robes rangées sous la répartition, posées sur la page */
 .nuancier-wrap { display: flex; flex-direction: column; gap: var(--s-1); margin-top: var(--s-3); }
 .nuancier { margin-left: calc(-1 * var(--s-1)); }
+
+/* ─── Révélation en énigme (décision 2026-12-10-la-page-du-verre) : la page se retourne sur la terre cuite,
+   chaque toucher écrit un indice ; l'encre monte depuis le doigt ─── */
+.screen.enigma { background: var(--field); color: var(--on-field); }
+.body.eg-body { padding: 0; }
+.eg-page {
+  display: flex; flex-direction: column; gap: var(--s-5); width: 100%; min-height: 100%;
+  padding: calc(var(--s-8) + env(safe-area-inset-top)) var(--s-6) var(--s-6);
+  text-align: left; color: inherit; background: none; border: none; cursor: pointer;
+}
+.eg-page:disabled { opacity: 1; cursor: default; }
+.eg-page:focus-visible { outline: 2px solid var(--on-field); outline-offset: -6px; }
+.eg-invite { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.3; }
+.eg-clues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-5); }
+.eg-clue { display: flex; flex-direction: column; gap: var(--s-1); }
+.eg-text { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.25; text-wrap: pretty; }
+.eg-hypo { font-size: var(--f-sm); line-height: 1.4; }
+.eg-clue.name .eg-text { font-size: var(--f-display); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; }
+.eg-clue.fresh { animation: eg-ink var(--t-ink) cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes eg-ink {
+  from { clip-path: circle(0 at var(--ink-x, 0) 40%); filter: blur(3px); opacity: 0.3; }
+  to { clip-path: circle(150% at var(--ink-x, 0) 40%); filter: blur(0); opacity: 1; }
+}
+.eg-photo { max-height: 30dvh; align-self: flex-start; border-radius: var(--r-lg); }
+.footer.eg-foot .link-btn { color: var(--on-field); }
+@media (prefers-reduced-motion: reduce) {
+  .eg-clue.fresh { animation: eg-fade var(--t-press) ease-out both; }
+}
+@keyframes eg-fade { from { opacity: 0; } }
+/* L'accueil annonce l'énigme de la fin : la question du vin, en bas du champ */
+.hf-riddle { margin-top: auto; font-family: var(--font-display); font-size: var(--f-2xl); line-height: 1.1; opacity: 0.7; }  /* grand texte : 3,3:1 sur la terre cuite */

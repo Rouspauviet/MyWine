@@ -4,7 +4,7 @@
 import { useNavigate } from 'react-router-dom'
 import { Settings, Play } from 'lucide-react'
 import { useAsync } from '../components/Layout'
-import { MaskedBottle, WineLabel } from '../components/HomeArt'
+import { WineLabel } from '../components/HomeArt'
 import UpdateBanner from '../components/UpdateBanner'
 import * as db from '../db/db'
 import { WINE_TYPES } from '../data/wineData'
@@ -56,9 +56,9 @@ export default function Home() {
 
       <main className="home-fields">
         <button className="home-field blind" onClick={() => navigate('/sleep')}>
-          <MaskedBottle />
           <strong className="hf-title">Déguster à l'aveugle</strong>
           <span className="hf-sub">Seul ou à plusieurs</span>
+          <span className="hf-riddle" aria-hidden="true">Qui suis-je ?</span>
         </button>
         <button className="home-field memory" onClick={() => navigate('/memory/new')}>
           <WineLabel number={count + 1} title="Me souvenir" line="Prendre une photo de l'étiquette" />
