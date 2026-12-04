@@ -185,6 +185,7 @@
   --ask-map:        300px;              /* la carte où l'on glisse son point */
   --ask-max:        58dvh;              /* la question en bas : jamais plus de la moitié de l'écran, ou presque */
   --t-ink:          1100ms;             /* un indice de l'énigme s'écrit, l'encre monte du doigt */
+  --t-face-step:    180ms;             /* ta page face au vin : un mot après l'autre */
   --t-press:        120ms;
 }
 

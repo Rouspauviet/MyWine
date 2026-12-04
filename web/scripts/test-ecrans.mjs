@@ -231,13 +231,16 @@ async function main() {
   check('Carte des saveurs (cépage et voisins) : noms dans le cadre, sans chevauchement', await mapFits())
 
   await go('/comparison/test-aveugle-rose')
-  check('Profil d\'un rosé : vagues de corps et de vivacité', await page.locator('.track-wave').count() === 2 && /Vivacité/.test(await text()) && /rosés de Grenache|Tavel/.test(await text()))
+  check('Profil d\'un rosé : vagues de corps et de vivacité', await page.locator('.track-wave').count() === 2 && /vivacité/i.test(await text()) && /rosés de Grenache|Tavel/.test(await text()))
 
   // Comparaison : le tableau d'abord (décision 2026-12-10-couleur-rare), puis la carte et la leçon de goût ;
   // le cépage d'une appellation à cépage unique, au Débutant et à l'Amateur
   await go('/comparison/test-morgon-amateur')
   const order = await page.evaluate(() => [...document.querySelectorAll('.sheet-title, .card-title, .card h2, .card h3')].map(e => e.innerText).join('|'))
-  check('Comparaison : le tableau, puis la carte et « Ce que tu as goûté »', /carte des saveurs[\s\S]*Ce que tu as goûté/i.test(order) && (await text()).search(/Mes hypothèses/i) < (await text()).search(/Sur la carte des saveurs/i), order)
+  const t = await text()
+  check('Comparaison : ta page face au vin, puis le tableau, puis la carte', t.search(/Ta page face au vin/) >= 0 && t.search(/Ta page face au vin/) < t.search(/Mes hypothèses/i) && t.search(/Mes hypothèses/i) < t.search(/Sur la carte des saveurs/i), order)
+  check('Ta page face au vin : chaque mot suivi de sa tendance', await page.locator('.face-row').count() > 0 && /comme la plupart|que la plupart|que d'habitude|typique du cépage/.test(t))
+  check('Comparaison : une action, des liens (plus cinq boutons)', await page.locator('.footer .btn').count() === 1, String(await page.locator('.footer .btn').count()))
   check('Comparaison (Amateur) : Morgon sans cépage noté → repère Gamay', /se fait presque toujours avec le Gamay/.test(await text()) && /Gamay/.test(await page.locator('svg.flavor').innerHTML()))
   await go('/comparison/test-morgon-expert')
   check('Comparaison (Expert) : pas de cépage déduit', !/se fait presque toujours/.test(await text()) && await page.locator('svg.flavor').count() === 0)

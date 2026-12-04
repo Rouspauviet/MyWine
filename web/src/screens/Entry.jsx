@@ -5,7 +5,8 @@ import { Pencil, Trash2, Heart, Users } from 'lucide-react'
 import { Screen, Header, Body, Footer, Card, InfoRow, ConfirmModal, Loading, useAsync, ExitButtons } from '../components/Layout'
 import { RATING_LABELS } from '../components/Inputs'
 import { listFields } from '../components/Forms'
-import { ComparisonTable, Insights, summarize, ShareResultButton, HostNote, Lesson, OriginMap, FlavorCard, TasteCard } from './Comparison'
+import { ComparisonTable, Insights, summarize, ShareResultButton, HostNote, Lesson, OriginMap, FlavorCard } from './Comparison'
+import FacePage from '../components/FacePage'
 import { lessonRecord } from '../utils/pedagogy'
 import { TableShare, TableRecap } from '../components/Table'
 import { LEVELS } from '../data/levels'
@@ -163,7 +164,7 @@ export default function Entry() {
 
         {isBlind && (
           <>
-            <TasteCard record={lesson} />
+            <FacePage record={lesson} />
             <FlavorCard record={lesson} />
             {summary && (
               <section className="card summary">

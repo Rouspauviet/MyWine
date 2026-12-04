@@ -18,13 +18,13 @@ function wavePath(dist, axis) {
   const points = curve(dist, axis, 1, SCALE_MAX, 80).map(([x, d]) => `${(((x - 1) / (SCALE_MAX - 1)) * 100).toFixed(2)} ${(10 - 9.4 * d).toFixed(2)}`)
   return { line: 'M' + points.join(' L'), area: 'M0 10 L' + points.join(' L') + ' L100 10Z' }
 }
-function AxisTrack({ label, ends, you, dist, axis, place }) {
+export function AxisTrack({ label, ends, you, dist, axis, place, bare = false }) {
   const at = (value) => `${((value - 1) / (SCALE_MAX - 1)) * 100}%`
   const wave = wavePath(dist, axis)
   const verdict = place ? VERDICT[place.zone](place.side) : null
   return (
     <div className="track-row" role="img" aria-label={`${label} : ${verdict ?? 'répartition typique'}`}>
-      <span className="track-label">{label}{verdict && <span className={`track-verdict ${place.zone}`}> : {verdict}</span>}</span>
+      {!bare && <span className="track-label">{label}{verdict && <span className={`track-verdict ${place.zone}`}> : {verdict}</span>}</span>}
       <div className="track wave">
         <svg className="track-wave" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
           <path className="wave-area" d={wave.area} />

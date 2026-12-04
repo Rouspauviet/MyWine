@@ -955,7 +955,7 @@ button.banner { text-align: left; width: 100%; }
 .body.glass-body { gap: var(--s-4); }
 .glass-page { display: flex; flex-direction: column; gap: var(--s-3); }
 .gp-when { font-size: var(--f-sm); color: var(--text-secondary); }
-.gp-say { font-size: var(--f-sm); color: var(--text-secondary); }
+.gp-say { font-size: var(--f-sm); color: var(--text-secondary); text-wrap: pretty; }
 .gp-traces { display: flex; align-items: flex-start; gap: var(--s-4); }
 .gp-traces .swatch-color { width: var(--gp-stain); height: var(--gp-stain); flex-shrink: 0; }
 .gp-words { list-style: none; margin: 0; padding: 0; font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.15; }
@@ -965,10 +965,10 @@ button.banner { text-align: left; width: 100%; }
 .gp-map { width: 100%; max-width: var(--gp-map); height: auto; overflow: visible; }
 .gp-you { fill: var(--ink); stroke: var(--bg); stroke-width: 3; }
 .gp-axis { font-size: var(--f-xs); fill: var(--text-secondary); }
-.gp-mouth { font-size: var(--f-base); color: var(--text-secondary); }
+.gp-mouth { font-size: var(--f-base); color: var(--text-secondary); line-height: 1.45; text-wrap: pretty; }
 .gp-len { display: flex; flex-direction: column; gap: var(--s-1); }
 .gp-len-line { display: block; height: 2px; background: linear-gradient(90deg, var(--ink) var(--len), var(--border) var(--len)); }
-.gp-own { font-family: var(--font-display); font-size: var(--f-lg); line-height: 1.3; }
+.gp-own { font-family: var(--font-display); font-size: var(--f-lg); line-height: 1.3; text-wrap: pretty; }
 .glass-page.compact .gp-traces .swatch-color { width: var(--gp-stain-sm); height: var(--gp-stain-sm); }
 .glass-page.compact .gp-words { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); font-size: var(--f-lg); }
 .glass-page.compact .gp-words li.soft { display: none; }
@@ -977,8 +977,8 @@ button.banner { text-align: left; width: 100%; }
   max-height: var(--ask-max); overflow-y: auto; overscroll-behavior: contain;
   padding: var(--s-4) var(--s-5) var(--s-3); background: var(--surface); border-top: 1px solid var(--border);
 }
-.ask-title { font-family: var(--font-display); font-weight: 400; font-size: var(--f-xl); line-height: 1.15; }
-.ask-hint { font-size: var(--f-sm); line-height: 1.45; color: var(--text-secondary); margin-bottom: var(--s-1); }
+.ask-title { font-family: var(--font-display); font-weight: 400; font-size: var(--f-xl); line-height: 1.15; text-wrap: balance; }
+.ask-hint { font-size: var(--f-sm); line-height: 1.45; color: var(--text-secondary); margin-bottom: var(--s-1); text-wrap: pretty; }
 .ask-map { display: flex; flex-direction: column; gap: var(--s-1); }
 .ask-map:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: var(--r-md); }
 .ask-map svg.flavor { max-width: var(--ask-map); touch-action: none; }
@@ -986,3 +986,16 @@ button.banner { text-align: left; width: 100%; }
 .ask-say { font-size: var(--f-sm); color: var(--text-secondary); }
 .hypo-map svg.flavor { max-width: var(--ask-map); }
 @media (prefers-reduced-motion: reduce) { .gp-words li { animation: none; } }
+
+/* ─── Ta page face au vin (page du verre, lot 3) : tes mots relus un par un, chacun suivi de sa tendance ─── */
+.face-ref { font-size: var(--f-sm); color: var(--text-secondary); text-wrap: pretty; }
+.face-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-4); }
+.face-row { display: flex; flex-direction: column; gap: var(--s-1); animation: gp-ink var(--t-ink) ease-out both; animation-delay: calc(var(--i) * var(--t-face-step)); }
+.face-word { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.15; text-wrap: balance; }
+.face-say { font-size: var(--f-sm); line-height: 1.4; color: var(--text-secondary); text-wrap: pretty; }
+.face-say.rare { color: var(--text); font-weight: var(--w-semibold); }
+.face-row .track-row { margin-top: var(--s-1); }
+.face-more { font-size: var(--f-base); line-height: 1.5; text-wrap: pretty; }
+.sheet-action { padding: 0 var(--s-4); }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-4); }
+@media (prefers-reduced-motion: reduce) { .face-row { animation: none; } }

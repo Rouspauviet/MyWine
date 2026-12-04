@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useState } from 'react'
 import { FileText, Lightbulb, Share2, Check, GraduationCap, Heart } from 'lucide-react'
 import { buildLesson, lessonRecord } from '../utils/pedagogy'
-import { Screen, Header, Body, Footer, Card, Loading, useAsync, ExitButtons } from '../components/Layout'
+import { Screen, Header, Body, Footer, Card, Loading, useAsync } from '../components/Layout'
 import * as db from '../db/db'
 import { matchBadge } from '../utils/comparison'
 import { WINE_TYPES, CLIMATE_OPTIONS, SOIL_OPTIONS } from '../data/wineData'
@@ -14,7 +14,7 @@ import FlavorMap, { whereYouWere } from '../components/FlavorMap'
 import { grapesOf } from '../utils/distribution'
 import { grapeNamed } from '../data/knowledgeBase'
 import { grapePath } from './Grape'
-import { ProfileChart } from '../components/Charts'
+import FacePage from '../components/FacePage'
 import FranceMap from '../components/FranceMap'
 import RevealSequence from '../components/RevealSequence'
 import { TableShare } from '../components/Table'
@@ -110,18 +110,6 @@ export function HostNote({ record }) {
   return (
     <Card title={record.session.role === 'host' ? 'Ton mot pour la révélation' : `Le mot de ton hôte, ${record.session.hostName}`}>
       <p className="quote">{note}</p>
-    </Card>
-  )
-}
-
-// La leçon de goût, en tête (décision 2026-12-06-comparaison-gout-d-abord) : ce que tu as perçu face au profil
-// typique du vin révélé. `record` passe par lessonRecord (cépage d'une appellation à cépage unique).
-export function TasteCard({ record }) {
-  const profile = buildProfile(record)
-  if (!profile) return null
-  return (
-    <Card title="Ce que tu as goûté">
-      <ProfileChart profile={profile} />
     </Card>
   )
 }
@@ -338,30 +326,30 @@ export default function Comparison() {
       <Body className="sheet-body-field">
         <HostNote record={record} />
         {known && <TableShare record={record} />}
-        {/* Ce qui répond à « ai-je juste ? » d'abord ; la carte et la leçon de goût ensuite (audit main contre design) */}
+        {/* Lot 3 de la page du verre : l'énigme a dit juste ou pas ; ici, tes mots relus face au vin, puis le tableau */}
+        <FacePage record={lesson} />
         <ComparisonTable record={record} />
+        {known && summary && <div className="sheet-action"><ShareResultButton record={record} /></div>}
         <FlavorCard record={lesson} />
-        <TasteCard record={lesson} />
         <OriginMap record={record} />
         <Lesson record={lesson} />
         <Insights record={record} />
       </Body>
       <Footer className="column">
-        {known && summary && <ShareResultButton record={record} />}
-        {/* Après les hypothèses, le côté journal : proposé tant que rien n'a été noté au-delà du « Tu as aimé ? » */}
+        {/* Une action, deux liens (audit : le pied d'écran en empilait cinq) */}
         {!hasSouvenir(record.style) ? (
-          <>
-            <button className="btn btn-primary block" onClick={() => navigate(`/souvenir/${id}`)}>
-              <Heart size={18} /> Garder un souvenir
-            </button>
-            <button className="link-btn" onClick={() => navigate(`/entry/${id}`, { replace: true, state: { endOfFlow: true } })}>Voir la fiche complète</button>
-          </>
+          <button className="btn btn-primary block" onClick={() => navigate(`/souvenir/${id}`)}>
+            <Heart size={18} /> Garder un souvenir
+          </button>
         ) : (
           <button className="btn btn-primary block" onClick={() => navigate(`/entry/${id}`, { replace: true, state: { endOfFlow: true } })}>
             <FileText size={18} /> Voir la fiche complète
           </button>
         )}
-        <ExitButtons />
+        <div className="foot-links">
+          {!hasSouvenir(record.style) && <button className="link-btn" onClick={() => navigate(`/entry/${id}`, { replace: true, state: { endOfFlow: true } })}>Voir la fiche complète</button>}
+          <button className="link-btn" onClick={() => navigate('/', { replace: true })}>Accueil</button>
+        </div>
       </Footer>
     </Screen>
   )
