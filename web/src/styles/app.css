@@ -734,7 +734,7 @@ button.banner { text-align: left; width: 100%; }
 }
 .home-field.blind {
   flex: var(--home-field-ratio); justify-content: flex-start;
-  padding: var(--s-6) var(--s-5); background: var(--primary); color: var(--text-on-primary);
+  padding: var(--s-6) var(--s-5); background: var(--field); color: var(--on-field);
 }
 .hf-pre { position: relative; font-family: var(--font-display); font-size: var(--f-lg); letter-spacing: 0.12em; text-transform: uppercase; }
 .hf-title { position: relative; font-family: var(--font-display); font-weight: 400; font-size: var(--f-display); line-height: 1; letter-spacing: -0.02em; margin-top: var(--s-1); }
@@ -816,26 +816,32 @@ button.banner { text-align: left; width: 100%; }
 .choice-title { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.2; color: var(--text); }
 .choice-text { font-size: var(--f-sm); line-height: 1.5; max-width: 36ch; }
 
-/* ─── Le paysage et la feuille (plan lot 5, règle « couleur en champ ») ───────────────────────────────────
-   En haut, le champ terre cuite : ce que tu explores. Dessous, la feuille de lin qui le recouvre : ce que tu notes. */
-.screen:has(> .landscape) { background: var(--field); }
-.landscape { flex-shrink: 0; color: var(--on-field); padding-bottom: calc(var(--s-4) + var(--r-sheet)); }
-.landscape .header { background: transparent; border-bottom: none; color: var(--on-field); }
+/* ─── Le haut d'écran et la page (audit main contre design, décision 2026-12-10-couleur-rare) ──────────────
+   Par défaut, une seule page de lin : le titre en Gloock à l'encre, ce qui identifie l'écran, puis le contenu.
+   La terre cuite ne vient qu'avec .on-field, pour les moments qui la méritent (la révélation) : alors le champ
+   coloré en haut, et la feuille de lin qui le recouvre. */
+.landscape { flex-shrink: 0; color: var(--text); padding-bottom: var(--s-2); }
+.landscape .header { background: transparent; border-bottom: none; color: var(--text); }
+.screen:has(> .landscape.on-field) { background: var(--field); }
+.landscape.on-field { color: var(--on-field); padding-bottom: calc(var(--s-4) + var(--r-sheet)); }
+.landscape.on-field .header { color: var(--on-field); }
 .landscape .header-title { font-family: var(--font-display); font-weight: 400; font-size: var(--f-header); white-space: normal; text-overflow: clip; line-height: 1.1; }
-.landscape .icon-btn.soft { background: rgba(251, 244, 236, 0.14); color: var(--on-field); }
-.land-count { font-size: var(--f-sm); color: var(--on-field); padding-right: var(--s-1); white-space: nowrap; }
+.landscape.on-field .icon-btn.soft { background: rgba(251, 244, 236, 0.14); color: var(--on-field); }
+.land-count { font-size: var(--f-sm); color: var(--text-secondary); padding-right: var(--s-1); white-space: nowrap; }
 .land-body { padding: 0 var(--s-4); display: flex; flex-direction: column; gap: var(--s-2); }
-.land-say { font-size: var(--f-base); line-height: 1.45; color: var(--on-field); text-wrap: pretty; }
-.land-say.big { font-family: var(--font-display); font-size: var(--f-2xl); line-height: 1.15; padding: var(--s-4) 0 var(--s-2); }
+.land-say { font-size: var(--f-base); line-height: 1.45; color: var(--text-secondary); text-wrap: pretty; }
+.land-say.big { font-family: var(--font-display); font-size: var(--f-2xl); line-height: 1.15; padding: var(--s-2) 0 0; color: var(--text); }
+.on-field .land-say, .on-field .land-count { color: var(--on-field); }
+.on-field .land-say.big { padding: var(--s-4) 0 var(--s-2); }
 .land-nose { flex-direction: row; align-items: center; gap: var(--s-4); padding-top: var(--s-2); }
 .land-nose .swatch-color { width: 72px; height: 72px; flex-shrink: 0; }
 .land-nose .land-say { font-family: var(--font-display); font-size: var(--f-xl); line-height: 1.2; }
 .land-stain-empty { width: 72px; height: 72px; flex-shrink: 0; border-radius: 50%; border: 1.5px dashed var(--field-faint); }
-.screen:has(> .landscape) > .body { background: var(--bg); border-radius: var(--r-sheet) var(--r-sheet) 0 0; margin-top: calc(-1 * var(--r-sheet)); position: relative; }
-.screen:has(> .landscape) > .footer { background: var(--bg); }
+.screen:has(> .landscape.on-field) > .body { background: var(--bg); border-radius: var(--r-sheet) var(--r-sheet) 0 0; margin-top: calc(-1 * var(--r-sheet)); position: relative; }
+.screen:has(> .landscape.on-field) > .footer { background: var(--bg); }
 
 /* La carte posée sur le champ, sur une plaque de lin */
-.landscape svg.flavor { display: block; width: 100%; max-height: var(--field-map-h); margin: 0 auto; background: var(--surface); border-radius: var(--r-xl); }  /* la carte sur une plaque de lin, aux traits d'encre : sur la terre cuite elle ne se lisait pas */
+.landscape svg.flavor { display: block; width: 100%; max-height: var(--field-map-h); margin: 0 auto; }  /* la carte posée sur le lin, sans plaque */
 
 /* L'action principale est à l'encre, sur la feuille : la terre cuite reste un champ */
 .btn-primary { background: var(--ink); color: var(--on-field); }
@@ -907,13 +913,13 @@ button.banner { text-align: left; width: 100%; }
 @media (prefers-reduced-motion: reduce) { .rv-bottle { transition: none; } }
 
 /* ─── Journal : la carte de tes vins sur le champ, le livre de cave sur la feuille ─── */
-.landscape svg.map { background: var(--surface); border-radius: var(--r-xl); height: var(--journal-map-h); width: auto; max-width: 100%; margin: 0 auto; }
-.land-link { min-height: 44px; padding: 0 var(--s-2); color: var(--on-field); font-size: var(--f-sm); font-weight: var(--w-semibold); text-decoration: underline; text-underline-offset: 3px; }
-.land-link:focus-visible { outline: 2px solid var(--on-field); outline-offset: 2px; border-radius: var(--r-md); }
+.landscape svg.map { height: var(--journal-map-h); width: auto; max-width: 100%; margin: 0 auto; }
+.land-link { min-height: 44px; padding: 0 var(--s-2); color: var(--text); font-size: var(--f-sm); font-weight: var(--w-semibold); text-decoration: underline; text-underline-offset: 3px; }
+.land-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: var(--r-md); }
 /* Le premier élément sous le champ porte le bord de la feuille (barre de recherche, liste ou état vide) */
-.screen:has(> .landscape) > .landscape + * { background: var(--bg); border-radius: var(--r-sheet) var(--r-sheet) 0 0; margin-top: calc(-1 * var(--r-sheet)); position: relative; }
-.screen:has(> .landscape) > .landscape + * ~ .body { margin-top: 0; border-radius: 0; }
-.toolbar.sheet-top { background: var(--bg); border-bottom: 1px solid var(--border); padding-top: var(--s-5); }
+.screen:has(> .landscape.on-field) > .landscape + * { background: var(--bg); border-radius: var(--r-sheet) var(--r-sheet) 0 0; margin-top: calc(-1 * var(--r-sheet)); position: relative; }
+.screen:has(> .landscape.on-field) > .landscape + * ~ .body { margin-top: 0; border-radius: 0; }
+.toolbar.sheet-top { background: var(--bg); border-bottom: 1px solid var(--border); padding-top: var(--s-2); }
 .journal-field .land-say { padding-top: var(--s-2); }
 
 /* ─── La longueur au geste : un rond d'encre où l'on garde le doigt posé ─── */
@@ -934,7 +940,7 @@ button.banner { text-align: left; width: 100%; }
 @media (prefers-reduced-motion: reduce) { .finish-disc { transition: none; } }
 
 /* ─── Mon palais : le nuancier des robes, sur une plaque de lin dans le champ ─── */
-.nuancier { display: flex; flex-wrap: wrap; gap: var(--s-1); padding: var(--s-3); background: var(--surface); border-radius: var(--r-xl); max-height: var(--journal-map-h); overflow-y: auto; }
+.nuancier { display: flex; flex-wrap: wrap; gap: var(--s-1); max-height: var(--journal-map-h); overflow-y: auto; }
 .nuance { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; transition: transform var(--t-press); }
 .nuance .swatch-color { width: 34px; height: 34px; }
 .nuance:active { transform: scale(0.94); }
@@ -944,7 +950,7 @@ button.banner { text-align: left; width: 100%; }
 .host-stage { align-items: center; text-align: center; }
 .qr-plate { display: block; width: min(var(--qr-plate), 100%); aspect-ratio: 1; padding: var(--s-3); background: var(--surface); border-radius: var(--r-xl); }
 .qr-plate.empty { background: var(--surface); opacity: 0.5; }
-.host-code { font-family: var(--font-display); font-size: var(--f-display); letter-spacing: 0.12em; text-indent: 0.12em; color: var(--on-field); padding: var(--s-6) 0 var(--s-2); }
+.host-code { font-family: var(--font-display); font-size: var(--f-display); letter-spacing: 0.12em; text-indent: 0.12em; color: var(--text); padding: var(--s-6) 0 var(--s-2); }
 .join-stage { flex-direction: row; align-items: flex-end; gap: var(--s-4); }
 .join-stage .home-bottle { position: static; width: var(--join-bottle); flex-shrink: 0; height: auto; }
 .join-stage .land-say.big { padding-bottom: var(--s-2); text-wrap: balance; }
@@ -982,3 +988,16 @@ button.banner { text-align: left; width: 100%; }
 .journal-field.folded .land-say { padding-top: 0; }
 /* Le lien d'en-tête du champ grandit peu, pour laisser au titre sa place aux grandes tailles de texte */
 .land-link { font-size: min(var(--f-sm), 17px); }
+
+/* ─── Couleur rare (décision 2026-12-10-couleur-rare) ─── */
+/* Accueil : la tuile « Déguster à l'aveugle » garde son champ, sans trame ; l'étiquette « Me souvenir » est posée
+   sur la page, sans tuile autour */
+.home-field::after { content: none; }
+.home-field.memory { background: transparent; padding: 0 var(--s-4); }
+.hf-title { font-size: var(--f-3xl); line-height: 1.05; max-width: 9ch; }
+/* Avant de goûter : les quatre niveaux sur une ligne à la taille normale, sur deux aux grandes tailles de texte */
+.level-seg { grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.5em), 1fr)); }
+.land-stain-empty { border-color: var(--border-strong); }
+/* Mon palais : les robes rangées sous la répartition, posées sur la page */
+.nuancier-wrap { display: flex; flex-direction: column; gap: var(--s-1); margin-top: var(--s-3); }
+.nuancier { margin-left: calc(-1 * var(--s-1)); }

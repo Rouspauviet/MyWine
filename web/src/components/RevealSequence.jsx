@@ -68,7 +68,7 @@ export default function RevealSequence({ record, map, fields, photo, onDone }) {
 
   return (
     <Screen>
-      <div className={`landscape reveal-field ${done ? 'done' : ''}`}>
+      <div className={`landscape on-field reveal-field ${done ? 'done' : ''}`}>
         <Header title="La révélation" />
         <div className="rv-stage">
           <div className={`rv-bottle ${done ? 'done' : ''}`}>

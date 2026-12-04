@@ -378,7 +378,7 @@ function TastingField({ step, rec, level, reasoning, onPick }) {
     )
   }
   if (!axes || level === 'expert') {
-    return <div className="land-body"><p className="land-say big">{words ?? 'Note la matière et l\'acidité.'}</p></div>
+    return <div className="land-body"><p className="land-say">{words ?? 'Note la matière et l\'acidité.'}</p></div>
   }
   const hints = level !== 'confirme'
   const chosen = step === 3 ? (rec.hypotheses?.grapes ?? []) : []
@@ -386,7 +386,7 @@ function TastingField({ step, rec, level, reasoning, onPick }) {
   return (
     <div className="land-body" aria-live="polite">
       {point ? <FlavorMap color={color} you={point} near={near} onPick={onPick} />
-        : <p className="land-say big">Note la matière et l'acidité : ton vin apparaîtra ici, sur la carte des saveurs.</p>}
+        : <p className="land-say">Note la matière et l'acidité : ton vin se placera sur la carte des saveurs.</p>}
       {point && <p className="land-say">{words}{hints && step === 2 && near.length > 0 && ` Proche de ${near.slice(0, -1).join(', ')} et ${near.at(-1)}.`}{onPick && ' Touche un cépage pour le choisir.'}</p>}
     </div>
   )

@@ -57,8 +57,7 @@ export default function Home() {
       <main className="home-fields">
         <button className="home-field blind" onClick={() => navigate('/sleep')}>
           <MaskedBottle />
-          <span className="hf-pre">Déguster</span>
-          <strong className="hf-title">à l'aveugle</strong>
+          <strong className="hf-title">Déguster à l'aveugle</strong>
           <span className="hf-sub">Seul ou à plusieurs</span>
         </button>
         <button className="home-field memory" onClick={() => navigate('/memory/new')}>

@@ -28,10 +28,12 @@
   --text-on-primary: #FBF4EC;
 
   /* ── Accent principal ── */
-  --primary:         #A4532F;
-  --primary-mid:     #8A4426;
-  --primary-subtle:  #F2E1D5;
-  --primary-border:  #DDB9A3;
+  /* Couleur rare (décision 2026-12-10-couleur-rare) : sur la page, ce qui est choisi ou actionnable s'écrit à
+     l'encre ; la terre cuite (--field) n'existe qu'en champ entier (révélation, tuile de l'accueil). */
+  --primary:         #2E211A;
+  --primary-mid:     #4A3529;
+  --primary-subtle:  #EBE1D4;
+  --primary-border:  #C4AF97;
 
   /* ── États ── */
   --error:           #8B1A2A;

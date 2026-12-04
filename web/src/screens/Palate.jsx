@@ -47,9 +47,20 @@ export default function Palate() {
     <Screen>
       <div className="landscape">
         <Header title="Mon palais" onBack={back} />
-        <Nuancier records={records} total={palate.total} onOpen={id => navigate(`/entry/${id}`)} />
       </div>
       <Body className="sheet-body-field">
+        {/* Ce qui se lit d'abord (audit main contre design) : ce que tu bois, tes robes, tes cépages ; les cartes ensuite */}
+        <Card title="Ce que tu bois">
+          <StackBar label="Répartition par type" segments={palate.types} />
+          <Nuancier records={records} total={palate.total} onOpen={id => navigate(`/entry/${id}`)} />
+          {palate.grapes.length > 0 && (
+            <>
+              <p className="chart-title">Cépages les plus goûtés</p>
+              <BarList items={palate.grapes} />
+            </>
+          )}
+        </Card>
+
         {palate.tastes.map(t => {
           const [one, many] = WINE_WORDS[t.type]
           return (
@@ -125,16 +136,6 @@ export default function Palate() {
           )}
         </Card>
 
-        <Card title="Ce que tu bois">
-          <StackBar label="Répartition par type" segments={palate.types} />
-          {palate.grapes.length > 0 && (
-            <>
-              <p className="chart-title">Cépages les plus goûtés</p>
-              <BarList items={palate.grapes} />
-            </>
-          )}
-        </Card>
-
         {(regionNames.length > 0 || palate.countries.length > 0) && (
           <Card title="Ton tour de France">
             <FranceMap counts={palate.regionCounts} selected={region} onPick={name => setRegion(r => (r === name ? null : name))} />
@@ -178,7 +179,7 @@ function Nuancier({ records, total, onOpen }) {
     .sort((a, b) => a.rank[0] - b.rank[0] || a.rank[1] - b.rank[1])
   const wines = `${total} ${total > 1 ? 'vins' : 'vin'} au journal`
   return (
-    <div className="land-body">
+    <div className="nuancier-wrap">
       {drops.length > 0 && (
         <div className="nuancier" role="list" aria-label="Les robes de tes vins">
           {drops.map(({ r, robe }) => (
@@ -188,7 +189,7 @@ function Nuancier({ records, total, onOpen }) {
           ))}
         </div>
       )}
-      <p className="land-say">
+      <p className="muted left">
         {drops.length ? `${wines}, ${drops.length} ${drops.length > 1 ? 'robes notées' : 'robe notée'}, de ${drops[0].robe.toLowerCase()} à ${drops.at(-1).robe.toLowerCase()}.` : `${wines}. Note la robe à ta prochaine dégustation : elle viendra se ranger ici.`}
       </p>
     </div>

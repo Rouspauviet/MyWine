@@ -50,7 +50,7 @@ Qu'est-ce qui a été décidé ?
 | [2026-12-03-gouttes-de-robe.md](2026-12-03-gouttes-de-robe.md) | Le nuancier de robe en gouttes de vin plates, sans relief | ✅ En vigueur |
 | [2026-12-05-profil-roses-bulles-et-pistes-groupees.md](2026-12-05-profil-roses-bulles-et-pistes-groupees.md) | Profil comparé pour rosés et bulles ; pistes d'origine regroupées (« Plutôt Loire, Bourgogne ou Alsace ») | ✅ En vigueur |
 | [2026-12-06-memoire-rapide.md](2026-12-06-memoire-rapide.md) | Mémoriser un vin en trois gestes : photo, « tu as aimé ? », enregistrer ; le reste replié | ✅ Validée (sur `dev`) |
-| [2026-12-06-comparaison-gout-d-abord.md](2026-12-06-comparaison-gout-d-abord.md) | Comparaison : « Ce que tu as goûté » et la carte d'abord ; cépage d'une appellation à cépage unique comme repère (Débutant, Amateur, Mémoire) | ✅ Validée (sur `dev`) |
+| [2026-12-06-comparaison-gout-d-abord.md](2026-12-06-comparaison-gout-d-abord.md) | Comparaison : « Ce que tu as goûté » et la carte d'abord ; cépage d'une appellation à cépage unique comme repère (Débutant, Amateur, Mémoire) | ♻️ Adaptée sur `design` : le tableau passe en premier (2026-12-10-couleur-rare) |
 | [2026-12-06-mon-palais-ce-que-tu-aimes.md](2026-12-06-mon-palais-ce-que-tu-aimes.md) | Mon palais : ce que tu aimes (une tache sur la carte des saveurs, une phrase, des cépages à essayer), palais à l'aveugle, ce que tu bois | ✅ Validée (sur `dev`) |
 | [2026-12-07-mon-palais-plusieurs-styles.md](2026-12-07-mon-palais-plusieurs-styles.md) | Mon palais : plusieurs styles aimés plutôt qu'une moyenne — 4 options prototypées (`#/palate?vue=…`) | 🟡 Proposée |
 | [2026-12-08-nom-gumi-et-bok.md](2026-12-08-nom-gumi-et-bok.md) | L'app s'appelle Gumi (le goût, l'envie de goûter, en coréen) ; Bok le crapaud l'habite ; adresse et données inchangées | 🟢 Retenue (branche `design`) |
@@ -70,6 +70,7 @@ Qu'est-ce qui a été décidé ?
 | [2026-12-10-longueur-au-geste.md](2026-12-10-longueur-au-geste.md) | La longueur se mesure doigt posé : la durée donne courte, moyenne ou longue | ✅ En vigueur |
 | [2026-12-10-nuancier-mon-palais.md](2026-12-10-nuancier-mon-palais.md) | Mon palais s'ouvre sur le nuancier des robes de tes vins | ✅ En vigueur |
 | [2026-12-10-grande-taille-de-texte.md](2026-12-10-grande-taille-de-texte.md) | Le texte suit la taille choisie sur le téléphone ; la carte du journal se replie quand on parcourt la liste | ✅ En vigueur |
+| [2026-12-10-couleur-rare.md](2026-12-10-couleur-rare.md) | La couleur devient rare : lin partout, terre cuite seulement à la révélation et sur la tuile de l'accueil ; rien dans des plaques ; tableau d'abord à la comparaison | ✅ En vigueur |
 
 ## Décisions fondatrices UX (février 2026)
 

@@ -338,9 +338,10 @@ export default function Comparison() {
       <Body className="sheet-body-field">
         <HostNote record={record} />
         {known && <TableShare record={record} />}
+        {/* Ce qui répond à « ai-je juste ? » d'abord ; la carte et la leçon de goût ensuite (audit main contre design) */}
+        <ComparisonTable record={record} />
         <FlavorCard record={lesson} />
         <TasteCard record={lesson} />
-        <ComparisonTable record={record} />
         <OriginMap record={record} />
         <Lesson record={lesson} />
         <Insights record={record} />

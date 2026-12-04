@@ -219,10 +219,11 @@ async function main() {
   await go('/comparison/test-aveugle-rose')
   check('Profil d\'un rosé : vagues de corps et de vivacité', await page.locator('.track-wave').count() === 2 && /Vivacité/.test(await text()) && /rosés de Grenache|Tavel/.test(await text()))
 
-  // Comparaison : la leçon de goût d'abord ; le cépage d'une appellation à cépage unique, au Débutant et à l'Amateur
+  // Comparaison : le tableau d'abord (décision 2026-12-10-couleur-rare), puis la carte et la leçon de goût ;
+  // le cépage d'une appellation à cépage unique, au Débutant et à l'Amateur
   await go('/comparison/test-morgon-amateur')
   const order = await page.evaluate(() => [...document.querySelectorAll('.sheet-title, .card-title, .card h2, .card h3')].map(e => e.innerText).join('|'))
-  check('Comparaison : la carte puis « Ce que tu as goûté », avant le tableau', /carte des saveurs[\s\S]*Ce que tu as goûté/i.test(order) && (await text()).search(/Ce que tu as goûté/i) < (await text()).search(/Mes hypothèses/i), order)
+  check('Comparaison : le tableau, puis la carte et « Ce que tu as goûté »', /carte des saveurs[\s\S]*Ce que tu as goûté/i.test(order) && (await text()).search(/Mes hypothèses/i) < (await text()).search(/Sur la carte des saveurs/i), order)
   check('Comparaison (Amateur) : Morgon sans cépage noté → repère Gamay', /se fait presque toujours avec le Gamay/.test(await text()) && /Gamay/.test(await page.locator('svg.flavor').innerHTML()))
   await go('/comparison/test-morgon-expert')
   check('Comparaison (Expert) : pas de cépage déduit', !/se fait presque toujours/.test(await text()) && await page.locator('svg.flavor').count() === 0)

@@ -240,3 +240,8 @@ captures, accord, décision écrite, code, puis canevas mis à jour. Le parcours
   de chaque écran (0 à 7 % pour le bordeaux de `main`), cartes et robes enfermées dans des plaques, Mon palais et la
   comparaison moins lisibles. Recommandation : couleur rare (révélation, accueil), lin partout, rien dans des cadres.
   **En attente** : choix de l'utilisateur.
+- 2026-12-04 — **Recommandation de l'audit appliquée** (décision 2026-12-10-couleur-rare ; skill `frontend-design` :
+  plan puis critique sur captures face à `main`). Lin partout, terre cuite seulement à la révélation et sur la tuile
+  de l'accueil, plus de plaques, tableau d'abord à la comparaison, « Ce que tu bois » d'abord dans Mon palais,
+  consigne de dégustation en une ligne, « DÉGUSTER » en capitales retiré, niveaux de nouveau sur une ligne.
+  `test:ecrans` 49/49.
