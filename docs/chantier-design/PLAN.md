@@ -114,6 +114,9 @@ skills (plan frontend-design, critique sur captures, check-list ui-ux-pro-max), 
    (plan, puis critique sur captures : liens du pied sur deux lignes, « dans le Syrah » faux en genre, « longueur
    longue »), redesign-existing-projects (audit des 5 actions empilées).
 4. **À plusieurs** : chacun sa page et son énigme ; rien des autres n'influe sur ta page ni ton énigme.
+   *Fait le 2026-12-04* : vérifié dans le code puis par deux tests d'écran. L'énigme et la page de l'invité ne lisent
+   que sa fiche (ses pistes, ses mots ; les résultats des autres ne voyagent que vers l'hôte, après). Sa page face
+   au vin passe désormais avant le mot de l'hôte et « Pour la table ». Parcours `a-plusieurs.md` mis à jour.
 5. **Mon palais et le journal** : tes mots qui reviennent, tes pages superposées ; le journal comme un carnet.
 
 Retenu de l'utilisateur (2026-12-04) : « au plus simple, avec un degré de *nice* » (exemple : appuyer aussi
@@ -292,3 +295,4 @@ captures, accord, décision écrite, code, puis canevas mis à jour. Le parcours
 - **2026-12-04, page du verre, lot 1 (l'énigme)** : la bouteille aux bandes remplacée par une énigme composée depuis la base ; « Toi » revenu à l'encre. 49/49, base sans erreur.
 - **2026-12-04, page du verre, lot 2** : la dégustation devient une page qui se remplit, une question à la fois ; ton point se glisse sur la carte. 52/52, base sans erreur.
 - **2026-12-04, page du verre, lot 3** : après l'énigme, ta page relue face au vin, mot par mot, puis le tableau ; pied d'écran allégé. 54/54, base sans erreur.
+- **2026-12-04, page du verre, lot 4** : à plusieurs, chacun son énigme et sa page, avant le mot de l'hôte et la table. 56/56.

@@ -270,6 +270,15 @@ async function main() {
   await paste(mine)
   const recap = await text()
   check('La table : le récapitulatif réunit l\'invitée — perception, pistes comptées, bonne réponse', /Résultat de Léa ajouté/.test(recap) && /À table : Léa/.test(recap) && /Ce que la table a perçu/.test(recap) && /Les cépages proposés/.test(recap) && /1 sur 1 a aimé/.test(recap))
+  // Page du verre, lot 4 : à plusieurs, l'énigme et la page de l'invitée ne lisent que sa fiche ; sa page passe avant la table
+  await page.evaluate(() => window.history.replaceState({ usr: { reveal: true }, key: 'inv', idx: 0 }, '', '#/comparison/test-invitee'))
+  await page.reload(); await page.waitForTimeout(800)
+  await page.getByRole('button', { name: 'Tout voir' }).click(); await page.waitForTimeout(400)
+  const enigma = await text()
+  check('À plusieurs : l\'énigme de l\'invitée ne dit que ses propres pistes', /Tu pensais Syrah/.test(enigma) && !/Léa|table|Camille/i.test(enigma), enigma.slice(0, 200))
+  await page.getByRole('button', { name: /Voir ce que ça m'apprend/ }).click(); await page.waitForTimeout(800)
+  const after = await text()
+  check('À plusieurs : sa page face au vin d\'abord, puis le mot de l\'hôte et la table', after.search(/Ta page face au vin/) >= 0 && after.search(/Ta page face au vin/) < after.search(/Pour la table/))
   await go('/host/new')
   check('Hôte : formulaire allégé (le reste replié)', /Compléter la bouteille/.test(await text()) && !/Lieu d'achat/.test(await text()) && /Millésime/.test(await text()))
   // les fiches de la table ne doivent pas peser sur Mon palais

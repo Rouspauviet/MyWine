@@ -324,10 +324,11 @@ export default function Comparison() {
         </div>
       </div>
       <Body className="sheet-body-field">
+        {/* Page du verre, lot 3 : l'énigme a dit juste ou pas ; ici, tes mots relus face au vin, puis le tableau.
+            Lot 4 : à plusieurs, ta page d'abord ; le mot de l'hôte et la table viennent après, rien ne l'a influencée */}
+        <FacePage record={lesson} />
         <HostNote record={record} />
         {known && <TableShare record={record} />}
-        {/* Lot 3 de la page du verre : l'énigme a dit juste ou pas ; ici, tes mots relus face au vin, puis le tableau */}
-        <FacePage record={lesson} />
         <ComparisonTable record={record} />
         {known && summary && <div className="sheet-action"><ShareResultButton record={record} /></div>}
         <FlavorCard record={lesson} />
